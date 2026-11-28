@@ -1,0 +1,36 @@
+===== 1. oh-story 句式扫描
+/home/runner/work/novel-lab/novel-lab/results/ainovel/chapters/001_01.md:13:1: [advisory] metaphor-density-tic: 比喻密度过高：像/好像/仿佛/如同等比喻标记 12 处（4.4/千字）；保留最有叙事功能的少数比喻，其余回到直白情绪、角色判断、对话或具体后果，不要换成新比喻或小动作。 (顶部的荧光灯管如同濒死之人的心脏，疯狂闪烁，滋滋作响 | 窗外不是熟悉的隧道灯带，而是一片死寂浓稠的漆黑，车体颠簸得像在悬崖边缘疾驰 | 三米外的硬座上缩...)
+/home/runner/work/novel-lab/novel-lab/results/ainovel/chapters/001_01.md:13:1: [advisory] dramatic-cliche-tic: 戏剧套词刷屏：「死寂」重复 3 次、死寂/轰然/骤然/猛地/瞬间 聚集 10 处（3.7/千字）；保留最有冲击力的一处，其余改写为具体环境声响、人物失态动作或利害反应，避免强行拉满惊愕感。 (骤然 瞬间 死寂 猛地)
+/home/runner/work/novel-lab/novel-lab/results/ainovel/chapters/001_01.md:13:47: [advisory] not-is-comparison: 高频 AI 对比句式；删掉否定铺垫，直接写后项（直白情绪、判断、对话或具体细节皆可）。 (不是熟悉的隧道灯带，而是一片死寂浓稠的漆黑，车体颠簸得像在悬崖边缘疾驰)
+/home/runner/work/novel-lab/novel-lab/results/ainovel/chapters/001_01.md:108:46: [advisory] not-is-comparison: 高频 AI 对比句式；删掉否定铺垫，直接写后项（直白情绪、判断、对话或具体细节皆可）。 (不是联手，而是掠夺同类的生机)
+===== 2. oh-story 退化扫描
+===== 3. general-novel 7Gate 闸口
+字数：4165（正文非空白字符，不含标题行）/ 3678（汉字）
+
+命中 4 处（blocking 4 / advisory 0，需人工改写）：
+  第62行 [blocking] [禁用词] 仿佛
+      他的视网膜深处，忽然泛起阵阵灼烧般的剧痛，仿佛有人用滚烫的细针扎入眼底神经。
+  第64行 [blocking] [禁用词] 仿佛
+      紧接着，耳畔响起了隐隐约约的哭泣声与恶鬼咀嚼骨骼的脆响。精神深处的理智值仿佛被撕开了一道缺口，冰冷刺骨的恶意疯狂往...
+  第13行 [blocking] [毒句式] 「不是A，而是B」句式: 不是熟悉的隧道灯带，而是
+      顶部的荧光灯管如同濒死之人的心脏，疯狂闪烁，滋滋作响。惨白的光斑在剥落的绿漆墙壁上乱跳。窗外不是熟悉的隧道灯带，而...
+  第108行 [blocking] [毒句式] 「不是A，而是B」句式: 不是联手，而是
+      在这逼仄狭窄的封闭车厢里，人性中最丑陋的求生欲瞬间爆发。面对未知的诡异，底层弱者最先想到的不是联手，而是掠夺同类的生机。
+
+结果：未通过
+===== 4. humanizer 去味指数（≥90 过）
+index=69
+===== 5. 自制扫描
+汉字 3678
+[FAIL] 禁用词「仿佛」×2
+[FAIL] 禁用词「一抹」×1
+[FAIL] 不是A而是B ×2
+[WARN] 句号密度每百字 2.5（目标5–8）
+自制扫描： 未通过
+===== 6. sloptrim-zh detect_zh（Apache-2.0；ai_tell_score ≤20 即 clean 过）
+SLOPTRIM	82_zh_numerals	{"label": "时间、时长、价钱用了中文数字（偏好，仅提示）", "count": 2, "samples": ["四十…", "五…"]}
+SLOPTRIM	85_opener_sameness	{"label": "段首或连续句首雷同（仅提示）", "count": 4, "samples": ["段首“陈默”×9", "段首“西装”×3", "段首“周德”×3"]}
+SLOPTRIM	58_em_dash_overuse	{"label": "破折号过多（每段≥2）", "count": 1, "samples": ["“滋——滋啦——”"]}
+sloptrim_score=0
+===== 汇总: patterns=1 degeneration=0 gate=1 index=69 custom=1 sloptrim=0
+总判定：未通过

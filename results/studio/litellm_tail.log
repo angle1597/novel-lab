@@ -1,0 +1,65 @@
+INFO:     Started server process [3992]
+INFO:     Waiting for application startup.
+
+   ██╗     ██╗████████╗███████╗██╗     ██╗     ███╗   ███╗
+   ██║     ██║╚══██╔══╝██╔════╝██║     ██║     ████╗ ████║
+   ██║     ██║   ██║   █████╗  ██║     ██║     ██╔████╔██║
+   ██║     ██║   ██║   ██╔══╝  ██║     ██║     ██║╚██╔╝██║
+   ███████╗██║   ██║   ███████╗███████╗███████╗██║ ╚═╝ ██║
+   ╚══════╝╚═╝   ╚═╝   ╚══════╝╚══════╝╚══════╝╚═╝     ╚═╝
+
+
+#------------------------------------------------------------#
+#                                                            #
+#           'I get frustrated when the product...'            #
+#        https://github.com/BerriAI/litellm/issues/new        #
+#                                                            #
+#------------------------------------------------------------#
+
+ Thank you for using LiteLLM! - Krrish & Ishaan
+
+
+
+Give Feedback / Get Help: https://github.com/BerriAI/litellm/issues/new
+
+
+10:54:38 - LiteLLM Proxy:WARNING: login_throttle.py:126 - trusted_proxy_ranges is not set or not a valid list of ranges, so failed Admin UI sign-in attempts are limited per source address and username only. Set it to the address ranges of the proxies in front of LiteLLM, or to an empty list when clients connect directly, to also limit each source address across usernames.
+LiteLLM: Proxy initialized with Config, Set models:
+    writer
+    writer
+    writer
+    writer
+    judge
+    judge-b
+10:54:39 - LiteLLM Proxy:WARNING: proxy_server.py:2053 - gc.freeze pinned 837728 startup objects
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:4000 (Press CTRL+C to quit)
+INFO:     127.0.0.1:39000 - "GET /health/liveliness HTTP/1.1" 200 OK
+INFO:     127.0.0.1:39010 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+10:54:42 - LiteLLM:ERROR: litellm_logging.py:5146 - LiteLLM.LoggingError: [Non-Blocking] Exception occurred while success logging Traceback (most recent call last):
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/litellm/litellm_core_utils/litellm_logging.py", line 5092, in _deliver_async_success_to
+    await callback.async_log_success_event(
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: Ledger.async_log_success_event() got an unexpected keyword argument 'kwargs'
+
+INFO:     127.0.0.1:51960 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+10:54:47 - LiteLLM:ERROR: litellm_logging.py:5146 - LiteLLM.LoggingError: [Non-Blocking] Exception occurred while success logging Traceback (most recent call last):
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/litellm/litellm_core_utils/litellm_logging.py", line 5092, in _deliver_async_success_to
+    await callback.async_log_success_event(
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: Ledger.async_log_success_event() got an unexpected keyword argument 'kwargs'
+
+INFO:     127.0.0.1:51960 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+10:54:50 - LiteLLM:ERROR: litellm_logging.py:5146 - LiteLLM.LoggingError: [Non-Blocking] Exception occurred while success logging Traceback (most recent call last):
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/litellm/litellm_core_utils/litellm_logging.py", line 5092, in _deliver_async_success_to
+    await callback.async_log_success_event(
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: Ledger.async_log_success_event() got an unexpected keyword argument 'kwargs'
+
+INFO:     127.0.0.1:51970 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+10:57:31 - LiteLLM:ERROR: litellm_logging.py:5146 - LiteLLM.LoggingError: [Non-Blocking] Exception occurred while success logging Traceback (most recent call last):
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/litellm/litellm_core_utils/litellm_logging.py", line 5078, in _deliver_async_success_to
+    await callback.async_log_success_event(
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: Ledger.async_log_success_event() got an unexpected keyword argument 'kwargs'
+

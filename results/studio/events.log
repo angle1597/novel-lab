@@ -1,0 +1,5 @@
+[pipeline:brainstorm] 头脑风暴中：调研题材、推敲逻辑、落盘 brainstorm.md…
+2026/11/28 10:54:50 INFO 角色模型分配 module=config role=editor provider=lab model=judge
+2026/11/28 10:54:50 INFO 角色模型分配 module=config role=reviewer provider=lab model=judge
+pipeline: 头脑风暴阶段失败: 头脑风暴结束但未落盘 brainstorm.md：请检查模型是否调用了 save_brainstorm
+（详细错误已记录到 /home/runner/.novel-studio/last-error.log）

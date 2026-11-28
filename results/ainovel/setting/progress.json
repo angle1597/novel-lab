@@ -1,0 +1,26 @@
+{
+  "phase": "writing",
+  "current_chapter": 3,
+  "total_chapters": 42,
+  "completed_chapters": [
+    1,
+    2
+  ],
+  "total_word_count": 5720,
+  "chapter_word_counts": {
+    "1": 4380,
+    "2": 1340
+  },
+  "flow": "writing",
+  "strand_history": [
+    "quest",
+    "quest"
+  ],
+  "hook_history": [
+    "crisis",
+    "mystery"
+  ],
+  "current_volume": 1,
+  "current_arc": 1,
+  "layered": true
+}

@@ -1,0 +1,22 @@
+{
+ "engine": "studio",
+ "status": {
+  "engine": "studio",
+  "exit_reason": "no_run_dir rc=1",
+  "elapsed_min": 2.7,
+  "chapters_on_disk": 0,
+  "driver_invocations": 1,
+  "failed_invocations": 0,
+  "human_interventions": 0
+ },
+ "chapters": [],
+ "chapter_count": 0,
+ "requests": {
+  "total": 0,
+  "ok": 0,
+  "fail": 0,
+  "rate_limited": 0,
+  "by_model": {}
+ },
+ "ch1_first300": ""
+}

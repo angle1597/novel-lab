@@ -1,0 +1,37 @@
+[
+  {
+    "name": "coordinator.md",
+    "source": "builtin",
+    "fingerprint": "8a0ece03b842"
+  },
+  {
+    "name": "architect-short.md",
+    "source": "builtin",
+    "fingerprint": "87c1f518dbd1"
+  },
+  {
+    "name": "architect-long.md",
+    "source": "builtin",
+    "fingerprint": "3d84a8761b16"
+  },
+  {
+    "name": "planner.md",
+    "source": "builtin",
+    "fingerprint": "46938da00b01"
+  },
+  {
+    "name": "writer.md",
+    "source": "builtin",
+    "fingerprint": "6556506023f3"
+  },
+  {
+    "name": "drafter.md",
+    "source": "builtin",
+    "fingerprint": "7c1355282ce3"
+  },
+  {
+    "name": "editor.md",
+    "source": "builtin",
+    "fingerprint": "7ac8d5656cae"
+  }
+]

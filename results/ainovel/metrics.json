@@ -1,0 +1,53 @@
+{
+ "engine": "ainovel",
+ "status": {
+  "engine": "ainovel",
+  "exit_reason": "time_limit",
+  "elapsed_min": 20.5,
+  "chapters_on_disk": 2,
+  "driver_invocations": 1,
+  "failed_invocations": 0,
+  "human_interventions": 0
+ },
+ "chapters": [
+  {
+   "file": "01.md",
+   "han": 3678,
+   "chars": 4366,
+   "paras": 101,
+   "para_mean": 36.4,
+   "para_median": 35,
+   "para_max": 113,
+   "dialogue_ratio": 0.148,
+   "dialogue_paras": 19,
+   "humanizer_index": "69",
+   "sloptrim_score": "0",
+   "check_summary": "patterns=1 degeneration=0 gate=1 index=69 custom=1 sloptrim=0",
+   "check_pass": false
+  },
+  {
+   "file": "02.md",
+   "han": 1107,
+   "chars": 1327,
+   "paras": 30,
+   "para_mean": 36.9,
+   "para_median": 34.0,
+   "para_max": 101,
+   "dialogue_ratio": 0.158,
+   "dialogue_paras": 7,
+   "humanizer_index": "74",
+   "sloptrim_score": "0",
+   "check_summary": "patterns=1 degeneration=0 gate=1 index=74 custom=1 sloptrim=0",
+   "check_pass": false
+  }
+ ],
+ "chapter_count": 2,
+ "requests": {
+  "total": 0,
+  "ok": 0,
+  "fail": 0,
+  "rate_limited": 0,
+  "by_model": {}
+ },
+ "ch1_first300": "刺耳的金属摩擦声骤然撕裂耳膜，陈默整个人被一股蛮横的惯性甩飞出去，后背重重撞在冰冷的铁皮座椅扶手上。\n\n剧痛顺着脊椎炸开。\n\n他没有呻吟，右手本能地撑住地面翻滚卸力，指尖触碰到的是黏腻、冰凉的液体，鼻腔里瞬间灌满了浓烈的铁锈味和福尔马林挥发的刺鼻酸臭。\n\n前一秒，他还在刑警队法医鉴证科的电脑前核对失踪案卷宗；后一秒，刺眼的白光吞没了一切。\n\n这里是一节破旧到极点的地铁车厢。\n\n顶部的荧光灯管如同濒死之人的心脏，疯狂闪烁，滋滋作响。惨白的光斑在剥落的绿漆墙壁上乱跳。窗外不是熟悉的隧道灯带，而是一片死寂浓稠的漆黑，车体颠簸得像在悬崖边缘疾驰。\n\n“别动！你他妈别乱动！”\n\n车厢角落里猛地传出一声压抑到变调的尖叫。\n\n陈默抬眼看去。三米外的硬座上缩着一个穿皱巴西装的中年男人，领带被扯得"
+}

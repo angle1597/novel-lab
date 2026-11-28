@@ -1,0 +1,66 @@
+{
+  "schema": 2,
+  "updated_at": "2026-11-28T11:17:28.179637061Z",
+  "overall": {
+    "input": 517319,
+    "output": 17458,
+    "cache_read": 187608,
+    "cache_write": 0,
+    "cost_usd": 0,
+    "saved_usd": 0,
+    "cache_capable": true,
+    "cache_breaks": 6
+  },
+  "per_agent": {
+    "arbiter": {
+      "input": 942,
+      "output": 427,
+      "cache_read": 0,
+      "cache_write": 0,
+      "cost_usd": 0,
+      "saved_usd": 0,
+      "cache_capable": false
+    },
+    "architect": {
+      "input": 169921,
+      "output": 5959,
+      "cache_read": 52968,
+      "cache_write": 0,
+      "cost_usd": 0,
+      "saved_usd": 0,
+      "cache_capable": true,
+      "cache_breaks": 1
+    },
+    "writer": {
+      "input": 346456,
+      "output": 11072,
+      "cache_read": 134640,
+      "cache_write": 0,
+      "cost_usd": 0,
+      "saved_usd": 0,
+      "cache_capable": true,
+      "cache_breaks": 5
+    }
+  },
+  "per_model": {
+    "openai/judge": {
+      "input": 38982,
+      "output": 882,
+      "cache_read": 84,
+      "cache_write": 0,
+      "cost_usd": 0,
+      "saved_usd": 0,
+      "cache_capable": true
+    },
+    "openai/writer": {
+      "input": 478337,
+      "output": 16576,
+      "cache_read": 187524,
+      "cache_write": 0,
+      "cost_usd": 0,
+      "saved_usd": 0,
+      "cache_capable": true
+    }
+  },
+  "missing_assistant_usage": 0
+}

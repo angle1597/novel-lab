@@ -1,0 +1,19 @@
+2026/11/28 10:54:47 INFO 角色模型分配 module=config role=editor provider=lab model=judge
+2026/11/28 10:54:47 INFO 角色模型分配 module=config role=reviewer provider=lab model=judge
+[check] 共 2 个待测模型目标（含兜底，超时 30s/个）
+
+✓ lab/writer  [default(主), coordinator(主), architect(主), writer(主), character(主), world_arbiter(主), drafter(主)]  506ms
+✓ lab/judge  [editor(主), reviewer(主)]  2415ms
+
+按角色汇总：
+  ✓ default：主模型可用
+  ✓ coordinator：主模型可用
+  ✓ architect：主模型可用
+  ✓ writer：主模型可用
+  ✓ character：主模型可用
+  ✓ world_arbiter：主模型可用
+  ✓ drafter：主模型可用
+  ✓ editor：主模型可用
+  ✓ reviewer：主模型可用
+
+[check] 全部角色主模型可用 ✓

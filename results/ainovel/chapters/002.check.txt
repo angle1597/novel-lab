@@ -1,0 +1,29 @@
+===== 1. oh-story 句式扫描
+/home/runner/work/novel-lab/novel-lab/results/ainovel/chapters/002_02.md:43:5: [advisory] not-is-comparison: 高频 AI 对比句式；删掉否定铺垫，直接写后项（直白情绪、判断、对话或具体细节皆可）。 (不是死了，是消失了)
+===== 2. oh-story 退化扫描
+===== 3. general-novel 7Gate 闸口
+字数：1268（正文非空白字符，不含标题行）/ 1107（汉字）
+[FAIL] 字数不足：1268 < 下限 3000（差 1732 字）；按章纲各情节点的预算对账，缺口补在缺回合的情节点里，不在章末加感想、不新增事件
+
+命中 3 处（blocking 3 / advisory 0，需人工改写）：
+  第3行 [blocking] [禁用词] 仿佛
+      黑卡的纸张触感冰凉、粗糙，指尖按压上去，仿佛能挤出陈旧的脓血。
+  第9行 [blocking] [禁用词] 似乎
+      林红袖那咧到耳根的嘴角僵硬地抽动了一下，似乎没想到这个人类竟然敢直接无视规则诱饵。
+  第49行 [blocking] [禁用词] 似乎
+      但在陈默的视野里，在那个座位上方，残留着无数层灰色的、如同雾气般不断剥落的人形虚影。那虚影似乎在痛苦地挣扎，每一寸...
+
+结果：未通过
+===== 4. humanizer 去味指数（≥90 过）
+index=74
+===== 5. 自制扫描
+汉字 1107
+[FAIL] 禁用词「仿佛」×1
+[WARN] Tier2 套词每千字 5.4（上限3）
+[WARN] 句号密度每百字 2.3（目标5–8）
+自制扫描： 未通过
+===== 6. sloptrim-zh detect_zh（Apache-2.0；ai_tell_score ≤20 即 clean 过）
+SLOPTRIM	85_opener_sameness	{"label": "段首或连续句首雷同（仅提示）", "count": 2, "samples": ["段首“周德”×3", "段首“陈默”×4"]}
+sloptrim_score=0
+===== 汇总: patterns=1 degeneration=0 gate=1 index=74 custom=1 sloptrim=0
+总判定：未通过

@@ -1,0 +1,4 @@
+      2 openai.RateLimitError: Error code: 429 - The service may be temporarily overloaded, please try again later
+      2 litellm.llms.openai.common_utils.OpenAIError: Error code: 429 - The service may be temporarily overloaded, please try again later
+      2 litellm.exceptions.RateLimitError: litellm.RateLimitError: RateLimitError: OpenAIException - The service may be temporarily overloaded, please try again later
+      2     raise RateLimitError(

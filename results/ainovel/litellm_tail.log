@@ -1,0 +1,403 @@
+INFO:     Started server process [4277]
+INFO:     Waiting for application startup.
+
+   ██╗     ██╗████████╗███████╗██╗     ██╗     ███╗   ███╗
+   ██║     ██║╚══██╔══╝██╔════╝██║     ██║     ████╗ ████║
+   ██║     ██║   ██║   █████╗  ██║     ██║     ██╔████╔██║
+   ██║     ██║   ██║   ██╔══╝  ██║     ██║     ██║╚██╔╝██║
+   ███████╗██║   ██║   ███████╗███████╗███████╗██║ ╚═╝ ██║
+   ╚══════╝╚═╝   ╚═╝   ╚══════╝╚══════╝╚══════╝╚═╝     ╚═╝
+
+
+#------------------------------------------------------------#
+#                                                            #
+#            'The thing I wish you improved is...'            #
+#        https://github.com/BerriAI/litellm/issues/new        #
+#                                                            #
+#------------------------------------------------------------#
+
+ Thank you for using LiteLLM! - Krrish & Ishaan
+
+
+
+Give Feedback / Get Help: https://github.com/BerriAI/litellm/issues/new
+
+
+10:56:36 - LiteLLM Proxy:WARNING: login_throttle.py:126 - trusted_proxy_ranges is not set or not a valid list of ranges, so failed Admin UI sign-in attempts are limited per source address and username only. Set it to the address ranges of the proxies in front of LiteLLM, or to an empty list when clients connect directly, to also limit each source address across usernames.
+LiteLLM: Proxy initialized with Config, Set models:
+    writer
+    writer
+    writer
+    writer
+    judge
+    judge-b
+10:56:37 - LiteLLM Proxy:WARNING: proxy_server.py:2053 - gc.freeze pinned 837728 startup objects
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:4000 (Press CTRL+C to quit)
+INFO:     127.0.0.1:60206 - "GET /health/liveliness HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60216 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+10:56:58 - LiteLLM:ERROR: litellm_logging.py:5146 - LiteLLM.LoggingError: [Non-Blocking] Exception occurred while success logging Traceback (most recent call last):
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/litellm/litellm_core_utils/litellm_logging.py", line 5092, in _deliver_async_success_to
+    await callback.async_log_success_event(
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: Ledger.async_log_success_event() got an unexpected keyword argument 'kwargs'
+
+INFO:     127.0.0.1:35776 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+11:00:06 - LiteLLM:ERROR: litellm_logging.py:5146 - LiteLLM.LoggingError: [Non-Blocking] Exception occurred while success logging Traceback (most recent call last):
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/litellm/litellm_core_utils/litellm_logging.py", line 5092, in _deliver_async_success_to
+    await callback.async_log_success_event(
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: Ledger.async_log_success_event() got an unexpected keyword argument 'kwargs'
+
+INFO:     127.0.0.1:35776 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+11:00:07 - LiteLLM:ERROR: litellm_logging.py:5146 - LiteLLM.LoggingError: [Non-Blocking] Exception occurred while success logging Traceback (most recent call last):
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/litellm/litellm_core_utils/litellm_logging.py", line 5078, in _deliver_async_success_to
+    await callback.async_log_success_event(
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: Ledger.async_log_success_event() got an unexpected keyword argument 'kwargs'
+
+INFO:     127.0.0.1:33796 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+11:00:08 - LiteLLM:ERROR: litellm_logging.py:5146 - LiteLLM.LoggingError: [Non-Blocking] Exception occurred while success logging Traceback (most recent call last):
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/litellm/litellm_core_utils/litellm_logging.py", line 5078, in _deliver_async_success_to
+    await callback.async_log_success_event(
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: Ledger.async_log_success_event() got an unexpected keyword argument 'kwargs'
+
+INFO:     127.0.0.1:33812 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+11:00:12 - LiteLLM:ERROR: litellm_logging.py:5146 - LiteLLM.LoggingError: [Non-Blocking] Exception occurred while success logging Traceback (most recent call last):
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/litellm/litellm_core_utils/litellm_logging.py", line 5078, in _deliver_async_success_to
+    await callback.async_log_success_event(
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: Ledger.async_log_success_event() got an unexpected keyword argument 'kwargs'
+
+INFO:     127.0.0.1:33822 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+11:00:22 - LiteLLM:ERROR: litellm_logging.py:5146 - LiteLLM.LoggingError: [Non-Blocking] Exception occurred while success logging Traceback (most recent call last):
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/litellm/litellm_core_utils/litellm_logging.py", line 5078, in _deliver_async_success_to
+    await callback.async_log_success_event(
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: Ledger.async_log_success_event() got an unexpected keyword argument 'kwargs'
+
+INFO:     127.0.0.1:49822 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+11:00:26 - LiteLLM:ERROR: litellm_logging.py:5146 - LiteLLM.LoggingError: [Non-Blocking] Exception occurred while success logging Traceback (most recent call last):
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/litellm/litellm_core_utils/litellm_logging.py", line 5078, in _deliver_async_success_to
+    await callback.async_log_success_event(
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: Ledger.async_log_success_event() got an unexpected keyword argument 'kwargs'
+
+INFO:     127.0.0.1:49832 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+11:00:31 - LiteLLM:ERROR: litellm_logging.py:5146 - LiteLLM.LoggingError: [Non-Blocking] Exception occurred while success logging Traceback (most recent call last):
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/litellm/litellm_core_utils/litellm_logging.py", line 5078, in _deliver_async_success_to
+    await callback.async_log_success_event(
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: Ledger.async_log_success_event() got an unexpected keyword argument 'kwargs'
+
+INFO:     127.0.0.1:38888 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+11:00:39 - LiteLLM:ERROR: litellm_logging.py:5146 - LiteLLM.LoggingError: [Non-Blocking] Exception occurred while success logging Traceback (most recent call last):
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/litellm/litellm_core_utils/litellm_logging.py", line 5078, in _deliver_async_success_to
+    await callback.async_log_success_event(
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: Ledger.async_log_success_event() got an unexpected keyword argument 'kwargs'
+
+INFO:     127.0.0.1:58222 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+11:00:48 - LiteLLM:ERROR: litellm_logging.py:5146 - LiteLLM.LoggingError: [Non-Blocking] Exception occurred while success logging Traceback (most recent call last):
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/litellm/litellm_core_utils/litellm_logging.py", line 5078, in _deliver_async_success_to
+    await callback.async_log_success_event(
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: Ledger.async_log_success_event() got an unexpected keyword argument 'kwargs'
+
+INFO:     127.0.0.1:53338 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+11:00:56 - LiteLLM:ERROR: litellm_logging.py:5146 - LiteLLM.LoggingError: [Non-Blocking] Exception occurred while success logging Traceback (most recent call last):
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/litellm/litellm_core_utils/litellm_logging.py", line 5078, in _deliver_async_success_to
+    await callback.async_log_success_event(
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: Ledger.async_log_success_event() got an unexpected keyword argument 'kwargs'
+
+11:00:56 - LiteLLM:ERROR: litellm_logging.py:5705 - LiteLLM.LoggingError: [Non-Blocking] Exception occurred while failure                         logging Ledger.async_log_failure_event() got an unexpected keyword argument 'kwargs'
+Callback=<lab_ledger.Ledger object at 0x783875801b80>
+Traceback (most recent call last):
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/litellm/litellm_core_utils/litellm_logging.py", line 5686, in _deliver_async_failure
+    await callback.async_log_failure_event(
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: Ledger.async_log_failure_event() got an unexpected keyword argument 'kwargs'
+INFO:     127.0.0.1:54476 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+11:01:44 - LiteLLM:ERROR: litellm_logging.py:5146 - LiteLLM.LoggingError: [Non-Blocking] Exception occurred while success logging Traceback (most recent call last):
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/litellm/litellm_core_utils/litellm_logging.py", line 5078, in _deliver_async_success_to
+    await callback.async_log_success_event(
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: Ledger.async_log_success_event() got an unexpected keyword argument 'kwargs'
+
+11:03:52 - LiteLLM:ERROR: litellm_logging.py:5146 - LiteLLM.LoggingError: [Non-Blocking] Exception occurred while success logging Traceback (most recent call last):
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/litellm/litellm_core_utils/litellm_logging.py", line 5092, in _deliver_async_success_to
+    await callback.async_log_success_event(
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: Ledger.async_log_success_event() got an unexpected keyword argument 'kwargs'
+
+INFO:     127.0.0.1:38150 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+11:04:49 - LiteLLM:ERROR: litellm_logging.py:5146 - LiteLLM.LoggingError: [Non-Blocking] Exception occurred while success logging Traceback (most recent call last):
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/litellm/litellm_core_utils/litellm_logging.py", line 5078, in _deliver_async_success_to
+    await callback.async_log_success_event(
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: Ledger.async_log_success_event() got an unexpected keyword argument 'kwargs'
+
+INFO:     127.0.0.1:57420 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+11:04:50 - LiteLLM:ERROR: litellm_logging.py:5146 - LiteLLM.LoggingError: [Non-Blocking] Exception occurred while success logging Traceback (most recent call last):
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/litellm/litellm_core_utils/litellm_logging.py", line 5078, in _deliver_async_success_to
+    await callback.async_log_success_event(
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: Ledger.async_log_success_event() got an unexpected keyword argument 'kwargs'
+
+INFO:     127.0.0.1:57430 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+11:04:52 - LiteLLM:ERROR: litellm_logging.py:5146 - LiteLLM.LoggingError: [Non-Blocking] Exception occurred while success logging Traceback (most recent call last):
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/litellm/litellm_core_utils/litellm_logging.py", line 5078, in _deliver_async_success_to
+    await callback.async_log_success_event(
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: Ledger.async_log_success_event() got an unexpected keyword argument 'kwargs'
+
+INFO:     127.0.0.1:57432 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+11:04:59 - LiteLLM:ERROR: litellm_logging.py:5146 - LiteLLM.LoggingError: [Non-Blocking] Exception occurred while success logging Traceback (most recent call last):
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/litellm/litellm_core_utils/litellm_logging.py", line 5078, in _deliver_async_success_to
+    await callback.async_log_success_event(
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: Ledger.async_log_success_event() got an unexpected keyword argument 'kwargs'
+
+INFO:     127.0.0.1:53416 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+11:05:00 - LiteLLM:ERROR: litellm_logging.py:5146 - LiteLLM.LoggingError: [Non-Blocking] Exception occurred while success logging Traceback (most recent call last):
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/litellm/litellm_core_utils/litellm_logging.py", line 5078, in _deliver_async_success_to
+    await callback.async_log_success_event(
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: Ledger.async_log_success_event() got an unexpected keyword argument 'kwargs'
+
+INFO:     127.0.0.1:53424 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+11:12:17 - LiteLLM:ERROR: litellm_logging.py:5146 - LiteLLM.LoggingError: [Non-Blocking] Exception occurred while success logging Traceback (most recent call last):
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/litellm/litellm_core_utils/litellm_logging.py", line 5078, in _deliver_async_success_to
+    await callback.async_log_success_event(
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: Ledger.async_log_success_event() got an unexpected keyword argument 'kwargs'
+
+INFO:     127.0.0.1:43892 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+11:12:20 - LiteLLM:ERROR: litellm_logging.py:5146 - LiteLLM.LoggingError: [Non-Blocking] Exception occurred while success logging Traceback (most recent call last):
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/litellm/litellm_core_utils/litellm_logging.py", line 5078, in _deliver_async_success_to
+    await callback.async_log_success_event(
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: Ledger.async_log_success_event() got an unexpected keyword argument 'kwargs'
+
+INFO:     127.0.0.1:43898 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+11:12:22 - LiteLLM:ERROR: litellm_logging.py:5146 - LiteLLM.LoggingError: [Non-Blocking] Exception occurred while success logging Traceback (most recent call last):
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/litellm/litellm_core_utils/litellm_logging.py", line 5078, in _deliver_async_success_to
+    await callback.async_log_success_event(
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: Ledger.async_log_success_event() got an unexpected keyword argument 'kwargs'
+
+INFO:     127.0.0.1:43900 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+11:12:23 - LiteLLM:ERROR: litellm_logging.py:5146 - LiteLLM.LoggingError: [Non-Blocking] Exception occurred while success logging Traceback (most recent call last):
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/litellm/litellm_core_utils/litellm_logging.py", line 5078, in _deliver_async_success_to
+    await callback.async_log_success_event(
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: Ledger.async_log_success_event() got an unexpected keyword argument 'kwargs'
+
+INFO:     127.0.0.1:43908 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+11:12:26 - LiteLLM:ERROR: litellm_logging.py:5146 - LiteLLM.LoggingError: [Non-Blocking] Exception occurred while success logging Traceback (most recent call last):
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/litellm/litellm_core_utils/litellm_logging.py", line 5078, in _deliver_async_success_to
+    await callback.async_log_success_event(
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: Ledger.async_log_success_event() got an unexpected keyword argument 'kwargs'
+
+INFO:     127.0.0.1:43924 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+11:12:29 - LiteLLM:ERROR: litellm_logging.py:5146 - LiteLLM.LoggingError: [Non-Blocking] Exception occurred while success logging Traceback (most recent call last):
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/litellm/litellm_core_utils/litellm_logging.py", line 5078, in _deliver_async_success_to
+    await callback.async_log_success_event(
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: Ledger.async_log_success_event() got an unexpected keyword argument 'kwargs'
+
+INFO:     127.0.0.1:55826 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+11:12:30 - LiteLLM:ERROR: litellm_logging.py:5146 - LiteLLM.LoggingError: [Non-Blocking] Exception occurred while success logging Traceback (most recent call last):
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/litellm/litellm_core_utils/litellm_logging.py", line 5078, in _deliver_async_success_to
+    await callback.async_log_success_event(
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: Ledger.async_log_success_event() got an unexpected keyword argument 'kwargs'
+
+INFO:     127.0.0.1:55834 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+11:12:32 - LiteLLM:ERROR: litellm_logging.py:5146 - LiteLLM.LoggingError: [Non-Blocking] Exception occurred while success logging Traceback (most recent call last):
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/litellm/litellm_core_utils/litellm_logging.py", line 5078, in _deliver_async_success_to
+    await callback.async_log_success_event(
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: Ledger.async_log_success_event() got an unexpected keyword argument 'kwargs'
+
+INFO:     127.0.0.1:55848 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+11:12:37 - LiteLLM:ERROR: litellm_logging.py:5146 - LiteLLM.LoggingError: [Non-Blocking] Exception occurred while success logging Traceback (most recent call last):
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/litellm/litellm_core_utils/litellm_logging.py", line 5078, in _deliver_async_success_to
+    await callback.async_log_success_event(
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: Ledger.async_log_success_event() got an unexpected keyword argument 'kwargs'
+
+INFO:     127.0.0.1:34920 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+11:12:38 - LiteLLM:ERROR: litellm_logging.py:5146 - LiteLLM.LoggingError: [Non-Blocking] Exception occurred while success logging Traceback (most recent call last):
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/litellm/litellm_core_utils/litellm_logging.py", line 5078, in _deliver_async_success_to
+    await callback.async_log_success_event(
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: Ledger.async_log_success_event() got an unexpected keyword argument 'kwargs'
+
+INFO:     127.0.0.1:34928 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+11:12:39 - LiteLLM:ERROR: litellm_logging.py:5146 - LiteLLM.LoggingError: [Non-Blocking] Exception occurred while success logging Traceback (most recent call last):
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/litellm/litellm_core_utils/litellm_logging.py", line 5078, in _deliver_async_success_to
+    await callback.async_log_success_event(
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: Ledger.async_log_success_event() got an unexpected keyword argument 'kwargs'
+
+11:12:39 - LiteLLM:ERROR: litellm_logging.py:5705 - LiteLLM.LoggingError: [Non-Blocking] Exception occurred while failure                         logging Ledger.async_log_failure_event() got an unexpected keyword argument 'kwargs'
+Callback=<lab_ledger.Ledger object at 0x783875801b80>
+Traceback (most recent call last):
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/litellm/litellm_core_utils/litellm_logging.py", line 5686, in _deliver_async_failure
+    await callback.async_log_failure_event(
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: Ledger.async_log_failure_event() got an unexpected keyword argument 'kwargs'
+INFO:     127.0.0.1:34934 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+11:13:23 - LiteLLM:ERROR: litellm_logging.py:5146 - LiteLLM.LoggingError: [Non-Blocking] Exception occurred while success logging Traceback (most recent call last):
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/litellm/litellm_core_utils/litellm_logging.py", line 5078, in _deliver_async_success_to
+    await callback.async_log_success_event(
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: Ledger.async_log_success_event() got an unexpected keyword argument 'kwargs'
+
+INFO:     127.0.0.1:46614 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+11:17:27 - LiteLLM:ERROR: litellm_logging.py:5146 - LiteLLM.LoggingError: [Non-Blocking] Exception occurred while success logging Traceback (most recent call last):
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/litellm/litellm_core_utils/litellm_logging.py", line 5078, in _deliver_async_success_to
+    await callback.async_log_success_event(
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: Ledger.async_log_success_event() got an unexpected keyword argument 'kwargs'
+
+11:17:27 - LiteLLM:ERROR: litellm_logging.py:5705 - LiteLLM.LoggingError: [Non-Blocking] Exception occurred while failure                         logging Ledger.async_log_failure_event() got an unexpected keyword argument 'kwargs'
+Callback=<lab_ledger.Ledger object at 0x783875801b80>
+Traceback (most recent call last):
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/litellm/llms/openai/openai.py", line 1207, in async_streaming
+    headers, response = await self.make_openai_chat_completion_request(
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/litellm/litellm_core_utils/logging_utils.py", line 372, in async_wrapper
+    result: Final = await func(*args, **kwargs)
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/litellm/llms/openai/openai.py", line 603, in make_openai_chat_completion_request
+    raise e
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/litellm/llms/openai/openai.py", line 566, in make_openai_chat_completion_request
+    await openai_aclient.post(
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/openai/_base_client.py", line 2085, in post
+    return await self.request(cast_to, opts, stream=stream, stream_cls=stream_cls)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/openai/_base_client.py", line 1870, in request
+    raise self._make_status_error_from_response(err.response) from None
+openai.RateLimitError: Error code: 429 - The service may be temporarily overloaded, please try again later
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/litellm/main.py", line 965, in acompletion
+    response = await _resolve_dispatched_chat_response(init_response)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/litellm/main.py", line 1035, in _resolve_dispatched_chat_response
+    return await pending
+           ^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/litellm/llms/openai/openai.py", line 1257, in async_streaming
+    raise OpenAIError(
+litellm.llms.openai.common_utils.OpenAIError: Error code: 429 - The service may be temporarily overloaded, please try again later
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/litellm/utils.py", line 2648, in wrapper_async
+    result = await original_function(*args, **call_kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/litellm/main.py", line 1023, in acompletion
+    raise exception_type(
+          ^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/litellm/litellm_core_utils/exception_mapping_utils.py", line 2999, in exception_type
+    raise e  # it's already mapped
+    ^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/litellm/litellm_core_utils/exception_mapping_utils.py", line 2741, in exception_type
+    _map_openai_exception(
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/litellm/litellm_core_utils/exception_mapping_utils.py", line 368, in _map_openai_exception
+    raise RateLimitError(
+litellm.exceptions.RateLimitError: litellm.RateLimitError: RateLimitError: OpenAIException - The service may be temporarily overloaded, please try again later
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/litellm/litellm_core_utils/litellm_logging.py", line 5686, in _deliver_async_failure
+    await callback.async_log_failure_event(
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: Ledger.async_log_failure_event() got an unexpected keyword argument 'kwargs'
+11:17:36 - LiteLLM:ERROR: litellm_logging.py:5705 - LiteLLM.LoggingError: [Non-Blocking] Exception occurred while failure                         logging Ledger.async_log_failure_event() got an unexpected keyword argument 'kwargs'
+Callback=<lab_ledger.Ledger object at 0x783875801b80>
+Traceback (most recent call last):
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/litellm/llms/openai/openai.py", line 1025, in acompletion
+    headers, response = await self.make_openai_chat_completion_request(
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/litellm/litellm_core_utils/logging_utils.py", line 372, in async_wrapper
+    result: Final = await func(*args, **kwargs)
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/litellm/llms/openai/openai.py", line 603, in make_openai_chat_completion_request
+    raise e
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/litellm/llms/openai/openai.py", line 566, in make_openai_chat_completion_request
+    await openai_aclient.post(
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/openai/_base_client.py", line 2085, in post
+    return await self.request(cast_to, opts, stream=stream, stream_cls=stream_cls)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/openai/_base_client.py", line 1870, in request
+    raise self._make_status_error_from_response(err.response) from None
+openai.RateLimitError: Error code: 429 - The service may be temporarily overloaded, please try again later
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/litellm/main.py", line 965, in acompletion
+    response = await _resolve_dispatched_chat_response(init_response)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/litellm/main.py", line 1035, in _resolve_dispatched_chat_response
+    return await pending
+           ^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/litellm/llms/openai/openai.py", line 1061, in acompletion
+    raise OpenAIError(
+litellm.llms.openai.common_utils.OpenAIError: Error code: 429 - The service may be temporarily overloaded, please try again later
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/litellm/utils.py", line 2648, in wrapper_async
+    result = await original_function(*args, **call_kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/litellm/main.py", line 1023, in acompletion
+    raise exception_type(
+          ^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/litellm/litellm_core_utils/exception_mapping_utils.py", line 2999, in exception_type
+    raise e  # it's already mapped
+    ^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/litellm/litellm_core_utils/exception_mapping_utils.py", line 2741, in exception_type
+    _map_openai_exception(
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/litellm/litellm_core_utils/exception_mapping_utils.py", line 368, in _map_openai_exception
+    raise RateLimitError(
+litellm.exceptions.RateLimitError: litellm.RateLimitError: RateLimitError: OpenAIException - The service may be temporarily overloaded, please try again later
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/litellm/litellm_core_utils/litellm_logging.py", line 5686, in _deliver_async_failure
+    await callback.async_log_failure_event(
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: Ledger.async_log_failure_event() got an unexpected keyword argument 'kwargs'
+11:17:45 - LiteLLM:ERROR: litellm_logging.py:5146 - LiteLLM.LoggingError: [Non-Blocking] Exception occurred while success logging Traceback (most recent call last):
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/litellm/proxy/proxy_server.py", line 11196, in async_data_generator
+    yield _format_streaming_sse_chunk(chunk=chunk)
+GeneratorExit
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/litellm/litellm_core_utils/litellm_logging.py", line 5078, in _deliver_async_success_to
+    await callback.async_log_success_event(
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: Ledger.async_log_success_event() got an unexpected keyword argument 'kwargs'
+
+INFO:     127.0.0.1:45614 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+11:17:45 - LiteLLM:ERROR: litellm_logging.py:5146 - LiteLLM.LoggingError: [Non-Blocking] Exception occurred while success logging Traceback (most recent call last):
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/litellm/litellm_core_utils/litellm_logging.py", line 5092, in _deliver_async_success_to
+    await callback.async_log_success_event(
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: Ledger.async_log_success_event() got an unexpected keyword argument 'kwargs'
+
