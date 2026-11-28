@@ -1,0 +1,6 @@
+# 深度档：旗舰模型 + 更严格质量门
+id: deep
+threshold: 75      # 比基础档更严，触发更早
+max_rewrites: 2    # 允许两轮定点重写
+min_gain: 5        # 单轮提升低于该分值提前停
+description: 深度重构（Claude/旗舰模型），50 积分/千字档

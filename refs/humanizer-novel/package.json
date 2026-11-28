@@ -1,0 +1,17 @@
+{
+  "name": "ai-write-engine",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "网文去AI味引擎：规则库 + score 打分 + polish 管线",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "test": "node --test",
+    "validate": "node scripts/validate-rules.js"
+  },
+  "dependencies": {
+    "js-yaml": "^4.3.2"
+  }
+}

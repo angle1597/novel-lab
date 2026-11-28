@@ -1,0 +1,17 @@
+# 套路转折：「与其说…不如说…」——绕着弯下判断
+id: P-SWEEP-002
+category: sweep-transition
+models: [gpt]
+severity: medium
+hard_filter: false
+pattern:
+  - '与其说[^。！？\n]{1,20}[，,]?\s*不如说'
+boundary: |
+  保留情形：①对话引号内（引擎通用豁免）；②引用他人原话或反讽语气确有必需。
+  叙事中的绕弯判断一律处理。
+rewrite: |
+  去掉"与其说…不如说"的外壳，直接给出后半句的判断；
+  判断本身说教时，转成旁观者可见的动作或生理反应。
+examples:
+  - before: 与其说是愤怒，不如说是一种深深的疲惫。
+    after: 疲惫。烟头烫到手指，他才发觉自己已经站了两个钟头。

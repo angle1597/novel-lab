@@ -1,0 +1,15 @@
+{
+  "baseURL": "https://api.deepseek.com",
+  "model": "deepseek-chat",
+  "timeoutMs": 240000,
+  "rewriteTemperature": 0.7,
+  "judgeTemperature": 0,
+  "_notes": {
+    "apiKey": "只从环境变量 DEAI_LLM_API_KEY 读取，绝不写入本文件",
+    "envOverrides": "DEAI_LLM_BASEURL / DEAI_LLM_MODEL / DEAI_LLM_TIMEOUT",
+    "temperatures": "rewrite 0.7（反同质化，design D9）；judge 0（质量门稳定）",
+    "compatible": "任何 OpenAI 兼容端点；model 使用网关的带前缀模型 ID（如 deepseek/deepseek-v4-pro）",
+    "embeddingsModel": "网关未确认支持 /embeddings，离线校准暂不可用（见 eval/calibrate.js 跳过逻辑）",
+    "gateway": "内部网关配置备份在 .secrets/llm.internal.json（不入库）；本地使用时以 DEAI_LLM_BASEURL / DEAI_LLM_MODEL 环境变量覆盖"
+  }
+}

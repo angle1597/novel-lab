@@ -1,0 +1,17 @@
+# 总结式Tell：「复杂的情绪涌上心头」
+id: P-SUMMARY-004
+category: summary-tell
+models: [gpt]
+severity: medium
+hard_filter: false
+pattern:
+  - '(复杂|难言|说不清|五味杂陈)(的)?(情绪|滋味|心绪)(涌上|爬上|浮上|漫上)了?心头'
+boundary: |
+  保留情形：①对话引号内（引擎通用豁免）；②极偶发的情绪转场
+  （密度由引擎统计，单处可降权保留）。
+rewrite: |
+  「涌上心头」的动作描写化：站着没动/笑了一下又收住/
+  手里的事停了半拍，让停顿本身传情绪。
+examples:
+  - before: 望着熟悉的院门，复杂的情绪涌上心头。
+    after: 他在院门口站了半晌，抬手要敲门，又放下了。三次。

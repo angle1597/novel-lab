@@ -1,0 +1,20 @@
+# 量化比喻：精确数字动作「把头抬到45度」——人体不是量角器
+id: P-QUANT-005
+category: quant-metaphor
+models: [deepseek]
+severity: medium
+hard_filter: false
+pattern:
+  - '(抬|转|倾|偏|仰|低|侧|举)[^。，！？\n]{0,6}[一二两三四五六七八九十百零\d]+\d*度'
+boundary_guard:
+  - '(转体|旋身|回旋|后旋|腾空)(踢|转)?'   # 武术/体育语境的转体度数是动作术语，保留
+boundary: |
+  保留情形：①对话引号内（引擎通用豁免）；②武术、体育题材中的
+  标准动作术语（boundary_guard 已豁免）；③角色职业即需要精确角度
+  （狙击手报方位）。
+rewrite: |
+  精确角度改为可见的幅度与对象反应：「抬头45度」→
+  仰起头，直到看清对面楼上的那扇窗。
+examples:
+  - before: 她把头抬到45度，看着天空。
+    after: 她仰起头，看了很久的天。云走得很快。

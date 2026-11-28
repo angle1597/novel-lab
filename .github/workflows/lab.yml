@@ -1,0 +1,107 @@
+name: engine-lab
+# 同一份创作合同（lab/prompt.md）分别交给两个开源引擎无人值守开书 + 写第1-3章；免费模型经本地 LiteLLM 节流。
+on:
+  workflow_dispatch:
+    inputs:
+      engines: {description: "JSON 数组", default: '["ainovel","studio"]'}
+      limit_min: {description: "每个引擎写作时限（分钟）", default: "290"}
+permissions:
+  contents: write
+jobs:
+  run:
+    strategy:
+      fail-fast: false
+      matrix:
+        engine: ${{ fromJSON(inputs.engines || '["ainovel","studio"]') }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    env:
+      GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+      ZAI_API_KEY: ${{ secrets.ZAI_API_KEY }}
+      GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+      SHARE: "2"
+      OUT: results/${{ matrix.engine }}
+      LEDGER: ${{ github.workspace }}/results/${{ matrix.engine }}/ledger.jsonl
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with: {go-version: '1.25.5', cache: false}
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.12'}
+      - uses: actions/setup-node@v4
+        with: {node-version: 22}
+      - name: build engine (pinned commit)
+        run: |
+          mkdir -p /tmp/bin results/${{ matrix.engine }}
+          if [ "${{ matrix.engine }}" = ainovel ]; then
+            git clone -q https://github.com/voocel/ainovel-cli /tmp/src && git -C /tmp/src checkout -q e05771e
+            (cd /tmp/src && go build -o /tmp/bin/ainovel-cli ./cmd/ainovel-cli)
+          else
+            git clone -q https://github.com/Xiaoyangy/novel-studio /tmp/src && git -C /tmp/src checkout -q ed04a10
+            (cd /tmp/src && go build -o /tmp/bin/novel-studio ./cmd/novel-studio)
+          fi
+          echo /tmp/bin >> $GITHUB_PATH
+          git -C /tmp/src log -1 --format='%H %ci' > results/${{ matrix.engine }}/engine_commit.txt
+      - name: probe free models + LiteLLM config
+        run: |
+          pip install -q 'litellm[proxy]'
+          python3 lab/probe_and_config.py
+      - name: start LiteLLM
+        run: |
+          up() { for i in $(seq 1 60); do curl -sf -H "Authorization: Bearer sk-local-only" http://127.0.0.1:4000/health/liveliness >/dev/null && return 0; sleep 3; done; return 1; }
+          (cd lab && nohup litellm --config litellm.yaml --host 127.0.0.1 --port 4000 > /tmp/litellm.log 2>&1 &)
+          up || { tail -20 /tmp/litellm.log; pkill -f "litellm --config" || true; sleep 2; (cd lab && nohup litellm --config litellm-nocb.yaml --host 127.0.0.1 --port 4000 > /tmp/litellm.log 2>&1 &); up; }
+          curl -s http://127.0.0.1:4000/v1/chat/completions -H "Authorization: Bearer sk-local-only" -H 'Content-Type: application/json' \
+            -d '{"model":"writer","messages":[{"role":"user","content":"只回复：好"}],"max_tokens":8}' | head -c 300; echo
+      - name: engine config (no real keys; engine talks only to local proxy)
+        run: |
+          if [ "${{ matrix.engine }}" = ainovel ]; then
+            mkdir -p ~/.ainovel; cat > ~/.ainovel/config.json <<'J'
+          {"provider":"lab","model":"writer",
+           "providers":{"lab":{"type":"openai","api_key":"sk-local-only","base_url":"http://127.0.0.1:4000/v1",
+             "models":[{"name":"writer","context_window":120000},{"name":"judge","context_window":120000}],"stream_idle_timeout":"15m"}},
+           "roles":{"editor":{"provider":"lab","model":"judge"}},
+           "style":"default"}
+          J
+          else
+            mkdir -p ~/.novel-studio; cat > ~/.novel-studio/config.json <<'J'
+          {"provider":"lab","model":"writer",
+           "providers":{"lab":{"type":"openai","api_key":"sk-local-only","base_url":"http://127.0.0.1:4000/v1","models":["writer","judge"]}},
+           "roles":{"editor":{"provider":"lab","model":"judge"},"reviewer":{"provider":"lab","model":"judge"}},
+           "character_agents":{"protocol":"v1","scope":"active_core","activation":"event_driven","max_concurrency":1,"max_revision_rounds":1},
+           "rag":{"embedding":{"enabled":false},"qdrant":{"enabled":false}},
+           "style":"default"}
+          J
+          fi
+      - name: run engine unattended to chapter 3
+        run: bash lab/run_engine.sh ${{ matrix.engine }} ${{ inputs.limit_min || '290' }}
+      - name: metrics + consistency
+        if: always()
+        run: |
+          python3 lab/metrics.py ${{ matrix.engine }} || true
+          timeout 20m python3 lab/consistency.py ${{ matrix.engine }} || true
+          python3 lab/metrics.py ${{ matrix.engine }} >/dev/null || true
+          grep -c 'POST /v1/chat/completions' /tmp/litellm.log > results/${{ matrix.engine }}/proxy_post_count.txt || true
+          grep -iE 'ratelimit|429|RESOURCE_EXHAUSTED|quota' /tmp/litellm.log | cut -c1-220 | sort | uniq -c | sort -rn | head -40 > results/${{ matrix.engine }}/proxy_ratelimit.txt || true
+          tail -c 200000 /tmp/litellm.log > results/${{ matrix.engine }}/litellm_tail.log || true
+          find runs/${{ matrix.engine }} -name '*.json' -path '*meta*' -size -300k -exec cp {} results/${{ matrix.engine }}/setting/ \; 2>/dev/null || true
+          tar czf results/${{ matrix.engine }}/run_dir.tgz --exclude='*.gguf' runs/${{ matrix.engine }} 2>/dev/null || true
+          ls -la results/${{ matrix.engine }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: 'results-${{ matrix.engine }}', path: 'results/${{ matrix.engine }}', retention-days: 30}
+  commit:
+    needs: run
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: {path: dl}
+      - run: |
+          for d in dl/results-*; do e=${d#dl/results-}; rm -rf results/$e; mkdir -p results; cp -r $d results/$e; done
+          find results -name 'run_dir.tgz' -size +40M -delete
+          find results -name 'stream.txt' -size +20M -exec truncate -s 20M {} \;
+          git config user.name lab-bot; git config user.email lab-bot@users.noreply.github.com
+          git add results; git commit -qm "lab: results run ${{ github.run_id }}" || true
+          git push -q origin HEAD:main

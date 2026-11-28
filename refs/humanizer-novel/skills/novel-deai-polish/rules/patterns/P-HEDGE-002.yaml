@@ -1,0 +1,17 @@
+# 模糊修饰：「隐隐约约透着X」
+id: P-HEDGE-002
+category: hedge-modifier
+models: [claude]
+severity: medium
+hard_filter: false
+pattern:
+  - '隐隐(约约)?(透着|传出|传来|浮现|散发|泛起)'
+boundary: |
+  保留情形：①对话引号内（引擎通用豁免）；②悬疑铺垫中确需「未明信息」
+  且后文有揭示回收的（每场景至多一处）。
+rewrite: |
+  「隐隐透着危险」要么写实（墙上有新鲜刀痕），要么删掉——
+  读者不需要被提醒"有危险"，需要看到线索。
+examples:
+  - before: 山道间隐隐透着一股危险的气息。
+    after: 山道旁的草伏倒了一片，断口还是新的。

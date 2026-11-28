@@ -1,0 +1,17 @@
+# 成语堆砌：情绪打击类老套四字格
+id: P-IDIOM-002
+category: idiom-pileup
+models: [qwen]
+severity: medium
+hard_filter: false
+pattern:
+  - '(心如刀绞|如遭雷击|如临大敌|如芒在背|五雷轰顶|万箭穿心|肝肠寸断)'
+boundary: |
+  保留情形：①对话引号内（引擎通用豁免）；②全篇单次且情绪冲击
+  确属重锤落点（密度由引擎统计）。
+rewrite: |
+  情绪成语换成身体先行的反应：如遭雷击→他在原地站了几秒，
+  手里的东西掉在地上都没听见。
+examples:
+  - before: 听到这个消息，她只觉如遭雷击，心如刀绞。
+    after: 她手里的碗没端住。瓷片溅到脚背上，她也没觉出疼。

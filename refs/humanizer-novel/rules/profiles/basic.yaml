@@ -1,0 +1,6 @@
+# 基础档：低价模型快速去味，轻质量门
+id: basic
+threshold: 60      # 去味指数低于该值触发定点重写
+max_rewrites: 1    # 定点重写轮次上限
+min_gain: 5        # 单轮提升低于该分值提前停
+description: 基础去味（DeepSeek/Qwen 等高性价比模型），10 积分/千字档

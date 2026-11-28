@@ -1,0 +1,17 @@
+# 说教升华：「无声地诉说着」——空气会讲散文
+id: P-PREACH-004
+category: preach-ending
+models: [gpt]
+severity: medium
+hard_filter: false
+pattern:
+  - '(无声地?|静静地?|仿佛在)?诉说着?'
+boundary: |
+  保留情形：①对话引号内（引擎通用豁免）；②实指角色开口讲述的
+  「诉说」（有明确诉说者与听众）。
+rewrite: |
+  物件"诉说历史"改为物件的破旧细节：牌匾诉说着沧桑→
+  牌匾上的金漆掉得只剩个"武"字。
+examples:
+  - before: 斑驳的城墙无声地诉说着千年的沧桑。
+    after: 城砖缝里嵌着箭头，锈成了绿黑色，没人挖，也挖不完。

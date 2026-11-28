@@ -1,0 +1,17 @@
+# 套路转折：三连排比身份句「是X，是Y，更是Z」——工整到像悼词
+id: P-SWEEP-007
+category: sweep-transition
+models: [gpt]
+severity: medium
+hard_filter: false
+pattern:
+  - '是[^。，！？\n]{1,12}[，,]是[^。，！？\n]{1,12}[，,]更是?'
+boundary: |
+  保留情形：①对话引号内（引擎通用豁免）；②誓师、祭文、宣言等
+  语体本身要求排比（角色有意为之的修辞），每卷至多一两处。
+rewrite: |
+  保留最贴合人物身份的那一项，其余删除或化进动作；
+  排比气势改由具体事迹支撑。
+examples:
+  - before: 他是勇敢的战士，是忠诚的朋友，更是黑暗中不灭的火炬。
+    after: 战友们的命是他背回来的，这一次也一样。

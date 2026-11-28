@@ -1,0 +1,16 @@
+# 成语堆砌：战争爽感套话四字格
+id: P-IDIOM-001
+category: idiom-pileup
+models: [qwen]
+severity: medium
+hard_filter: false
+pattern:
+  - '(势如破竹|摧枯拉朽|势不可挡|锐不可当|所向披靡)'
+boundary: |
+  保留情形：①对话引号内（引擎通用豁免）；②角色战前动员、说书人
+  转述等语体内确需气势铺陈的单次使用。
+rewrite: |
+  四字格战况总结改为具体战果：破了什么、倒了谁、阵线从哪里断开。
+examples:
+  - before: 大军势如破竹，以摧枯拉朽之势击溃了敌军。
+    after: 大军从东门撕开的口子一路往里推。敌军的旗先倒了，人是跟着旗跑的。

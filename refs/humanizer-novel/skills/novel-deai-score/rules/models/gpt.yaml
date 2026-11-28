@@ -1,0 +1,9 @@
+# GPT / ChatGPT 系源模型策略
+id: gpt
+label: ChatGPT / GPT 系列
+signature_traits: 段尾说教升华、假对比、替读者总结意义、宏大叙事拔高
+emphasis:
+  preach-ending: 1.5
+  summary-tell: 1.4
+  sweep-transition: 1.2
+strategy_prompt: prompts/rewrite/gpt.md

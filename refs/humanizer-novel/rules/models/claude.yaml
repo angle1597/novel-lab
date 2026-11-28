@@ -1,0 +1,7 @@
+# Claude 系源模型策略
+id: claude
+label: Claude 系列
+signature_traits: 华丽堆砌、模糊修饰（一丝/隐隐/难以言喻）、高频比喻、气息氛围词
+emphasis:
+  hedge-modifier: 1.5
+strategy_prompt: prompts/rewrite/claude.md

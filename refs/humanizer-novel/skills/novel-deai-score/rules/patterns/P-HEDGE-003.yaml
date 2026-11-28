@@ -1,0 +1,17 @@
+# 模糊修饰：「不易察觉的/难以察觉的」
+id: P-HEDGE-003
+category: hedge-modifier
+models: [claude]
+severity: medium
+hard_filter: false
+pattern:
+  - '(不易|难以|无法)察觉的'
+boundary: |
+  保留情形：①对话引号内（引擎通用豁免）；②侦测/隐匿题材中角色
+  主观刻意为之的技巧描写（如刺客的移动本身）。
+rewrite: |
+  「不易察觉的X」改为"观察者差点错过"的具体细节：频次、角度、
+  时长。删掉「不易察觉」四个字，细节本身会说明它不易察觉。
+examples:
+  - before: 他嘴角勾起一抹不易察觉的冷笑。
+    after: 他嘴角挑了一下，又压回去。快得像没动过。

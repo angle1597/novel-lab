@@ -1,0 +1,7 @@
+# DeepSeek 系源模型策略
+id: deepseek
+label: DeepSeek 系列（V3/R1）
+signature_traits: 量化比喻（X成/几分）、不受控加戏推演、报表式战力描述
+emphasis:
+  quant-metaphor: 1.5
+strategy_prompt: prompts/rewrite/deepseek.md

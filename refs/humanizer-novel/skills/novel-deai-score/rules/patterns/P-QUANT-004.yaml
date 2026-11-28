@@ -1,0 +1,17 @@
+# 量化比喻：百分之X的把握/概率
+id: P-QUANT-004
+category: quant-metaphor
+models: [deepseek]
+severity: medium
+hard_filter: false
+pattern:
+  - '百分之[一二两三四五六七八九十百零\d]+的?(把握|胜算|概率|胜率)'
+boundary: |
+  保留情形：①对话引号与【】系统面板内（引擎通用豁免）；②角色以
+  数据为职业身份特征（账房、赌坊从业者）的口吻设定。
+rewrite: |
+  精确概率改为 qualitative 的筹码对比或直觉依据；
+  「九成把握」落地为「他见过这人出手，路数认得」。
+examples:
+  - before: 他有百分之九十的把握，此人就是当年的血衣侯。
+    after: 左脸那道疤，收刀的姿势——错不了，血衣侯。

@@ -1,0 +1,17 @@
+# 总结式Tell：「那是一种…的感觉」
+id: P-SUMMARY-003
+category: summary-tell
+models: [gpt]
+severity: medium
+hard_filter: false
+pattern:
+  - '那(是|是一种|像是一种)[^。！？\n]{1,10}(感觉|滋味|情绪|心绪)'
+boundary: |
+  保留情形：①对话引号内（引擎通用豁免）；②角色自己承认
+  说不清的"失败描述"作为人物特征（吝于表达的角色）。
+rewrite: |
+  「那是一种久别重逢的感觉」→ 写具体触发物：像很多年前
+  谁也是这样站在门口喊他的小名。
+examples:
+  - before: 看着眼前的一切，那是一种既熟悉又陌生的感觉。
+    after: 屋里的八仙桌还在老地方，只是桌角多了道焦痕——他走那年还没有。

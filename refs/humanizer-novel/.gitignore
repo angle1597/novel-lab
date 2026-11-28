@@ -1,0 +1,36 @@
+# 依赖
+node_modules/
+
+# 密钥与本地敏感配置（key 只走环境变量或本地文件，绝不入库）
+.secrets/
+*.key
+llm-key.txt
+
+# 运行产物
+eval/zhuque-runs/
+*.log
+
+# 调研快照（内部资料，不入开源库；整理版结论在 research/ai-flavor-survey.md，发布时也不纳入）
+research_*.txt
+gemini_share.html
+
+# ---- 开源范围排除（2026-09-30 与需求方确认）----
+# 本地校准语料：已出版网文摘录，版权原因不公开
+corpus/
+# 竞品仓库解包（不转载他人代码）
+Humanizer-zh-main/
+ai-flavor-remover-main/
+# 内部商业文档（定价策略、竞品分析、发布打法）
+docs/
+openspec/
+research/
+# 用户素材测试（知乎回答完整转写及润色衍生，版权原因）
+eval/user-sample-shoucang.txt
+eval/user-sample-results/
+eval/polish_test_texts.txt
+# 作废校准数据
+eval/calibration-*.INVALID-*.json
+# 手动测试中间产物
+.lt-tmp/
+.lt-tmp$f-1.json
+.deai-score-polished.txt

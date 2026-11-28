@@ -1,0 +1,7 @@
+# Qwen / 通义系源模型策略
+id: qwen
+label: Qwen / 通义千问系列
+signature_traits: 成语堆砌、公众号腔、古风套话错位使用
+emphasis:
+  idiom-pileup: 1.5
+strategy_prompt: prompts/rewrite/qwen.md

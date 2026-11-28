@@ -1,0 +1,47 @@
+{
+  "w1": 0.55,
+  "w2": 0.25,
+  "w3": 0.2,
+  "K1": 10,
+  "K2": 10,
+  "K3": 100,
+  "penalty_caps": { "p1": 60, "p2": 25, "p3": 25 },
+  "cv_ref": 0.9,
+  "model_weight_matched": 1.0,
+  "model_weight_fallback": 0.4,
+  "severity_weights": { "high": 3, "medium": 2, "low": 1 },
+  "longtext": {
+    "uniformity_gate_index": 80,
+    "uniformity_cv_ref": 0.15,
+    "w_uniformity": 4,
+    "K_uniformity": 10,
+    "cap_uniformity": 8,
+    "motif_min_count": 4,
+    "w_motif": 2,
+    "cap_motif": 10,
+    "iso_modal_frac": 0.6,
+    "iso_modal_frac_high": 0.9,
+    "w_iso": 3,
+    "w_iso_high": 5,
+    "cap_isomorphism": 8,
+    "cap_structure_total": 20,
+    "llm_gate": 8,
+    "w_llm": 5,
+    "cap_llm": 15,
+    "_notes": {
+      "formula": "index_overall = clamp(index_surface - clamp(p_uniformity+p_motif+p_iso, 0, cap_structure_total), 0, 100)",
+      "uniformity": "块均分<gate 时，块间 index 变异系数低于 cv_ref → 罚 w*gap*K，封顶 cap",
+      "motif": "数字/数字词 token 出现≥motif_min_count 次 → 罚 w*(次数-阈值+1)，封顶 cap",
+      "isomorphism": "≥3 节且节长 cv<0.15、收尾句式众数占比≥0.6 → 罚 w_iso（≥0.9 取 w_iso_high）",
+      "calibration": "常数为初值，待长文本标注语料校准后更新"
+    }
+  },
+  "_notes": {
+    "formula": "index = clamp(100 - w1*min(d1*K1,cap_p1) - w2*min(d2*K2,cap_p2) - w3*min(max(0,cv_ref-cv)*K3,cap_p3), 0, 100)",
+    "d1": "加权特征命中数/千字（severity × model_weight 加权）",
+    "d2": "修饰词命中数/千字",
+    "cv": "句长变异系数 stdev/mean",
+    "calibration": "K1/K2 目标：千字 5 处命中约扣 30 分；全部常数由 eval 校准后更新",
+    "cap_note": "cap_p1=60 保证极端 AI 味文本可低于 spec 锚点 60 分（caps 压缩下限 = 100 - .55*60 - .25*25 - .2*25 ≈ 56）"
+  }
+}
