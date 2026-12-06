@@ -41,6 +41,7 @@ def gemini(prompt, tag):
     log("所有模型失败，停止"); sys.exit(3)
 
 def chapter_files():
+    os.makedirs(N("novel/chapters"), exist_ok=True)
     return sorted(f for f in os.listdir(N("novel/chapters")) if re.match(r"第\d{3}章\.md$", f))
 
 def outline_of(n):
