@@ -16,7 +16,7 @@ env:
   GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
 jobs:
   outline:
-    if: ${{ inputs.stage != 'write' && hashFiles('datang/STOP') == '' }}
+    if: ${{ inputs.stage != 'write' }}
     runs-on: ubuntu-latest
     timeout-minutes: 340
     steps:
