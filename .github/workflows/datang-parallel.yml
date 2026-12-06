@@ -9,7 +9,7 @@ on:
 permissions:
   contents: write
   actions: write
-concurrency: {group: datang-parallel, cancel-in-progress: false}
+concurrency: {group: "datang-parallel-${{ inputs.stage }}", cancel-in-progress: false}
 env:
   GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
   ZAI_API_KEY: ${{ secrets.ZAI_API_KEY }}

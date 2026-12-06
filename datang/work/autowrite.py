@@ -152,6 +152,11 @@ def count_chars(path):
 
 def write_chapter(n):
     ol = outline_of(n)
+    if not ol and VOL:
+        for _ in range(120):
+            log(f"第{n}章细纲未就绪，等细纲流水线（60秒后拉取）"); time.sleep(60)
+            subprocess.run(["bash","-c","git pull -q --rebase || true"], cwd=ROOT); ol = outline_of(n)
+            if ol: break
     if not ol:
         make_outlines(n); ol = outline_of(n)
         if not ol: log(f"第{n}章细纲缺失"); sys.exit(2)
@@ -176,13 +181,13 @@ def write_chapter(n):
 - 章末停在具体动作或台词上，留钩子，不总结不升华。"""
     draft = gemini(base, f"ch{n}_draft")
     path = N(f"work/drafts/第{n:03d}章.md"); wr(f"work/drafts/第{n:03d}章.md", draft.strip() + "\n")
-    for rnd in range(1, 4):
+    for rnd in range(1, 3):
         ok, idx, issues = check(path)
         chars = count_chars(path)
         log(f"第{n}章 第{rnd}轮体检: ok={ok} 去味指数={idx} 字数={chars}")
         if ok: break
-        if rnd == 3:
-            log(f"第{n}章 3轮未全过，先收下（标记待精修），继续冲刺"); open(N("work/待精修.txt"),"a",encoding="utf-8").write(f"{n}\n"); break
+        if rnd == 2:
+            log(f"第{n}章 2轮未全过，先收下（标记待精修），继续冲刺"); open(N("work/待精修.txt"),"a",encoding="utf-8").write(f"{n}\n"); break
         fix = f"""下面是{BOOK}第{n}章的稿子和自动体检报告。请逐条修掉报告里的问题，输出修改后的完整章节（第一行仍是“# 第{n}章 {title}”）。
 只改有问题的句子和段落，剧情、人物、结尾都不变；不要新增套话；不要输出说明。
 字数要求3300–3600（当前约{chars}，不够就在关键交锋或闲笔处补具体细节，多了就删过场）。
@@ -262,6 +267,9 @@ def main():
     if VOL:
         LOG = N(f"work/autowrite.vol{VOL}.log")
         os.makedirs(N(f"novel/tracking/vol{VOL}"), exist_ok=True)
+        for _ in range(120):
+            if VOL == 1 or os.path.exists(N(T("context-card.md"))): break
+            log("开卷卡未就绪，等细纲流水线"); time.sleep(60); subprocess.run(["bash","-c","git pull -q --rebase || true"], cwd=ROOT)
         if VOL == 1 and not os.path.exists(N(T("context-card.md"))):
             import shutil; shutil.copy(N("novel/tracking/context-card.md"), N(T("context-card.md")))
     t0 = time.time()
