@@ -13,7 +13,7 @@ N = lambda p: os.path.join(ROOT, p)
 LOG = N("work/autowrite.log")
 TO = "2824004875@qq.com"
 BOOK = "《大唐：陛下别撤军，臣能打到扶桑》"
-LAST = 100
+LAST = 320
 
 def log(msg):
     line = f"[{datetime.datetime.now():%m-%d %H:%M:%S}] {msg}"
