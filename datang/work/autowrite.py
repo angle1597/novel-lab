@@ -14,6 +14,11 @@ LOG = N("work/autowrite.log")
 TO = "2824004875@qq.com"
 BOOK = "《大唐：陛下别撤军，臣能打到扶桑》"
 LAST = 320
+VOLS = [(1,40),(41,80),(81,120),(121,160),(161,200),(201,240),(241,285),(286,320)]
+VOL = 0   # 0=顺序模式；1–8=并行模式，只写该卷，追踪文件放 novel/tracking/vol{K}/
+def T(name):
+    """追踪文件路径：并行模式下每卷独立一套。"""
+    return f"novel/tracking/vol{VOL}/{name}" if VOL else f"novel/tracking/{name}"
 
 def log(msg):
     line = f"[{datetime.datetime.now():%m-%d %H:%M:%S}] {msg}"
@@ -39,6 +44,9 @@ def gemini(prompt, tag):
         log(f"gemini fail {tag}: {r.stderr[-300:]}")
         time.sleep(60 * (attempt + 1))
     log("所有模型失败，停止"); sys.exit(3)
+
+def ensure_dirs():
+    os.makedirs(N(T("x")).rsplit("/",1)[0], exist_ok=True)
 
 def chapter_files():
     os.makedirs(N("novel/chapters"), exist_ok=True)
@@ -95,7 +103,8 @@ def make_outlines(start):
 【设定集】\n{rd('novel/01-设定集.md')}
 【总纲中相关剧情段】\n{segment_for(start)}\n{segment_for(end)}
 【伏笔与时间线】\n{rd('novel/04-伏笔与时间线.md')}
-【前情上下文卡】\n{rd('novel/tracking/context-card.md')}
+【前情上下文卡】\n{rd(T('context-card.md'))}
+【前10章细纲（紧接其后，不得矛盾）】\n{chr(10).join(filter(None,(outline_of(i) for i in range(max(1,start-10),start))))}
 【格式示例（照这个格式，每章一节）】\n{tmpl_example}
 要求：每章3300–3500字体量；每章标明：核心事件、目标情绪、主角目标/关键选择、章首钩子、爽点及其打断点（延迟/不给/代价三选一）、转折、怪异预算（一个永不回收的怪细节）、配角自主议题、分场、章尾钩子。每3章至少一个可拍成短剧的名场面。场景集中，便于短剧拍摄。陆定远有私心和小算计、会算错，不是最优解机器。不设系统面板。每章加一行“- 史料锚点：关键词、关键词”（人名或地名，用繁体或简体都行，用于检索史料）。必须遵守设定集“创作宪法”。
 只输出第{start}–{end}章的细纲，每章以“### 第 N 章：章名”开头，不要其他说明。"""
@@ -104,6 +113,30 @@ def make_outlines(start):
         log("细纲格式不对"); sys.exit(2)
     with open(N("novel/03-细纲.md"), "a", encoding="utf-8") as f:
         f.write(f"\n\n## 第{start}–{end}章细纲（Gemini 生成，{datetime.date.today()}）\n\n" + out.strip() + "\n")
+
+def outline_all():
+    """一次把缺的细纲全部生成（每次10章），再为卷二起每卷写开卷状态卡。"""
+    n = 1
+    while n <= LAST:
+        if os.path.exists(N("STOP")): log("发现 STOP 文件，停止"); return
+        if outline_of(n): n += 1; continue
+        make_outlines(n)
+        subprocess.run(["bash","-c",f'git add -A && git commit -qm "datang 细纲 第{n}章起" && git pull -q --rebase && git push -q || true'], cwd=ROOT)
+        if not outline_of(n): log(f"第{n}章细纲仍缺，停止"); sys.exit(2)
+    for k,(a,b) in enumerate(VOLS, 1):
+        if k == 1: continue
+        card = N(f"novel/tracking/vol{k}/context-card.md")
+        if os.path.exists(card): continue
+        prev_ol = "\n\n".join(filter(None, (outline_of(i) for i in range(max(1,a-15), a))))
+        p = f"""你是{BOOK}的连续性编辑。第{a}章起是新的一卷，前面的章节还在另一条流水线里写。请根据设定集、总纲和上一卷最后15章细纲，推算第{a}章开始时的状态，写一张上下文卡，≤5000字，7栏：①当前时间（贞观纪年与月份）与位置 ②核心人物当前状态（官职、伤病、关系、谁在身边、谁死了） ③兵力物资与数字账 ④活跃伏笔(≤10条) ⑤上一卷结局摘要 ⑥更早内容按卷一句话 ⑦本卷开局承诺与连贯风险。只输出卡片正文。
+【设定集】\n{rd('novel/01-设定集.md')}
+【总纲】\n{rd('novel/02-总纲.md')}
+【伏笔与时间线】\n{rd('novel/04-伏笔与时间线.md')}
+【上一卷最后15章细纲】\n{prev_ol}"""
+        out = gemini(p, f"volcard_{k}")
+        wr(f"novel/tracking/vol{k}/context-card.md", f"# 上下文卡（卷{k}开卷，推算）\n" + out.strip() + "\n")
+        subprocess.run(["bash","-c",f'git add -A && git commit -qm "datang 卷{k}开卷卡" && git pull -q --rebase && git push -q || true'], cwd=ROOT)
+    log("细纲与开卷卡全部就绪")
 
 def check(path):
     r = subprocess.run(["bash", N("../work/check_chapter.sh"), path], capture_output=True, text=True, timeout=600)
@@ -123,11 +156,11 @@ def write_chapter(n):
         make_outlines(n); ol = outline_of(n)
         if not ol: log(f"第{n}章细纲缺失"); sys.exit(2)
     title = re.search(r"### 第 ?\d+ ?章[：:]\s*([^（\n]+)", ol).group(1).strip()
-    prev = rd(f"novel/chapters/第{n-1:03d}章.md")[-1500:]
+    prev = rd(f"novel/chapters/第{n-1:03d}章.md")[-1500:] or ("（上一章尚未写出，这是上一章细纲，按它衔接）\n" + (outline_of(n-1) or ""))
     voice = rd("novel/chapters/第001章.md")[:1800] or rd("novel/文风样本.md")
     base = f"""你是番茄男频网文{BOOK}的主笔。写第{n}章正文。
 【设定集】\n{rd('novel/01-设定集.md')}
-【前情上下文卡（唯一事实来源，不得矛盾）】\n{rd('novel/tracking/context-card.md')}
+【前情上下文卡（唯一事实来源，不得矛盾）】\n{rd(T('context-card.md'))}
 【伏笔表】\n{rd('novel/04-伏笔与时间线.md')}
 【本章细纲】\n{ol}
 【相关史料原文（只作背景与细节参考，对白不要文言化；分歧点前战役结果必须按史料）】\n{shiliao(ol)}
@@ -169,7 +202,7 @@ def update_tracking(n, title):
  "knowledge":"读者/各角色新知道了什么，一两句",
  "weird":"本章的怪异预算细节一句",
  "context_card":"重写后的完整上下文卡，≤6000字，7栏：①当前天数与位置 ②核心人物当前状态 ③物资与数字账 ④活跃伏笔(≤10条) ⑤最近3章各150字摘要 ⑥更早内容按剧情段一句话 ⑦下一章承诺与连贯风险"}}
-【旧上下文卡】\n{rd('novel/tracking/context-card.md')}
+【旧上下文卡】\n{rd(T('context-card.md'))}
 【第{n}章正文】\n{text}"""
     raw = gemini(p, f"ch{n}_track")
     raw = re.sub(r"^```(json)?|```$", "", raw.strip(), flags=re.M).strip()
@@ -177,16 +210,16 @@ def update_tracking(n, title):
         d = json.loads(raw[raw.find("{"): raw.rfind("}") + 1])
     except Exception as e:
         log(f"追踪 JSON 解析失败: {e}"); return
-    with open(N("novel/tracking/summaries.md"), "a", encoding="utf-8") as f:
+    with open(N(T("summaries.md")), "a", encoding="utf-8") as f:
         f.write(f"\n## 第{n}章 {title}\n{d.get('summary','')}\n")
-    with open(N("novel/tracking/facts.md"), "a", encoding="utf-8") as f:
+    with open(N(T("facts.md")), "a", encoding="utf-8") as f:
         f.write(f"\n## 第{n}章\n" + "\n".join(f"- {x}" for x in d.get("facts", [])) + "\n")
-    with open(N("novel/tracking/knowledge.md"), "a", encoding="utf-8") as f:
+    with open(N(T("knowledge.md")), "a", encoding="utf-8") as f:
         f.write(f"\n- 第{n}章：{d.get('knowledge','')}\n")
-    with open(N("novel/04-伏笔与时间线.md"), "a", encoding="utf-8") as f:
+    with open(N(T("weird.md") if VOL else "novel/04-伏笔与时间线.md"), "a", encoding="utf-8") as f:
         f.write(f"\n- 怪异预算 第{n}章：{d.get('weird','')}\n")
     if d.get("context_card"):
-        wr("novel/tracking/context-card.md", "# 上下文卡（定长，每章定稿后重写）\n" + d["context_card"].strip() + "\n")
+        wr(T("context-card.md"), "# 上下文卡（定长，每章定稿后重写）\n" + d["context_card"].strip() + "\n")
 
 def update_progress(n, title, idx, chars):
     s = rd("novel/progress.md")
@@ -220,20 +253,39 @@ def maybe_email(done, total):
         wr("novel/progress.md", s)
 
 def main():
+    global VOL, LOG
     ap = argparse.ArgumentParser(); ap.add_argument("--max", type=int, default=3); ap.add_argument("--minutes", type=int, default=0)
+    ap.add_argument("--vol", type=int, default=0); ap.add_argument("--outline-all", action="store_true")
     a = ap.parse_args()
+    if a.outline_all: outline_all(); return
+    VOL = a.vol
+    if VOL:
+        LOG = N(f"work/autowrite.vol{VOL}.log")
+        os.makedirs(N(f"novel/tracking/vol{VOL}"), exist_ok=True)
+        if VOL == 1 and not os.path.exists(N(T("context-card.md"))):
+            import shutil; shutil.copy(N("novel/tracking/context-card.md"), N(T("context-card.md")))
     t0 = time.time()
     for _ in range(a.max):
         if a.minutes and time.time() - t0 > a.minutes * 60: log("到时间，交给下一轮"); break
         if os.path.exists(N("STOP")): log("发现 STOP 文件，停止"); break
-        n = len(chapter_files()) + 1
-        if n > LAST: log("第一部已写完"); break
+        if VOL:
+            lo, hi = VOLS[VOL-1]
+            todo = [i for i in range(lo, hi+1) if not os.path.exists(N(f"novel/chapters/第{i:03d}章.md"))]
+            if not todo: log(f"卷{VOL}已写完"); break
+            n = todo[0]
+        else:
+            n = len(chapter_files()) + 1
+            if n > LAST: log("全书已写完"); break
         title, idx, chars = write_chapter(n)
         update_tracking(n, title)
-        done, total = update_progress(n, title, idx, chars)
+        if VOL:
+            files = chapter_files(); done = len(files); total = sum(count_chars(N(f"novel/chapters/{f}")) for f in files)
+            open(N(f"work/progress.vol{VOL}.txt"),"a",encoding="utf-8").write(f"第{n}章《{title}》 {chars}字 去味指数{idx}\n")
+        else:
+            done, total = update_progress(n, title, idx, chars)
         log(f"第{n}章《{title}》定稿 {chars}字 去味指数{idx}；累计{done}章 {total}字")
         maybe_email(done, total)
-        subprocess.run(["bash","-c",f'git add -A && git commit -qm "datang 第{n}章 {title}" && git pull -q --rebase && git push -q || true'], cwd=ROOT)
+        subprocess.run(["bash","-c",f'git add -A && git commit -qm "datang 第{n}章 {title}" && for i in 1 2 3 4 5; do git pull -q --rebase && git push -q && break; sleep $((RANDOM%20+5)); done || true'], cwd=ROOT)
 
 if __name__ == "__main__":
     main()
