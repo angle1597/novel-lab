@@ -37,7 +37,8 @@ def gemini(prompt, tag):
     pf = N(f"work/tmp/{tag}.prompt.txt"); os.makedirs(os.path.dirname(pf), exist_ok=True)
     open(pf, "w", encoding="utf-8").write(prompt)
     for attempt in range(3):
-        r = subprocess.run([sys.executable, N("work/llm.py"), pf], capture_output=True, text=True, timeout=1500)
+        role = "plan" if (tag.startswith("outline") or "card" in tag) else "fix" if "_fix" in tag else "track" if "track" in tag else "draft"
+        r = subprocess.run([sys.executable, N("work/llm.py"), pf], capture_output=True, text=True, timeout=1500, env={**os.environ, "LLM_ROLE": role})
         if r.returncode == 0 and r.stdout.strip():
             m = re.search(r"model=(\S+)", r.stderr); log(f"gemini ok {tag} {m.group(1) if m else ''}")
             return r.stdout
