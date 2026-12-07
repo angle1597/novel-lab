@@ -316,3 +316,11 @@
 [12-07 01:07:08] 第277章 3轮未全过，先收下（标记待精修），继续冲刺
 [12-07 01:07:12] gemini ok ch277_track gemini/gemini-3.1-flash-lite-preview
 [12-07 01:07:12] 第277章《江山万里账无终》定稿 2805字 去味指数86；累计214章 710422字
+[12-07 01:07:21] gemini ok ch278_draft gemini/gemini-3.1-flash-lite-preview
+[12-07 01:07:21] 第278章 第1轮体检: ok=False 去味指数=89 字数=1787
+[12-07 01:09:00] gemini ok ch278_fix1 gemini/gemma-4-26b-a4b-it
+[12-07 01:09:00] 第278章 第2轮体检: ok=False 去味指数=79 字数=5227
+[12-07 01:09:00] 第278章 2轮未全过，先收下（标记待精修），继续冲刺
+[12-07 01:09:03] gemini ok ch278_track gemini/gemini-3.1-flash-lite-preview
+[12-07 01:09:03] 追踪 JSON 解析失败: Invalid control character at: line 8 column 19 (char 418)
+[12-07 01:09:03] 第278章《筑紫登岸风雪急》定稿 5227字 去味指数79；累计216章 718634字
