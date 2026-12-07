@@ -287,3 +287,5 @@
 [12-07 23:04:40] llm ok ch177_fix2 gemini/gemma-4-31b-it 109秒
 [12-07 23:04:41] 第177章 体检(修2轮后): ok=False 去味指数=89 字数=2902
 [12-07 23:04:41] 第177章《禁止非法集会》定稿 2902字 去味指数89 用时5分
+[12-07 23:07:16] llm ok ch177_track zai/glm-4.5-flash 153秒
+[12-07 23:07:16] 追踪 JSON 解析失败: Expecting value: line 1 column 1 (char 0)
