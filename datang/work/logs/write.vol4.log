@@ -87,3 +87,20 @@
 [12-08 06:49:49] 模型 w129_p1_0_j0 → gemini/gemma-4-31b-it finish=STOP
 [12-08 06:52:31] 模型 w129_p1_12_j0 → gemini/gemma-4-31b-it finish=STOP
 [12-08 06:53:51] 模型 w129_trk_j0 → gemini/gemma-4-31b-it finish=STOP
+[12-08 07:04:22] ===== 第130章 开写
+[12-08 07:04:34] 模型 w130_d0 → gemini/gemini-3.5-flash-lite finish=STOP
+[12-08 07:04:42] 模型 w130_ext0 → gemini/gemini-3.1-flash-lite finish=STOP
+[12-08 07:04:42] 第130章 续写段2883字，补完会超上限，丢弃
+[12-08 07:04:50] 模型 w130_ext1 → gemini/gemini-3.1-flash-lite-preview finish=STOP
+[12-08 07:04:50] 第130章 续写段2845字，补完会超上限，丢弃
+[12-08 07:04:50] 第130章 质检第1轮未过：['字数2427（要求2800–4300）', '禁用/句式：不是A而是B ×1']
+[12-08 07:04:57] 模型 w130_p0_0_j0 → gemini/gemini-3.1-flash-lite-preview finish=STOP
+[12-08 07:06:55] 模型 w130_x0_ext0 → gemini/gemini-3.6-flash finish=STOP
+[12-08 07:06:55] 第130章 续写段3653字，补完会超上限，丢弃
+[12-08 07:07:06] 模型 w130_x0_ext1 → gemini/gemini-3.1-flash-lite-preview finish=STOP
+[12-08 07:07:06] 第130章 续写第2轮不合格，丢弃
+[12-08 07:07:06] 第130章 质检第2轮未过：['字数2384（要求2800–4300）']
+[12-08 07:07:30] 模型 w130_p1_0_j0 → gemini/gemma-4-31b-it finish=STOP
+[12-08 07:10:31] 模型 w130_x1_ext0 → gemini/gemma-4-31b-it finish=STOP
+[12-08 07:10:31] 第130章 续写缺失场景 2384→3296字
+[12-08 07:12:17] 模型 w130_trk_j0 → gemini/gemma-4-31b-it finish=STOP
