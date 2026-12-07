@@ -46,3 +46,6 @@
 [12-07 22:13:33] 模型 detail_v2_71_0 → gemini/gemini-3.5-flash-lite finish=STOP
 [12-07 22:13:33] 卷2第71–80章细纲第1次不合格：["第78章出现禁用内容['算盘']"]
 [12-07 22:13:53] 模型 detail_v2_71_1 → gemini/gemini-3.5-flash-lite finish=STOP
+[12-07 22:14:25] 模型 endcard_v2_0_j0 → gemini/gemini-flash-lite-latest finish=STOP
+[12-07 22:14:25] 卷2结尾卡不合格：732字，缺栏[]
+[12-07 22:15:08] 模型 endcard_v2_1_j0 → gemini/gemini-3-flash-preview finish=STOP
