@@ -42,3 +42,5 @@
 [12-07 03:55:37] 第101章 改4段
 [12-07 03:56:35] gemini ok id102_track gemini/gemma-4-31b-it
 [12-07 03:56:35] 第102章 解析失败 Extra data: line 1 column 86 (char 85)
+[12-07 03:57:27] gemini ok id103_track gemini/gemma-4-26b-a4b-it
+[12-07 03:57:27] 第103章 解析失败 Extra data: line 3 column 5 (char 91)
