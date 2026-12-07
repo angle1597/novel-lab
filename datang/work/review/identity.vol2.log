@@ -1,2 +1,4 @@
 [12-07 03:12:32] gemini ok id41_track gemini/gemma-4-26b-a4b-it
 [12-07 03:12:32] 第41章 解析失败 Extra data: line 3 column 5 (char 120)
+[12-07 03:15:48] gemini ok id42_track gemini/gemma-4-26b-a4b-it
+[12-07 03:15:48] 第42章 解析失败 Extra data: line 3 column 5 (char 70)
