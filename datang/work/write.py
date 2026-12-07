@@ -12,6 +12,7 @@ import cfg, core, ops, facts as F
 from core import rd, wr, log, N
 
 VOL = 0
+CARD = {}   # 本轮各章的写前约束卡（写后 track 逐条核对）
 def redo_path(n): return f"{cfg.STATE}/redo/{n:03d}.json"
 def seam_path(k): return f"{cfg.STATE}/seam/vol{k}.json"
 
@@ -25,8 +26,10 @@ def paths(n):
 def voice():
     return core.body_of(rd(core.ch_path(1)))[:1500]
 
-def draft_prompt(n, title, ol, note=""):
+def draft_prompt(n, title, ol, note="", card=""):
     k = core.vol_of(n)
+    import ledger, shape
+    led = ledger.render(n, shape.names_of(ol))
     return f"""你是番茄男频历史网文{cfg.BOOK}的主笔。写第{n}章正文。
 【剧情与设定修正清单（最高优先级）】\n{ops.fixes()}
 【设定集】\n{rd('novel/01-设定集.md')[:9000]}
@@ -34,11 +37,14 @@ def draft_prompt(n, title, ol, note=""):
 【上一卷结尾状态卡（本卷开局的事实来源）】\n{rd(f'novel/outline/vol{k}.start.md')[:6000] or '（第一卷，无）'}
 【最近5章摘要】\n{ops.recent_summaries(n)}
 【上一章结尾】\n{ops.prev_tail(n)}
+{led}
 【本章细纲（必须写到其中每个情节节点）】\n{ol}
+【写前约束卡（写完会逐条核对，不满足退回待修）】\n{card}
 【下一章细纲（只为章尾钩子对齐，不要提前写）】\n{core.outline_of(n + 1) or '（无）'}
 【相关史料原文（背景参考，分歧点前战役结果按史料；对白不要文言化）】\n{ops.shiliao(ol)}
 【文风样本（第1章开头，照这个味道写）】\n{voice()}
 【反AI味手册】\n{ops.rules()}
+{ops.GUIDE_RULES}
 {ops.HARD_RULES.replace('第一行写章头', f'第一行写“# 第{n}章 {title}”')}
 {('【上次此章没过关的原因，这次必须避免】' + chr(10) + note) if note else ''}"""
 
@@ -53,14 +59,18 @@ def write_one(n, note=""):
     ol = core.outline_of(n)
     if not ol: raise SystemExit(f"第{n}章细纲缺失")
     title = core.title_of(n); tag = f"w{n}"
+    ending = ops.pick_ending(n); card = ops.constraint_card(n, ending)
+    CARD[n] = card
     text = None
     for i in range(3):
-        res = core.ask(draft_prompt(n, title, ol, note), "draft", f"{tag}_d{i}")
+        res = core.ask(draft_prompt(n, title, ol, note, card), "draft", f"{tag}_d{i}")
         text, why = core.gate(res["text"], n, res["finish"])
         if text: break
         log(f"第{n}章 初稿被输出门拦下（第{i+1}次）：{why}"); note = (note + "\n" if note else "") + f"上一稿被拒：{why}"
     if not text: return None, "初稿三次没过输出门：" + note[-200:], 0, False
     text = re.sub(r"^# 第\d+章 .*", f"# 第{n}章 {title}", text, count=1)
+    import shape
+    text = shape.tidy(text)   # 2026-12-08：去重句、合并碎段（确定性，不调模型）
     c = core.count_chars(text)
     if c < cfg.TARGET[0]: text = ops.extend(n, text, title, ol, tag)
     if core.count_chars(text) > cfg.TARGET[1]: text = ops.compress(n, text, title, tag)
@@ -73,12 +83,16 @@ def write_one(n, note=""):
 def accept(n, text, idx, ok, extra=None, why=""):
     """质检通过才算定稿（final）。没过：正文先放着供后文衔接，但不算定稿，进待修队列（work/state/repair/NNN.json），卷完复核时再修。"""
     wr(core.ch_path(n), text)
+    tr = ops.track(n, text, f"w{n}", CARD.get(n, ""))
+    ck = tr.get("check") if isinstance(tr.get("check"), dict) else None
+    if ok and ck and (ck.get("must") is False or ck.get("forbid_hit") is True):
+        ok = False; why = "写后核对约束卡未过：" + str(ck.get("why", ""))[:120]   # 不满足退回待修（不算定稿），不堵后面
     st = {"n": n, "title": core.title_of(n), "chars": core.count_chars(text), "index": idx, "check_ok": ok, "final": ok, "at": ops.now()}
     if ok:
         if os.path.exists(N(repair_path(n))): os.remove(N(repair_path(n)))
     else:
         wr(repair_path(n), json.dumps({"n": n, "reason": f"写作质检未过：{why}", "at": ops.now()}, ensure_ascii=False) + "\n")
-    st.update(ops.track(n, text, f"w{n}"))
+    st.update(tr)
     if extra: st.update(extra)
     ops.save_ch_state(n, st)
     if os.path.exists(N(redo_path(n))): os.remove(N(redo_path(n)))

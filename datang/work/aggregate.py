@@ -14,8 +14,13 @@ def counts():
     fx = sum(1 for p in glob.glob(N(f"{cfg.STATE}/fix1v2/*.json")) if json.load(open(p)).get("ok") or json.load(open(p)).get("tries", 0) >= 3)
     return ch, ol, fx
 
+def vol1_repairs():
+    return [n for n in range(1, 41) if os.path.exists(N(f"{cfg.STATE}/repair/{n:03d}.json"))]
+
 def vol_reviewed(k):
-    return os.path.exists(N(f"{cfg.STATE}/fix1.done")) if k == 1 else os.path.exists(N(f"{cfg.STATE}/review/vol{k}.done"))
+    # 卷1：fix1 完成，且待修队列里没有第1–40章（2026-12-08 第1章碎段进待修，要走一次复核）
+    if k == 1: return os.path.exists(N(f"{cfg.STATE}/fix1.done")) and (not vol1_repairs() or os.path.exists(N(f"{cfg.STATE}/review/vol1.done")))
+    return os.path.exists(N(f"{cfg.STATE}/review/vol{k}.done"))
 
 def slots():
     """滚动复核：卷写完必须复核完才腾出名额。名额 7 个（2026-12-08 提速，卷2–8 全开），按卷号取“缺章或未复核”的卷。
@@ -23,6 +28,7 @@ def slots():
     open_vols = [k for k, (lo, hi) in enumerate(cfg.VOLS, 1) if k > 1 and (any(not core.have(n) for n in range(lo, hi + 1)) or not vol_reviewed(k))][:7]
     w = [k for k in open_vols if any(not core.have(n) for n in range(cfg.VOLS[k - 1][0], cfg.VOLS[k - 1][1] + 1))]
     r = [k for k in open_vols if k not in w]
+    if not vol_reviewed(1) and os.path.exists(N(f"{cfg.STATE}/fix1.done")): r = [1] + r   # 卷1只复核待修队列里的章
     return w, r
 
 def repair_list():
@@ -86,13 +92,15 @@ def main():
         eta = t1 + datetime.timedelta(hours=left / rate) if rate > 0 else None
         L += ["", f"## 速度\n- 第41章起实测 {rate:.2f} 章/小时（{stamps[0]} → {stamps[-1]}，{len(stamps)} 章）" + (f"；按此速度剩余 {left} 章约 {eta:%m-%d %H:%M} 写完（北京时间）" if eta else "")]
     wr("novel/progress.md", "\n".join(L) + "\n")
+    import ledger   # 活账本（伏笔/人物/数字，脚本累加）
+    wr("novel/tracking/ledger.md", ledger.render_md(max([n for n in range(1, cfg.LAST + 1) if core.have(n)] or [1])))
     out = os.getenv("GITHUB_OUTPUT")
     prog = (a.before_chapters >= 0 and ch > a.before_chapters) or (a.before_outlines >= 0 and ol > a.before_outlines) or (a.before_fix >= 0 and fx > a.before_fix)
     if out:
         open(out, "a").write(f"chapters={ch}\noutlines={ol}\nfix={fx}\nprogress={1 if prog else 0}\n")
     core.summary("\n".join(L[:5]) + f"\n- 本轮新增：章 {ch - max(a.before_chapters, 0) if a.before_chapters >= 0 else '?'}，细纲卷 {ol - max(a.before_outlines, 0) if a.before_outlines >= 0 else '?'}，fix1 章 {fx - max(a.before_fix, 0) if a.before_fix >= 0 else '?'}")
     if a.commit:
-        core.commit(f"datang 汇总：{ch}/{cfg.LAST} 章，细纲 {ol}/7 卷", ["novel/progress.md", "work/review/待重修.txt"] + [f"novel/tracking/vol{k}/summaries.md" for k in range(1, 9)])
+        core.commit(f"datang 汇总：{ch}/{cfg.LAST} 章，细纲 {ol}/7 卷", ["novel/progress.md", "work/review/待重修.txt", "novel/tracking/ledger.md"] + [f"novel/tracking/vol{k}/summaries.md" for k in range(1, 9)])
 
 if __name__ == "__main__":
     main()

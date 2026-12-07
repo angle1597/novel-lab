@@ -18,12 +18,42 @@ def fixes():
 HARD_RULES = f"""硬性要求（违反任何一条整章作废）：
 - 第一行写章头，之后直接正文。不要任何说明、小标题、分割线、列表符号、星号、英文、写作思路或自检文字。
 - 正文{cfg.TARGET[0]}–{cfg.TARGET[1]}字。对话用全角引号“”；旁白不用破折号。
-- 竖屏短段，每段多数20–40字；每百字5–8个句号。
+- 叙事段以40–120字为主（两三句一段），单句成段全章不超过15处；对白可单独成段。不用markdown，不写元信息。
 - 不写：仿佛、不禁、一丝、一抹、嘴角勾起、眼中闪过、深吸一口气、瞬间、猛地、这一刻、命运、不是A而是B、才刚刚开始。
 - 陆兴汉是魂穿，没带任何现代物件。他的账本是自己用麻纸订的册子，封皮包一块靛蓝粗布（兵们叫“蓝皮账本”），写字用自己削的炭条，后来用毛笔。唐人算账用算筹，不用算盘。
 - 禁止出现：{'、'.join(w for w in cfg.BANNED_TEXT if w != '全书完')}；不写灵异、发光、变字、怪虫、析出油脂的木牌之类。怪异细节每3–5章最多一个，只能是真实可信的唐代生活小细节，一句带过。
 - 称呼：叙述里写“崔砚”“薛仁贵”，熟人当面叫崔砚“九郎”；长官对白可叫“薛礼”。只用古称，不用任何现代蔑称。敌人是权臣、军阀、豪族，不是民族。
-- 第三人称叙述，视角跟着陆兴汉；不写年份数字。章末停在具体动作或台词上留钩子，不总结不升华。"""
+- 单一主角第三人称限知，视角跟着陆兴汉；非主角视角全章最多一场，且绝不用它收尾；不写年份数字。
+- 章末落在具体事件或冲突的未完成动作、或一条刚到的新信息上；禁用套路收尾：“他不知道的是”“殊不知”“一场风暴正在酝酿”“山雨欲来”“暗流涌动”“然而……”式悬念、“这只是开始”式总结升华。
+- 同一句话不许在章内重复出现（尤其章末几段）。"""
+
+# 2026-12-08 总编指导（两书通用 + 大唐）写作硬要求，只放进初稿提示词
+GUIDE_RULES = """【总编硬要求】
+- 每章至少一个小兑现（算对一笔账、建议被采纳、当众打脸、升一级），每3–5章一个中高潮。
+- 写清本章时间锚点（贞观X年X月、哪一天的什么时辰）；账本里已死或已离场的人不得以在场身份出现。
+- 解释设定每次不超过3句，一律用冲突和对话带出。本章约束卡里“不得提前”的事件一律不写。
+- 每章至少一个具体数字（粮、里程、人数、日期）推动陆兴汉的决策，这就是他本事的可见形式；数字与【数字账】一致。
+- 写到技术，写明唐代材料怎么做、限制在哪、代价是什么，不出现超时代成品。
+- 对手（郑景隆、渊盖苏文等）出手动机合理，每个回合至少拿到一次小胜，不降智。
+- 涉外写的是政权和权臣间的战争：不屠城、不辱族、不影射现代国家；真实历史人物不丑化、不歪曲。
+- 每章至少两场带交锋的对话，避免整章独白和流水账。"""
+
+def constraint_card(n, ending):
+    """写前约束卡：必须发生 / 不得提前 / 时间锚点 / 停笔点 / 钩子类型。写后由 track 逐条核对。"""
+    ol = core.outline_of(n) or ""
+    g = lambda f: (re.search(rf"^\s*[-*]?\s*{f}[：:]\s*(.+)$", ol, re.M) or [None, ""])[1].strip()
+    nxt = core.outline_of(n + 1) or ""
+    nxt_ev = (re.search(r"核心事件[：:]\s*(.+)", nxt) or [None, ""])[1].strip()
+    k = core.vol_of(n)
+    later = "、".join(p for kk in range(k + 1, 9) for p in cfg.LATER_PLACES.get(kk, []))
+    return (f"- 必须发生：{g('核心事件') or '按细纲'}\n- 不得提前：下一章的事（{nxt_ev[:60] or '见下一章细纲'}）；后面各卷的地点（{later or '无'}）只能听说\n"
+            f"- 时间锚点：{g('时间') or '按细纲'}\n- 停笔点（细纲章尾钩子，内容照它）：{g('章尾钩子') or '按细纲'}\n- 结尾方式（写法照它；与前两章不同型）：{ending}")
+
+def pick_ending(n):
+    import shape, ledger
+    used = [e.split("：")[0] for e in ledger.recent_endings(n, 2)]
+    opts = [e for e in shape.ENDINGS if e.split("：")[0] not in used]
+    return opts[n % len(opts)]
 
 def shiliao(ol):
     m = re.search(r"史料锚点[：:]\s*([^\n]+)", ol or "")
@@ -161,18 +191,31 @@ def edit_full(n, text, title, instructions, tag, ol="", min_ratio=0.85, tries=2)
         return t2
     return None
 
-def track(n, text, tag):
-    """本章摘要与事实（只写进本章自己的状态文件）。"""
+def track(n, text, tag, card=""):
+    """本章摘要、事实、活账本增量与约束卡核对（只写进本章自己的状态文件；余额由 ledger.py 脚本累加）。"""
+    import ledger, shape
+    names = shape.names_of(core.outline_of(n))
+    led = ledger.render(n, names)
     p = f"""你是{cfg.BOOK}的连续性编辑。根据第{n}章正文，只输出一个 JSON 对象：
 {{"summary":"本章摘要120–200字：事件、出场人物、地点、时间（贞观X年X月，如能判断）、最后一幕状态",
  "time":"本章所处时间，贞观X年X月；判断不了写空串",
  "place":"本章主要地点",
  "dead":["本章死去的有名有姓人物"],
- "facts":["本章新确立、后文必须遵守的事实，每条一句，3–8条"]}}
+ "facts":["本章新确立、后文必须遵守的事实，每条一句，3–8条"],
+ "hooks_new":[{{"desc":"本章新埋的伏笔，一句","plan":"计划回收（第N章或卷X）"}}],
+ "hooks_touch":["本章提到但未回收的伏笔编号，如 F12-1"],
+ "hooks_close":["本章回收的伏笔编号"],
+ "people":[{{"name":"本章出场的有名有姓人物","place":"章末所在","post":"官职/身份（有变化写新的）","goal":"当前目标","state":"伤病、关系、敌我等一句"}}],
+ "numbers":[{{"item":"数字账项目名（与下面账本同名）","delta":本章增减（数字，减为负）,"init":"账本里没有的新项目才填当前值，否则 null","unit":"单位"}}],
+ "ending":"本章实际的结尾方式，只写名称（未完成动作/新信息落地/期限压身/对手出招/两难抉择/意外来人/命令下达/伤情或险情突发/赌约承诺立下/反转台词/其他）",
+ "check":{{"must":本章是否写到了约束卡“必须发生”(true/false),"forbid_hit":是否写了约束卡“不得提前”的事(true/false),"time":时间锚点是否一致(true/false),"ending":结尾是否按约束卡的结尾方式且不是套路悬念(true/false),"why":"不满足时说明哪条、原句"}}}}
+没有的项给空数组。数字只报本章的增量，不要自己算余额。
+【写前约束卡】\n{card or '（无）'}
+【活账本（截至上一章）】\n{led or '（空）'}
 【第{n}章正文】\n{text}"""
     o = core.ask_json(p, "track", f"{tag}_trk", need=["summary"])
     if not o: return {"summary": "", "track_failed": True}
-    return {k: o.get(k) for k in ("summary", "time", "place", "dead", "facts")}
+    return {k: o.get(k) for k in ("summary", "time", "place", "dead", "facts", "hooks_new", "hooks_touch", "hooks_close", "people", "numbers", "ending", "check")}
 
 # ---------------- 收稿质检修稿（fix1 / write / review 共用；正文不放宽） ----------------
 FIX_RULE = f"""逐段小修，只动有问题的词句，语气、情节、对白内容不变：
@@ -238,6 +281,10 @@ def qc_repair(n, text, title, tag, ol="", rounds=3, min_chars=None):
         if best_q[0]: break
         log(f"第{n}章 质检第{r+1}轮未过：{best_q[1]}")
         t = best_t
+        # 0 确定性修整（2026-12-08）：删重复整句、合并碎段/切超长段，不调模型
+        import shape
+        t0 = shape.tidy(t)
+        if t0 != t: t = t0; did.append("合并碎段/去重句")
         # 1 逐段小修（禁用词、现代物、破折号、修饰虚词、人称）
         idxs = target_paras(t, best_q[3])
         if idxs:
@@ -250,7 +297,7 @@ def qc_repair(n, text, title, tag, ol="", rounds=3, min_chars=None):
             if c: did.append(f"补对白引号{c}段")
         # 2 叙述第一人称 / 去味指数仍低 / 输出门问题 → 整章按问题单改
         q = q_of(t)
-        heavy = [p for p in q[1] if p.startswith(("叙述第一人称", "去味指数", "输出门"))]
+        heavy = [p for p in q[1] if p.startswith(("叙述第一人称", "去味指数", "输出门", "结尾", "重复"))]
         if heavy:
             hits = "、".join(sorted({b.get("snippet", "") for b in q[3].get("breakdown", []) if b.get("snippet")}))[:600]
             ins = "修掉下列质检问题，不动剧情：\n- " + "\n- ".join(q[1]) + (f"\n- 去味体检点名的 AI 腔片段：{hits}" if hits else "") + \

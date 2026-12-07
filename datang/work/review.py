@@ -54,6 +54,7 @@ def main():
     for n in range(lo, hi + 1):
         if time.time() - t0 > a.minutes * 60 - 20 * 60 or core.stopped(): log("到时间或 STOP"); break
         if not core.have(n) or str(n) in st: continue
+        if k == 1 and not os.path.exists(N(f"{cfg.STATE}/repair/{n:03d}.json")): continue   # 卷1只修待修队列里的章
         text = rd(core.ch_path(n)); chars, li = local_issues(text)
         rv = audit(n, text)
         if rv is None: log(f"第{n}章 审稿 JSON 失败，下轮再审"); continue
@@ -83,9 +84,10 @@ def main():
         line = f"第{n}章 评分{rec['score']} 字数{chars}{'→' + str(rec.get('chars_after')) if rec.get('fixed') else ''} {'已修' if rec['fixed'] else ('修稿未采用' if need else '通过')}；" + "；".join(str(i.get('desc', ''))[:40] for i in issues[:4])
         open(N(rp), "a", encoding="utf-8").write(line + "\n"); log(line)
         core.commit(f"datang 复核第{n}章{'（定稿）' if ok3 else '（仍在待修）'}", [core.ch_path(n), sp, rp, rp_n, ops.ch_state_path(n), f"work/logs/review.vol{k}.log"])
-    if all(str(n) in st for n in range(lo, hi + 1)) and all(core.have(n) for n in range(lo, hi + 1)):
+    todo1 = [n for n in range(lo, hi + 1) if os.path.exists(N(f"{cfg.STATE}/repair/{n:03d}.json")) and str(n) not in st] if k == 1 else None
+    if (k == 1 and not todo1) or (k > 1 and all(str(n) in st for n in range(lo, hi + 1)) and all(core.have(n) for n in range(lo, hi + 1))):
         dp = f"{cfg.STATE}/review/vol{k}.done"
-        bad = [n for n in range(lo, hi + 1) if not st[str(n)].get("qc_ok")]
+        bad = [n for n in range(lo, hi + 1) if str(n) in st and not st[str(n)].get("qc_ok")]
         wr(dp, ops.now() + f"\n待修 {bad}\n"); core.commit(f"datang 卷{k}滚动复核完成（待修{len(bad)}章）", [dp])
         core.summary(f"- **卷{k}复核完成**，待修 {bad}")
 
