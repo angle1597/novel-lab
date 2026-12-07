@@ -27,6 +27,10 @@ def local_issues(t):
     if '"' in b: out.append("有半角引号，对白改用全角“”")
     dash = b.count("——")
     if dash > 3: out.append(f"破折号{dash}处，旁白不用破折号")
+    tail = b.strip()[-260:]
+    if re.search(r"命运|大时代|承载着|最后的时刻|历史的车轮|新的篇章", tail): out.append("结尾落在口号/升华套话（命运、大时代等），改成具体冲突或新信息收尾")
+    if len(re.findall(r"冲啊", tail)) >= 1 and tail.count("“") >= 3: out.append("结尾是喊口号式群呼，改成具体动作或新信息")
+    if re.search(r"\*[“”]|[”“]\*|\*\*", b): out.append("正文残留 Markdown 星号，去掉")
     g, why = core.gate(t, int(re.search(r"第(\d+)章", t).group(1)) if re.search(r"第(\d+)章", t) else 0)
     if not g: out.append("输出门不过：" + why)
     return c, out
