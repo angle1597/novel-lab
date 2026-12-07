@@ -210,3 +210,13 @@
 [12-07 00:57:27] gemini ok ch265_track gemini/gemini-3.1-flash-lite-preview
 [12-07 00:57:27] 追踪 JSON 解析失败: Invalid control character at: line 5 column 19 (char 465)
 [12-07 00:57:27] 第265章《金殿之上奏奇功》定稿 2965字 去味指数80；累计193章 626625字
+[12-07 00:57:35] gemini ok ch266_draft gemini/gemini-3.1-flash-lite-preview
+[12-07 00:57:35] 第266章 第1轮体检: ok=False 去味指数=89 字数=1294
+[12-07 00:57:46] gemini ok ch266_fix1 gemini/gemini-3.1-flash-lite-preview
+[12-07 00:57:47] 第266章 第2轮体检: ok=False 去味指数=91 字数=2561
+[12-07 00:57:59] gemini ok ch266_fix2 gemini/gemini-3.1-flash-lite-preview
+[12-07 00:57:59] 第266章 第3轮体检: ok=False 去味指数=88 字数=2821
+[12-07 00:57:59] 第266章 3轮未全过，先收下（标记待精修），继续冲刺
+[12-07 00:58:03] gemini ok ch266_track gemini/gemini-3.1-flash-lite-preview
+[12-07 00:58:03] 追踪 JSON 解析失败: Invalid control character at: line 9 column 19 (char 531)
+[12-07 00:58:03] 第266章《西暖阁中定股谋》定稿 2821字 去味指数88；累计194章 629446字
