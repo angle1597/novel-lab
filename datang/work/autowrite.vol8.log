@@ -152,3 +152,13 @@
 [12-07 00:35:29] 第302章 3轮未全过，先收下（标记待精修），继续冲刺
 [12-07 00:35:33] gemini ok ch302_track gemini/gemini-3.1-flash-lite
 [12-07 00:35:33] 第302章《筑紫岛的白银血案》定稿 2464字 去味指数88；累计101章 318424字
+[12-07 00:35:50] gemini ok ch303_draft gemini/gemini-3.1-flash-lite
+[12-07 00:35:50] 第303章 第1轮体检: ok=False 去味指数=91 字数=1966
+[12-07 00:35:58] gemini ok ch303_fix1 gemini/gemini-3.1-flash-lite
+[12-07 00:35:58] 第303章 第2轮体检: ok=False 去味指数=92 字数=2290
+[12-07 00:36:06] gemini ok ch303_fix2 gemini/gemini-3.1-flash-lite
+[12-07 00:36:07] 第303章 第3轮体检: ok=False 去味指数=93 字数=2463
+[12-07 00:36:07] 第303章 3轮未全过，先收下（标记待精修），继续冲刺
+[12-07 00:36:10] gemini ok ch303_track gemini/gemini-3.1-flash-lite
+[12-07 00:36:10] 追踪 JSON 解析失败: Invalid control character at: line 5 column 19 (char 497)
+[12-07 00:36:10] 第303章《海上救生体系与“大唐蓝”》定稿 2463字 去味指数93；累计104章 326565字
