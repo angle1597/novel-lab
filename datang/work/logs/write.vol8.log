@@ -82,3 +82,9 @@
 [12-08 06:58:39] 剩余时间不足 30 分钟，交给下一轮
 [12-08 06:59:42] 模型 seam8_j0 → gemini/gemma-4-31b-it finish=STOP
 [12-08 07:03:44] 模型 seam8_288_edit0 → zai/glm-4.7-flash finish=stop
+[12-08 07:04:22] ===== 第289章 开写
+[12-08 07:05:44] 模型 w289_d0 → gemini/gemini-3.7-flash finish=STOP
+[12-08 07:05:44] 第289章 质检第1轮未过：['禁用/句式：禁用词「这一刻，」×1']
+[12-08 07:05:46] 模型 w289_p0_0_j0 → groq/openai/gpt-oss-120b finish=stop
+[12-08 07:06:37] 模型 w289_trk_j0 → gemini/gemma-4-26b-a4b-it finish=STOP
+[12-08 07:06:37] 第289章 约束卡核对给了不合格但没写理由，视为误判：{'must': True, 'forbid_hit': True, 'time': True, 'ending': True, 'why': ''}
