@@ -6,3 +6,5 @@
 [12-07 03:14:59] 第7章 解析失败 Extra data: line 5 column 9 (char 304)
 [12-07 03:16:42] gemini ok id8_track gemini/gemma-4-26b-a4b-it
 [12-07 03:16:42] 第8章 解析失败 Extra data: line 1 column 71 (char 70)
+[12-07 03:17:34] gemini ok id10_track gemini/gemma-4-26b-a4b-it
+[12-07 03:17:34] 第10章 解析失败 Extra data: line 1 column 93 (char 92)
