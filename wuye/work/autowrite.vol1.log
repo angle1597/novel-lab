@@ -24,3 +24,10 @@
 [llm] all models failed
 
 [12-07 05:36:22] 所有模型失败，停止
+[12-07 05:45:11] llm ok ch1_draft gemini/gemini-3.5-flash-lite（前面失败：gemini/gemma-4-31b-it: 503 { "error": { "code": 503, "message": "This model is  | gemini/gemma-4-26b-a4b-it: 429 { "error": { "code": 429, "message": "You exceed | groq/qwen/qwen3.8-27b: 413 {"error":{"message":"Request too large for model `qw | groq/openai/gpt-oss-120b: 413 {"error":{"message":"Request too large for model ）
+[12-07 05:45:12] 第1章 第1轮体检: ok=False 去味指数=83 字数=2197
+[12-07 05:45:49] llm ok ch1_fix1 gemini/gemini-3-flash-preview（前面失败：gemini/gemini-3.5-flash-lite: 429 { "error": { "code": 429, "message": "You exc | gemini/gemini-3.1-flash-lite: 429 { "error": { "code": 429, "message": "You exc | gemini/gemini-2.5-flash-lite: 404 { "error": { "code": 404, "message": "This mo | gemini/gemini-3.1-flash-lite-preview: 429 { "error": { "code": 429, "message": ）
+[12-07 05:45:50] 第1章 第2轮体检: ok=False 去味指数=75 字数=3737
+[12-07 05:45:50] 第1章 2轮未全过，先收下（标记待精修）
+[12-07 05:46:04] llm ok ch1_track gemini/gemini-3-flash-preview
+[12-07 05:46:04] 第1章《被驱逐的物业经理》定稿 3737字 去味指数75；累计1章 3737字
