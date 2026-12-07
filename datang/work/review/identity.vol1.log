@@ -30,3 +30,5 @@
 [12-07 03:32:00] 第34章 解析失败 Extra data: line 8 column 5 (char 425)
 [12-07 03:33:56] gemini ok id36_track gemini/gemma-4-31b-it
 [12-07 03:33:56] 第36章 改2段
+[12-07 03:38:12] gemini ok id38_track gemini/gemma-4-31b-it
+[12-07 03:38:12] 第38章 解析失败 Extra data: line 1 column 166 (char 165)
