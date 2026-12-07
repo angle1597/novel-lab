@@ -4,3 +4,5 @@
 [12-07 03:10:45] 第6章 改1段
 [12-07 03:14:59] gemini ok id7_track gemini/gemma-4-26b-a4b-it
 [12-07 03:14:59] 第7章 解析失败 Extra data: line 5 column 9 (char 304)
+[12-07 03:16:42] gemini ok id8_track gemini/gemma-4-26b-a4b-it
+[12-07 03:16:42] 第8章 解析失败 Extra data: line 1 column 71 (char 70)
