@@ -131,7 +131,7 @@ def compress(n, text, title, tag, rounds=2):
 输出压缩后的完整章节，第一行“# 第{n}章 {title}”，之后直接正文，不要任何说明。
 {HARD_RULES}
 【原稿】\n{text}"""
-        res = core.ask(p, "fix", f"{tag}_cmp{r}")
+        res = core.ask(p, "fix" if r % 2 == 0 else "plan", f"{tag}_cmp{r}")   # Gemma 压不准时换 Flash
         t2, why = core.gate(res["text"], n, res["finish"])
         if not t2: log(f"第{n}章 压缩稿被输出门拦下：{why}"); continue
         c2 = core.count_chars(t2)

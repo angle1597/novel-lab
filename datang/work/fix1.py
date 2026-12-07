@@ -156,8 +156,11 @@ def main():
     if core.stopped(): log("STOP，退出"); return
     if os.path.exists(N(f"{cfg.STATE}/fix1.done")): log("fix1 已完成"); return
     order = [19, 22] + [n for n in range(1, 41) if n not in (19, 22)]
-    with ThreadPoolExecutor(a.workers) as ex:
-        list(ex.map(lambda n: do_chapter(n, t0, a.minutes), order))
+    for _ in range(3):   # 没过的章同一轮里再试（每章最多 3 次）
+        with ThreadPoolExecutor(a.workers) as ex:
+            list(ex.map(lambda n: do_chapter(n, t0, a.minutes), order))
+        if all(json.loads(rd(st_path(n)) or "{}").get("ok") or json.loads(rd(st_path(n)) or "{}").get("tries", 0) >= 3 for n in order): break
+        if time.time() - t0 > a.minutes * 60 - 25 * 60: break
     sts = [json.loads(rd(st_path(n)) or "{}") for n in range(1, 41)]
     bad = [s.get("n") for s in sts if not s.get("ok") and s.get("tries", 0) < 3]
     warn = [f"第{s.get('n')}章（{s.get('left')}）" for s in sts if s and not s.get("ok") and s.get("tries", 0) >= 3]
