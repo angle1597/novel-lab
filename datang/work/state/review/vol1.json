@@ -1,0 +1,15 @@
+{
+ "1": {
+  "score": 10,
+  "chars_before": 3205,
+  "issues": [],
+  "fixed": false,
+  "at": "2026-12-08 01:52",
+  "qc_fixed": [
+   "合并碎段/去重句"
+  ],
+  "qc_ok": true,
+  "qc_left": "",
+  "index": 93
+ }
+}
