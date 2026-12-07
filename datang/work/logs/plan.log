@@ -95,3 +95,6 @@
 [12-08 01:20:46] 卷5骨架：放宽收下，2 条问题进待复核队列
 [12-08 01:22:29] 模型 detail_v5_161_0 → gemini/gemini-flash-lite-latest finish=STOP
 [12-08 01:23:22] 模型 detail_v5_171_0 → gemini/gemini-flash-lite-latest finish=STOP
+[12-08 01:26:10] 模型 detail_v5_181_0 → gemini/gemini-flash-lite-latest finish=STOP
+[12-08 01:26:10] 卷5第181–190章细纲第1次不合格：["第181章出现禁用内容['算盘']", "第183章缺字段['史料锚点']", "第184章缺字段['史料锚点']", "第185章缺字段['史料锚点']", "第186章缺字段['史料锚点']", "第187章缺字段['史料锚点']", "第188章缺字段['史料锚点']", "第189章缺字段['史料锚点']"]
+[12-08 01:26:47] 模型 detail_v5_181_1 → gemini/gemini-flash-lite-latest finish=STOP
