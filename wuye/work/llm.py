@@ -13,7 +13,7 @@ G, Q, O, Z = os.getenv("GEMINI_API_KEY"), os.getenv("GROQ_API_KEY"), os.getenv("
 EX = "/tmp/llm_exhausted.json"; CACHE = "/tmp/gemini_models.json"
 
 def post(url, body, headers, timeout=600):
-    req = urllib.request.Request(url, data=json.dumps(body).encode(), headers={"Content-Type": "application/json", **headers})
+    req = urllib.request.Request(url, data=json.dumps(body).encode(), headers={"Content-Type": "application/json", "User-Agent": "Mozilla/5.0 (X11; Linux x86_64) hark-novel/1.0", **headers})
     return json.load(urllib.request.urlopen(req, timeout=timeout))
 
 def gmodels():
