@@ -79,3 +79,12 @@
 [12-07 19:19:10] 第121章骨架未就绪，等骨架流水线（60秒后拉取）
 [12-07 19:20:18] llm ok volcard_4 gemini/gemini-3.1-flash-lite-preview 7秒
 [12-07 19:20:35] llm ok detail_121_0 gemini/gemini-3.1-flash-lite-preview 15秒
+[12-07 19:20:44] llm ok ch121_draft gemini/gemini-3.1-flash-lite 6秒
+[12-07 19:20:44] 第121章 体检(修0轮后): ok=False 去味指数=86 字数=1514 禁用词5 qc:段落过碎：叙述段里单句成段 14/24=58%（上限40%）
+[12-07 19:21:03] llm ok ch121_fix1 gemini/gemini-3.1-flash-lite 18秒
+[12-07 19:21:03] 第121章 体检(修1轮后): ok=False 去味指数=83 字数=2531 禁用词5
+[12-07 19:21:18] llm ok ch121_fix2 gemini/gemini-3.5-flash-lite 14秒
+[12-07 19:21:18] 第121章 体检(修2轮后): ok=False 去味指数=86 字数=2522 禁用词1
+[12-07 19:29:25] llm ok ch121_fix3 gemini/gemini-3.1-flash-lite 486秒
+[12-07 19:29:25] 第121章 体检(修3轮后): ok=False 去味指数=83 字数=3031 禁用词2
+[12-07 19:29:25] 第121章修3轮仍不达收稿门槛（去味83<85；禁用词2处），草稿存 work/repair/，进待精修队列，跳过
