@@ -78,3 +78,4 @@
 [12-07 19:18:10] 第121章骨架未就绪，等骨架流水线（60秒后拉取）
 [12-07 19:19:10] 第121章骨架未就绪，等骨架流水线（60秒后拉取）
 [12-07 19:20:18] llm ok volcard_4 gemini/gemini-3.1-flash-lite-preview 7秒
+[12-07 19:20:35] llm ok detail_121_0 gemini/gemini-3.1-flash-lite-preview 15秒
