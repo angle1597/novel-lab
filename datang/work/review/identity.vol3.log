@@ -34,3 +34,5 @@
 [12-07 03:45:28] 第97章 改3段
 [12-07 03:47:42] gemini ok id98_track gemini/gemma-4-26b-a4b-it
 [12-07 03:47:42] 第98章 解析失败 Extra data: line 1 column 118 (char 117)
+[12-07 03:50:03] gemini ok id99_track gemini/gemma-4-26b-a4b-it
+[12-07 03:50:03] 第99章 解析失败 Extra data: line 5 column 5 (char 184)
