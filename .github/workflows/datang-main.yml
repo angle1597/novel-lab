@@ -142,7 +142,7 @@ jobs:
         working-directory: datang
         run: python3 work/aggregate.py --commit --before-chapters ${{ needs.prep.outputs.chapters }} --before-outlines ${{ needs.prep.outputs.outlines }} --before-fix ${{ needs.prep.outputs.fix }}
       - name: next
-        if: ${{ inputs.rounds_left != '0' && inputs.stage == 'auto' }}
+        if: ${{ !cancelled() && inputs.rounds_left != '0' && inputs.stage == 'auto' }}
         env: {GH_TOKEN: "${{ github.token }}"}
         run: |
           [ -f datang/STOP ] && { echo "STOP，不续跑" >> "$GITHUB_STEP_SUMMARY"; exit 0; }
