@@ -82,3 +82,5 @@
 [12-07 07:18:13] 第7章 第2轮体检: ok=False 去味指数=75 字数=3684
 [12-07 07:18:13] 第7章 2轮未全过，先收下（标记待精修）
 [12-07 07:18:13] 第7章《电梯里的生死博弈》定稿 3684字 去味指数75
+[12-07 07:28:08] llm fail ch7_track（第1次）:  "message": "This model is currently experiencing high de | gemini/gemma-4-26b-a4b-it: 503 { "error": { "code": 503, "message": "This model is currently experiencing hig | zai/glm-4.7-flash: 429 {"error":{"code":"1305","message":"The service may be temporarily overloaded, please t | gemini/gemma-4-31b-it: 503 { "error": { "code": 503, "message": "This model is currently experiencing high de | gemini/gemma-4-26b-a4b-it: 503 { "error": { "code": 503, "message": "This model is currently experiencing hig | zai/glm-4.7-flash: 429 {"error":{"code":"1302","message":"Rate limit reached for requests"}}
+[12-07 07:33:27] llm ok ch7_track gemini/gemini-3.5-flash-lite（前面失败：gemini/gemma-4-31b-it: 503 { "error": { "code": 503, "message": "This model is  | gemini/gemma-4-26b-a4b-it: 503 { "error": { "code": 503, "message": "This model | zai/glm-4.7-flash: 429 {"error":{"code":"1305","message":"The service may be te）
