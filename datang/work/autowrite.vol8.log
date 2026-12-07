@@ -162,3 +162,12 @@
 [12-07 00:36:10] gemini ok ch303_track gemini/gemini-3.1-flash-lite
 [12-07 00:36:10] 追踪 JSON 解析失败: Invalid control character at: line 5 column 19 (char 497)
 [12-07 00:36:10] 第303章《海上救生体系与“大唐蓝”》定稿 2463字 去味指数93；累计104章 326565字
+[12-07 00:36:19] gemini ok ch304_draft gemini/gemini-3.1-flash-lite
+[12-07 00:36:19] 第304章 第1轮体检: ok=False 去味指数=74 字数=1719
+[12-07 00:36:32] gemini ok ch304_fix1 gemini/gemini-3.1-flash-lite
+[12-07 00:36:32] 第304章 第2轮体检: ok=False 去味指数=88 字数=2495
+[12-07 00:36:43] gemini ok ch304_fix2 gemini/gemini-3.1-flash-lite
+[12-07 00:36:43] 第304章 第3轮体检: ok=False 去味指数=91 字数=3004
+[12-07 00:36:43] 第304章 3轮未全过，先收下（标记待精修），继续冲刺
+[12-07 00:36:46] gemini ok ch304_track gemini/gemini-3.1-flash-lite
+[12-07 00:36:46] 第304章《镇东都护府的“内部审计”》定稿 3004字 去味指数91；累计108章 341346字
