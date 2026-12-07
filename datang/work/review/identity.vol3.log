@@ -58,3 +58,5 @@
 [12-07 04:10:12] 第109章 解析失败 Extra data: line 1 column 92 (char 91)
 [12-07 04:15:06] gemini ok id110_track gemini/gemma-4-26b-a4b-it
 [12-07 04:15:06] 第110章 解析失败 Extra data: line 7 column 5 (char 525)
+[12-07 04:16:18] gemini ok id111_track gemini/gemma-4-31b-it
+[12-07 04:16:18] 第111章 解析失败 Extra data: line 1 column 99 (char 98)
