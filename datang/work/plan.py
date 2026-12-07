@@ -200,6 +200,22 @@ def bible():
 # ---------------- 2/3. 卷末状态卡 + 账本 ----------------
 CARD_NEED = ["①", "②", "③", "④", "⑤", "⑥", "⑦"]
 
+def norm_card(c):
+    """模型有时把 end_card 写成对象/数组（按栏分键），这里统一展开成按 ①–⑦ 排列的文本；
+    已带圈号的键/项原样保留，不带的按顺序补圈号。字符串原样返回。"""
+    if isinstance(c, str): return c
+    if isinstance(c, dict): items = list(c.items())
+    elif isinstance(c, list): items = [(None, v) for v in c]
+    else: return json.dumps(c, ensure_ascii=False) if c is not None else ""
+    out = []
+    for i, (key, v) in enumerate(items):
+        body = v if isinstance(v, str) else json.dumps(v, ensure_ascii=False, indent=1)
+        head = f"{key}：" if key else ""
+        line = head + body
+        if not any(line.lstrip().startswith(x) for x in CARD_NEED) and i < len(CARD_NEED): line = CARD_NEED[i] + line
+        out.append(line)
+    return "\n\n".join(out)
+
 def end_card_and_facts(k, material):
     d = F.load()
     lo, hi = cfg.VOLS[k - 1]
@@ -213,19 +229,25 @@ def end_card_and_facts(k, material):
 【设定集】\n{rd('novel/01-设定集.md')[:9000]}
 【截至卷{k-1}末的事实账本】\n{F.render(d, lo)}
 【材料】\n{material}"""
-    best = None
+    best = None; got = 0
     for i in range(TRIES):
-        o = core.ask_json(p, "plan", f"endcard_v{k}_{i}", need=["end_card"])
-        if not o: continue
-        card = o.get("end_card") if isinstance(o.get("end_card"), str) else json.dumps(o.get("end_card"), ensure_ascii=False, indent=1)
+        o = core.ask_json(p, "plan", f"endcard_v{k}_{i}", need=["end_card"], tries=1)
+        if not o: log(f"卷{k}结尾卡第{i+1}次：JSON 解析失败"); continue
+        got += 1
+        card = norm_card(o.get("end_card"))
         miss = [c for c in CARD_NEED if c not in card]
-        if len(card) >= 1500 and not miss: break
-        log(f"卷{k}结尾卡不合格：{len(card)}字，缺栏{miss}")
-        if not miss and len(card) >= 600 and (best is None or len(card) > len(best[1])): best = (o, card)
-        p += f"\n（上一次结尾卡只有{len(card)}字或缺栏{miss}，必须 1500 字以上且七栏齐全。）"
+        probs = ([f"只有{len(card)}字（要求1500字）"] if len(card) < 1500 else []) + ([f"缺栏{miss}"] if miss else [])
+        if not probs: best = None; break
+        log(f"卷{k}结尾卡第{i+1}次不合格：{len(card)}字，缺栏{miss}")
+        # 最优稿：缺栏少者优先，其次字多者
+        if best is None or (len(miss), -len(card)) < (len(best[3]), -len(best[1])): best = (o, card, probs, miss)
+        p += f"\n（上一次结尾卡只有{len(card)}字或缺栏{miss}。end_card 必须是一个字符串，1500 字以上，七栏各以①②③④⑤⑥⑦开头，不要写成嵌套对象。）"
     else:
-        if not best: raise SystemExit(f"卷{k}结尾状态卡 {TRIES} 次都缺栏或过短，停止")
-        o, card = best; queue_review(f"卷{k}结尾状态卡", [f"只有{len(card)}字（要求1500字）"])
+        # 4 次都没全过：收最优稿 + 记待复核队列，不卡死；一次合法 JSON 都没拿到才显性失败
+        if not best: raise SystemExit(f"卷{k}结尾状态卡 {TRIES} 次都没拿到可解析的 JSON（{got} 次可解析），停止")
+        o, card, probs, miss = best
+        queue_review(f"卷{k}结尾状态卡", probs)
+        core.commit(f"datang 卷{k}结尾状态卡放宽收下（问题进待复核）", ["novel/outline/review_queue.md"])
     wr(f"novel/outline/vol{k}.end.md", f"# 卷{k}结尾状态卡（第{hi}章末）\n\n" + card.strip() + "\n")
     names = {x["name"] for x in d["dead"]}
     for x in o.get("dead") or []:
@@ -402,7 +424,8 @@ def details(k, rows):
             errs = check_details(k, out["text"], s, e, rows) + (["输出被截断"] if out["finish"] == "MAX_TOKENS" else [])
             if not errs: break
             log(f"卷{k}第{s}–{e}章细纲第{i+1}次不合格：{errs[:8]}")
-            if not hard_errs(errs) and (best is None or len(errs) < len(best[1])): best = (out, errs)
+            # 只有缺整章才不能收（缺章没法写正文）；缺字段/截断/个别违规可放宽收下，进待复核
+            if not [x for x in errs if x.startswith("缺第")] and (best is None or len(errs) < len(best[1])): best = (out, errs)
             fb = "\n\n【上一次不合格，必须改正】\n" + "\n".join(f"- {x}" for x in errs[:20])
         else:
             if not best: raise SystemExit(f"卷{k}第{s}–{e}章细纲 {TRIES} 次都缺章/缺字段，停止：{hard_errs(errs)[:5]}")
