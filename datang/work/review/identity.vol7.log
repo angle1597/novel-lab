@@ -72,3 +72,5 @@
 [12-07 04:33:10] 第279章 解析失败 Extra data: line 8 column 5 (char 403)
 [12-07 04:37:30] gemini ok id280_track gemini/gemma-4-26b-a4b-it
 [12-07 04:37:30] 第280章 解析失败 Extra data: line 7 column 5 (char 286)
+[12-07 04:38:55] gemini ok id281_track gemini/gemma-4-31b-it
+[12-07 04:38:55] 第281章 解析失败 Extra data: line 1 column 107 (char 106)
