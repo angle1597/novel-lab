@@ -45,7 +45,7 @@ jobs:
       - run: git add -A && git commit -qm "datang 卷${{ matrix.vol }} 日志" ; for i in 1 2 3 4 5; do (git pull -q --rebase -X theirs || { git rebase --abort; false; }) && git push -q && break; sleep $((RANDOM%20+5)); done || true
   next:
     needs: write
-    if: ${{ always() && inputs.stage != 'outline' && inputs.rounds_left != '0' }}
+    if: ${{ !cancelled() && inputs.stage != 'outline' && inputs.rounds_left != '0' }}
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
