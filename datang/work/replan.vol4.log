@@ -2,3 +2,13 @@
 [12-07 05:10:08] gemini ok outline_v4_121 gemini/gemini-3-flash-preview
 [12-07 05:10:39] gemini ok outline_v4_131 gemini/gemini-3-flash-preview
 [12-07 05:11:00] gemini ok outline_v4_141 gemini/gemini-flash-lite-latest
+[12-07 05:16:37] gemini fail outline_v4_151:  For more information on t'
+[llm] fail zai/glm-4.7-flash: 429 b'{"error":{"code":"1302","message":"Rate limit reached for requests"}}'
+[llm] fail zai/glm-4.7-flash: 429 b'{"error":{"code":"1305","message":"The service may be temporarily overloaded, please try again later"}}'
+[llm] all models failed
+
+[12-07 05:22:37] gemini fail outline_v4_151: [llm] all models failed
+
+[12-07 05:29:37] gemini fail outline_v4_151: [llm] all models failed
+
+[12-07 05:32:37] 所有模型失败，停止
