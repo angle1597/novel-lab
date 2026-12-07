@@ -122,3 +122,6 @@
 [12-08 03:29:59] 模型 detail_v7_251_0 → zai/glm-4.7-flash finish=stop
 [12-08 03:33:59] 模型 detail_v7_261_0 → gemini/gemma-4-26b-a4b-it finish=STOP
 [12-08 03:44:25] 模型 detail_v7_271_0 → gemini/gemma-4-26b-a4b-it finish=STOP
+[12-08 03:54:56] 模型 detail_v7_281_0 → zai/glm-4.7-flash finish=stop
+[12-08 03:54:56] 卷7第281–285章细纲第1次不合格：["第285章出现禁用内容['驾崩']"]
+[12-08 03:58:00] 模型 detail_v7_281_1 → zai/glm-4.7-flash finish=stop
