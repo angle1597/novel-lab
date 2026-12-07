@@ -133,5 +133,29 @@
   "fixed": false,
   "chars_after": 7642,
   "index_after": 95
+ },
+ "46": {
+  "score": 0,
+  "chars_before": 7485,
+  "issues": [
+   {
+    "type": "硬检",
+    "desc": "字数过多：7485字，多半有重复或拖沓，压到3300–3600",
+    "how": ""
+   },
+   {
+    "type": "硬检",
+    "desc": "有半角引号，对白改用全角“”",
+    "how": ""
+   },
+   {
+    "type": "解析失败",
+    "desc": "*   Book Title: 《大唐：陛下别撤军，臣能打到扶桑》 (Great Tang: Your Majesty, Don't Withdraw the Troops, I Can Fight to Fusang).\n    *   Chapter 46: White Rock Relief and Thunderclap (Primitive Form).\n    *   Target G",
+    "how": ""
+   }
+  ],
+  "fixed": false,
+  "chars_after": 8943,
+  "index_after": 96
  }
 }
