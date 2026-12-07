@@ -75,3 +75,9 @@
 [12-07 00:02:41] gemini ok ch11_track gemini/gemini-3.5-flash-lite
 [12-07 00:02:41] 追踪 JSON 解析失败: Invalid control character at: line 1 column 483 (char 482)
 [12-07 00:02:41] 第11章《见驾》定稿 3089字 去味指数95；累计11章 31251字
+[12-07 00:02:58] gemini ok ch12_draft gemini/gemini-3.5-flash-lite
+[12-07 00:02:59] 第12章 第1轮体检: ok=False 去味指数=91 字数=3478
+[12-07 00:03:06] gemini ok ch12_fix1 gemini/gemini-3.5-flash-lite
+[12-07 00:03:06] 第12章 第2轮体检: ok=True 去味指数=91 字数=3472
+[12-07 00:03:11] gemini ok ch12_track gemini/gemini-3.5-flash-lite
+[12-07 00:03:11] 第12章《升了官，账更亏》定稿 3472字 去味指数91；累计12章 34723字
