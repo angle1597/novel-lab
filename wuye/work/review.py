@@ -27,7 +27,7 @@ def dup_ratio(t):
 def local_issues(path):
     t = open(path, encoding="utf-8").read(); c = A.count_chars(path); out = []
     if c < A.CHARD: out.append(f"字数不足：{c}字，需补到{A.CMIN}以上（扩写关键场景，不灌水）")
-    if c > 4200: out.append(f"字数过多：{c}字，多半有重复或拖沓，压到{A.CMIN}–{A.CMAX}")
+    if c > A.CHMAX: out.append(f"字数过多：{c}字，多半有重复或拖沓，压到{A.CHARS}")
     r = dup_ratio(t)
     if r > 0.05: out.append(f"重复段落占比{r:.0%}，删除重复内容")
     if re.search(r'"[^"\n]{1,80}"', body(t)): out.append("有半角引号，对白改用全角“”")
@@ -51,7 +51,7 @@ def audit(n, path):
     p = f"""你是番茄男频{A.GENRE}的责任编辑，严格审第{n}章。只输出一个 JSON，不要别的。
 【本章细纲】\n{A.outline_of(n) or '（缺）'}
 【下一章细纲】\n{A.outline_of(n+1) or '（无）'}
-【卷上下文卡（事实来源）】\n{A.rd(A.T('context-card.md'))[:3000]}
+【事实账本】\n{A.LG.summary(A.LG.load(A.FACTS), A.CFG, n)}\n【卷上下文卡】\n{A.rd(A.T('context-card.md'))[:3000]}
 【上一章结尾】\n{prev}
 【红线】{A.CFG["redlines"]}
 {A.ANTI_COPY}
@@ -66,7 +66,7 @@ def repair(n, path, issues, chars):
     text = open(path, encoding="utf-8").read()
     title = (re.match(r"#\s*第\d+章\s*(.*)", text) or [None, ""])[1].strip()
     p = f"""下面是本书第{n}章和编辑问题单。按问题单修改，输出修改后的完整章节，第一行“# 第{n}章 {title}”，之后直接正文，不要任何说明。
-剧情走向、人物、章末钩子按细纲保留；与上一章衔接；删除重复段落；正文{A.CMIN}–{A.CMAX}字（当前约{chars}字），不写书名。{'字数不够：在关键交锋、对白往来、具体物件与动作处扩写成完整场景，不灌水不总结。' if chars < A.CMIN else ''}
+剧情走向、人物、章末钩子按细纲保留；与上一章衔接；删除重复段落；正文{A.CHARS}（当前约{chars}字），不写书名，不输出说明、思考过程和英文。{'字数不够：在关键交锋、对白往来、具体物件与动作处扩写成完整场景，不灌水不总结。' if chars < A.CMIN else ''}
 对话用全角“”；旁白不用破折号；不写仿佛、不禁、一丝、一抹、嘴角勾起、眼中闪过、深吸一口气、瞬间、猛地、这一刻、不是A而是B。
 【本章细纲】\n{A.outline_of(n) or '（缺）'}
 【上一章结尾】\n{A.rd(f"novel/chapters/第{n-1:03d}章.md")[-1200:]}
@@ -74,15 +74,15 @@ def repair(n, path, issues, chars):
 【反AI味要点】\n{A.rules()[:2000]}
 【问题单】\n{json.dumps(issues, ensure_ascii=False, indent=1)}
 【原稿】\n{text}"""
-    new = A.strip_title(A.gemini(p, f"rv{n}_fix")).strip() + "\n"
-    if not re.match(r"#\s*第", new): new = f"# 第{n}章 {title}\n" + new
+    new = A.gen_gated(p, f"rv{n}_fix", n, title)
+    if not new: return False, chars, 0
     tmp = A.N(f"work/drafts/rv第{n:03d}章.md"); os.makedirs(os.path.dirname(tmp), exist_ok=True)
     open(tmp, "w", encoding="utf-8").write(new)
     c2, li2 = local_issues(tmp)
     ok, idx, _ = A.check(tmp)
     # 择优：新稿字数合规且本地问题不多于原稿才替换
     _, li1 = local_issues(path)
-    if A.CHARD <= c2 <= 4300 and len(li2) <= len(li1):
+    if A.CHARD <= c2 <= A.CHMAX and len(li2) <= len(li1):
         os.replace(tmp, path); return True, c2, idx
     return False, c2, idx
 

@@ -34,12 +34,17 @@ def gemini(m):
     d = post(f"https://generativelanguage.googleapis.com/v1beta/models/{m}:generateContent",
              {"contents": [{"parts": [{"text": prompt}]}], "generationConfig": {"temperature": 1.0, "maxOutputTokens": 16384}},
              {"x-goog-api-key": G})
-    return "".join(p.get("text", "") for p in d["candidates"][0]["content"]["parts"] if not p.get("thought"))
+    c = (d.get("candidates") or [{}])[0]
+    fr = c.get("finishReason")
+    if fr not in (None, "STOP"): raise RuntimeError(f"finishReason={fr}")   # MAX_TOKENS/SAFETY 等截断稿不收
+    return "".join(p.get("text", "") for p in (c.get("content") or {}).get("parts", []) if not p.get("thought"))
 
 def oai(base, key, m, extra=None):
     d = post(base + "/chat/completions", {"model": m, "messages": [{"role": "user", "content": prompt}], "temperature": 0.9, "max_tokens": 8192},
              {"Authorization": f"Bearer {key}", **(extra or {})})
-    return d["choices"][0]["message"]["content"]
+    ch = d["choices"][0]
+    if ch.get("finish_reason") not in (None, "stop", "eos"): raise RuntimeError(f"finish_reason={ch.get('finish_reason')}")
+    return ch["message"]["content"]
 
 names = gmodels() if G else []
 flash = pick(names, ["flash"], ("lite", "image", "tts", "audio", "live", "thinking")) or ["gemini-3.8-flash", "gemini-3.6-flash", "gemini-3.5-flash"]

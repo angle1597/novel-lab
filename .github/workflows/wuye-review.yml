@@ -6,7 +6,7 @@ on:
       vols: {description: "复核哪些卷，JSON 数组", default: "[1,2]"}
 permissions:
   contents: write
-concurrency: {group: wuye-review, cancel-in-progress: false}
+concurrency: {group: wuye, cancel-in-progress: false}
 env:
   GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
   ZAI_API_KEY: ${{ secrets.ZAI_API_KEY }}
@@ -25,6 +25,8 @@ jobs:
         with: {node-version: 20}
       - run: git config user.name hark-bot && git config user.email hark-bot@users.noreply.github.com
       - working-directory: wuye
-        run: '[ -f STOP ] && exit 0; git pull -q --rebase; python3 work/review.py --vol ${{ matrix.vol }} --minutes 300 || echo "exit=$?"; python3 work/dupcheck.py > /dev/null || true'
+        run: '[ -f STOP ] && exit 0; git pull -q --rebase; python3 work/review.py --vol ${{ matrix.vol }} --minutes 300 && python3 work/dupcheck.py > /dev/null'
       - if: always()
-        run: git add -A wuye && git commit -qm "wuye 复核卷${{ matrix.vol }} 日志" ; for i in 1 2 3 4 5; do (git pull -q --rebase -X theirs || { git rebase --abort; false; }) && git push -q && break; sleep $((RANDOM%20+5)); done || true
+        run: |
+          git add -A wuye; git diff --cached --quiet || git commit -qm "wuye 复核卷${{ matrix.vol }} 日志"
+          for i in 1 2 3 4 5 6; do (git pull -q --rebase || { git rebase --abort; false; }) && git push -q && exit 0; sleep $((RANDOM%20+5)); done; exit 1

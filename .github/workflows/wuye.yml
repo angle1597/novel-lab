@@ -1,17 +1,19 @@
 name: wuye
 # 新书流水线（书名见 wuye/book.json），与 datang 完全独立：只读写 wuye/。wuye/STOP 存在即停。
-# stage: all = bible → (outline ∥ write) 自动串起来；both = outline ∥ write；bible / outline / write 单独跑。
-# write 每轮最多 2 卷并行（先卷1、卷2，写完自动换下两卷），每轮结束按 rounds_left 自动续下一轮。
+# stage: all = bible → (outline ∥ write)；both = outline ∥ write；bible / outline / write 单独跑。
+# outline 按卷串行、每批带事实账本校验；write 每轮最多 2 卷并行（先卷1、卷2，写完换下两卷）。
+# 本轮新增章数>0 才按 rounds_left 自动续下一轮。wuye 全部工作流共用 concurrency 组 wuye（与 datang 分开）。
 on:
   workflow_dispatch:
     inputs:
       stage: {description: "all / bible / outline / write / both", default: "all"}
       chapters: {description: "每卷本轮最多写几章", default: "40"}
       rounds_left: {description: "本轮结束后最多再续跑几轮", default: "6"}
+      reoutline_from: {description: "从第几章起删掉细纲和账目重生（0=不删）", default: "0"}
 permissions:
   contents: write
   actions: write
-concurrency: {group: wuye-pipeline, cancel-in-progress: false}
+concurrency: {group: wuye, cancel-in-progress: false}
 env:
   GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
   ZAI_API_KEY: ${{ secrets.ZAI_API_KEY }}
@@ -20,14 +22,19 @@ jobs:
   bible:
     if: ${{ inputs.stage == 'all' || inputs.stage == 'bible' }}
     runs-on: ubuntu-latest
-    timeout-minutes: 120
+    timeout-minutes: 150
     steps:
       - uses: actions/checkout@v4
       - run: git config user.name hark-bot && git config user.email hark-bot@users.noreply.github.com
       - working-directory: wuye
-        run: '[ -f STOP ] && exit 0; python3 work/bible.py'
-      - if: always()
-        run: git add -A wuye && git commit -qm "wuye bible 日志" ; for i in 1 2 3 4 5; do (git pull -q --rebase -X theirs || { git rebase --abort; false; }) && git push -q && break; sleep $((RANDOM%20+5)); done || true
+        run: |
+          [ -f STOP ] && exit 0
+          python3 work/bible.py
+      - name: save
+        if: always()
+        run: |
+          git add -A wuye; git diff --cached --quiet || git commit -qm "wuye bible 日志"
+          for i in 1 2 3 4 5 6; do (git pull -q --rebase || { git rebase --abort; false; }) && git push -q && exit 0; sleep $((RANDOM%20+5)); done; exit 1
   outline:
     needs: bible
     if: ${{ always() && (needs.bible.result == 'success' || needs.bible.result == 'skipped') && contains(fromJSON('["all","both","outline"]'), inputs.stage) }}
@@ -37,24 +44,35 @@ jobs:
       - uses: actions/checkout@v4
       - run: git config user.name hark-bot && git config user.email hark-bot@users.noreply.github.com
       - working-directory: wuye
-        run: '[ -f STOP ] && exit 0; git pull -q --rebase; python3 work/autowrite.py --outline-all || echo "exit=$?"'
-      - if: always()
-        run: git add -A wuye && git commit -qm "wuye 细纲日志" ; for i in 1 2 3 4 5; do (git pull -q --rebase -X theirs || { git rebase --abort; false; }) && git push -q && break; sleep $((RANDOM%20+5)); done || true
+        run: |
+          [ -f STOP ] && exit 0
+          git pull -q --rebase
+          if [ "${{ inputs.reoutline_from }}" != "0" ]; then python3 work/autowrite.py --reoutline-from ${{ inputs.reoutline_from }}; fi
+          python3 work/autowrite.py --outline-all
+      - name: save
+        if: always()
+        run: |
+          git add -A wuye; git diff --cached --quiet || git commit -qm "wuye 细纲日志"
+          for i in 1 2 3 4 5 6; do (git pull -q --rebase || { git rebase --abort; false; }) && git push -q && exit 0; sleep $((RANDOM%20+5)); done; exit 1
   pick:
     needs: bible
     if: ${{ always() && (needs.bible.result == 'success' || needs.bible.result == 'skipped') && contains(fromJSON('["all","both","write"]'), inputs.stage) }}
     runs-on: ubuntu-latest
-    outputs: {vols: "${{ steps.p.outputs.vols }}"}
+    outputs:
+      vols: ${{ steps.p.outputs.vols }}
+      before: ${{ steps.p.outputs.before }}
     steps:
       - uses: actions/checkout@v4
       - id: p
         run: |
-          git pull -q || true
+          git pull -q
           python3 - <<'P' >> "$GITHUB_OUTPUT"
           import json, os
           c = json.load(open('wuye/book.json', encoding='utf-8')); d = 'wuye/novel/chapters'
-          todo = [k for k, (a, b) in enumerate(c['vols'], 1) if any(not os.path.exists(f'{d}/第{i:03d}章.md') for i in range(a, b + 1))]
+          have = lambda i: os.path.exists(f'{d}/第{i:03d}章.md')
+          todo = [k for k, (a, b) in enumerate(c['vols'], 1) if any(not have(i) for i in range(a, b + 1))]
           print('vols=' + json.dumps(todo[:2]))
+          print('before=' + str(sum(have(i) for i in range(1, c['last'] + 1))))
           P
           cat "$GITHUB_OUTPUT"
   write:
@@ -65,7 +83,8 @@ jobs:
     strategy:
       fail-fast: false
       max-parallel: 2
-      matrix: {vol: "${{ fromJSON(needs.pick.outputs.vols) }}"}
+      matrix:
+        vol: ${{ fromJSON(needs.pick.outputs.vols) }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -73,21 +92,40 @@ jobs:
       - run: git config user.name hark-bot && git config user.email hark-bot@users.noreply.github.com
       - run: sleep $(( ${{ matrix.vol }} % 2 * 40 + 20 ))
       - working-directory: wuye
-        run: '[ -f STOP ] && exit 0; git pull -q --rebase; python3 work/autowrite.py --vol ${{ matrix.vol }} --max ${{ inputs.chapters }} --minutes 310 || echo "exit=$?"'
-      - if: always()
-        run: git add -A wuye && git commit -qm "wuye 卷${{ matrix.vol }} 日志" ; for i in 1 2 3 4 5; do (git pull -q --rebase -X theirs || { git rebase --abort; false; }) && git push -q && break; sleep $((RANDOM%20+5)); done || true
+        run: |
+          [ -f STOP ] && exit 0
+          git pull -q --rebase
+          python3 work/autowrite.py --vol ${{ matrix.vol }} --max ${{ inputs.chapters }} --minutes 300
+      - name: save
+        if: always()
+        run: |
+          git add -A wuye; git diff --cached --quiet || git commit -qm "wuye 卷${{ matrix.vol }} 日志"
+          for i in 1 2 3 4 5 6; do (git pull -q --rebase || { git rebase --abort; false; }) && git push -q && exit 0; sleep $((RANDOM%20+5)); done; exit 1
   next:
-    needs: [outline, write]
-    if: ${{ !cancelled() && inputs.stage != 'bible' && inputs.stage != 'outline' && inputs.rounds_left != '0' }}
+    needs: [pick, outline, write]
+    if: ${{ !cancelled() && needs.pick.result == 'success' }}
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - run: git config user.name hark-bot && git config user.email hark-bot@users.noreply.github.com
       - env: {GH_TOKEN: "${{ github.token }}"}
         run: |
-          git pull -q || true
-          [ -f wuye/STOP ] && { echo "STOP"; exit 0; }
-          n=$(ls wuye/novel/chapters 2>/dev/null | grep -c '^第[0-9]\{3\}章\.md$' || true)
+          git pull -q
+          python3 - <<'P'
+          import json, os, re, datetime
+          c = json.load(open('wuye/book.json', encoding='utf-8')); d = 'wuye/novel/chapters'
+          fs = sorted(f for f in os.listdir(d) if re.match(r'第\d{3}章\.md$', f))
+          tot = sum(len(re.sub(r'\s', '', open(f'{d}/{f}', encoding='utf-8').read().split('\n', 1)[-1])) for f in fs)
+          open('wuye/novel/progress.md', 'w', encoding='utf-8').write(f"# 进度\n- 已完成：{len(fs)}章 / {c['last']}章，共{tot}字（{datetime.datetime.utcnow():%m-%d %H:%M} UTC）\n- 各卷明细：work/progress.volK.txt；待精修：work/待精修.volK.txt\n")
+          open('/tmp/after', 'w').write(str(len(fs)))
+          P
+          git add wuye/novel/progress.md; git diff --cached --quiet || git commit -qm "wuye 进度"
+          for i in 1 2 3 4 5 6; do (git pull -q --rebase || { git rebase --abort; false; }) && git push -q && break; sleep $((RANDOM%20+5)); [ $i = 6 ] && exit 1; done
+          after=$(cat /tmp/after); before=${{ needs.pick.outputs.before }}
           last=$(python3 -c "import json;print(json.load(open('wuye/book.json'))['last'])")
-          echo "已有 $n / $last 章"
-          [ "$n" -ge "$last" ] && exit 0
-          gh workflow run wuye.yml -f stage=both -f chapters=${{ inputs.chapters }} -f rounds_left=$(( ${{ inputs.rounds_left }} - 1 ))
+          echo "本轮前 $before 章，现在 $after / $last 章"
+          [ -f wuye/STOP ] && { echo "STOP"; exit 0; }
+          [ "$after" -ge "$last" ] && exit 0
+          [ "$after" -le "$before" ] && { echo "本轮没有新增章节，不续跑"; exit 0; }
+          [ "${{ inputs.rounds_left }}" = "0" ] && exit 0
+          gh workflow run wuye.yml -f stage=both -f chapters=${{ inputs.chapters }} -f rounds_left=$(( ${{ inputs.rounds_left }} - 1 )) -f reoutline_from=0
