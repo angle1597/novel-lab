@@ -331,3 +331,11 @@
 [12-07 00:45:45] 第196章 第2轮体检: ok=True 去味指数=91 字数=3019
 [12-07 00:45:50] gemini ok ch196_track gemini/gemini-3.5-flash-lite
 [12-07 00:45:50] 第196章《倾国库金平难波》定稿 3019字 去味指数91；累计156章 496796字
+[12-07 00:46:01] gemini ok ch197_draft gemini/gemini-3.5-flash-lite
+[12-07 00:46:02] 第197章 第1轮体检: ok=False 去味指数=88 字数=2235
+[12-07 00:46:10] gemini ok ch197_fix1 gemini/gemini-3.5-flash-lite
+[12-07 00:46:11] 第197章 第2轮体检: ok=False 去味指数=92 字数=3117
+[12-07 00:46:11] 第197章 2轮未全过，先收下（标记待精修），继续冲刺
+[12-07 00:46:15] gemini ok ch197_track gemini/gemini-3.5-flash-lite
+[12-07 00:46:15] 追踪 JSON 解析失败: Invalid control character at: line 2 column 140 (char 491)
+[12-07 00:46:15] 第197章《飞鸟关前对绝战》定稿 3117字 去味指数92；累计158章 502954字
