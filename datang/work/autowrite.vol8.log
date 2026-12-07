@@ -105,3 +105,13 @@
 [12-07 00:31:55] gemini ok ch297_track gemini/gemini-3.1-flash-lite
 [12-07 00:31:55] 追踪 JSON 解析失败: Invalid control character at: line 10 column 19 (char 541)
 [12-07 00:31:55] 第297章《飞鸟城的暗流账》定稿 2896字 去味指数92；累计79章 254491字
+[12-07 00:32:05] gemini ok ch298_draft gemini/gemini-3.1-flash-lite
+[12-07 00:32:05] 第298章 第1轮体检: ok=False 去味指数=86 字数=2214
+[12-07 00:33:10] gemini ok ch298_fix1 gemini/gemini-3.1-flash-lite
+[12-07 00:33:10] 第298章 第2轮体检: ok=False 去味指数=86 字数=2613
+[12-07 00:33:19] gemini ok ch298_fix2 gemini/gemini-3.1-flash-lite
+[12-07 00:33:19] 第298章 第3轮体检: ok=False 去味指数=89 字数=2854
+[12-07 00:33:19] 第298章 3轮未全过，先收下（标记待精修），继续冲刺
+[12-07 00:33:22] gemini ok ch298_track gemini/gemini-3.1-flash-lite
+[12-07 00:33:22] 追踪 JSON 解析失败: Invalid control character at: line 5 column 19 (char 479)
+[12-07 00:33:22] 第298章《大唐律的海上边界》定稿 2854字 去味指数89；累计81章 259696字
