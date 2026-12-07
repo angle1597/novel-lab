@@ -141,3 +141,27 @@
 [12-07 00:28:19] 第132章 第2轮体检: ok=True 去味指数=93 字数=3133
 [12-07 00:28:24] gemini ok ch132_track gemini/gemini-flash-lite-latest
 [12-07 00:28:24] 第132章《金春秋的如意算盘》定稿 3133字 去味指数93；累计56章 170621字
+[12-07 00:29:38] gemini ok ch133_draft zai/glm-4.7-flash
+[12-07 00:29:39] 第133章 第1轮体检: ok=False 去味指数=97 字数=4116
+[12-07 00:34:40] gemini fail ch133_fix1: 0b: 403 b'error code: 1010\n'
+[llm] fail groq/qwen/qwen3.8-27b: 403 b'error code: 1010\n'
+[llm] fail groq/openai/gpt-oss-120b: 403 b'error code: 1010\n'
+[llm] fail groq/qwen/qwen3.8-27b: 403 b'error code: 1010\n'
+[llm] fail groq/openai/gpt-oss-120b: 403 b'error code: 1010\n'
+[llm] all models failed
+
+[12-07 00:40:40] gemini fail ch133_fix1: 0b: 403 b'error code: 1010\n'
+[llm] fail groq/qwen/qwen3.8-27b: 403 b'error code: 1010\n'
+[llm] fail groq/openai/gpt-oss-120b: 403 b'error code: 1010\n'
+[llm] fail groq/qwen/qwen3.8-27b: 403 b'error code: 1010\n'
+[llm] fail groq/openai/gpt-oss-120b: 403 b'error code: 1010\n'
+[llm] all models failed
+
+[12-07 00:47:41] gemini fail ch133_fix1: 0b: 403 b'error code: 1010\n'
+[llm] fail groq/qwen/qwen3.8-27b: 403 b'error code: 1010\n'
+[llm] fail groq/openai/gpt-oss-120b: 403 b'error code: 1010\n'
+[llm] fail groq/qwen/qwen3.8-27b: 403 b'error code: 1010\n'
+[llm] fail groq/openai/gpt-oss-120b: 403 b'error code: 1010\n'
+[llm] all models failed
+
+[12-07 00:50:41] 所有模型失败，停止
