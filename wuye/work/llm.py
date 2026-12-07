@@ -12,7 +12,7 @@ ROLE = os.getenv("LLM_ROLE", "draft")
 G, Q, O, Z = os.getenv("GEMINI_API_KEY"), os.getenv("GROQ_API_KEY"), os.getenv("OPENROUTER_API_KEY"), os.getenv("ZAI_API_KEY")
 EX = "/tmp/llm_exhausted.json"; CACHE = "/tmp/gemini_models.json"
 
-def post(url, body, headers, timeout=600):
+def post(url, body, headers, timeout=int(os.getenv("LLM_TIMEOUT", "300"))):
     req = urllib.request.Request(url, data=json.dumps(body).encode(), headers={"Content-Type": "application/json", "User-Agent": "Mozilla/5.0 (X11; Linux x86_64) hark-novel/1.0", **headers})
     return json.load(urllib.request.urlopen(req, timeout=timeout))
 
