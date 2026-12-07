@@ -91,3 +91,9 @@
 [12-07 07:42:29] 第8章 2轮未全过，先收下（标记待精修）
 [12-07 07:42:29] 第8章《算错的一笔账》定稿 3759字 去味指数85
 [12-07 07:44:31] llm ok ch8_track gemini/gemma-4-26b-a4b-it（前面失败：gemini/gemma-4-31b-it: 503 { "error": { "code": 503, "message": "This model is ）
+[12-07 07:45:33] llm ok ch9_draft gemini/gemini-3.6-flash（前面失败：gemini/gemma-4-31b-it: 503 { "error": { "code": 503, "message": "This model is  | gemini/gemma-4-26b-a4b-it: 429 { "error": { "code": 429, "message": "You exceed | zai/glm-4.7-flash: 429 {"error":{"code":"1302","message":"Rate limit reached fo | gemini/gemini-3.7-flash: 429 { "error": { "code": 429, "message": "You exceeded）
+[12-07 07:45:33] 第9章 第1轮体检: ok=False 去味指数=87 字数=4821
+[12-07 07:50:02] llm ok ch9_fix1 gemini/gemma-4-26b-a4b-it（前面失败：gemini/gemini-3.6-flash: 429 { "error": { "code": 429, "message": "You exceeded | gemini/gemini-3.5-flash: 429 { "error": { "code": 429, "message": "You exceeded | gemini/gemini-2.5-flash: 404 { "error": { "code": 404, "message": "This model m | gemini/gemini-omni-flash-preview: 429 { "error": { "code": 429, "message": "You）
+[12-07 07:50:02] 第9章 第2轮体检: ok=False 去味指数=93 字数=3399
+[12-07 07:50:02] 第9章 2轮未全过，先收下（标记待精修）
+[12-07 07:50:02] 第9章《禁止涂改的警告》定稿 3399字 去味指数93
