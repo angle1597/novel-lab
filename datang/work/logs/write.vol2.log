@@ -126,3 +126,29 @@
 [12-08 00:36:23] 第49章 质检第2轮未过：['禁用/句式：不是A而是B ×1']
 [12-08 00:36:24] 模型 w49_p1_0_j0 → gemini/gemini-flash-lite-latest finish=STOP
 [12-08 00:37:03] 模型 w49_trk_j0 → groq/openai/gpt-oss-120b finish=stop
+[12-08 00:37:05] 第49章 定稿：3206字 指数88 
+[12-08 00:37:05] ===== 第50章 开写
+[12-08 00:42:49] 模型 w50_d0 → gemini/gemini-3.5-flash-lite finish=STOP
+[12-08 00:47:00] 模型 w50_ext0 → gemini/gemma-4-31b-it finish=STOP
+[12-08 00:47:00] 第50章 续写段2748字，补完会超上限，丢弃
+[12-08 00:52:20] 模型 w50_ext1 → gemini/gemini-flash-lite-latest finish=STOP
+[12-08 00:52:20] 第50章 续写缺失场景 1264→1517字
+[12-08 00:52:20] 第50章 质检第1轮未过：['字数1517（要求2800–4300）', '禁用/句式：禁用词「倒吸一口凉气」×1']
+[12-08 00:52:23] 模型 w50_p0_0_j0 → gemini/gemini-flash-lite-latest finish=STOP
+[12-08 00:54:11] 模型 w50_x0_ext0 → gemini/gemini-flash-lite-latest finish=STOP
+[12-08 00:54:11] 第50章 续写缺失场景 1510→2285字
+[12-08 00:54:16] 模型 w50_x0_ext1 → gemini/gemini-flash-lite-latest finish=STOP
+[12-08 00:54:16] 第50章 续写缺失场景 2285→3113字
+[12-08 00:54:16] 第50章 质检第2轮未过：['字数1517（要求2800–4300）', '禁用/句式：禁用词「倒吸一口凉气」×1']
+[12-08 00:54:31] 模型 w50_p1_0_j0 → gemini/gemini-flash-lite-latest finish=STOP
+[12-08 00:54:41] 模型 w50_x1_ext0 → gemini/gemini-flash-lite-latest finish=STOP
+[12-08 00:54:41] 第50章 续写缺失场景 1510→2625字
+[12-08 00:55:01] 模型 w50_x1_ext1 → gemini/gemini-flash-lite-latest finish=STOP
+[12-08 00:55:01] 第50章 续写缺失场景 2625→2852字
+[12-08 00:55:01] 第50章 质检第3轮未过：['字数1517（要求2800–4300）', '禁用/句式：禁用词「倒吸一口凉气」×1']
+[12-08 00:56:11] 模型 w50_p2_0_j0 → gemini/gemini-3.5-flash-lite finish=STOP
+[12-08 00:56:50] 模型 w50_x2_ext0 → gemini/gemini-flash-lite-latest finish=STOP
+[12-08 00:56:50] 第50章 续写缺失场景 1513→2483字
+[12-08 00:56:54] 模型 w50_x2_ext1 → gemini/gemini-flash-lite-latest finish=STOP
+[12-08 00:56:54] 第50章 续写缺失场景 2483→3218字
+[12-08 01:03:30] 模型 w50_trk_j0 → gemini/gemma-4-26b-a4b-it finish=STOP
