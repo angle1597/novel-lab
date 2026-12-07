@@ -70,3 +70,11 @@
 [12-08 06:19:43] 模型 w287_e2_edit0 → gemini/gemma-4-26b-a4b-it finish=MAX_TOKENS
 [12-08 06:19:43] 第287章 修改稿被输出门拦下：finishReason=MAX_TOKENS（被截断）
 [12-08 06:23:22] 模型 w287_trk_j0 → gemini/gemma-4-31b-it finish=STOP
+[12-08 06:23:23] 第287章 未过质检，进待修队列：3517字 指数96 输出门：混入元文字：**
+[12-08 06:23:23] ===== 第288章 开写
+[12-08 06:53:47] 模型 w288_d0 → zai/glm-4.7-flash finish=stop
+[12-08 06:57:04] 模型 w288_ext0 → gemini/gemma-4-31b-it finish=STOP
+[12-08 06:57:04] 第288章 续写缺失场景 2718→3369字
+[12-08 06:57:04] 第288章 质检第1轮未过：['禁用/句式：禁用词「一抹」×1']
+[12-08 06:57:33] 模型 w288_p0_0_j0 → gemini/gemma-4-31b-it finish=STOP
+[12-08 06:58:37] 模型 w288_trk_j0 → gemini/gemma-4-31b-it finish=STOP
