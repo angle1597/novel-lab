@@ -4,3 +4,13 @@
 [12-07 05:14:27] llm ok outline_11 gemini/gemini-flash-lite-latest（前面失败：gemini/gemma-4-31b-it: 503 b'{\n  "error": {\n    "code": 503,\n    "message":  | gemini/gemma-4-26b-a4b-it: 429 b'{\n  "error": {\n    "code": 429,\n    "messag | groq/qwen/qwen3.8-27b: 403 b'error code: 1010\n' | groq/openai/gpt-oss-120b: 403 b'error code: 1010\n'）
 [12-07 05:14:28] 生成细纲 第21–30章
 [12-07 05:18:36] llm ok outline_21 gemini/gemma-4-31b-it
+[12-07 05:18:38] 生成细纲 第31–40章
+[12-07 05:23:41] llm fail outline_31: nt quota, please check your plan and billing details. For more information on t'
+[llm] fail gemini/gemma-4-31b-it: 429 b'{\n  "error": {\n    "code": 429,\n    "message": "You exceeded your current quota, please check your plan and billing details. For more information on t'
+[llm] all models failed
+
+[12-07 05:29:41] llm fail outline_31: [llm] all models failed
+
+[12-07 05:36:41] llm fail outline_31: [llm] all models failed
+
+[12-07 05:39:41] 所有模型失败，停止
