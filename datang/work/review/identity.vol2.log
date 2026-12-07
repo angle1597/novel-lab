@@ -8,3 +8,5 @@
 [12-07 03:16:35] 第44章 解析失败 Extra data: line 1 column 15 (char 14)
 [12-07 03:19:12] gemini ok id45_track gemini/gemma-4-26b-a4b-it
 [12-07 03:19:12] 第45章 解析失败 Extra data: line 5 column 5 (char 183)
+[12-07 03:19:56] gemini ok id49_track gemini/gemma-4-31b-it
+[12-07 03:19:56] 第49章 解析失败 Extra data: line 1 column 50 (char 49)
