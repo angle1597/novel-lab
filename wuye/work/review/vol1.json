@@ -491,5 +491,15 @@
   "chars_after": 3219,
   "index_after": 84,
   "gates_after": []
+ },
+ "18": {
+  "score": 9,
+  "chars_before": 3131,
+  "index_before": 87,
+  "gates_before": [],
+  "issues": [],
+  "fixed": false,
+  "tries": 1,
+  "gates_after": []
  }
 }
