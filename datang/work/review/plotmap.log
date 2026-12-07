@@ -1,0 +1,10 @@
+[12-07 02:54:08] gemini ok plot_v1_track gemini/gemma-4-26b-a4b-it
+[12-07 02:55:56] gemini ok plot_v2_track gemini/gemma-4-31b-it
+[12-07 02:58:35] gemini ok plot_v3_track gemini/gemma-4-26b-a4b-it
+[12-07 03:03:47] gemini ok plot_v4_track zai/glm-4.7-flash
+[12-07 03:06:05] gemini ok plot_v5_track gemini/gemma-4-26b-a4b-it
+[12-07 03:07:24] gemini ok plot_v6_track gemini/gemma-4-26b-a4b-it
+[12-07 03:09:19] gemini ok plot_v7_track gemini/gemma-4-31b-it
+[12-07 03:11:04] gemini ok plot_v8_track gemini/gemma-4-26b-a4b-it
+[12-07 03:11:20] gemini ok plot_all_plan gemini/gemini-3-flash-preview
+[12-07 03:11:20] 剧情梳理完成
