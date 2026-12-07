@@ -100,3 +100,12 @@
 [12-07 01:08:30] gemini ok ch94_track gemini/gemma-4-26b-a4b-it
 [12-07 01:08:30] 追踪 JSON 解析失败: Extra data: line 1 column 103 (char 102)
 [12-07 01:08:30] 第94章《内城死斗与毒火攻》定稿 4624字 去味指数83；累计211章 703167字
+[12-07 01:08:41] gemini ok ch95_draft gemini/gemini-3.1-flash-lite
+[12-07 01:08:41] 第95章 第1轮体检: ok=False 去味指数=89 字数=1753
+[12-07 01:08:53] gemini ok ch95_fix1 gemini/gemini-3.1-flash-lite
+[12-07 01:08:53] 第95章 第2轮体检: ok=False 去味指数=86 字数=2488
+[12-07 01:10:48] gemini ok ch95_fix2 gemini/gemma-4-31b-it
+[12-07 01:10:49] 第95章 第3轮体检: ok=False 去味指数=93 字数=6352
+[12-07 01:10:49] 第95章 3轮未全过，先收下（标记待精修），继续冲刺
+[12-07 01:12:15] gemini ok ch95_track gemini/gemma-4-26b-a4b-it
+[12-07 01:12:15] 第95章《枭雄之暮》定稿 6352字 去味指数93；累计217章 724383字
