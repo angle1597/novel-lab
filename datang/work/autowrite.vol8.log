@@ -223,3 +223,13 @@
 [12-07 00:42:32] 第310章 2轮未全过，先收下（标记待精修），继续冲刺
 [12-07 00:42:35] gemini ok ch310_track gemini/gemini-3.1-flash-lite
 [12-07 00:42:35] 第310章《飞鸟城的“影子莫离支”》定稿 2960字 去味指数91；累计138章 438425字
+[12-07 00:42:43] gemini ok ch311_draft gemini/gemini-3.1-flash-lite
+[12-07 00:42:43] 第311章 第1轮体检: ok=False 去味指数=97 字数=1362
+[12-07 00:44:07] gemini ok ch311_fix1 gemini/gemini-3.1-flash-lite
+[12-07 00:44:07] 第311章 第2轮体检: ok=False 去味指数=94 字数=2005
+[12-07 00:44:17] gemini ok ch311_fix2 gemini/gemini-3.1-flash-lite
+[12-07 00:44:18] 第311章 第3轮体检: ok=False 去味指数=89 字数=2689
+[12-07 00:44:18] 第311章 3轮未全过，先收下（标记待精修），继续冲刺
+[12-07 00:44:20] gemini ok ch311_track gemini/gemini-3.1-flash-lite
+[12-07 00:44:20] 追踪 JSON 解析失败: Extra data: line 1 column 926 (char 925)
+[12-07 00:44:21] 第311章《长孙无忌的“终极陷阱”》定稿 2689字 去味指数89；累计143章 453513字
