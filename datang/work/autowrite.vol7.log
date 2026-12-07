@@ -331,3 +331,13 @@
 [12-07 01:10:53] 第279章 2轮未全过，先收下（标记待精修），继续冲刺
 [12-07 01:10:59] gemini ok ch279_track gemini/gemini-3.1-flash-lite-preview
 [12-07 01:10:59] 第279章《难波城下算盘开》定稿 5325字 去味指数78；累计218章 728583字
+[12-07 01:11:07] gemini ok ch280_draft gemini/gemini-3.1-flash-lite-preview
+[12-07 01:11:07] 第280章 第1轮体检: ok=False 去味指数=86 字数=1536
+[12-07 01:11:17] gemini ok ch280_fix1 gemini/gemini-3.1-flash-lite-preview
+[12-07 01:11:17] 第280章 第2轮体检: ok=False 去味指数=89 字数=2543
+[12-07 01:12:52] gemini ok ch280_fix2 gemini/gemma-4-26b-a4b-it
+[12-07 01:12:53] 第280章 第3轮体检: ok=False 去味指数=82 字数=4887
+[12-07 01:12:53] 第280章 3轮未全过，先收下（标记待精修），继续冲刺
+[12-07 01:14:15] gemini ok ch280_track gemini/gemma-4-26b-a4b-it
+[12-07 01:14:15] 追踪 JSON 解析失败: Expecting value: line 1 column 30 (char 29)
+[12-07 01:14:15] 第280章《飞鸟宫中定新约》定稿 4887字 去味指数82；累计222章 745657字
