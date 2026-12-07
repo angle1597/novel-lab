@@ -119,6 +119,8 @@ def extend(n, text, title, ol, tag, rounds=2):
         piece = clean_piece(res["text"])
         if res["finish"] == "MAX_TOKENS" or not piece or len(piece) < 200:
             log(f"第{n}章 续写第{r+1}轮不合格，丢弃"); continue
+        if c + core.count_chars(piece) > cfg.TARGET[1] + 200:
+            log(f"第{n}章 续写段{core.count_chars(piece)}字，补完会超上限，丢弃"); continue
         text = before + "\n\n" + piece + "\n\n" + after + "\n"
         log(f"第{n}章 续写缺失场景 {c}→{core.count_chars(text)}字")
     return text

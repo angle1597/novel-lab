@@ -121,7 +121,7 @@ def fix_one(n):
     c = core.count_chars(t)
     if c < cfg.HARD[0]:
         t = deterministic(n, ops.extend(n, t, title, ol, tag, rounds=3)); did.append(f"续写缺失场景{c}→{core.count_chars(t)}")
-    elif c > cfg.HARD[1]:
+    if core.count_chars(t) > cfg.HARD[1]:
         t = deterministic(n, ops.compress(n, t, title, tag, rounds=3)); did.append(f"压缩{c}→{core.count_chars(t)}")
     left = problems(n, t)
     return t, did, "；".join(left)
