@@ -69,3 +69,12 @@
 [12-07 00:47:41] 第249章 3轮未全过，先收下（标记待精修），继续冲刺
 [12-07 00:47:45] gemini ok ch249_track gemini/gemini-3.1-flash-lite
 [12-07 00:47:45] 第249章《对马风急浪打头》定稿 2833字 去味指数88；累计165章 529056字
+[12-07 00:47:56] gemini ok ch250_draft gemini/gemini-3.1-flash-lite
+[12-07 00:47:57] 第250章 第1轮体检: ok=False 去味指数=89 字数=2315
+[12-07 00:48:04] gemini ok ch250_fix1 gemini/gemini-3.1-flash-lite
+[12-07 00:48:04] 第250章 第2轮体检: ok=False 去味指数=80 字数=2680
+[12-07 00:48:12] gemini ok ch250_fix2 gemini/gemini-3.1-flash-lite-preview
+[12-07 00:48:12] 第250章 第3轮体检: ok=False 去味指数=78 字数=2954
+[12-07 00:48:12] 第250章 3轮未全过，先收下（标记待精修），继续冲刺
+[12-07 00:48:15] gemini ok ch250_track gemini/gemini-3.1-flash-lite-preview
+[12-07 00:48:15] 第250章《筑紫城外米价平》定稿 2954字 去味指数78；累计169章 543832字
