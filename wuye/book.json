@@ -17,7 +17,7 @@
  "chars_min": 3000,
  "chars_max": 3800,
  "chars_hard_min": 2800,
- "llm_prefer": "gemma,groq,zai,lite,flash",
+ "llm_prefer": "gemma,groq,zai",
  "detail_rule": "一个真实可信的都市老小区生活细节（物业、业主群、楼道、电梯、快递柜、停车位之类），不灌设定",
  "weird_rule": "规则怪谈允许真正的诡异，但诡异要有自己的逻辑，不写血腥，不宣扬封建迷信（不画符念咒、不拜神求签）",
  "context_cols": "①当前是诡异降临后第几夜/第几天、在哪栋楼哪片区 ②核心人物当前状态（沈一的阳寿余额、伤、谁在身边、谁站哪边、谁没了） ③已生效通知清单（编号+原文+约束对象）与物业费/阳寿/公章数字账 ④活跃伏笔(≤10条) ⑤最近3章各150字摘要 ⑥更早内容按卷一句话 ⑦下一章承诺与连贯风险",
@@ -33,6 +33,8 @@
  "names_scan": ["沈一"
  ],
  "chars_hard_max": 4300,
+ "accept_min_index": 85,
+ "fix_rounds_max": 3,
  "ledger": {
   "start_lifespan_months": 600,
   "note": "开书时沈一剩余阳寿按50年(600个月)记，只作账本上限；正文里他自己并不知道确切余额",

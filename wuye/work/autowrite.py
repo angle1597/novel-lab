@@ -329,31 +329,47 @@ def write_chapter(n):
     draft = gen_gated(base, f"ch{n}_draft", n, title)
     if not draft: log(f"第{n}章初稿三次过不了输出门，停止"); sys.exit(2)
     rel = f"work/drafts/第{n:03d}章.md"; path = N(rel); wr(rel, draft)
-    idx = 0
-    for rnd in range(1, 4):
+    idx = 0; ACC = CFG.get("accept_min_index", 85); RMAX = CFG.get("fix_rounds_max", 3)
+    accepted = False; why = ""
+    for rnd in range(0, RMAX + 1):          # 第0轮=初稿体检，之后最多修 RMAX 轮
         ok, idx, issues = check(path)
         chars = count_chars(path); dup = dup_issue(path, n)
+        banned = [l for l in issues.splitlines() if "禁用词" in l]
         if not (CHARD <= chars <= CHMAX): ok = False; issues += f"\n[FAIL] 字数{chars}，硬区间{CHARD}–{CHMAX}"
         if dup: ok = False; issues += "\n" + dup
-        log(f"第{n}章 第{rnd}轮体检: ok={ok} 去味指数={idx} 字数={chars}{' ' + dup if dup else ''}")
-        if ok: break
-        if rnd == 3 or (rnd == 2 and CHARD <= chars <= CHMAX and not dup):
-            if not (CHARD <= chars <= CHMAX) or dup:
-                log(f"第{n}章三轮后字数或查重仍不过，停止"); push(f"第{n}章草稿（未过）"); sys.exit(2)
-            log(f"第{n}章 {rnd}轮未全过，先收下（标记待精修）"); open(N(f"work/待精修.vol{VOL}.txt"),"a",encoding="utf-8").write(f"{n}\n"); break
+        # 收稿门槛：去味指数≥ACC、禁用词0（以 custom_scan 为准）、字数在硬区间、不查重
+        why = "；".join(x for x in [f"去味{idx}<{ACC}" if idx < ACC else "", f"禁用词{len(banned)}处" if banned else "",
+                                    f"字数{chars}" if not (CHARD <= chars <= CHMAX) else "", "查重" if dup else ""] if x)
+        log(f"第{n}章 体检(修{rnd}轮后): ok={ok} 去味指数={idx} 字数={chars}{' 禁用词' + str(len(banned)) if banned else ''}{' ' + dup if dup else ''}")
+        if ok or not why: accepted = True; break
+        if rnd == RMAX: break
         fix = f"""下面是本书第{n}章的稿子和自动体检报告。请逐条修掉报告里的问题，输出修改后的完整章节（第一行仍是“# 第{n}章 {title}”）。
 只改有问题的句子和段落，剧情、人物、结尾都不变；不要新增套话；不要输出说明、思考过程；不写书名；不用英文。
 {ANTI_COPY}
 字数要求{CHARS}（当前约{chars}字）。{"字数不够：在关键交锋、对白往来、具体物件和动作处扩写成完整场景，不要灌水、不要重复、不要加总结。" if chars < CMIN else "超长了：删过场和重复的心理描写，压回%d字以内。" % CMAX if chars > CMAX else ""}
 {"查重报告指出和前面章节有大段重复：把重复的句子全部换成新的写法和新的细节。" if dup else ""}
+{"禁用词必须全部换掉（一个都不能留）：" + "；".join(banned) if banned else ""}
 【反AI味要点】\n{rules()[:2500]}
 【体检报告】\n{issues}
 【当前稿子】\n{open(path, encoding='utf-8').read()}"""
-        new = gen_gated(fix, f"ch{n}_fix{rnd}", n, title)
+        new = gen_gated(fix, f"ch{n}_fix{rnd+1}", n, title)
         if new: wr(rel, new)
+    if not accepted:
+        # 不收为定稿：草稿留在 work/drafts/，记入待精修队列，跳过往后写，后续补
+        log(f"第{n}章修{RMAX}轮仍不达收稿门槛（{why}），草稿留 {rel}，进待精修队列，跳过")
+        open(N(f"work/待精修.vol{VOL}.txt"), "a", encoding="utf-8").write(f"{n} 草稿未收：{why}\n")
+        return None
     final = N(f"novel/chapters/第{n:03d}章.md")
     os.replace(path, final)
     return title, idx, count_chars(final)
+
+def queued():
+    """待精修队列里“草稿未收”的章号（这些章跳过，后续补；要重写就从队列文件删掉那一行）。"""
+    q = set()
+    for l in rd(f"work/待精修.vol{VOL}.txt").splitlines():
+        m = re.match(r"\s*(\d+)\s+草稿未收", l)
+        if m: q.add(int(m.group(1)))
+    return q
 
 def _s(x):
     return x if isinstance(x, str) else json.dumps(x, ensure_ascii=False)
@@ -405,16 +421,22 @@ def main():
         if VOL == 1 and os.path.exists(N("novel/tracking/context-card.md")):
             import shutil; shutil.copy(N("novel/tracking/context-card.md"), N(T("context-card.md"))); break
         log("开卷卡未就绪，等细纲流水线"); time.sleep(60); subprocess.run(["bash","-c","git pull -q --rebase || git rebase --abort"], cwd=ROOT)
-    t0 = time.time()
+    t0 = time.time(); skips = 0
     for _ in range(a.max):
         if a.minutes and time.time() - t0 > a.minutes * 60: log("到时间，交给下一轮"); break
         if os.path.exists(N("STOP")): log("发现 STOP 文件，停止"); break
         lo, hi = VOLS[VOL-1]
-        todo = [i for i in range(lo, hi+1) if not os.path.exists(N(f"novel/chapters/第{i:03d}章.md"))]
-        if not todo: log(f"卷{VOL}已写完"); break
+        todo = [i for i in range(lo, hi+1) if not os.path.exists(N(f"novel/chapters/第{i:03d}章.md")) and i not in queued()]
+        if not todo: log(f"卷{VOL}已写完（或剩下的都在待精修队列）"); break
         n = todo[0]
         unstick()
-        title, idx, chars = write_chapter(n)
+        r = write_chapter(n)
+        if r is None:
+            skips += 1; push(f"第{n}章草稿 进待精修")
+            if skips >= 3: log("连续3章不达收稿门槛，停止本卷，等人工看"); break
+            continue
+        skips = 0
+        title, idx, chars = r
         open(N(f"work/progress.vol{VOL}.txt"),"a",encoding="utf-8").write(f"第{n}章《{title}》 {chars}字 去味指数{idx}\n")
         log(f"第{n}章《{title}》定稿 {chars}字 去味指数{idx}")
         push(f"第{n}章 {title}")          # 定稿立即提交

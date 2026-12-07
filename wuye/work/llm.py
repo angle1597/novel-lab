@@ -53,6 +53,10 @@ gemma = pick(names, ["gemma-4"], ("e2b", "e4b")) or ["gemma-4-31b-it", "gemma-4-
 G_FL = [("gemini", m) for m in flash]; G_LI = [("gemini", m) for m in lite]; G_GE = [("gemini", m) for m in gemma]
 ZA = [("zai", "glm-4.7-flash")] if Z else []
 GQ = [("groq", "qwen/qwen3.8-27b"), ("groq", "openai/gpt-oss-120b")] if Q else []
+# Groq 免费档 TPM 很小，长提示必 413：提示超过 GROQ_MAX_CHARS（默认6000字符）就整组跳过 Groq
+GROQ_MAX = int(os.getenv("GROQ_MAX_CHARS", "6000"))
+if GQ and len(prompt) > GROQ_MAX:
+    sys.stderr.write(f"[llm] skip groq: prompt {len(prompt)} chars > {GROQ_MAX}\n"); GQ = []
 OR = [("openrouter", "deepseek/deepseek-chat-v3-0324:free")] if O else []
 if not G: G_FL = G_LI = G_GE = []
 CHAINS = {"plan": G_FL + G_LI + ZA + G_GE, "draft": G_LI + ZA + G_FL + G_GE + OR + GQ,
@@ -90,7 +94,8 @@ for attempt in range(4):
             sys.stderr.write(f"[llm] fail {k}: {e.code} {msg}\n")
             if e.code == 429:
                 mark(k, 1800 if (b"PerDay" in full or b"per day" in full.lower() or b"daily" in full.lower()) else 120)
-            elif e.code in (404, 400, 413) and not (prov == "zai" and b"1302" in body): mark(k)
+            elif e.code == 413: pass   # 只是这条提示太长，不拉黑模型（短提示仍可用）
+            elif e.code in (404, 400) and not (prov == "zai" and b"1302" in body): mark(k)
             elif e.code in (500, 502, 503): mark(k, 90)
         except Exception as e:
             sys.stderr.write(f"[llm] fail {k}: {str(e)[:150]}\n")
