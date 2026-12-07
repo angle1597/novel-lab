@@ -94,3 +94,4 @@
 [12-08 01:20:46] 卷5骨架第4次不合格（2条）：['第179章时间写法不对（应如“贞观二十年三月”）：贞观二十一年十I月', "第185章出现禁用词['算盘']"]
 [12-08 01:20:46] 卷5骨架：放宽收下，2 条问题进待复核队列
 [12-08 01:22:29] 模型 detail_v5_161_0 → gemini/gemini-flash-lite-latest finish=STOP
+[12-08 01:23:22] 模型 detail_v5_171_0 → gemini/gemini-flash-lite-latest finish=STOP
