@@ -87,3 +87,12 @@
 [12-07 00:48:50] 第251章 3轮未全过，先收下（标记待精修），继续冲刺
 [12-07 00:48:53] gemini ok ch251_track gemini/gemini-3.1-flash-lite-preview
 [12-07 00:48:53] 第251章《难波津前雷火怒》定稿 2926字 去味指数93；累计173章 556665字
+[12-07 00:49:00] gemini ok ch252_draft gemini/gemini-3.1-flash-lite-preview
+[12-07 00:49:00] 第252章 第1轮体检: ok=False 去味指数=78 字数=1488
+[12-07 00:49:09] gemini ok ch252_fix1 gemini/gemini-3.1-flash-lite-preview
+[12-07 00:49:10] 第252章 第2轮体检: ok=False 去味指数=89 字数=2610
+[12-07 00:49:17] gemini ok ch252_fix2 gemini/gemini-3.1-flash-lite-preview
+[12-07 00:49:17] 第252章 第3轮体检: ok=False 去味指数=81 字数=3043
+[12-07 00:49:17] 第252章 3轮未全过，先收下（标记待精修），继续冲刺
+[12-07 00:49:21] gemini ok ch252_track gemini/gemini-3.1-flash-lite-preview
+[12-07 00:49:21] 第252章《飞鸟宫中定乾坤》定稿 3043字 去味指数81；累计174章 559708字
