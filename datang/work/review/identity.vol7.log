@@ -42,3 +42,5 @@
 [12-07 03:56:32] 第263章 改3段
 [12-07 03:58:33] gemini ok id265_track gemini/gemma-4-26b-a4b-it
 [12-07 03:58:33] 第265章 解析失败 Extra data: line 6 column 5 (char 224)
+[12-07 04:00:06] gemini ok id266_track gemini/gemma-4-31b-it
+[12-07 04:00:06] 第266章 解析失败 Extra data: line 3 column 5 (char 165)
