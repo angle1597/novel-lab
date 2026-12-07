@@ -172,3 +172,12 @@
 [12-07 00:29:10] 第24章 3轮未全过，先收下（标记待精修），继续冲刺
 [12-07 00:29:14] gemini ok ch24_track gemini/gemini-3.5-flash-lite
 [12-07 00:29:14] 第24章《大雪压境》定稿 2706字 去味指数93；累计61章 186446字
+[12-07 00:29:34] gemini ok ch25_draft gemini/gemini-3.5-flash-lite
+[12-07 00:29:35] 第25章 第1轮体检: ok=False 去味指数=93 字数=2181
+[12-07 00:29:40] gemini ok ch25_fix1 gemini/gemini-3.5-flash-lite
+[12-07 00:29:41] 第25章 第2轮体检: ok=False 去味指数=93 字数=2374
+[12-07 00:29:46] gemini ok ch25_fix2 gemini/gemini-3.5-flash-lite
+[12-07 00:29:47] 第25章 第3轮体检: ok=False 去味指数=93 字数=2543
+[12-07 00:29:47] 第25章 3轮未全过，先收下（标记待精修），继续冲刺
+[12-07 00:29:51] gemini ok ch25_track gemini/gemini-3.5-flash-lite
+[12-07 00:29:51] 第25章《陛下别撤军！》定稿 2543字 去味指数93；累计65章 199581字
