@@ -242,7 +242,8 @@ def qc_repair(n, text, title, tag, ol="", rounds=3, min_chars=None):
         if heavy:
             hits = "、".join(sorted({b.get("snippet", "") for b in q[3].get("breakdown", []) if b.get("snippet")}))[:600]
             ins = "修掉下列质检问题，不动剧情：\n- " + "\n- ".join(q[1]) + (f"\n- 去味体检点名的 AI 腔片段：{hits}" if hits else "") + \
-                  "\n- 叙述（引号外）一律第三人称，指陆兴汉的“我”改成“陆兴汉/他”。\n" + FIX_RULE
+                  "\n- 叙述（引号外）一律第三人称，指陆兴汉的“我”改成“陆兴汉/他”。" + \
+                  ("\n- 本章人物说出口的话没有加引号：把每一句对白用全角“”括起来（独立成行的话也要加），叙述和心理不加引号，其余文字原样保留，不要改写剧情。" if any("缺少全角引号" in p for p in q[1]) else "") + "\n" + FIX_RULE
             t2 = edit_full(n, t, title, ins, f"{tag}_e{r}", ol, min_ratio=0.9, tries=1)
             if t2 and _rank(q_of(t2)) > _rank(q): t = t2; did.append("整章按问题单改")
         # 3 字数

@@ -197,6 +197,7 @@ def qc(text, n):
     mh = modern_hits(text)
     if mh: probs.append("现代物/现代词：" + "、".join(mh))
     if first_person(text) > 10: probs.append("叙述第一人称")
+    if body_of(text).count("“") < 6: probs.append("输出门：对白缺少全角引号“”（人物说出口的话必须用“”括起来）")
     hz = humanizer(tmp); idx = int(hz.get("index") or 0)
     if idx < cfg.MIN_INDEX: probs.append(f"去味指数{idx}<{cfg.MIN_INDEX}")
     try: os.remove(N(tmp))
