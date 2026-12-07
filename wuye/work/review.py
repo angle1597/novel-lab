@@ -77,7 +77,7 @@ def repair(n, path, issues, chars):
     text = open(path, encoding="utf-8").read()
     title = (re.match(r"#\s*第\d+章\s*(.*)", text) or [None, ""])[1].strip()
     p = f"""下面是本书第{n}章和编辑问题单。按问题单修改，输出修改后的完整章节，第一行“# 第{n}章 {title}”，之后直接正文，不要任何说明。
-剧情走向、人物、章末钩子按细纲保留；与上一章衔接；删除重复段落；正文{A.CHARS}（当前约{chars}字），不写书名，不输出说明、思考过程和英文。{'字数不够：在关键交锋、对白往来、具体物件与动作处扩写成完整场景，不灌水不总结。' if chars < A.CMIN else ''}
+不得删减情节和场景，输出字数不少于原稿的95%（原稿约{chars}字）；剧情走向、人物、章末钩子按细纲保留；与上一章衔接；删除重复段落；正文{A.CHARS}（当前约{chars}字），不写书名，不输出说明、思考过程和英文。{'字数不够：在关键交锋、对白往来、具体物件与动作处扩写成完整场景，不灌水不总结。' if chars < A.CMIN else ''}
 分段：叙事段40–120字为主，同一动作同一场景写一段，单句成段不超过15处；全章不重复同一句，结尾不复述前文；章末不用套路悬念句，落在具体规则/事件的未完成动作或新信息上。
 【本章阳寿账（脚本给定，只能用这些数）】{A.ledger_brief(n)}
 对话用全角“”；旁白不用破折号；不写仿佛、不禁、一丝、一抹、嘴角勾起、眼中闪过、深吸一口气、瞬间、猛地、这一刻、不是A而是B。
@@ -127,12 +127,13 @@ def main():
                 line = f"第{n}章 待修草稿修{rec['draft_tries']}轮仍未过门槛：{'；'.join(g)[:120]}"
             json.dump(st, open(sp, "w"), ensure_ascii=False, indent=1)
             open(A.N(f"work/review/vol{a.vol}.md"), "a", encoding="utf-8").write(line + "\n"); A.log(line); A.push(f"复核第{n}章"); continue
-        if str(n) in st: continue
+        old = st.get(str(n))
+        if old and (not old.get("gates_after") or old.get("tries", 1) >= 3): continue   # 过门槛或已修3次的不再修
         g, idx0, chars = gates(path)
         rv = audit(n, path)
         issues = [{"type": "门槛", "desc": x, "how": ""} for x in g] + list(rv.get("issues") or [])
         need = bool(g) or rv.get("verdict") != "ok" or int(rv.get("score") or 0) < 8
-        rec = {"score": rv.get("score"), "chars_before": chars, "index_before": idx0, "gates_before": g, "issues": issues, "fixed": False}
+        rec = {"score": rv.get("score"), "chars_before": chars, "index_before": idx0, "gates_before": g, "issues": issues, "fixed": False, "tries": (old or {}).get("tries", 0) + 1}
         if need:
             fixed, c2, idx = repair(n, path, issues, chars)
             rec.update(fixed=fixed, chars_after=c2, index_after=idx)
