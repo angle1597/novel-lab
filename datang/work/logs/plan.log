@@ -43,3 +43,6 @@
 [12-07 22:12:46] 模型 detail_v2_61_0 → gemini/gemini-3.5-flash-lite finish=STOP
 [12-07 22:12:46] 卷2第61–70章细纲第1次不合格：['第62章时间必须与骨架一致：贞观二十年一月', '第63章地点平壤属于后卷']
 [12-07 22:13:10] 模型 detail_v2_61_1 → gemini/gemini-3.5-flash-lite finish=STOP
+[12-07 22:13:33] 模型 detail_v2_71_0 → gemini/gemini-3.5-flash-lite finish=STOP
+[12-07 22:13:33] 卷2第71–80章细纲第1次不合格：["第78章出现禁用内容['算盘']"]
+[12-07 22:13:53] 模型 detail_v2_71_1 → gemini/gemini-3.5-flash-lite finish=STOP
