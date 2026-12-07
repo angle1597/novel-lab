@@ -92,3 +92,11 @@
 [12-07 01:04:39] gemini ok ch93_track gemini/gemma-4-26b-a4b-it
 [12-07 01:04:39] 追踪 JSON 解析失败: Expecting value: line 1 column 30 (char 29)
 [12-07 01:04:39] 第93章《王宫清算与算盘响》定稿 6476字 去味指数98；累计202章 666069字
+[12-07 01:04:48] gemini ok ch94_draft gemini/gemini-3.1-flash-lite
+[12-07 01:04:49] 第94章 第1轮体检: ok=False 去味指数=91 字数=1712
+[12-07 01:07:19] gemini ok ch94_fix1 gemini/gemma-4-26b-a4b-it
+[12-07 01:07:19] 第94章 第2轮体检: ok=False 去味指数=83 字数=4624
+[12-07 01:07:19] 第94章 2轮未全过，先收下（标记待精修），继续冲刺
+[12-07 01:08:30] gemini ok ch94_track gemini/gemma-4-26b-a4b-it
+[12-07 01:08:30] 追踪 JSON 解析失败: Extra data: line 1 column 103 (char 102)
+[12-07 01:08:30] 第94章《内城死斗与毒火攻》定稿 4624字 去味指数83；累计211章 703167字
