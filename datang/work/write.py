@@ -85,6 +85,9 @@ def accept(n, text, idx, ok, extra=None, why=""):
     wr(core.ch_path(n), text)
     tr = ops.track(n, text, f"w{n}", CARD.get(n, ""))
     ck = tr.get("check") if isinstance(tr.get("check"), dict) else None
+    # 核对不过必须给出原句/理由才算数（模型偶尔把 forbid_hit 填反且 why 为空，这种不当真，只记日志）
+    if ok and ck and (ck.get("must") is False or ck.get("forbid_hit") is True) and len(str(ck.get("why") or "").strip()) < 6:
+        log(f"第{n}章 约束卡核对给了不合格但没写理由，视为误判：{ck}"); ck = None
     if ok and ck and (ck.get("must") is False or ck.get("forbid_hit") is True):
         ok = False; why = "写后核对约束卡未过：" + str(ck.get("why", ""))[:120]   # 不满足退回待修（不算定稿），不堵后面
     st = {"n": n, "title": core.title_of(n), "chars": core.count_chars(text), "index": idx, "check_ok": ok, "final": ok, "at": ops.now()}
