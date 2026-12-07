@@ -121,3 +121,4 @@
 [12-08 03:16:20] 模型 detail_v7_241_0 → gemini/gemma-4-31b-it finish=STOP
 [12-08 03:29:59] 模型 detail_v7_251_0 → zai/glm-4.7-flash finish=stop
 [12-08 03:33:59] 模型 detail_v7_261_0 → gemini/gemma-4-26b-a4b-it finish=STOP
+[12-08 03:44:25] 模型 detail_v7_271_0 → gemini/gemma-4-26b-a4b-it finish=STOP
