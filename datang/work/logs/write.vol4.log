@@ -29,3 +29,6 @@
 [12-08 02:09:13] 第123章 质检第1轮未过：['禁用/句式：禁用词「一抹」×1', '去味指数82<85']
 [12-08 02:11:21] 模型 w123_p0_0_j0 → gemini/gemma-4-31b-it finish=STOP
 [12-08 02:11:25] 模型 w123_trk_j0 → gemini/gemini-3.1-flash-lite finish=STOP
+[12-08 02:11:26] 第123章 未过质检，进待修队列：3315字 指数86 写后核对约束卡未过：
+[12-08 02:14:00] 模型 seam4_j0 → zai/glm-4.7-flash finish=stop
+[12-08 02:20:31] 模型 seam4_123_edit0 → gemini/gemma-4-31b-it finish=STOP
