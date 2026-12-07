@@ -167,3 +167,12 @@
 [12-07 00:54:23] 第260章 2轮未全过，先收下（标记待精修），继续冲刺
 [12-07 00:55:05] gemini ok ch260_track gemini/gemini-3.1-flash-lite-preview
 [12-07 00:55:05] 第260章《筑紫城外盐米换》定稿 3467字 去味指数84；累计186章 601080字
+[12-07 00:55:13] gemini ok ch261_draft gemini/gemini-3.1-flash-lite-preview
+[12-07 00:55:13] 第261章 第1轮体检: ok=False 去味指数=85 字数=1786
+[12-07 00:55:21] gemini ok ch261_fix1 gemini/gemini-3.1-flash-lite-preview
+[12-07 00:55:22] 第261章 第2轮体检: ok=False 去味指数=86 字数=2581
+[12-07 00:55:31] gemini ok ch261_fix2 gemini/gemini-3.1-flash-lite-preview
+[12-07 00:55:31] 第261章 第3轮体检: ok=False 去味指数=76 字数=3099
+[12-07 00:55:31] 第261章 3轮未全过，先收下（标记待精修），继续冲刺
+[12-07 00:55:34] gemini ok ch261_track gemini/gemini-3.1-flash-lite-preview
+[12-07 00:55:34] 第261章《难波津头雷火鸣》定稿 3099字 去味指数76；累计187章 604179字
