@@ -259,3 +259,10 @@
 [12-07 00:34:59] 第34章 3轮未全过，先收下（标记待精修），继续冲刺
 [12-07 00:35:02] gemini ok ch34_track gemini/gemini-3.1-flash-lite
 [12-07 00:35:02] 第34章《收编与破衣》定稿 2812字 去味指数83；累计98章 310572字
+[12-07 00:35:13] gemini ok ch35_draft gemini/gemini-3.1-flash-lite
+[12-07 00:35:14] 第35章 第1轮体检: ok=False 去味指数=91 字数=1768
+[12-07 00:35:25] gemini ok ch35_fix1 gemini/gemini-3.1-flash-lite
+[12-07 00:35:26] 第35章 第2轮体检: ok=True 去味指数=91 字数=3136
+[12-07 00:35:31] gemini ok ch35_track gemini/gemini-3.1-flash-lite
+[12-07 00:35:31] 追踪 JSON 解析失败: Invalid control character at: line 1 column 431 (char 430)
+[12-07 00:35:31] 第35章《平壤的震怒》定稿 3136字 去味指数91；累计100章 316162字
