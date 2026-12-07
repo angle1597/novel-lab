@@ -58,7 +58,9 @@ def llm(prompt, tag):
     for attempt in range(3):
         r = subprocess.run([sys.executable, N("work/llm.py"), pf], capture_output=True, text=True, timeout=1800, env={**os.environ, "LLM_ROLE": role})
         if r.returncode == 0 and r.stdout.strip():
-            m = re.search(r"model=(\S+)", r.stderr); log(f"llm ok {tag} {m.group(1) if m else ''}")
+            m = re.search(r"model=(\S+)", r.stderr)
+            fails = [l[11:90] for l in r.stderr.splitlines() if l.startswith("[llm] fail")]
+            log(f"llm ok {tag} {m.group(1) if m else ''}" + (f"（前面失败：{' | '.join(fails[:4])}）" if fails else ""))
             return r.stdout
         log(f"llm fail {tag}: {r.stderr[-300:]}")
         time.sleep(60 * (attempt + 1))
