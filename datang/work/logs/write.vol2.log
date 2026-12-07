@@ -235,3 +235,12 @@
 [12-08 06:10:05] 模型 w59_p0_0_j0 → gemini/gemma-4-26b-a4b-it finish=STOP
 [12-08 06:12:50] 模型 w59_p0_12_j0 → gemini/gemma-4-26b-a4b-it finish=STOP
 [12-08 06:13:59] 模型 w59_trk_j0 → gemini/gemma-4-26b-a4b-it finish=STOP
+[12-08 06:14:00] 第59章 未过质检，进待修队列：2987字 指数96 写后核对约束卡未过：
+[12-08 06:14:00] ===== 第60章 开写
+[12-08 06:19:26] 模型 w60_d0 → gemini/gemma-4-26b-a4b-it finish=STOP
+[12-08 06:40:11] 模型 w60_ext0 → gemini/gemma-4-31b-it finish=STOP
+[12-08 06:40:11] 第60章 续写缺失场景 2830→3485字
+[12-08 06:40:11] 第60章 质检第1轮未过：['禁用/句式：禁用词「仿佛」×1', '禁用/句式：禁用词「一丝」×1', '禁用/句式：禁用词「这意味着」×1', '禁用/句式：旁白破折号 ×1', '禁用/句式：不是A而是B ×2', '去味指数80<85']
+[12-08 06:45:47] 模型 w60_p0_0_j0 → gemini/gemma-4-26b-a4b-it finish=STOP
+[12-08 06:47:29] 模型 w60_p0_12_j0 → gemini/gemma-4-31b-it finish=STOP
+[12-08 06:49:32] 模型 w60_trk_j0 → zai/glm-4.7-flash finish=stop
