@@ -92,3 +92,11 @@
 [12-08 07:11:51] 模型 w209_p0_12_j0 → gemini/gemma-4-31b-it finish=STOP
 [12-08 07:13:08] 模型 w209_trk_j0 → gemini/gemma-4-31b-it finish=STOP
 [12-08 07:13:08] 第209章 约束卡核对给了不合格但没写理由，视为误判：{'must': True, 'forbid_hit': True, 'time': True, 'ending': True, 'why': ''}
+[12-08 07:13:10] 第209章 定稿：3070字 指数93 
+[12-08 07:13:10] ===== 第210章 开写
+[12-08 07:25:37] 模型 w210_d0 → zai/glm-4.7-flash finish=stop
+[12-08 07:25:37] 第210章 初稿被输出门拦下（第1次）：混入元文字：**
+[12-08 07:49:03] 模型 w210_d1 → zai/glm-4.7-flash finish=stop
+[12-08 07:49:03] 第210章 质检第1轮未过：['禁用/句式：禁用词「仿佛」×1', '禁用/句式：禁用词「一丝」×1']
+[12-08 07:50:36] 模型 w210_p0_0_j0 → gemini/gemma-4-31b-it finish=STOP
+[12-08 07:51:51] 模型 w210_trk_j0 → gemini/gemma-4-31b-it finish=STOP
