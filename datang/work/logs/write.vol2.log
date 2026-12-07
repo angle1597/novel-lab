@@ -152,3 +152,10 @@
 [12-08 00:56:54] 模型 w50_x2_ext1 → gemini/gemini-flash-lite-latest finish=STOP
 [12-08 00:56:54] 第50章 续写缺失场景 2483→3218字
 [12-08 01:03:30] 模型 w50_trk_j0 → gemini/gemma-4-26b-a4b-it finish=STOP
+[12-08 01:17:36] ===== 第51章 开写
+[12-08 01:19:22] 模型 w51_d0 → gemini/gemini-3.5-flash-lite finish=STOP
+[12-08 01:21:10] 模型 w51_ext0 → gemini/gemini-3.5-flash-lite finish=STOP
+[12-08 01:21:10] 第51章 续写缺失场景 1845→3211字
+[12-08 01:21:10] 第51章 质检第1轮未过：['禁用/句式：不是A而是B ×1', '去味指数82<85']
+[12-08 01:21:12] 模型 w51_p0_0_j0 → gemini/gemini-3.5-flash-lite finish=STOP
+[12-08 01:24:04] 模型 w51_trk_j0 → zai/glm-4.7-flash finish=stop
