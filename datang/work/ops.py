@@ -222,7 +222,8 @@ def para_fix(n, t, idxs, rule, tag):
     return "\n".join(paras), changed
 
 def _rank(q):  # q = (ok, probs, idx, hz)
-    return (q[0], -len(q[1]), q[2])
+    # 2026-12-08：字数进了硬区间的稿优先（以前按问题条数比，续写补足字数但多带一个禁用词的稿会被丢掉，白修三轮）
+    return (q[0], not any(str(p).startswith("字数") for p in q[1]), -len(q[1]), q[2])
 
 def qc_repair(n, text, title, tag, ol="", rounds=3, min_chars=None):
     """质检不过就修：逐段小修 → 必要时整章按问题单改 → 字数调整。最多 rounds 轮，择优。返回 (text, ok, probs, idx, did)。
