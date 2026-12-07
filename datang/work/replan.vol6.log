@@ -2,3 +2,12 @@
 [12-07 05:10:23] gemini ok outline_v6_201 gemini/gemini-3-flash-preview
 [12-07 05:10:57] gemini ok outline_v6_211 gemini/gemini-3-flash-preview
 [12-07 05:14:39] gemini ok outline_v6_221 zai/glm-4.7-flash
+[12-07 05:19:42] gemini fail outline_v6_231: eriencing high demand. Spikes in demand are usually temporary. Please try a'
+[llm] fail gemini/gemma-4-26b-a4b-it: 429 b'{\n  "error": {\n    "code": 429,\n    "message": "You exceeded your current quota, please check your plan and billing details. For more information on t'
+[llm] all models failed
+
+[12-07 05:25:42] gemini fail outline_v6_231: [llm] all models failed
+
+[12-07 05:32:43] gemini fail outline_v6_231: [llm] all models failed
+
+[12-07 05:35:43] 所有模型失败，停止
