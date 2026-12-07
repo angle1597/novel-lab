@@ -16,3 +16,5 @@
 [12-07 03:27:33] 第218章 解析失败 Extra data: line 3 column 5 (char 32)
 [12-07 03:27:36] gemini ok id219_track gemini/gemini-flash-lite-latest
 [12-07 03:27:36] 第219章 改1段
+[12-07 03:33:26] gemini ok id220_track gemini/gemma-4-31b-it
+[12-07 03:33:26] 第220章 解析失败 Extra data: line 3 column 5 (char 146)
