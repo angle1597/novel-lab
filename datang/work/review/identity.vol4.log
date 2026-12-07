@@ -14,3 +14,5 @@
 [12-07 03:20:59] 第132章 解析失败 Extra data: line 3 column 5 (char 139)
 [12-07 03:22:55] gemini ok id133_track gemini/gemma-4-26b-a4b-it
 [12-07 03:22:55] 第133章 解析失败 Extra data: line 5 column 5 (char 152)
+[12-07 03:25:10] gemini ok id134_track gemini/gemma-4-31b-it
+[12-07 03:25:10] 第134章 解析失败 Extra data: line 7 column 5 (char 372)
