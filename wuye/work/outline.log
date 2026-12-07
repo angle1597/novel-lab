@@ -16,3 +16,4 @@
 [12-07 05:39:41] 所有模型失败，停止
 [12-07 05:43:49] 生成细纲 第31–40章
 [12-07 05:49:01] llm ok outline_31 zai/glm-4.7-flash（前面失败：gemini/gemma-4-31b-it: 503 { "error": { "code": 503, "message": "This model is  | gemini/gemma-4-26b-a4b-it: 503 { "error": { "code": 503, "message": "This model | groq/qwen/qwen3.8-27b: 429 {"error":{"message":"Request too large for model `qw | groq/openai/gpt-oss-120b: 413 {"error":{"message":"Request too large for model ）
+[12-07 05:53:56] 已删除第11章起的细纲和账目，重新生成
