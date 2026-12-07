@@ -199,8 +199,14 @@ def para_fix(n, t, idxs, rule, tag):
     for s in range(0, len(idxs), 12):
         chunk = idxs[s:s + 12]
         q = {str(i): paras[i] for i in chunk}
+        must = {}
+        for i in chunk:
+            hit = [w for w in list(core.STYLE_BANNED) + list(cfg.MODERN_HARD) if w in paras[i]] + re.findall(cfg.MODERN_RE, paras[i])
+            if "——" in QUOTE.sub("", paras[i]): hit.append("叙述里的破折号")
+            if hit: must[str(i)] = hit
         p = f"""你在给历史网文{cfg.BOOK}第{n}章做小修。下面是若干段落（JSON，键是段号）。
 {rule}
+【逐段必须去掉的词（对白里也要去掉，换成别的说法）】{json.dumps(must, ensure_ascii=False) if must else '（无，按上面规则去修饰虚词）'}
 每段只改必须改的词句，长度变化不超过40字；不需要改的段原样返回。对白用全角引号“”，不加解释。
 只输出同样键的一个 JSON 对象。
 【本章上下文（只供理解，不要改）】\n{core.body_of(t)[:1500]}
