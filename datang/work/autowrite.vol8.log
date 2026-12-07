@@ -48,3 +48,13 @@
 [12-07 00:27:50] 第291章 3轮未全过，先收下（标记待精修），继续冲刺
 [12-07 00:27:53] gemini ok ch291_track gemini/gemini-3.1-flash-lite
 [12-07 00:27:53] 第291章《镇东都护第一课》定稿 2950字 去味指数92；累计51章 152012字
+[12-07 00:28:15] gemini ok ch292_draft gemini/gemini-3.1-flash-lite
+[12-07 00:28:16] 第292章 第1轮体检: ok=False 去味指数=91 字数=1843
+[12-07 00:29:01] gemini ok ch292_fix1 gemini/gemini-3.1-flash-lite
+[12-07 00:29:01] 第292章 第2轮体检: ok=False 去味指数=84 字数=2581
+[12-07 00:29:10] gemini ok ch292_fix2 gemini/gemini-3.1-flash-lite
+[12-07 00:29:10] 第292章 第3轮体检: ok=False 去味指数=83 字数=2960
+[12-07 00:29:10] 第292章 3轮未全过，先收下（标记待精修），继续冲刺
+[12-07 00:29:14] gemini ok ch292_track gemini/gemini-3.1-flash-lite
+[12-07 00:29:14] 追踪 JSON 解析失败: Invalid control character at: line 5 column 19 (char 496)
+[12-07 00:29:14] 第292章《北海铁脉的风声》定稿 2960字 去味指数83；累计57章 173398字
