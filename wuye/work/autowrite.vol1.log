@@ -84,3 +84,9 @@
 [12-07 07:18:13] 第7章《电梯里的生死博弈》定稿 3684字 去味指数75
 [12-07 07:28:08] llm fail ch7_track（第1次）:  "message": "This model is currently experiencing high de | gemini/gemma-4-26b-a4b-it: 503 { "error": { "code": 503, "message": "This model is currently experiencing hig | zai/glm-4.7-flash: 429 {"error":{"code":"1305","message":"The service may be temporarily overloaded, please t | gemini/gemma-4-31b-it: 503 { "error": { "code": 503, "message": "This model is currently experiencing high de | gemini/gemma-4-26b-a4b-it: 503 { "error": { "code": 503, "message": "This model is currently experiencing hig | zai/glm-4.7-flash: 429 {"error":{"code":"1302","message":"Rate limit reached for requests"}}
 [12-07 07:33:27] llm ok ch7_track gemini/gemini-3.5-flash-lite（前面失败：gemini/gemma-4-31b-it: 503 { "error": { "code": 503, "message": "This model is  | gemini/gemma-4-26b-a4b-it: 503 { "error": { "code": 503, "message": "This model | zai/glm-4.7-flash: 429 {"error":{"code":"1305","message":"The service may be te）
+[12-07 07:40:29] llm ok ch8_draft gemini/gemma-4-31b-it（前面失败：gemini/gemini-3.5-flash-lite: 429 { "error": { "code": 429, "message": "You exc | gemini/gemini-3.1-flash-lite: 429 { "error": { "code": 429, "message": "You exc | gemini/gemini-2.5-flash-lite: 404 { "error": { "code": 404, "message": "This mo | gemini/gemini-3.1-flash-lite-preview: 429 { "error": { "code": 429, "message": ）
+[12-07 07:40:30] 第8章 第1轮体检: ok=False 去味指数=80 字数=4144
+[12-07 07:42:29] llm ok ch8_fix1 gemini/gemma-4-26b-a4b-it（前面失败：gemini/gemma-4-31b-it: 503 { "error": { "code": 503, "message": "This model is ）
+[12-07 07:42:29] 第8章 第2轮体检: ok=False 去味指数=85 字数=3759
+[12-07 07:42:29] 第8章 2轮未全过，先收下（标记待精修）
+[12-07 07:42:29] 第8章《算错的一笔账》定稿 3759字 去味指数85
