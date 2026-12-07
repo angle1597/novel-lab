@@ -2,3 +2,5 @@
 [12-07 03:11:46] 第121章 解析失败 Extra data: line 1 column 112 (char 111)
 [12-07 03:13:07] gemini ok id122_track gemini/gemma-4-26b-a4b-it
 [12-07 03:13:07] 第122章 解析失败 Extra data: line 1 column 89 (char 88)
+[12-07 03:14:05] gemini ok id125_track gemini/gemma-4-31b-it
+[12-07 03:14:05] 第125章 解析失败 Extra data: line 1 column 137 (char 136)
