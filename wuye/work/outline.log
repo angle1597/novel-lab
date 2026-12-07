@@ -51,3 +51,24 @@
 [12-07 13:06:17] llm ok judge_11 gemini/gemma-4-26b-a4b-it（前面失败：gemini/gemma-4-31b-it: 503 { "error": { "code": 503, "message": "This model is ）
 [12-07 13:06:17] 细纲 第11–20章 第3次不合格：第12章：与事实账本矛盾。账本记录R003（噪音整改规则）已于第6章起生效，且已消耗1.0个月阳寿；细纲第12章描述沈一“连夜起草并盖章”内容高度重合的通知，属于已生效规则的重复发布，逻辑不符。
 [12-07 13:06:17] 第11章起细纲三次校验不过，停止
+[12-07 15:34:19] 生成细纲 第11–20章（第1次）
+[12-07 15:41:52] llm fail outline_11_0（第1次）:  model is currently experiencing high de | gemini/gemma-4-26b-a4b-it: 503 { "error": { "code": 503, "message": "This model is currently experiencing hig | zai/glm-4.7-flash: 429 {"error":{"code":"1305","message":"The service may be temporarily overloaded, please t | gemini/gemma-4-31b-it: 503 { "error": { "code": 503, "message": "This model is currently experiencing high de | gemini/gemma-4-26b-a4b-it: 429 { "error": { "code": 429, "message": "You exceeded your current quota, please  | zai/glm-4.7-flash: 429 {"error":{"code":"1305","message":"The service may be temporarily overloaded, please t
+[12-07 15:53:32] llm ok outline_11_0 gemini/gemma-4-31b-it（前面失败：gemini/gemma-4-31b-it: 503 { "error": { "code": 503, "message": "This model is  | gemini/gemma-4-26b-a4b-it: 503 { "error": { "code": 503, "message": "This model | zai/glm-4.7-flash: 429 {"error":{"code":"1305","message":"The service may be te）
+[12-07 16:01:05] llm fail judge_11（第1次）:  "message": "This model is currently experiencing high de | gemini/gemma-4-26b-a4b-it: 503 { "error": { "code": 503, "message": "This model is currently experiencing hig | zai/glm-4.7-flash: 429 {"error":{"code":"1302","message":"Rate limit reached for requests"}} | gemini/gemma-4-31b-it: 503 { "error": { "code": 503, "message": "This model is currently experiencing high de | gemini/gemma-4-26b-a4b-it: 503 { "error": { "code": 503, "message": "This model is currently experiencing hig | zai/glm-4.7-flash: 429 {"error":{"code":"1305","message":"The service may be temporarily overloaded, please t
+[12-07 16:13:58] llm fail judge_11（第2次）:  model is currently experiencing high de | gemini/gemma-4-26b-a4b-it: 503 { "error": { "code": 503, "message": "This model is currently experiencing hig | zai/glm-4.7-flash: 429 {"error":{"code":"1305","message":"The service may be temporarily overloaded, please t | gemini/gemma-4-31b-it: 503 { "error": { "code": 503, "message": "This model is currently experiencing high de | gemini/gemma-4-26b-a4b-it: 503 { "error": { "code": 503, "message": "This model is currently experiencing hig | zai/glm-4.7-flash: 429 {"error":{"code":"1305","message":"The service may be temporarily overloaded, please t
+[12-07 16:32:40] llm ok judge_11 gemini/gemma-4-31b-it（前面失败：gemini/gemma-4-31b-it: 503 { "error": { "code": 503, "message": "This model is  | gemini/gemma-4-26b-a4b-it: 503 { "error": { "code": 503, "message": "This model | zai/glm-4.7-flash: 500 {"error":{"code":"1234","message":"Network error, error  | gemini/gemma-4-31b-it: 503 { "error": { "code": 503, "message": "This model is ）
+[12-07 16:32:40] 细纲 第11–20章 第1次不合格：第16章：红墨水涂改通知内容并使其生效，直接违背设定集【规则体系-破坏与涂改】中“非执笔人无法涂改内容”的硬性规定
+[12-07 16:32:40] 生成细纲 第11–20章（第2次）
+[12-07 16:47:18] llm ok outline_11_1 gemini/gemma-4-31b-it（前面失败：gemini/gemma-4-31b-it: The read operation timed out | gemini/gemma-4-26b-a4b-it: 503 { "error": { "code": 503, "message": "This model | zai/glm-4.7-flash: 429 {"error":{"code":"1305","message":"The service may be te | gemini/gemma-4-31b-it: 503 { "error": { "code": 503, "message": "This model is ）
+[12-07 16:47:18] 细纲 第11–20章 第2次不合格：卷1到第20章已净扣阳寿24.0个月，超过本卷预算24个月
+[12-07 16:47:18] 生成细纲 第11–20章（第3次）
+[12-07 16:50:24] llm ok outline_11_2 gemini/gemma-4-26b-a4b-it（前面失败：gemini/gemma-4-31b-it: 429 { "error": { "code": 429, "message": "You exceeded y）
+[12-07 16:50:24] 细纲 第11–20章 第3次不合格：第12章一次性事件“电梯间遭遇寄生型诡异”与第7章“电梯间遭遇寄生型诡异，触发强制驱逐机制”重复；卷1到第20章已净扣阳寿27.2个月，超过本卷预算24个月
+[12-07 16:50:24] 生成细纲 第11–20章（第4次）
+[12-07 16:53:41] llm ok outline_11_3 gemini/gemma-4-26b-a4b-it（前面失败：gemini/gemma-4-31b-it: 503 { "error": { "code": 503, "message": "This model is ）
+[12-07 16:53:41] 细纲 第11–20章 第4次不合格：第19章细纲里出现已退场角色王大妈（第18章退场）
+[12-07 16:53:41] 生成细纲 第11–20章（第5次）
+[12-07 17:00:18] llm ok outline_11_4 gemini/gemma-4-31b-it（前面失败：gemini/gemma-4-31b-it: 429 { "error": { "code": 429, "message": "You exceeded y | gemini/gemma-4-26b-a4b-it: 429 { "error": { "code": 429, "message": "You exceed | zai/glm-4.7-flash: 429 {"error":{"code":"1302","message":"Rate limit reached fo）
+[12-07 17:07:00] llm ok judge_11 gemini/gemma-4-26b-a4b-it（前面失败：gemini/gemma-4-31b-it: 503 { "error": { "code": 503, "message": "This model is  | gemini/gemma-4-26b-a4b-it: 503 { "error": { "code": 503, "message": "This model | zai/glm-4.7-flash: 429 {"error":{"code":"1305","message":"The service may be te | gemini/gemma-4-31b-it: 503 { "error": { "code": 503, "message": "This model is ）
+[12-07 17:07:00] 细纲 第11–20章 机械校验已过，模型挑刺1条，放行并记入待复核队列
+[12-07 17:07:00] 细纲 第11–20章 校验通过；账本净扣18.8个月
