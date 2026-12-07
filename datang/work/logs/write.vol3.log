@@ -90,3 +90,11 @@
 [12-08 06:15:37] 模型 w89_p0_0_j0 → gemini/gemma-4-31b-it finish=STOP
 [12-08 06:19:00] 模型 w89_p0_12_j0 → gemini/gemma-4-26b-a4b-it finish=STOP
 [12-08 06:21:04] 模型 w89_trk_j0 → gemini/gemma-4-31b-it finish=STOP
+[12-08 06:21:06] 第89章 未过质检，进待修队列：3302字 指数97 写后核对约束卡未过：
+[12-08 06:21:06] ===== 第90章 开写
+[12-08 06:28:34] 模型 w90_d0 → gemini/gemma-4-26b-a4b-it finish=STOP
+[12-08 06:38:30] 模型 w90_ext0 → gemini/gemma-4-31b-it finish=STOP
+[12-08 06:38:30] 第90章 续写缺失场景 2669→3377字
+[12-08 06:38:30] 第90章 质检第1轮未过：['禁用/句式：禁用词「不容置疑」×1', '禁用/句式：不是A而是B ×2']
+[12-08 06:39:59] 模型 w90_p0_0_j0 → gemini/gemma-4-31b-it finish=STOP
+[12-08 06:42:09] 模型 w90_trk_j0 → gemini/gemma-4-31b-it finish=STOP
