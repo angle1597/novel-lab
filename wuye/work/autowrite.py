@@ -55,7 +55,7 @@ def seed():
 def push(msg):
     """只提交 wuye/ 目录；pull --rebase（不用 -X theirs），冲突就放弃本次 rebase 重试，6 次都失败则退出码4。"""
     msg = re.sub(r'["`$\\]', "", msg)
-    r = subprocess.run(["bash", "-c", f'git add -A . && (git diff --cached --quiet || git commit -qm "{SLUG} {msg}") ; for i in 1 2 3 4 5 6; do (git pull -q --rebase || {{ git rebase --abort; false; }}) && git push -q && exit 0; sleep $((RANDOM%20+5)); done; exit 1'], cwd=ROOT)
+    r = subprocess.run(["bash", "-c", f'git add -A . && (git diff --cached --quiet || git commit -qm "{SLUG} {msg}") ; for i in 1 2 3 4 5 6; do (git pull -q --rebase --autostash || {{ git rebase --abort; false; }}) && git push -q && exit 0; sleep $((RANDOM%20+5)); done; exit 1'], cwd=ROOT)
     if r.returncode != 0:
         log(f"push 失败：{msg}"); sys.exit(4)
 
@@ -432,7 +432,7 @@ def wait_skeleton(n, minutes):
         if os.path.exists(N(SKEL_FAILED)): log("骨架流水线失败（见 novel/outline/skeleton.failed），本路退出"); sys.exit(2)
         if os.path.exists(N("STOP")) or time.time() - t0 > minutes * 60: return False
         log(f"第{n}章骨架未就绪，等骨架流水线（60秒后拉取）"); time.sleep(60)
-        subprocess.run(["bash", "-c", "git pull -q --rebase || { git rebase --abort; false; }"], cwd=ROOT, check=True)
+        subprocess.run(["bash", "-c", "git pull -q --rebase --autostash || { git rebase --abort; false; }"], cwd=ROOT, check=True)
     return True
 
 def ensure_outline(n):
