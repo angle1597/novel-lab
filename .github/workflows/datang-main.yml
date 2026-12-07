@@ -1,0 +1,155 @@
+name: datang-main
+# 《大唐》唯一主工作流（2026-12-07 重做）。所有写 datang/ 的 job 都在这一个 concurrency 组里。
+# 顺序：fix1（第1–40章清理）→ plan（设定 v2/总纲 v3/卷2–8 串行细纲）‖ write（细纲定稿的卷，最多 3 卷同时，卷内串行）→ aggregate（唯一写 progress/tracking 汇总）→ 有推进且 rounds_left>0 才续跑。
+# 320 章写完后 stage=review 并行复核。datang/STOP 存在即全部退出。
+on:
+  workflow_dispatch:
+    inputs:
+      stage: {description: "auto / fix1 / plan / write / review", default: "auto"}
+      rounds_left: {description: "最多再续跑几轮", default: "12"}
+permissions:
+  contents: write
+  actions: write
+concurrency: {group: datang, cancel-in-progress: false}
+jobs:
+  prep:
+    runs-on: ubuntu-latest
+    outputs:
+      stop: ${{ steps.s.outputs.stop }}
+      fix_done: ${{ steps.s.outputs.fix_done }}
+      plan_todo: ${{ steps.s.outputs.plan_todo }}
+      vols: ${{ steps.s.outputs.vols }}
+      chapters: ${{ steps.s.outputs.chapters }}
+      outlines: ${{ steps.s.outputs.outlines }}
+      fix: ${{ steps.s.outputs.fix }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: s
+        working-directory: datang
+        run: |
+          echo "stop=$([ -f STOP ] && echo 1 || echo 0)" >> "$GITHUB_OUTPUT"
+          echo "fix_done=$([ -f work/state/fix1.done ] && echo 1 || echo 0)" >> "$GITHUB_OUTPUT"
+          python3 work/aggregate.py --print-counts >> "$GITHUB_OUTPUT"
+          python3 - >> "$GITHUB_OUTPUT" <<'EOF'
+          import sys, json; sys.path.insert(0, "work")
+          import cfg, core
+          todo = [k for k in range(2, 9) if not core.outline_done(k)]
+          print("plan_todo=" + ("1" if todo else "0"))
+          # 有缺章的卷，按卷号取最前面 3 个（细纲没好的卷由 write.py 自己等）
+          vols = [k for k, (lo, hi) in enumerate(cfg.VOLS, 1) if k > 1 and any(not core.have(n) for n in range(lo, hi + 1))][:3]
+          print("vols=" + json.dumps(vols))
+          EOF
+          cat "$GITHUB_OUTPUT" | tee -a "$GITHUB_STEP_SUMMARY"
+
+  fix1:
+    needs: prep
+    if: ${{ needs.prep.outputs.stop == '0' && needs.prep.outputs.fix_done == '0' && (inputs.stage == 'auto' || inputs.stage == 'fix1') }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
+    steps:
+      - uses: actions/checkout@v4
+      - run: git config user.name hark-bot && git config user.email hark-bot@users.noreply.github.com
+      - id: run
+        continue-on-error: true
+        working-directory: datang
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          ZAI_API_KEY: ${{ secrets.ZAI_API_KEY }}
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+        run: python3 work/fix1.py --minutes 320
+      - if: ${{ steps.run.outcome != 'success' }}
+        run: echo "### fix1 脚本失败（${{ steps.run.outcome }}），看上面日志" >> "$GITHUB_STEP_SUMMARY"
+
+  plan:
+    needs: [prep, fix1]
+    if: ${{ always() && needs.prep.outputs.stop == '0' && needs.prep.outputs.plan_todo == '1' && (inputs.stage == 'auto' || inputs.stage == 'plan') && (needs.fix1.result == 'success' || needs.fix1.result == 'skipped') }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
+    steps:
+      - uses: actions/checkout@v4
+      - run: git config user.name hark-bot && git config user.email hark-bot@users.noreply.github.com
+      - run: git pull -q --rebase
+      - id: run
+        continue-on-error: true
+        working-directory: datang
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          ZAI_API_KEY: ${{ secrets.ZAI_API_KEY }}
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+        run: python3 work/plan.py --minutes 320
+      - if: ${{ steps.run.outcome != 'success' }}
+        run: echo "### 细纲脚本失败（${{ steps.run.outcome }}），看上面日志" >> "$GITHUB_STEP_SUMMARY"
+
+  write:
+    needs: [prep, fix1]
+    if: ${{ always() && needs.prep.outputs.stop == '0' && needs.prep.outputs.vols != '[]' && (inputs.stage == 'auto' || inputs.stage == 'write') && (needs.fix1.result == 'success' || needs.fix1.result == 'skipped') }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 345
+    strategy:
+      fail-fast: false
+      max-parallel: 3
+      matrix:
+        vol: ${{ fromJSON(needs.prep.outputs.vols) }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: {node-version: 20}
+      - run: git config user.name hark-bot && git config user.email hark-bot@users.noreply.github.com
+      - run: git pull -q --rebase
+      - id: run
+        continue-on-error: true
+        working-directory: datang
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          ZAI_API_KEY: ${{ secrets.ZAI_API_KEY }}
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+        run: python3 work/write.py --vol ${{ matrix.vol }} --minutes 320 --wait 240
+      - if: ${{ steps.run.outcome != 'success' }}
+        run: echo "### 卷${{ matrix.vol }} 写作脚本失败（${{ steps.run.outcome }}），看上面日志" >> "$GITHUB_STEP_SUMMARY"
+
+  review:
+    needs: prep
+    if: ${{ needs.prep.outputs.stop == '0' && (inputs.stage == 'review' || (inputs.stage == 'auto' && needs.prep.outputs.chapters == '320')) }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
+    strategy:
+      fail-fast: false
+      max-parallel: 3
+      matrix: {vol: [1, 2, 3, 4, 5, 6, 7, 8]}
+    steps:
+      - uses: actions/checkout@v4
+      - run: git config user.name hark-bot && git config user.email hark-bot@users.noreply.github.com
+      - id: run
+        continue-on-error: true
+        working-directory: datang
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          ZAI_API_KEY: ${{ secrets.ZAI_API_KEY }}
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+        run: python3 work/review.py --vol ${{ matrix.vol }} --minutes 320
+      - if: ${{ steps.run.outcome != 'success' }}
+        run: echo "### 卷${{ matrix.vol }} 复核脚本失败（${{ steps.run.outcome }}）" >> "$GITHUB_STEP_SUMMARY"
+
+  aggregate:
+    needs: [prep, fix1, plan, write, review]
+    if: ${{ always() && needs.prep.result == 'success' }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: git config user.name hark-bot && git config user.email hark-bot@users.noreply.github.com
+      - run: git pull -q --rebase
+      - id: agg
+        working-directory: datang
+        run: python3 work/aggregate.py --commit --before-chapters ${{ needs.prep.outputs.chapters }} --before-outlines ${{ needs.prep.outputs.outlines }} --before-fix ${{ needs.prep.outputs.fix }}
+      - name: next
+        if: ${{ inputs.rounds_left != '0' && inputs.stage == 'auto' }}
+        env: {GH_TOKEN: "${{ github.token }}"}
+        run: |
+          [ -f datang/STOP ] && { echo "STOP，不续跑" >> "$GITHUB_STEP_SUMMARY"; exit 0; }
+          if [ "${{ steps.agg.outputs.chapters }}" = "320" ] && [ "${{ needs.review.result }}" = "skipped" ]; then
+            gh workflow run datang-main.yml -f stage=auto -f rounds_left=$(( ${{ inputs.rounds_left }} - 1 )); echo "全书写完，续跑进入复核" >> "$GITHUB_STEP_SUMMARY"; exit 0
+          fi
+          if [ "${{ steps.agg.outputs.progress }}" != "1" ]; then echo "本轮没有新增章/细纲/fix1，不续跑" >> "$GITHUB_STEP_SUMMARY"; exit 0; fi
+          [ "${{ steps.agg.outputs.chapters }}" = "320" ] && [ "${{ needs.review.result }}" != "skipped" ] && { echo "复核轮结束" >> "$GITHUB_STEP_SUMMARY"; exit 0; }
+          gh workflow run datang-main.yml -f stage=auto -f rounds_left=$(( ${{ inputs.rounds_left }} - 1 ))
+          echo "已续跑，剩 $(( ${{ inputs.rounds_left }} - 1 )) 轮" >> "$GITHUB_STEP_SUMMARY"
