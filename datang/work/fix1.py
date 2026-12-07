@@ -126,32 +126,38 @@ def fix_one(n):
     left = problems(n, t)
     return t, did, "；".join(left)
 
+import threading
+from concurrent.futures import ThreadPoolExecutor
+LOCK = threading.Lock()
+
+def do_chapter(n, t0, minutes):
+    st = json.loads(rd(st_path(n)) or "{}")
+    if st.get("ok") or st.get("tries", 0) >= 3: return
+    if time.time() - t0 > minutes * 60 - 25 * 60 or core.stopped(): return
+    log(f"===== fix1 第{n}章")
+    t, did, left = fix_one(n)
+    ok = not left
+    st = {"n": n, "ok": ok, "did": did, "left": left, "chars": core.count_chars(t), "tries": st.get("tries", 0) + 1, "at": ops.now()}
+    cs = ops.ch_state(n)
+    cs.update({"n": n, "title": core.title_of(n), "chars": st["chars"], "at": ops.now()})
+    if ok or not cs.get("summary"): cs.update(ops.track(n, t, f"f1_{n}"))
+    with LOCK:   # 写文件 + 提交在同一把锁里，别的线程不会在 rebase 时改到已跟踪文件
+        wr(core.ch_path(n), t); ops.save_ch_state(n, cs)
+        wr(st_path(n), json.dumps(st, ensure_ascii=False) + "\n")
+        core.commit(f"datang fix1 第{n}章：{'、'.join(did) or '确定性清理'}{'' if ok else '（未完：' + left[:30] + '）'}",
+                    [core.ch_path(n), st_path(n), ops.ch_state_path(n)])
+        core.summary(f"- fix1 第{n}章：{'完成' if ok else '未完（' + left + '）'}；{'、'.join(did) or '确定性清理'}；{st['chars']}字")
+    log(f"第{n}章 {'完成' if ok else '未完'}：{did}｜{left}")
+
 def main():
-    ap = argparse.ArgumentParser(); ap.add_argument("--minutes", type=int, default=300); a = ap.parse_args()
-    core.LOG[0] = N("work/logs/fix1.log")
+    ap = argparse.ArgumentParser(); ap.add_argument("--minutes", type=int, default=300); ap.add_argument("--workers", type=int, default=4); a = ap.parse_args()
+    core.LOG[0] = N("work/tmp/fix1.log")   # 多线程期间日志不进仓库（rebase 安全），Step Summary 里有逐章结果
     t0 = time.time(); os.environ["DATANG_DEADLINE"] = str(t0 + a.minutes * 60)
     if core.stopped(): log("STOP，退出"); return
     if os.path.exists(N(f"{cfg.STATE}/fix1.done")): log("fix1 已完成"); return
-    for n in range(1, 41):
-        st = json.loads(rd(st_path(n)) or "{}")
-        if st.get("ok"): continue
-        if time.time() - t0 > a.minutes * 60 - 20 * 60: log("时间快到，交给下一轮"); return
-        if core.stopped(): return
-        if st.get("tries", 0) >= 3: continue
-        log(f"===== fix1 第{n}章")
-        t, did, left = fix_one(n)
-        ok = not left
-        st = {"n": n, "ok": ok, "did": did, "left": left, "chars": core.count_chars(t), "tries": st.get("tries", 0) + 1, "at": ops.now()}
-        wr(core.ch_path(n), t)
-        cs = ops.ch_state(n)
-        cs.update({"n": n, "title": core.title_of(n), "chars": st["chars"], "at": ops.now()})
-        if ok or not cs.get("summary"): cs.update(ops.track(n, t, f"f1_{n}"))
-        ops.save_ch_state(n, cs)
-        wr(st_path(n), json.dumps(st, ensure_ascii=False) + "\n")
-        core.commit(f"datang fix1 第{n}章：{'、'.join(did) or '确定性清理'}{'' if ok else '（未完：' + left[:30] + '）'}",
-                    [core.ch_path(n), st_path(n), ops.ch_state_path(n), "work/logs/fix1.log"])
-        log(f"第{n}章 {'完成' if ok else '未完'}：{did}｜{left}")
-        core.summary(f"- fix1 第{n}章：{'完成' if ok else '未完（' + left + '）'}；{'、'.join(did) or '确定性清理'}；{st['chars']}字")
+    order = [19, 22] + [n for n in range(1, 41) if n not in (19, 22)]
+    with ThreadPoolExecutor(a.workers) as ex:
+        list(ex.map(lambda n: do_chapter(n, t0, a.minutes), order))
     sts = [json.loads(rd(st_path(n)) or "{}") for n in range(1, 41)]
     bad = [s.get("n") for s in sts if not s.get("ok") and s.get("tries", 0) < 3]
     warn = [f"第{s.get('n')}章（{s.get('left')}）" for s in sts if s and not s.get("ok") and s.get("tries", 0) >= 3]
@@ -159,7 +165,7 @@ def main():
     if bad:
         log(f"fix1 未全部完成：{bad}"); core.summary(f"- fix1 未完成的章：{bad}"); return
     wr(f"{cfg.STATE}/fix1.done", ops.now() + "\n")
-    core.commit("datang fix1 完成：第1–40章清理", [f"{cfg.STATE}/fix1.done", "work/logs/fix1.log"])
+    core.commit("datang fix1 完成：第1–40章清理", [f"{cfg.STATE}/fix1.done"])
     log("fix1 完成"); core.summary("- **fix1 完成**")
 
 if __name__ == "__main__":
