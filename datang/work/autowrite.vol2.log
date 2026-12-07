@@ -35,3 +35,10 @@
 [12-07 00:39:05] gemini ok ch45_track gemini/gemini-3.5-flash-lite
 [12-07 00:39:05] 追踪 JSON 解析失败: Invalid control character at: line 1 column 570 (char 569)
 [12-07 00:39:05] 第45章《暴风雪中的踏雪靴》定稿 6204字 去味指数99；累计110章 351696字
+[12-07 00:39:21] gemini ok ch46_draft gemini/gemini-3.5-flash-lite
+[12-07 00:39:21] 第46章 第1轮体检: ok=False 去味指数=93 字数=3344
+[12-07 00:42:01] gemini ok ch46_fix1 gemini/gemma-4-31b-it
+[12-07 00:42:01] 第46章 第2轮体检: ok=False 去味指数=96 字数=7485
+[12-07 00:42:01] 第46章 2轮未全过，先收下（标记待精修），继续冲刺
+[12-07 00:43:13] gemini ok ch46_track gemini/gemma-4-26b-a4b-it
+[12-07 00:43:13] 第46章《白岩解围与震天雷》定稿 7485字 去味指数96；累计131章 421056字
