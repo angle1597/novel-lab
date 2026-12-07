@@ -339,3 +339,12 @@
 [12-07 00:46:15] gemini ok ch197_track gemini/gemini-3.5-flash-lite
 [12-07 00:46:15] 追踪 JSON 解析失败: Invalid control character at: line 2 column 140 (char 491)
 [12-07 00:46:15] 第197章《飞鸟关前对绝战》定稿 3117字 去味指数92；累计158章 502954字
+[12-07 00:46:26] gemini ok ch198_draft gemini/gemini-3.5-flash-lite
+[12-07 00:46:27] 第198章 第1轮体检: ok=False 去味指数=91 字数=2013
+[12-07 00:46:32] gemini ok ch198_fix1 gemini/gemini-3.5-flash-lite
+[12-07 00:46:32] 第198章 第2轮体检: ok=False 去味指数=91 字数=2175
+[12-07 00:46:38] gemini ok ch198_fix2 gemini/gemini-3.5-flash-lite
+[12-07 00:46:38] 第198章 第3轮体检: ok=False 去味指数=91 字数=2326
+[12-07 00:46:38] 第198章 3轮未全过，先收下（标记待精修），继续冲刺
+[12-07 00:46:42] gemini ok ch198_track gemini/gemini-3.5-flash-lite
+[12-07 00:46:42] 第198章《踏碎飞鸟帝王阁》定稿 2326字 去味指数91；累计160章 508542字
