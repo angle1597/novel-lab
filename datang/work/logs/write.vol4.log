@@ -9,3 +9,14 @@
 [12-08 01:32:19] 第121章 质检第1轮未过：['禁用/句式：禁用词「不容置疑」×1']
 [12-08 01:32:23] 模型 w121_p0_0_j0 → gemini/gemini-3.5-flash-lite finish=STOP
 [12-08 01:35:35] 模型 w121_trk_j0 → gemini/gemma-4-31b-it finish=STOP
+[12-08 01:35:36] 第121章 定稿：3272字 指数89 
+[12-08 01:35:36] ===== 第122章 开写
+[12-08 01:38:38] 模型 w122_d0 → gemini/gemma-4-26b-a4b-it finish=STOP
+[12-08 01:40:00] 模型 w122_ext0 → gemini/gemini-3.1-flash-lite-preview finish=STOP
+[12-08 01:40:00] 第122章 续写缺失场景 2973→3501字
+[12-08 01:40:01] 第122章 质检第1轮未过：['禁用/句式：禁用词「仿佛」×1', '禁用/句式：禁用词「一丝」×1', '禁用/句式：不是A而是B ×1', '去味指数74<85']
+[12-08 01:40:03] 模型 w122_p0_0_j0 → gemini/gemini-3.1-flash-lite-preview finish=STOP
+[12-08 01:40:06] 模型 w122_p0_12_j0 → gemini/gemini-3.1-flash-lite-preview finish=STOP
+[12-08 01:40:06] 第122章 质检第2轮未过：['禁用/句式：不是A而是B ×1']
+[12-08 01:44:43] 模型 w122_p1_0_j0 → zai/glm-4.7-flash finish=stop
+[12-08 01:49:58] 模型 w122_trk_j0 → gemini/gemma-4-26b-a4b-it finish=STOP
