@@ -1,0 +1,2 @@
+[12-07 05:11:27] 生成细纲 第1–10章
+[12-07 05:13:55] llm ok outline_1 gemini/gemma-4-26b-a4b-it（前面失败：gemini/gemma-4-31b-it: 503 b'{\n  "error": {\n    "code": 503,\n    "message": ）
