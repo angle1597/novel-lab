@@ -60,6 +60,13 @@ def validate(L, entries, start, end, cfg, outline_texts):
     """entries: [{n, day, new_rules:[{id,text,scope,cost_months}], ended_rules:[id], penalty_months, earned_months, gone:[name], once:[event]}]"""
     lc = cfg["ledger"]; vols = [tuple(v) for v in cfg["vols"]]; P = []
     by = {}
+    for e in entries:   # 模型常把单条 once/gone/ended_rules/new_rules 写成字符串或对象，统一成列表
+        if isinstance(e, dict):
+            for f in ("once", "gone", "ended_rules", "new_rules"):
+                v = e.get(f)
+                if v in (None, "", "无", "none", "None"): e[f] = []
+                elif isinstance(v, (str, dict)): e[f] = [v]
+            e["new_rules"] = [r for r in e["new_rules"] if isinstance(r, dict)]
     for e in entries:
         try: by[int(e.get("n"))] = e
         except Exception: P.append(f"账目条目缺章号：{str(e)[:60]}")
