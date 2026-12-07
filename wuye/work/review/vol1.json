@@ -465,5 +465,8 @@
   "chars_after": 3207,
   "index_after": 85,
   "gates_after": []
+ },
+ "16": {
+  "draft_tries": 3
  }
 }
