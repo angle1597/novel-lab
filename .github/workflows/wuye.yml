@@ -1,0 +1,93 @@
+name: wuye
+# 新书流水线（书名见 wuye/book.json），与 datang 完全独立：只读写 wuye/。wuye/STOP 存在即停。
+# stage: all = bible → (outline ∥ write) 自动串起来；both = outline ∥ write；bible / outline / write 单独跑。
+# write 每轮最多 2 卷并行（先卷1、卷2，写完自动换下两卷），每轮结束按 rounds_left 自动续下一轮。
+on:
+  workflow_dispatch:
+    inputs:
+      stage: {description: "all / bible / outline / write / both", default: "all"}
+      chapters: {description: "每卷本轮最多写几章", default: "40"}
+      rounds_left: {description: "本轮结束后最多再续跑几轮", default: "6"}
+permissions:
+  contents: write
+  actions: write
+concurrency: {group: wuye-pipeline, cancel-in-progress: false}
+env:
+  GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+  ZAI_API_KEY: ${{ secrets.ZAI_API_KEY }}
+  GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+jobs:
+  bible:
+    if: ${{ inputs.stage == 'all' || inputs.stage == 'bible' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - run: git config user.name hark-bot && git config user.email hark-bot@users.noreply.github.com
+      - working-directory: wuye
+        run: '[ -f STOP ] && exit 0; python3 work/bible.py'
+      - if: always()
+        run: git add -A wuye && git commit -qm "wuye bible 日志" ; for i in 1 2 3 4 5; do (git pull -q --rebase -X theirs || { git rebase --abort; false; }) && git push -q && break; sleep $((RANDOM%20+5)); done || true
+  outline:
+    needs: bible
+    if: ${{ always() && (needs.bible.result == 'success' || needs.bible.result == 'skipped') && contains(fromJSON('["all","both","outline"]'), inputs.stage) }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
+    steps:
+      - uses: actions/checkout@v4
+      - run: git config user.name hark-bot && git config user.email hark-bot@users.noreply.github.com
+      - working-directory: wuye
+        run: '[ -f STOP ] && exit 0; git pull -q --rebase; python3 work/autowrite.py --outline-all || echo "exit=$?"'
+      - if: always()
+        run: git add -A wuye && git commit -qm "wuye 细纲日志" ; for i in 1 2 3 4 5; do (git pull -q --rebase -X theirs || { git rebase --abort; false; }) && git push -q && break; sleep $((RANDOM%20+5)); done || true
+  pick:
+    needs: bible
+    if: ${{ always() && (needs.bible.result == 'success' || needs.bible.result == 'skipped') && contains(fromJSON('["all","both","write"]'), inputs.stage) }}
+    runs-on: ubuntu-latest
+    outputs: {vols: "${{ steps.p.outputs.vols }}"}
+    steps:
+      - uses: actions/checkout@v4
+      - id: p
+        run: |
+          git pull -q || true
+          python3 - <<'P' >> "$GITHUB_OUTPUT"
+          import json, os
+          c = json.load(open('wuye/book.json', encoding='utf-8')); d = 'wuye/novel/chapters'
+          todo = [k for k, (a, b) in enumerate(c['vols'], 1) if any(not os.path.exists(f'{d}/第{i:03d}章.md') for i in range(a, b + 1))]
+          print('vols=' + json.dumps(todo[:2]))
+          P
+          cat "$GITHUB_OUTPUT"
+  write:
+    needs: pick
+    if: ${{ always() && needs.pick.result == 'success' && needs.pick.outputs.vols != '[]' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
+    strategy:
+      fail-fast: false
+      max-parallel: 2
+      matrix: {vol: "${{ fromJSON(needs.pick.outputs.vols) }}"}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: {node-version: 20}
+      - run: git config user.name hark-bot && git config user.email hark-bot@users.noreply.github.com
+      - run: sleep $(( ${{ matrix.vol }} % 2 * 40 + 20 ))
+      - working-directory: wuye
+        run: '[ -f STOP ] && exit 0; git pull -q --rebase; python3 work/autowrite.py --vol ${{ matrix.vol }} --max ${{ inputs.chapters }} --minutes 310 || echo "exit=$?"'
+      - if: always()
+        run: git add -A wuye && git commit -qm "wuye 卷${{ matrix.vol }} 日志" ; for i in 1 2 3 4 5; do (git pull -q --rebase -X theirs || { git rebase --abort; false; }) && git push -q && break; sleep $((RANDOM%20+5)); done || true
+  next:
+    needs: [outline, write]
+    if: ${{ !cancelled() && inputs.stage != 'bible' && inputs.stage != 'outline' && inputs.rounds_left != '0' }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - env: {GH_TOKEN: "${{ github.token }}"}
+        run: |
+          git pull -q || true
+          [ -f wuye/STOP ] && { echo "STOP"; exit 0; }
+          n=$(ls wuye/novel/chapters 2>/dev/null | grep -c '^第[0-9]\{3\}章\.md$' || true)
+          last=$(python3 -c "import json;print(json.load(open('wuye/book.json'))['last'])")
+          echo "已有 $n / $last 章"
+          [ "$n" -ge "$last" ] && exit 0
+          gh workflow run wuye.yml -f stage=both -f chapters=${{ inputs.chapters }} -f rounds_left=$(( ${{ inputs.rounds_left }} - 1 ))
