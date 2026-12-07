@@ -42,7 +42,7 @@ jobs:
       - run: sleep $(( ${{ matrix.vol }} * 20 ))
       - working-directory: datang
         run: git pull -q --rebase; python3 work/autowrite.py --vol ${{ matrix.vol }} --max ${{ inputs.chapters }} --minutes 310 || echo "exit=$?"
-      - run: git add -A && git commit -qm "datang 卷${{ matrix.vol }} 日志" ; for i in 1 2 3 4 5; do git pull -q --rebase && git push -q && break; sleep $((RANDOM%20+5)); done || true
+      - run: git add -A && git commit -qm "datang 卷${{ matrix.vol }} 日志" ; for i in 1 2 3 4 5; do (git pull -q --rebase -X theirs || { git rebase --abort; false; }) && git push -q && break; sleep $((RANDOM%20+5)); done || true
   next:
     needs: write
     if: ${{ always() && inputs.stage != 'outline' && inputs.rounds_left != '0' }}

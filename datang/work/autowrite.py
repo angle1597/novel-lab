@@ -49,6 +49,10 @@ def gemini(prompt, tag):
 def ensure_dirs():
     os.makedirs(N(T("x")).rsplit("/",1)[0], exist_ok=True)
 
+def unstick():
+    """上一次 rebase 冲突卡住时先退出 rebase，避免后面章节提交不上。"""
+    subprocess.run(["bash","-c","[ -d \"$(git rev-parse --git-path rebase-merge)\" -o -d \"$(git rev-parse --git-path rebase-apply)\" ] && git rebase --abort; git checkout -q main 2>/dev/null || true"], cwd=ROOT)
+
 def chapter_files():
     os.makedirs(N("novel/chapters"), exist_ok=True)
     return sorted(f for f in os.listdir(N("novel/chapters")) if re.match(r"第\d{3}章\.md$", f))
@@ -97,7 +101,7 @@ def rules():
     return RULES
 
 def make_outlines(start):
-    end = start + 9
+    end = min(start + 9, LAST)
     log(f"生成细纲 第{start}–{end}章")
     tmpl_example = outline_of(start - 1) or outline_of(4) or ""
     p = f"""你是番茄男频网文{BOOK}的主笔，请为第{start}–{end}章写细纲。
@@ -107,7 +111,8 @@ def make_outlines(start):
 【前情上下文卡】\n{rd(T('context-card.md'))}
 【前10章细纲（紧接其后，不得矛盾）】\n{chr(10).join(filter(None,(outline_of(i) for i in range(max(1,start-10),start))))}
 【格式示例（照这个格式，每章一节）】\n{tmpl_example}
-要求：每章3300–3500字体量；每章标明：核心事件、目标情绪、主角目标/关键选择、章首钩子、爽点及其打断点（延迟/不给/代价三选一）、转折、怪异预算（一个永不回收的怪细节）、配角自主议题、分场、章尾钩子。每3章至少一个可拍成短剧的名场面。场景集中，便于短剧拍摄。陆定远有私心和小算计、会算错，不是最优解机器。不设系统面板。每章加一行“- 史料锚点：关键词、关键词”（人名或地名，用繁体或简体都行，用于检索史料）。必须遵守设定集“创作宪法”。
+要求：每章3300–3500字体量；每章标明：核心事件、目标情绪、主角目标/关键选择、章首钩子、爽点及其打断点（延迟/不给/代价三选一）、转折、生活细节（一个真实可信的唐代生活小细节，不得灵异，不得出现现代物品或文字）、配角自主议题、分场、章尾钩子。每3章至少一个可拍成短剧的名场面。场景集中，便于短剧拍摄。陆定远有私心和小算计、会算错，不是最优解机器。不设系统面板。每章加一行“- 史料锚点：关键词、关键词”（人名或地名，用繁体或简体都行，用于检索史料）。必须遵守设定集“创作宪法”。
+{"【终卷要求】这是全书终卷（第286–320章）：主线连续推进，第320章是全书大结局；不写番外、回眸、尾声类散章，不跳回前情。" if start >= 286 else ""}
 只输出第{start}–{end}章的细纲，每章以“### 第 N 章：章名”开头，不要其他说明。"""
     out = gemini(p, f"outline_{start}")
     if not re.search(rf"### 第 ?{start} ?章", out):
@@ -119,6 +124,7 @@ def outline_all():
     """一次把缺的细纲全部生成（每次10章），再为卷二起每卷写开卷状态卡。"""
     n = 1
     while n <= LAST:
+        if n > LAST: break
         if os.path.exists(N("STOP")): log("发现 STOP 文件，停止"); return
         if outline_of(n): n += 1; continue
         make_outlines(n)
@@ -179,19 +185,20 @@ def write_chapter(n):
 - 竖屏短段，每段多数20–40字，但别连着出现四五个八个字以内的碎句；每百字5–8个句号。
 - 绝对不写：仿佛、不禁、一丝、一抹、嘴角勾起、眼中闪过、深吸一口气、瞬间、猛地、这一刻、命运、他知道/他意识到……是、不是A而是B、才刚刚开始。
 - 用具体动作、物件、口音对白推剧情；陆定远有私心和小算计；古人对白用口语化的唐代军中话，不现代、不文言；至少一处与主线无关的闲笔，一个配角在忙自己的事。
-- 章末停在具体动作或台词上，留钩子，不总结不升华。"""
+- 章末停在具体动作或台词上，留钩子，不总结不升华。
+- 本书是写实历史文：细纲里的“怪异预算”只能写成一个真实可信的唐代生活小细节（一句带过）；凡细纲里出现灵异、自己发光变字、现代物品、现代文字、未来地图之类，一律不写，换成普通的生活细节。陆定远能造的东西以设定集为准，不得凭空出现火枪、现代化火器。"""
     draft = gemini(base, f"ch{n}_draft")
     path = N(f"work/drafts/第{n:03d}章.md"); wr(f"work/drafts/第{n:03d}章.md", draft.strip() + "\n")
-    for rnd in range(1, 3):
+    for rnd in range(1, 4):
         ok, idx, issues = check(path)
         chars = count_chars(path)
         log(f"第{n}章 第{rnd}轮体检: ok={ok} 去味指数={idx} 字数={chars}")
         if ok: break
-        if rnd == 2:
-            log(f"第{n}章 2轮未全过，先收下（标记待精修），继续冲刺"); open(N("work/待精修.txt"),"a",encoding="utf-8").write(f"{n}\n"); break
+        if rnd == 3 or (rnd == 2 and chars >= 2900):
+            log(f"第{n}章 {rnd}轮未全过，先收下（标记待精修），继续冲刺"); open(N(f"work/待精修.vol{VOL}.txt" if VOL else "work/待精修.txt"),"a",encoding="utf-8").write(f"{n}\n"); break
         fix = f"""下面是{BOOK}第{n}章的稿子和自动体检报告。请逐条修掉报告里的问题，输出修改后的完整章节（第一行仍是“# 第{n}章 {title}”）。
 只改有问题的句子和段落，剧情、人物、结尾都不变；不要新增套话；不要输出说明。
-字数要求3300–3600（当前约{chars}，不够就在关键交锋或闲笔处补具体细节，多了就删过场）。
+字数要求3300–3600（当前约{chars}字）。{"字数明显不够：必须补到3300字以上，在关键交锋、人物对白往来、具体物件和动作处扩写成完整场景，不要灌水、不要重复、不要加总结。" if chars < 3000 else "多了就删过场。"}
 【反AI味要点】\n{rules()[:2500]}
 【体检报告】\n{issues}
 【当前稿子】\n{open(path, encoding='utf-8').read()}"""
@@ -199,6 +206,9 @@ def write_chapter(n):
     final = N(f"novel/chapters/第{n:03d}章.md")
     os.replace(path, final)
     return title, idx, count_chars(final)
+
+def _s(x):
+    return x if isinstance(x, str) else json.dumps(x, ensure_ascii=False)
 
 def update_tracking(n, title):
     text = rd(f"novel/chapters/第{n:03d}章.md")
@@ -217,15 +227,17 @@ def update_tracking(n, title):
     except Exception as e:
         log(f"追踪 JSON 解析失败: {e}"); return
     with open(N(T("summaries.md")), "a", encoding="utf-8") as f:
-        f.write(f"\n## 第{n}章 {title}\n{d.get('summary','')}\n")
+        f.write(f"\n## 第{n}章 {title}\n{_s(d.get('summary',''))}\n")
     with open(N(T("facts.md")), "a", encoding="utf-8") as f:
-        f.write(f"\n## 第{n}章\n" + "\n".join(f"- {x}" for x in d.get("facts", [])) + "\n")
+        f.write(f"\n## 第{n}章\n" + "\n".join(f"- {_s(x)}" for x in (d.get("facts") or [])) + "\n")
     with open(N(T("knowledge.md")), "a", encoding="utf-8") as f:
-        f.write(f"\n- 第{n}章：{d.get('knowledge','')}\n")
+        f.write(f"\n- 第{n}章：{_s(d.get('knowledge',''))}\n")
     with open(N(T("weird.md") if VOL else "novel/04-伏笔与时间线.md"), "a", encoding="utf-8") as f:
-        f.write(f"\n- 怪异预算 第{n}章：{d.get('weird','')}\n")
-    if d.get("context_card"):
-        wr(T("context-card.md"), "# 上下文卡（定长，每章定稿后重写）\n" + d["context_card"].strip() + "\n")
+        f.write(f"\n- 怪异预算 第{n}章：{_s(d.get('weird',''))}\n")
+    cc = d.get("context_card")
+    if cc and not isinstance(cc, str): cc = json.dumps(cc, ensure_ascii=False, indent=1)
+    if cc:
+        wr(T("context-card.md"), "# 上下文卡（定长，每章定稿后重写）\n" + cc.strip() + "\n")
 
 def update_progress(n, title, idx, chars):
     s = rd("novel/progress.md")
@@ -261,8 +273,13 @@ def maybe_email(done, total):
 def main():
     global VOL, LOG
     ap = argparse.ArgumentParser(); ap.add_argument("--max", type=int, default=3); ap.add_argument("--minutes", type=int, default=0)
-    ap.add_argument("--vol", type=int, default=0); ap.add_argument("--outline-all", action="store_true")
+    ap.add_argument("--vol", type=int, default=0); ap.add_argument("--outline-all", action="store_true"); ap.add_argument("--reoutline-from", type=int, default=0)
     a = ap.parse_args()
+    if a.reoutline_from:
+        txt = rd("novel/03-细纲.md"); m = re.search(rf"^### 第 ?{a.reoutline_from} ?章", txt, re.M)
+        if m:
+            head = re.sub(r"(\n## [^\n]*\n\s*)+$", "\n", txt[:m.start()].rstrip("\n") + "\n")
+            wr("novel/03-细纲.md", head); log(f"已删除第{a.reoutline_from}章起的细纲，重新生成")
     if a.outline_all: outline_all(); return
     VOL = a.vol
     if VOL:
@@ -285,6 +302,7 @@ def main():
         else:
             n = len(chapter_files()) + 1
             if n > LAST: log("全书已写完"); break
+        unstick()
         title, idx, chars = write_chapter(n)
         update_tracking(n, title)
         if VOL:
@@ -294,7 +312,7 @@ def main():
             done, total = update_progress(n, title, idx, chars)
         log(f"第{n}章《{title}》定稿 {chars}字 去味指数{idx}；累计{done}章 {total}字")
         maybe_email(done, total)
-        subprocess.run(["bash","-c",f'git add -A && git commit -qm "datang 第{n}章 {title}" && for i in 1 2 3 4 5; do git pull -q --rebase && git push -q && break; sleep $((RANDOM%20+5)); done || true'], cwd=ROOT)
+        subprocess.run(["bash","-c",f'git add -A && git commit -qm "datang 第{n}章 {title}" ; for i in 1 2 3 4 5 6; do (git pull -q --rebase -X theirs || {{ git rebase --abort; false; }}) && git push -q && break; sleep $((RANDOM%20+5)); done || true'], cwd=ROOT)
 
 if __name__ == "__main__":
     main()
