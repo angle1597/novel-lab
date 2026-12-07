@@ -39,3 +39,12 @@
 [12-08 02:33:18] 模型 seam3_81_edit1 → gemini/gemma-4-26b-a4b-it finish=STOP
 [12-08 02:38:07] 模型 seam3_82_edit0 → gemini/gemma-4-31b-it finish=STOP
 [12-08 02:43:36] 模型 seam3_83_edit0 → gemini/gemma-4-26b-a4b-it finish=STOP
+[12-08 02:43:37] 卷3接缝审查：4处问题，已改 [81, 82, 83]
+[12-08 02:43:37] ===== 第84章 开写
+[12-08 02:46:55] 模型 w84_d0 → gemini/gemma-4-26b-a4b-it finish=STOP
+[12-08 02:54:37] 模型 w84_ext0 → groq/openai/gpt-oss-120b finish=stop
+[12-08 02:54:37] 第84章 续写缺失场景 2874→3699字
+[12-08 02:54:37] 第84章 质检第1轮未过：['禁用/句式：禁用词「一抹」×1', '禁用/句式：禁用词「不容置疑」×1', '禁用/句式：禁用词「这意味着」×1', '禁用/句式：不是A而是B ×1', '去味指数84<85']
+[12-08 02:57:39] 模型 w84_p0_0_j0 → gemini/gemma-4-26b-a4b-it finish=STOP
+[12-08 03:10:39] 模型 w84_p0_12_j0 → gemini/gemma-4-26b-a4b-it finish=STOP
+[12-08 03:14:03] 模型 w84_trk_j0 → gemini/gemma-4-31b-it finish=STOP
