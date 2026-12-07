@@ -33,12 +33,13 @@ def gemini(m):
     d = post(f"https://generativelanguage.googleapis.com/v1beta/models/{m}:generateContent",
              {"contents": [{"parts": [{"text": prompt}]}], "generationConfig": {"temperature": 1.0, "maxOutputTokens": 16384}},
              {"x-goog-api-key": G})
-    return "".join(p.get("text", "") for p in d["candidates"][0]["content"]["parts"])
+    return "".join(p.get("text", "") for p in d["candidates"][0]["content"]["parts"] if not p.get("thought"))   # Gemma 4 思考段不要
 
 def oai(base, key, m, extra=None):
     d = post(base + "/chat/completions", {"model": m, "messages": [{"role": "user", "content": prompt}], "temperature": 0.9, "max_tokens": 8192},
              {"Authorization": f"Bearer {key}", **(extra or {})})
-    return d["choices"][0]["message"]["content"]
+    import re as _re
+    return _re.sub(r"<think>.*?</think>", "", d["choices"][0]["message"]["content"] or "", flags=_re.S)
 
 names = gmodels() if G else []
 flash = pick(names, ["flash"], ("lite", "image", "tts", "audio", "live", "thinking")) or ["gemini-3.8-flash", "gemini-3.6-flash", "gemini-3.5-flash"]

@@ -11,6 +11,18 @@ import autowrite as A
 
 BAD = ["棒子", "鬼子", "小日本", "倭奴", "系统面板", "叮！", "宿主", "积分", "经验值"]
 
+MODERN = ["二维码", "易拉罐", "2003", "硬币", "麻将", "安全帽", "风油精", "塑料袋", "打火机", "手机", "彩票", "机械人", "齿轮", "六脚虫", "无面", "女声播报", "广播"]
+
+def redo_list():
+    """work/review/待重修.txt：每行“章号<TAB>问题”。列在这里的章节即使复核过也再审再修一次。"""
+    d = {}
+    p = A.N("work/review/待重修.txt")
+    if os.path.exists(p):
+        for line in open(p, encoding="utf-8"):
+            m = re.match(r"\s*(\d+)\s*[\t:：]?\s*(.*)", line)
+            if m: d.setdefault(m[1], []).append(m[2].strip() or "剧情梳理指出的严重问题，按细纲重写")
+    return d
+
 def body(t):
     return t.split("\n", 1)[-1]
 
@@ -33,17 +45,26 @@ def local_issues(path):
     if re.search(r'"[^"\n]{1,80}"', body(t)): out.append("有半角引号，对白改用全角“”")
     dash = len(re.findall(r"——", body(t)))
     if dash > 3: out.append(f"破折号{dash}处，旁白不用破折号")
+    meta = len(re.findall(r"细纲|爽点|钩子|扩写|分场|目标情绪|配角自主|\*\*|^\s*[\*\-]\s|^\s*\d+\.\s", body(t), re.M))
+    if meta >= 2: out.append(f"正文里混入了写作提纲或思考文字（{meta}处，如“细纲/爽点/扩写/列表符号”），全部删掉，只留小说正文")
+    modern = [w for w in MODERN if w in body(t)]
+    if modern: out.append("出现现代物品或超自然元素：" + "、".join(modern) + "；换成真实的唐代生活细节（主角的蓝皮账本和半截鸿运婚庆笔可保留）")
     hits = [w for w in BAD if w in t]
     if hits: out.append("出现禁用词：" + "、".join(hits))
     return c, out
 
 def parse_json(s):
-    m = re.search(r"\{.*\}", s, re.S)
-    if not m: return None
-    try: return json.loads(m.group(0))
-    except Exception:
-        try: return json.loads(re.sub(r",\s*([}\]])", r"\1", m.group(0)))
-        except Exception: return None
+    # 免费模型常在 JSON 前后带思考文字或多个对象：逐个 { 位置 raw_decode，取第一个带 score 的
+    s = re.sub(r"```(?:json)?", "", s or "")
+    dec = json.JSONDecoder()
+    for m in re.finditer(r"\{", s):
+        frag = s[m.start():]
+        for f in (frag, re.sub(r",\s*([}\]])", r"\1", frag)):
+            try:
+                o, _ = dec.raw_decode(f)
+                if isinstance(o, dict) and "score" in o: return o
+            except Exception: pass
+    return None
 
 def audit(n, path):
     text = open(path, encoding="utf-8").read()
@@ -59,7 +80,11 @@ def audit(n, path):
 JSON格式：{{"score":1到10的整数,"verdict":"ok或fix","issues":[{{"type":"上面编号对应的类别","desc":"具体问题，指出原句或段落位置","how":"怎么改"}}]}}
 score≥8且无1/2/3类问题时 verdict=ok。"""
     out = A.gemini(p, f"rv{n}_track")   # track 角色：Gemma 优先，额度最宽
-    return parse_json(out) or {"score": 0, "verdict": "fix", "issues": [{"type": "解析失败", "desc": out[:200], "how": ""}]}
+    r = parse_json(out)
+    if r is None:   # 解析失败重试一次
+        out = A.gemini(p + "\n再次强调：第一个字符必须是 {，只输出 JSON。", f"rv{n}_track")
+        r = parse_json(out)
+    return r or {"score": 0, "verdict": "fix", "issues": [{"type": "解析失败", "desc": out[:200], "how": ""}]}
 
 def repair(n, path, issues, chars):
     text = open(path, encoding="utf-8").read()
@@ -85,6 +110,8 @@ def repair(n, path, issues, chars):
         os.replace(tmp, path); return True, c2, idx
     return False, c2, idx
 
+REDO = {}
+
 def main():
     ap = argparse.ArgumentParser(); ap.add_argument("--vol", type=int, required=True); ap.add_argument("--minutes", type=int, default=300)
     a = ap.parse_args(); A.VOL = a.vol; A.LOG = A.N(f"work/review/review.vol{a.vol}.log")
@@ -92,17 +119,23 @@ def main():
     sp = A.N(f"work/review/vol{a.vol}.json")
     st = json.load(open(sp)) if os.path.exists(sp) else {}
     lo, hi = A.VOLS[a.vol - 1]; t0 = time.time()
+    global REDO; REDO = redo_list()
     for n in range(lo, hi + 1):
         if time.time() - t0 > a.minutes * 60: A.log("到时间"); break
         if os.path.exists(A.N("STOP")): break
         path = A.N(f"novel/chapters/第{n:03d}章.md")
-        if str(n) in st or not os.path.exists(path): continue
+        if not os.path.exists(path): continue
+        old = st.get(str(n))
+        redo = REDO.get(str(n)) if not (old or {}).get("redo_done") else None
+        if old is not None and not redo and (old.get("score") or old.get("retried")): continue
+        if old is not None and not redo and not old.get("score"): redo = []   # 上次审稿解析失败，重审一次
         A.unstick()
         chars, li = local_issues(path)
         rv = audit(n, path)
-        issues = [{"type": "硬检", "desc": x, "how": ""} for x in li] + list(rv.get("issues") or [])
-        need = bool(li) or rv.get("verdict") != "ok" or int(rv.get("score") or 0) < 8
+        issues = [{"type": "硬检", "desc": x, "how": ""} for x in li] + [{"type": "重修", "desc": x, "how": "按本章细纲重写这部分"} for x in (redo or [])] + list(rv.get("issues") or [])
+        need = bool(li) or bool(redo) or rv.get("verdict") != "ok" or int(rv.get("score") or 0) < 8
         rec = {"score": rv.get("score"), "chars_before": chars, "issues": issues, "fixed": False}
+        if redo is not None: rec.update(redo_done=True, retried=True)
         if need:
             fixed, c2, idx = repair(n, path, issues, chars)
             rec.update(fixed=fixed, chars_after=c2, index_after=idx)

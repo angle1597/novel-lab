@@ -54,4 +54,6 @@ jobs:
             gh workflow run datang-review.yml -f rounds_left=$(( ${{ inputs.rounds_left }} - 1 )) -f then_write=${{ inputs.then_write }}
           elif [ "${{ inputs.then_write }}" = "yes" ]; then
             gh workflow run datang-parallel.yml -f stage=write -f chapters=40 -f rounds_left=2
+          elif [ "$left" -eq 0 ]; then
+            gh workflow run datang-plot.yml
           fi

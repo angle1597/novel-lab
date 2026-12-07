@@ -55,5 +55,5 @@ jobs:
           [ -f datang/STOP ] && exit 0
           n=$(ls datang/novel/chapters | grep -c '^第[0-9]\{3\}章\.md$' || true)
           echo "已有 $n 章"
-          [ "$n" -ge 320 ] && exit 0
+          if [ "$n" -ge 320 ]; then gh workflow run datang-review.yml -f rounds_left=2 -f then_write=no; exit 0; fi
           gh workflow run datang-parallel.yml -f stage=write -f chapters=${{ inputs.chapters }} -f rounds_left=$(( ${{ inputs.rounds_left }} - 1 ))
