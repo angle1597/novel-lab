@@ -205,3 +205,4 @@
 [12-07 21:13:31] 第241章骨架未就绪，等骨架流水线（60秒后拉取）
 [12-07 21:14:32] 第241章骨架未就绪，等骨架流水线（60秒后拉取）
 [12-07 21:16:28] llm ok volcard_7 gemini/gemini-3.6-flash 55秒
+[12-07 21:17:07] llm ok detail_241_0 gemini/gemini-3.1-flash-lite-preview 16秒
