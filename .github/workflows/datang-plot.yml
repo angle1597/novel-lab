@@ -1,0 +1,17 @@
+name: datang-plot
+on: {workflow_dispatch: {}}
+permissions: {contents: write}
+env:
+  GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+  ZAI_API_KEY: ${{ secrets.ZAI_API_KEY }}
+  GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+jobs:
+  plot:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - run: git config user.name hark-bot && git config user.email hark-bot@users.noreply.github.com
+      - working-directory: datang
+        run: python3 work/plotmap.py || echo "exit=$?"; python3 work/dupcheck.py > /dev/null || true
+      - run: git add datang/work/review && git commit -qm "datang 剧情梳理+查重" ; for i in 1 2 3 4 5; do (git pull -q --rebase -X theirs || { git rebase --abort; false; }) && git push -q && break; sleep 9; done || true
