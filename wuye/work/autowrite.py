@@ -567,7 +567,7 @@ def write_chapter(n):
         # 收稿门槛：去味指数≥ACC、禁用词0（以 custom_scan 为准）、字数在硬区间、不查重
         why = "；".join(x for x in [f"去味{idx}<{ACC}" if idx < ACC else "", f"禁用词{len(banned)}处" if banned else "",
                                     f"字数{chars}" if not (CHARD <= chars <= CHMAX) else "", "查重" if dup else ""] + [x[:24] for x in extra] if x)
-        log(f"第{n}章 体检(修{rnd}轮后): ok={ok} 去味指数={idx} 字数={chars}{' 禁用词' + str(len(banned)) if banned else ''}{' ' + dup if dup else ''}")
+        log(f"第{n}章 体检(修{rnd}轮后): ok={ok} 去味指数={idx} 字数={chars}{' 禁用词' + str(len(banned)) if banned else ''}{' ' + dup if dup else ''}{' qc:' + '；'.join(x[:30] for x in extra) if extra else ''}")
         if not why: accepted = True; break   # 门槛：去味≥85、禁用词0、字数硬区间、不查重 + qc.py 四项（句级/末尾重复、段落过碎、阳寿账、套路钩子）全过才收
         if rnd == RMAX: break
         fix = f"""下面是本书第{n}章的稿子和自动体检报告。请逐条修掉报告里的问题，输出修改后的完整章节（第一行仍是“# 第{n}章 {title}”）。
