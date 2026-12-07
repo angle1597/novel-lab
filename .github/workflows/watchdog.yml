@@ -1,0 +1,45 @@
+name: watchdog
+# 每10分钟查一次：某本书超过10分钟没有新章节提交，且没有作业在跑，就自动重启；
+# 有作业在跑但超过40分钟没新章，记到 watchdog/alerts.md 供每小时巡检处理。
+on:
+  schedule: [{cron: "*/10 * * * *"}]
+  workflow_dispatch:
+permissions:
+  contents: write
+  actions: write
+concurrency: {group: watchdog, cancel-in-progress: false}
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with: {fetch-depth: 300}
+      - name: check books
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -e
+          now=$(date +%s)
+          alert=""
+          for pair in "datang:datang-main.yml" "wuye:wuye.yml"; do
+            book=${pair%%:*}; wf=${pair##*:}
+            [ -f "$book/STOP" ] && { echo "$book STOP，跳过"; continue; }
+            last=$(git log -1 --format=%ct --grep="第[0-9]*章" -- "$book" || echo 0)
+            [ -z "$last" ] && last=0
+            age=$(( (now-last)/60 ))
+            running=$(gh run list -w "$wf" --json status -q '[.[]|select(.status=="in_progress" or .status=="queued")]|length')
+            echo "$book: 距上一章 ${age} 分钟，在跑作业 ${running}"
+            if [ "$age" -ge 10 ] && [ "$running" = "0" ]; then
+              echo "$book 无作业且超时，重启 $wf"
+              gh workflow run "$wf"
+              alert="$alert\n- $(date -u -d @$now '+%F %H:%M') UTC $book 距上一章 ${age} 分钟且无作业，已自动重启"
+            elif [ "$age" -ge 40 ]; then
+              alert="$alert\n- $(date -u -d @$now '+%F %H:%M') UTC $book 距上一章 ${age} 分钟，作业在跑但无产出，需人工排查"
+            fi
+          done
+          if [ -n "$alert" ]; then
+            printf "$alert\n" >> watchdog/alerts.md
+            git config user.name angle1597; git config user.email angle1597@users.noreply.github.com
+            git add watchdog/alerts.md; git commit -q -m "watchdog 告警"
+            for i in 1 2 3; do git pull -q --rebase && git push -q && break; sleep 5; done
+          fi
