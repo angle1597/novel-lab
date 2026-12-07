@@ -242,6 +242,11 @@ def qc_repair(n, text, title, tag, ol="", rounds=3, min_chars=None):
         if idxs:
             t, c = para_fix(n, t, idxs, FIX_RULE, f"{tag}_p{r}")
             if c: did.append(f"逐段修{c}段")
+        # 1b 对白整章没引号：逐段只加“”，不改字
+        if any("缺少全角引号" in p for p in q_of(t)[1]):
+            allp = [i for i, x in enumerate(t.split("\n")) if i > 0 and x.strip()]
+            t, c = para_fix(n, t, allp, "这一章人物说出口的话都漏了引号。只做一件事：把每段里人物说出口的话用全角引号“”括起来（整段都是一句话的也要括）；叙述、动作、心理活动不加引号；一个字都不要改、不要增删。", f"{tag}_qt{r}")
+            if c: did.append(f"补对白引号{c}段")
         # 2 叙述第一人称 / 去味指数仍低 / 输出门问题 → 整章按问题单改
         q = q_of(t)
         heavy = [p for p in q[1] if p.startswith(("叙述第一人称", "去味指数", "输出门"))]
