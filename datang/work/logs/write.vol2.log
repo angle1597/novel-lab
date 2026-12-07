@@ -109,3 +109,11 @@
 [12-07 23:08:11] 模型 w48_pol0_edit0 → gemini/gemini-3.5-flash-lite finish=STOP
 [12-07 23:08:11] 第48章 体检未过（指数89），修第2轮
 [12-07 23:08:18] 模型 w48_pol1_edit0 → gemini/gemini-3.5-flash-lite finish=STOP
+[12-07 23:08:19] 第48章 进重写队列：字数1753不在硬区间(2800, 4300)
+[12-07 23:08:19] ===== 第48章 开写（重写队列第2次）
+[12-07 23:08:41] 模型 w48_d0 → gemini/gemini-flash-lite-latest finish=STOP
+[12-07 23:12:37] 模型 w48_ext0 → zai/glm-4.7-flash finish=stop
+[12-07 23:12:37] 第48章 续写缺失场景 2023→3640字
+[12-07 23:12:38] 第48章 体检未过（指数84），修第1轮
+[12-07 23:13:52] 模型 w48_pol0_edit0 → gemini/gemini-flash-lite-latest finish=STOP
+[12-07 23:14:03] 模型 w48_trk_j0 → gemini/gemini-flash-lite-latest finish=STOP
