@@ -104,3 +104,8 @@
 [12-08 07:10:31] 模型 w130_x1_ext0 → gemini/gemma-4-31b-it finish=STOP
 [12-08 07:10:31] 第130章 续写缺失场景 2384→3296字
 [12-08 07:12:17] 模型 w130_trk_j0 → gemini/gemma-4-31b-it finish=STOP
+[12-08 07:12:19] 第130章 定稿：3296字 指数85 
+[12-08 07:12:19] ===== 第131章 开写
+[12-08 07:13:04] 模型 w131_d0 → gemini/gemini-3.6-flash finish=STOP
+[12-08 07:14:35] 模型 w131_trk_j0 → gemini/gemma-4-26b-a4b-it finish=STOP
+[12-08 07:14:35] 第131章 约束卡核对给了不合格但没写理由，视为误判：{'must': True, 'forbid_hit': True, 'time': True, 'ending': True, 'why': ''}
