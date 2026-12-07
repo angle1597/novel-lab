@@ -115,3 +115,13 @@
 [12-07 00:33:22] gemini ok ch298_track gemini/gemini-3.1-flash-lite
 [12-07 00:33:22] 追踪 JSON 解析失败: Invalid control character at: line 5 column 19 (char 479)
 [12-07 00:33:22] 第298章《大唐律的海上边界》定稿 2854字 去味指数89；累计81章 259696字
+[12-07 00:33:30] gemini ok ch299_draft gemini/gemini-3.1-flash-lite
+[12-07 00:33:30] 第299章 第1轮体检: ok=False 去味指数=92 字数=1630
+[12-07 00:33:38] gemini ok ch299_fix1 gemini/gemini-3.1-flash-lite
+[12-07 00:33:39] 第299章 第2轮体检: ok=False 去味指数=91 字数=2676
+[12-07 00:33:49] gemini ok ch299_fix2 gemini/gemini-3.1-flash-lite
+[12-07 00:33:49] 第299章 第3轮体检: ok=False 去味指数=91 字数=3645
+[12-07 00:33:49] 第299章 3轮未全过，先收下（标记待精修），继续冲刺
+[12-07 00:33:52] gemini ok ch299_track gemini/gemini-3.1-flash-lite
+[12-07 00:33:52] 追踪 JSON 解析失败: Invalid control character at: line 1 column 475 (char 474)
+[12-07 00:33:52] 第299章《裴采薇的扶桑医草》定稿 3645字 去味指数91；累计89章 281993字
