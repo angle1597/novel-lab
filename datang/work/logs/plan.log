@@ -61,3 +61,10 @@
 [12-07 22:38:55] 卷3第101–110章细纲第1次不合格：["第109章出现禁用内容['算盘']"]
 [12-07 22:39:27] 模型 detail_v3_101_1 → gemini/gemini-flash-lite-latest finish=STOP
 [12-07 22:40:16] 模型 detail_v3_111_0 → gemini/gemini-flash-lite-latest finish=STOP
+[12-07 22:42:02] 模型 endcard_v3_0_j0 → gemini/gemini-flash-lite-latest finish=STOP
+[12-07 22:42:02] 卷3结尾卡不合格：722字，缺栏[]
+[12-07 22:42:13] 模型 endcard_v3_1_j0 → gemini/gemini-flash-lite-latest finish=STOP
+[12-07 22:42:13] 卷3结尾卡不合格：1117字，缺栏[]
+[12-07 22:44:56] 模型 endcard_v3_2_j0 → zai/glm-4.7-flash finish=stop
+[12-07 22:44:56] 卷3结尾卡不合格：1017字，缺栏['③', '④', '⑤', '⑥', '⑦']
+[12-07 22:44:56] 细纲停止：卷3结尾状态卡三次不合格
