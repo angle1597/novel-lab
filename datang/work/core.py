@@ -1,0 +1,162 @@
+#!/usr/bin/env python3
+"""《大唐》流水线公共函数：读写、日志、git、输出门、字数、体检、细纲读取、JSON 解析。在 datang/ 下运行。"""
+import os, re, sys, json, time, subprocess, datetime
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import cfg, llm
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))   # datang/
+N = lambda p: os.path.join(ROOT, p)
+LOG = [N("work/logs/pipeline.log")]
+
+def log(msg):
+    line = f"[{datetime.datetime.utcnow() + datetime.timedelta(hours=8):%m-%d %H:%M:%S}] {msg}"
+    print(line, flush=True)
+    os.makedirs(os.path.dirname(LOG[0]), exist_ok=True)
+    open(LOG[0], "a", encoding="utf-8").write(line + "\n")
+
+def summary(md):
+    """写进 GitHub Actions 的 Step Summary。"""
+    p = os.getenv("GITHUB_STEP_SUMMARY")
+    if p: open(p, "a", encoding="utf-8").write(md.rstrip() + "\n")
+
+def rd(p, default=""):
+    try: return open(N(p), encoding="utf-8").read()
+    except FileNotFoundError: return default
+
+def wr(p, s):
+    os.makedirs(os.path.dirname(N(p)) or ".", exist_ok=True)
+    open(N(p), "w", encoding="utf-8").write(s)
+
+def stopped():
+    return os.path.exists(N("STOP"))
+
+def vol_of(n):
+    for k, (a, b) in enumerate(cfg.VOLS, 1):
+        if a <= n <= b: return k
+    return 0
+
+def ch_path(n):
+    return f"novel/chapters/第{n:03d}章.md"
+
+def have(n):
+    return os.path.exists(N(ch_path(n)))
+
+# ---------------- git：只提交自己的路径；push 失败抛异常让 job 失败 ----------------
+class PushFailed(Exception):
+    pass
+
+def git(*a, check=False):
+    return subprocess.run(["git", *a], cwd=ROOT, capture_output=True, text=True, check=check)
+
+def commit(msg, paths):
+    paths = [p for p in paths if os.path.exists(N(p)) or git("ls-files", "--error-unmatch", p).returncode == 0]
+    if not paths: return
+    git("add", "-A", "--", *paths)
+    if git("diff", "--cached", "--quiet").returncode == 0: return
+    r = git("commit", "-qm", msg)
+    if r.returncode: raise PushFailed(f"commit 失败：{r.stderr[-400:]}")
+    push()
+
+def push():
+    if os.getenv("DATANG_NO_PUSH") == "1": return
+    err = ""
+    for i in range(8):
+        r = git("pull", "-q", "--rebase", "--autostash")
+        if r.returncode:
+            err = r.stderr[-400:]; git("rebase", "--abort")
+            time.sleep(5 + i * 5); continue
+        r = git("push", "-q")
+        if r.returncode == 0: return
+        err = r.stderr[-400:]; time.sleep(5 + i * 5)
+    raise PushFailed(f"push 失败（8 次）：{err}")
+
+# ---------------- 细纲 ----------------
+def outline_text(k):
+    return rd(f"novel/outline/vol{k}.md")
+
+def outline_of(n):
+    s = outline_text(vol_of(n))
+    m = re.search(rf"^### 第 ?{n} ?章[：:].*?(?=^### 第 ?\d+ ?章|\Z)", s, re.S | re.M)
+    return m.group(0).strip() if m else None
+
+def outline_done(k):
+    return k == 1 or os.path.exists(N(f"novel/outline/vol{k}.done"))
+
+def title_of(n):
+    ol = outline_of(n) or ""
+    m = re.search(r"### 第 ?\d+ ?章[：:]\s*([^（\n(]+)", ol)
+    return m.group(1).strip() if m else f"第{n}章"
+
+# ---------------- 字数与输出门 ----------------
+def body_of(text):
+    return text.split("\n", 1)[1] if text.startswith("# ") and "\n" in text else text
+
+def count_chars(text):
+    return len(re.sub(r"\s", "", body_of(text)))
+
+META = re.compile(r"Task[:：]|细纲|爽点|打断点|怪异预算|章首钩子|章尾钩子|目标情绪|配角自主|反直觉选择|延迟伏笔|分场|去味指数|体检|字数|反AI|本章完|（完）|\*\*|^#{2,}\s|^\s*[\*\-•]\s|^\s*\d+[\.、]\s", re.M)
+ENGLISH = re.compile(r"[A-Za-z][A-Za-z'’-]*(?:[\s,.:;!?]+[A-Za-z][A-Za-z'’-]*){2,}")
+
+def gate(raw, n, finish=""):
+    """输出门：截掉第一个“# 第N章”之前的内容；元文字/连续英文/截断一律不收。返回 (text 或 None, 原因)。"""
+    if finish == "MAX_TOKENS": return None, "finishReason=MAX_TOKENS（被截断）"
+    raw = (raw or "").replace("\r", "")
+    m = re.search(rf"^#\s*第\s*{n}\s*章[^\n]*$", raw, re.M)
+    if not m: return None, f"找不到“# 第{n}章”章头"
+    text = raw[m.start():].strip()
+    head, _, body = text.partition("\n")
+    head = re.sub(r"^#\s*第\s*(\d+)\s*章\s*", lambda x: f"# 第{x.group(1)}章 ", head).strip()
+    body = re.sub(r"\n```.*", "", body, flags=re.S).strip()        # 去掉尾巴上的代码块
+    body = re.sub(r"\n*[（(](本章完|完|未完待续|待续)[)）]\s*$", "", body).strip()
+    if re.search(r"^#\s*第\s*\d+\s*章", body, re.M): return None, "正文里出现第二个章头（多章或重复稿）"
+    hit = META.search(body)
+    if hit: return None, f"混入元文字：{hit.group(0).strip()[:20]}"
+    eng = ENGLISH.search(body)
+    if eng: return None, f"混入连续英文：{eng.group(0)[:40]}"
+    bad = [w for w in cfg.BANNED_TEXT if w in body and not (w == "全书完" and n == cfg.LAST)]
+    if bad: return None, "出现禁用词：" + "、".join(bad)
+    if '"' in body: body = re.sub(r'"([^"\n]*)"', r"“\1”", body)
+    return head + "\n\n" + body + "\n", "ok"
+
+def in_target(c): return cfg.TARGET[0] <= c <= cfg.TARGET[1]
+def in_hard(c): return cfg.HARD[0] <= c <= cfg.HARD[1]
+
+# ---------------- 体检 ----------------
+def check(path):
+    env = {**os.environ, "CHK_MIN": str(cfg.TARGET[0]), "CHK_MAX": str(cfg.TARGET[1])}
+    r = subprocess.run(["bash", N("work/check_chapter.sh"), N(path)], capture_output=True, text=True, timeout=600, env=env)
+    out = r.stdout + r.stderr
+    ok = "总判定：通过" in out
+    idx = re.search(r"index=(\d+)", out)
+    issues = [l.strip() for l in out.splitlines() if re.search(r"FAIL|blocking|review_required|WARN|index=|命中", l)]
+    return ok, (int(idx.group(1)) if idx else 0), "\n".join(issues[:60])
+
+# ---------------- JSON ----------------
+def parse_json(s, need=None):
+    s = re.sub(r"```(?:json)?", "", s or "")
+    dec = json.JSONDecoder()
+    for m in re.finditer(r"[\{\[]", s):
+        frag = s[m.start():]
+        for f in (frag, re.sub(r",\s*([}\]])", r"\1", frag)):
+            try:
+                o, _ = dec.raw_decode(f)
+            except Exception:
+                continue
+            if need is None or (isinstance(o, dict) and all(k in o for k in need)): return o
+    return None
+
+def ask(prompt, role, tag, json_mode=False):
+    """调模型并把提示词留档（work/tmp 不提交）。"""
+    os.makedirs(N("work/tmp"), exist_ok=True)
+    open(N(f"work/tmp/{tag}.prompt.txt"), "w", encoding="utf-8").write(prompt)
+    r = llm.generate(prompt, role=role, json_mode=json_mode, tag=tag)
+    log(f"模型 {tag} → {r['model']} finish={r['finish']}")
+    return r
+
+def ask_json(prompt, role, tag, need=None, tries=2):
+    for i in range(tries):
+        r = ask(prompt + ("" if i == 0 else "\n再次强调：只输出一个合法 JSON 对象，第一个字符必须是 {。"), role, f"{tag}_j{i}", json_mode=True)
+        o = parse_json(r["text"], need)
+        if o is not None: return o
+        log(f"{tag} JSON 解析失败（第{i+1}次）：{r['text'][:120]!r}")
+    return None

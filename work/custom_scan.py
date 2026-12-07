@@ -15,7 +15,7 @@ for w in banned:
 narr = re.sub(r'“[^”]*”', '', text)
 if '——' in narr: fails.append(f'旁白破折号 ×{narr.count("——")}')
 if re.search(r'"', text): fails.append(f'半角引号 ×{text.count(chr(34))}')
-m = re.findall(r'(他|她|程蛋|陆定远)(知道|意识到|看出|明白了)[^，。]*(是|不是|在)', narr)
+m = re.findall(r'(他|她|程蛋|陆兴汉)(知道|意识到|看出|明白了)[^，。]*(是|不是|在)', narr)
 if m: fails.append(f'心理总结句（他知道/意识到…是）×{len(m)}')
 m = re.findall(r'不是[^，。！？]{1,20}[，,]?(而是)', narr)
 if m: fails.append(f'不是A而是B ×{len(m)}')
