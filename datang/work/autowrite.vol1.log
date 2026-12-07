@@ -200,3 +200,12 @@
 [12-07 00:30:54] 第27章 3轮未全过，先收下（标记待精修），继续冲刺
 [12-07 00:30:57] gemini ok ch27_track gemini/gemini-3.1-flash-lite
 [12-07 00:30:57] 第27章《配重绞车轰鸣》定稿 3115字 去味指数96；累计72章 225251字
+[12-07 00:31:28] gemini ok ch28_draft gemini/gemini-3.1-flash-lite
+[12-07 00:31:28] 第28章 第1轮体检: ok=False 去味指数=92 字数=1738
+[12-07 00:31:39] gemini ok ch28_fix1 gemini/gemini-3.1-flash-lite
+[12-07 00:31:40] 第28章 第2轮体检: ok=False 去味指数=92 字数=2331
+[12-07 00:31:55] gemini ok ch28_fix2 gemini/gemini-3.1-flash-lite
+[12-07 00:31:56] 第28章 第3轮体检: ok=False 去味指数=91 字数=3047
+[12-07 00:31:56] 第28章 3轮未全过，先收下（标记待精修），继续冲刺
+[12-07 00:31:59] gemini ok ch28_track gemini/gemini-3.1-flash-lite
+[12-07 00:31:59] 第28章《火焚前沿》定稿 3047字 去味指数91；累计78章 251383字
