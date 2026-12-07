@@ -341,3 +341,10 @@
 [12-07 01:14:15] gemini ok ch280_track gemini/gemma-4-26b-a4b-it
 [12-07 01:14:15] 追踪 JSON 解析失败: Expecting value: line 1 column 30 (char 29)
 [12-07 01:14:15] 第280章《飞鸟宫中定新约》定稿 4887字 去味指数82；累计222章 745657字
+[12-07 01:14:23] gemini ok ch281_draft gemini/gemini-3.1-flash-lite-preview
+[12-07 01:14:23] 第281章 第1轮体检: ok=False 去味指数=90 字数=1470
+[12-07 01:15:49] gemini ok ch281_fix1 gemini/gemma-4-26b-a4b-it
+[12-07 01:15:49] 第281章 第2轮体检: ok=False 去味指数=82 字数=4594
+[12-07 01:15:49] 第281章 2轮未全过，先收下（标记待精修），继续冲刺
+[12-07 01:17:16] gemini ok ch281_track gemini/gemma-4-26b-a4b-it
+[12-07 01:17:16] 第281章《扶桑都督建新基》定稿 4594字 去味指数82；累计224章 756603字
