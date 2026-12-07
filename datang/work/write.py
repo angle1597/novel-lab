@@ -120,6 +120,8 @@ def wait_outline(k, minutes):
     t0 = time.time()
     while not (core.outline_done(k) and os.path.exists(N(f"novel/outline/vol{k}.start.md"))):
         if time.time() - t0 > minutes * 60 or core.stopped(): return False
+        pf = rd(f"{cfg.STATE}/plan.failed").split("\n")[0]
+        if pf and float(pf) > t0: log("细纲本轮已失败，不再等"); return False
         log(f"卷{k}细纲未定稿，5 分钟后再拉仓库")
         time.sleep(300); core.git("pull", "-q", "--rebase", "--autostash")
     return True

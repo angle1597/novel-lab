@@ -392,6 +392,13 @@ def main():
 if __name__ == "__main__":
     try:
         main()
+    except SystemExit as e:
+        if e.code not in (None, 0):
+            log(f"细纲停止：{e.code}"); core.summary(f"- 细纲停止：{e.code}")
+            wr(f"{cfg.STATE}/plan.failed", f"{time.time()}\n{e.code}\n")
+            try: core.commit("datang 细纲本轮失败标记", [f"{cfg.STATE}/plan.failed", "work/logs/plan.log"])
+            except Exception: pass
+        raise
     except core.llm.LLMUnavailable as e:
         log(f"模型不可用，交给下一轮：{e}")
         core.summary(f"- 细纲：模型不可用，本轮停在这里（{e}）")
