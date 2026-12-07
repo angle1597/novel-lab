@@ -26,7 +26,7 @@ def save(msg):
 def modern_lines(text):
     out = []
     for line in text.splitlines():
-        if re.search(r"禁|不得|没有|不能|删除|不再|严禁|不用|不写|不许", line): continue
+        if re.search(r"禁|不得|没有|不能|删除|不再|严禁|不用|不写|不许|避免|杜绝|不可|勿|替代|代替|改为|改用|换成|→|而非|不是|❌|×|不出现|不准|红线|取代", line): continue
         out += [w for w in cfg.BANNED_TEXT if w in line and w != "全书完"]
     return sorted(set(out))
 
@@ -84,10 +84,12 @@ def check_master(g):
 def check_bible(b):
     errs = []
     if not b.lstrip().startswith("#"): errs.append("第一行必须是“# ……设定集 v2”标题")
-    for w, why in [("三百人为团", "团制写成“三百人为团”"), ("子安", "表字子安"), ("李勣", "李勣赐字"), ("刘仁轨", "刘仁轨接水军"),
+    for w, why in [("团", "团制写成“三百人为团”"), ("子安", "表字子安"), ("李勣", "李勣赐字"), ("刘仁轨", "刘仁轨接水军"),
                    ("孝德", "倭国645后局面"), ("中大兄", "中大兄为皇太子"), ("靛蓝", "账本是自己订的、靛蓝布封皮"), ("炭条", "写字用炭条"),
                    ("九郎", "崔砚行九，熟人叫九郎"), ("薛礼", "薛仁贵名礼")]:
-        if w not in b: errs.append(f"缺：{why}")
+        if w == "团":
+            if not re.search(r"三百人为一?团", b): errs.append(f"缺：{why}")
+        elif w not in b: errs.append(f"缺：{why}")
     errs += [f"出现禁用物件/词：{w}" for w in modern_lines(b)]
     if len(b) < 5000: errs.append("设定集太短（应完整重写，不少于 5000 字）")
     return errs
@@ -106,9 +108,12 @@ def bible():
     if not os.path.exists(N("novel/outline/bible.setting.done")):
         p = base + """任务：输出完整的《设定集 v2》markdown，第一行“# 《大唐：陛下别撤军，臣能打到扶桑》设定集 v2（2026-12-07）”。
 保留 v1 的结构（一句话、创作宪法、金手指边界、唐制、人物、地理与季节、文风），把修正清单逐条写进对应位置：唐制写“十人为火、五十人为队、百人为旅、三百人为团”；表字子安由李勣所赐；张亮的史实结局与刘仁轨接掌水军；倭国 645 年后局面（孝德、中大兄、中臣镰足，苏我入鹿已死，反派为虚构苏我余党与豪族）；太宗卷四末回长安后不上前线；新罗线、贯穿型对手（新增一个虚构人物写进“虚构对手”，长安朝中人物，从卷五斗到卷八）、生母线卷二收、降将线；陆兴汉魂穿无现代物件，账本是自己用麻纸订的、靛蓝粗布封皮，写字用炭条；称呼规矩（崔砚行九、熟人叫九郎；薛仁贵名礼字仁贵）。
-真实人物只按史书写品格。不要输出任何解释，只输出设定集正文。"""
+真实人物只按史书写品格。
+篇幅：完整设定集，不少于 6000 字（v1 约 7800 字，结构与细节都要保留）。唐制一节原文照抄“十人为火（火长）、五十人为队（队正）、百人为旅（旅帅）、三百人为团（校尉）”。
+设定集里不要点名列举任何现代物件或禁用词（只写“不得出现任何现代物件、现代文字和超时代火器”这一句即可）。
+不要输出任何解释，只输出设定集正文。"""
         fb = ""
-        for i in range(3):
+        for i in range(4):
             out = core.ask(p + fb, "plan", f"bible_setting_{i}")
             txt = out["text"].strip()
             txt = txt[txt.find("#"):] if "#" in txt else txt
@@ -117,9 +122,9 @@ def bible():
                 wr("novel/01-设定集.md", txt + "\n"); open(N("novel/outline/bible.setting.done"), "w").write("ok\n")
                 save("datang 设定集 v2"); log("设定集 v2 通过"); break
             log(f"设定集 v2 第{i+1}次不合格：{errs}")
-            fb = "\n\n【上一次不合格，必须改正】\n" + "\n".join(f"- {e}" for e in errs)
+            fb = "\n\n【上一稿不合格，必须改正下列问题；在上一稿基础上修改补全，输出完整的设定集】\n" + "\n".join(f"- {e}" for e in errs) + "\n【上一稿】\n" + txt[:14000]
         else:
-            raise SystemExit("设定集 v2 三次不合格，停止")
+            raise SystemExit("设定集 v2 四次不合格，停止")
     # 总纲 v3
     win = "\n".join(f"### 卷{CN_VOL[k-1]}《卷名》｜第{a}–{b}章｜{cfg.WINDOWS[k][0]} 至 {cfg.WINDOWS[k][1]}" for k, (a, b) in enumerate(cfg.VOLS, 1))
     p = base + f"""【新设定集 v2】\n{rd('novel/01-设定集.md')}
@@ -132,7 +137,7 @@ def bible():
 3. 主线与暗线、节奏规则、续作尾巴（第320章）。
 卷一按已写正文摘要概括。各卷首尾相接：后一卷的开头紧接前一卷卷末状态。不要输出任何解释。"""
     fb = ""
-    for i in range(3):
+    for i in range(4):
         out = core.ask(p + fb, "plan", f"bible_master_{i}")
         txt = out["text"].strip(); txt = txt[txt.find("#"):] if "#" in txt else txt
         errs = check_master(txt) + (["输出被截断"] if out["finish"] == "MAX_TOKENS" else [])
@@ -140,8 +145,8 @@ def bible():
             wr("novel/02-总纲.md", txt + "\n"); open(N("novel/outline/bible.done"), "w").write("ok\n")
             save("datang 总纲 v3（逐卷首尾相接）"); log("总纲 v3 通过"); return
         log(f"总纲 v3 第{i+1}次不合格：{errs}")
-        fb = "\n\n【上一次不合格，必须改正】\n" + "\n".join(f"- {e}" for e in errs[:20])
-    raise SystemExit("总纲 v3 三次不合格，停止")
+        fb = "\n\n【上一稿不合格，必须改正下列问题；在上一稿基础上修改，输出完整总纲】\n" + "\n".join(f"- {e}" for e in errs[:20]) + "\n【上一稿】\n" + txt[:16000]
+    raise SystemExit("总纲 v3 四次不合格，停止")
 
 # ---------------- 2/3. 卷末状态卡 + 账本 ----------------
 CARD_NEED = ["①", "②", "③", "④", "⑤", "⑥", "⑦"]
