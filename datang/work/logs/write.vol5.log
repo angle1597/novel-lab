@@ -73,3 +73,13 @@
 [12-08 07:16:18] 模型 w165_p0_0_j0 → gemini/gemma-4-31b-it finish=STOP
 [12-08 07:20:17] 模型 w165_trk_j0 → gemini/gemma-4-31b-it finish=STOP
 [12-08 07:20:17] 第165章 约束卡核对给了不合格但没写理由，视为误判：{'must': True, 'forbid_hit': True, 'time': True, 'ending': True, 'why': ''}
+[12-08 07:20:18] 第165章 定稿：3493字 指数90 
+[12-08 07:20:18] ===== 第166章 开写
+[12-08 07:44:45] 模型 w166_d0 → zai/glm-4.7-flash finish=stop
+[12-08 07:50:31] 模型 w166_ext0 → gemini/gemma-4-31b-it finish=MAX_TOKENS
+[12-08 07:50:31] 第166章 续写第1轮不合格，丢弃
+[12-08 07:53:42] 模型 w166_ext1 → gemini/gemma-4-31b-it finish=STOP
+[12-08 07:53:42] 第166章 续写缺失场景 2764→3425字
+[12-08 07:53:42] 第166章 质检第1轮未过：['禁用/句式：禁用词「一丝」×1', '禁用/句式：禁用词「难以言喻」×1', '禁用/句式：禁用词「这意味着」×1', '现代物/现代词：玻璃']
+[12-08 07:55:28] 模型 w166_p0_0_j0 → gemini/gemma-4-31b-it finish=STOP
+[12-08 07:56:54] 模型 w166_trk_j0 → gemini/gemma-4-31b-it finish=STOP
