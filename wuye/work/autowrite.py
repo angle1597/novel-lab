@@ -320,6 +320,7 @@ def make_skeleton(start, end):
 {('【卷一节拍】' + chr(10) + beat) if beat else ''}
 【节奏规则】\n{pace}
 【事实账本（截至第{start-1}章，唯一事实来源）】\n{LG.summary(L, CFG, start - 1)}
+【本卷阳寿预算】卷{k}净扣上限{CFG['ledger']['vol_net_budget_months'][k-1]}个月，本卷到第{start-1}章已净扣{sum(LG.net(e) for kk, e in L['chapters'].items() if a <= int(kk) < start):g}个月；本段规则花费+反噬−回填必须控制在剩余预算内（多用单人/单户/楼层级通知，少用楼栋级以上）。
 【紧接其前】\n{prev}
 输出格式：先输出骨架，每章一行，8栏用全角竖线分隔，严格是：
 第N章｜章名｜第几天（如 第12天）｜场景地点（楼道/电梯/物业办公室/地下车库/业主群之类）｜出场人物（顿号分隔）｜本章通知（编号+「原文一句」，没有写“无”）｜本章发生的具体事（40–80字，含{HERO}的选择与代价、名场面）｜章尾钩子（15–30字）
