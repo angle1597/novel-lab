@@ -1,0 +1,57 @@
+name: datang-review
+# 《大唐》全书复核：八卷并行，免费模型审稿+按问题单修。可续跑；复核完自动补写缺章。
+on:
+  workflow_dispatch:
+    inputs:
+      rounds_left: {description: "没复核完时最多续跑几轮", default: "2"}
+      then_write: {description: "复核完后补写缺章 yes/no", default: "yes"}
+permissions:
+  contents: write
+  actions: write
+concurrency: {group: datang-review, cancel-in-progress: false}
+env:
+  GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+  ZAI_API_KEY: ${{ secrets.ZAI_API_KEY }}
+  GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+jobs:
+  review:
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
+    strategy:
+      fail-fast: false
+      max-parallel: 8
+      matrix: {vol: [1, 2, 3, 4, 5, 6, 7, 8]}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: {node-version: 20}
+      - run: git config user.name hark-bot && git config user.email hark-bot@users.noreply.github.com
+      - run: sleep $(( ${{ matrix.vol }} * 15 ))
+      - working-directory: datang
+        run: git pull -q --rebase; python3 work/review.py --vol ${{ matrix.vol }} --minutes 300 || echo "exit=$?"
+      - run: git add -A && git commit -qm "datang 复核卷${{ matrix.vol }} 日志" ; for i in 1 2 3 4 5; do (git pull -q --rebase -X theirs || { git rebase --abort; false; }) && git push -q && break; sleep $((RANDOM%20+5)); done || true
+  next:
+    needs: review
+    if: ${{ always() }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - env: {GH_TOKEN: "${{ github.token }}"}
+        run: |
+          git pull -q || true
+          [ -f datang/STOP ] && exit 0
+          python3 - <<'P' > /tmp/left
+          import json,os,re
+          d='datang/novel/chapters'; have=[int(re.findall(r'\d+',f)[0]) for f in os.listdir(d) if re.match(r'第\d{3}章\.md$',f)]
+          done=set()
+          for k in range(1,9):
+              p=f'datang/work/review/vol{k}.json'
+              if os.path.exists(p): done|={int(x) for x in json.load(open(p))}
+          print(len([n for n in have if n not in done]))
+          P
+          left=$(cat /tmp/left); echo "未复核 $left 章"
+          if [ "$left" -gt 0 ] && [ "${{ inputs.rounds_left }}" != "0" ]; then
+            gh workflow run datang-review.yml -f rounds_left=$(( ${{ inputs.rounds_left }} - 1 )) -f then_write=${{ inputs.then_write }}
+          elif [ "${{ inputs.then_write }}" = "yes" ]; then
+            gh workflow run datang-parallel.yml -f stage=write -f chapters=40 -f rounds_left=2
+          fi
