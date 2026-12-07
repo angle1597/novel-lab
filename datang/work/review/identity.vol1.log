@@ -12,3 +12,5 @@
 [12-07 03:20:01] 第16章 解析失败 Extra data: line 3 column 5 (char 161)
 [12-07 03:21:12] gemini ok id17_track gemini/gemma-4-31b-it
 [12-07 03:21:12] 第17章 解析失败 Extra data: line 1 column 118 (char 117)
+[12-07 03:21:31] gemini ok id25_track gemini/gemini-flash-lite-latest
+[12-07 03:21:31] 第25章 改1段
