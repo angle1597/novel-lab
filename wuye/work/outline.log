@@ -2,3 +2,5 @@
 [12-07 05:13:55] llm ok outline_1 gemini/gemma-4-26b-a4b-it（前面失败：gemini/gemma-4-31b-it: 503 b'{\n  "error": {\n    "code": 503,\n    "message": ）
 [12-07 05:13:56] 生成细纲 第11–20章
 [12-07 05:14:27] llm ok outline_11 gemini/gemini-flash-lite-latest（前面失败：gemini/gemma-4-31b-it: 503 b'{\n  "error": {\n    "code": 503,\n    "message":  | gemini/gemma-4-26b-a4b-it: 429 b'{\n  "error": {\n    "code": 429,\n    "messag | groq/qwen/qwen3.8-27b: 403 b'error code: 1010\n' | groq/openai/gpt-oss-120b: 403 b'error code: 1010\n'）
+[12-07 05:14:28] 生成细纲 第21–30章
+[12-07 05:18:36] llm ok outline_21 gemini/gemma-4-31b-it
