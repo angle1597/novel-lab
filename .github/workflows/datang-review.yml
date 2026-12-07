@@ -32,7 +32,7 @@ jobs:
       - run: git add -A && git commit -qm "datang 复核卷${{ matrix.vol }} 日志" ; for i in 1 2 3 4 5; do (git pull -q --rebase -X theirs || { git rebase --abort; false; }) && git push -q && break; sleep $((RANDOM%20+5)); done || true
   next:
     needs: review
-    if: ${{ always() }}
+    if: ${{ !cancelled() }}
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
