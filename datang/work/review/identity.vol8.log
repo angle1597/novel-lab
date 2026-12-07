@@ -54,3 +54,5 @@
 [12-07 04:05:38] 第316章 解析失败 Extra data: line 1 column 97 (char 96)
 [12-07 04:09:32] gemini ok id317_track gemini/gemma-4-26b-a4b-it
 [12-07 04:09:32] 第317章 改3段
+[12-07 04:11:56] gemini ok id319_track gemini/gemma-4-31b-it
+[12-07 04:11:56] 第319章 解析失败 Extra data: line 1 column 174 (char 173)
