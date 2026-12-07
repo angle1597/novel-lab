@@ -12,3 +12,5 @@
 [12-07 03:20:43] 第209章 解析失败 Extra data: line 1 column 78 (char 77)
 [12-07 03:25:34] gemini ok id215_track gemini/gemma-4-26b-a4b-it
 [12-07 03:25:34] 第215章 解析失败 Extra data: line 4 column 5 (char 207)
+[12-07 03:27:33] gemini ok id218_track gemini/gemma-4-26b-a4b-it
+[12-07 03:27:33] 第218章 解析失败 Extra data: line 3 column 5 (char 32)
