@@ -134,3 +134,4 @@
 [12-08 04:29:58] 模型 skel_v8_0 → gemini/gemma-4-31b-it finish=STOP
 [12-08 04:29:59] 卷8骨架通过（第1次）
 [12-08 04:45:11] 模型 detail_v8_286_0 → gemini/gemma-4-31b-it finish=STOP
+[12-08 04:47:53] 模型 detail_v8_296_0 → gemini/gemma-4-26b-a4b-it finish=STOP
