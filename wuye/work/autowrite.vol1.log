@@ -494,3 +494,4 @@
 [12-07 19:47:07] 第20章《绝对统治的雏形》定稿 2817字 去味指数91 用时3分
 [12-07 19:48:57] llm ok ch20_track zai/glm-4.5-flash 107秒
 [12-07 19:48:57] 追踪 JSON 解析失败: Expecting ',' delimiter: line 13 column 2 (char 1842)
+[12-07 19:55:22] llm ok detail_21_0 zai/glm-4.5-flash 383秒
