@@ -4,3 +4,5 @@
 [12-07 03:15:48] 第42章 解析失败 Extra data: line 3 column 5 (char 70)
 [12-07 03:15:52] gemini ok id43_track gemini/gemini-3.1-flash-lite-preview
 [12-07 03:15:52] 第43章 改1段
+[12-07 03:16:35] gemini ok id44_track gemini/gemma-4-31b-it
+[12-07 03:16:35] 第44章 解析失败 Extra data: line 1 column 15 (char 14)
