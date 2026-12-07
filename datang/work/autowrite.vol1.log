@@ -191,3 +191,12 @@
 [12-07 00:30:23] gemini ok ch26_track gemini/gemini-3.5-flash-lite
 [12-07 00:30:23] 追踪 JSON 解析失败: Invalid control character at: line 1 column 634 (char 633)
 [12-07 00:30:23] 第26章《十日死契》定稿 2868字 去味指数93；累计68章 208842字
+[12-07 00:30:34] gemini ok ch27_draft gemini/gemini-3.5-flash-lite
+[12-07 00:30:34] 第27章 第1轮体检: ok=False 去味指数=95 字数=2033
+[12-07 00:30:43] gemini ok ch27_fix1 gemini/gemini-3.1-flash-lite
+[12-07 00:30:44] 第27章 第2轮体检: ok=False 去味指数=92 字数=2863
+[12-07 00:30:53] gemini ok ch27_fix2 gemini/gemini-3.1-flash-lite
+[12-07 00:30:54] 第27章 第3轮体检: ok=False 去味指数=96 字数=3115
+[12-07 00:30:54] 第27章 3轮未全过，先收下（标记待精修），继续冲刺
+[12-07 00:30:57] gemini ok ch27_track gemini/gemini-3.1-flash-lite
+[12-07 00:30:57] 第27章《配重绞车轰鸣》定稿 3115字 去味指数96；累计72章 225251字
