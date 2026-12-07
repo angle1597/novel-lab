@@ -53,3 +53,13 @@
 [12-07 00:31:23] 第207章 3轮未全过，先收下（标记待精修），继续冲刺
 [12-07 00:31:26] gemini ok ch207_track gemini/gemini-flash-lite-latest
 [12-07 00:31:27] 第207章《幽渊裂雷碎玄锁》定稿 2351字 去味指数90；累计76章 242269字
+[12-07 00:31:39] gemini ok ch208_draft gemini/gemini-flash-lite-latest
+[12-07 00:31:39] 第208章 第1轮体检: ok=False 去味指数=72 字数=2455
+[12-07 00:31:45] gemini ok ch208_fix1 gemini/gemini-flash-lite-latest
+[12-07 00:31:46] 第208章 第2轮体检: ok=False 去味指数=85 字数=2723
+[12-07 00:31:51] gemini ok ch208_fix2 gemini/gemini-flash-lite-latest
+[12-07 00:31:52] 第208章 第3轮体检: ok=False 去味指数=85 字数=2766
+[12-07 00:31:52] 第208章 3轮未全过，先收下（标记待精修），继续冲刺
+[12-07 00:31:56] gemini ok ch208_track gemini/gemini-flash-lite-latest
+[12-07 00:31:56] 追踪 JSON 解析失败: Invalid control character at: line 1 column 629 (char 628)
+[12-07 00:31:56] 第208章《海水皆赤焚倭舟》定稿 2766字 去味指数85；累计80章 256712字
