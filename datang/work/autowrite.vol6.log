@@ -63,3 +63,12 @@
 [12-07 00:31:56] gemini ok ch208_track gemini/gemini-flash-lite-latest
 [12-07 00:31:56] 追踪 JSON 解析失败: Invalid control character at: line 1 column 629 (char 628)
 [12-07 00:31:56] 第208章《海水皆赤焚倭舟》定稿 2766字 去味指数85；累计80章 256712字
+[12-07 00:32:04] gemini ok ch209_draft gemini/gemini-flash-lite-latest
+[12-07 00:32:04] 第209章 第1轮体检: ok=False 去味指数=96 字数=1130
+[12-07 00:32:09] gemini ok ch209_fix1 gemini/gemini-flash-lite-latest
+[12-07 00:32:09] 第209章 第2轮体检: ok=False 去味指数=97 字数=1393
+[12-07 00:32:13] gemini ok ch209_fix2 gemini/gemini-flash-lite-latest
+[12-07 00:32:13] 第209章 第3轮体检: ok=False 去味指数=95 字数=1452
+[12-07 00:32:13] 第209章 3轮未全过，先收下（标记待精修），继续冲刺
+[12-07 00:32:17] gemini ok ch209_track gemini/gemini-flash-lite-latest
+[12-07 00:32:17] 第209章《残阳喋血降孤王》定稿 1452字 去味指数95；累计82章 261060字
