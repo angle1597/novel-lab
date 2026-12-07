@@ -501,5 +501,8 @@
   "fixed": false,
   "tries": 1,
   "gates_after": []
+ },
+ "19": {
+  "draft_tries": 1
  }
 }
