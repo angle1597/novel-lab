@@ -82,3 +82,19 @@
 [12-07 22:50:37] 第46章 体检未过（指数87），修第2轮
 [12-07 22:50:49] 模型 w46_pol1_edit0 → gemini/gemini-3.5-flash-lite finish=STOP
 [12-07 22:52:23] 模型 w46_trk_j0 → gemini/gemini-3.5-flash-lite finish=STOP
+[12-07 22:52:25] 第46章 收下：3165字 指数87 体检未过
+[12-07 22:52:25] ===== 第47章 开写
+[12-07 22:52:57] 模型 w47_d0 → gemini/gemini-3.1-flash-lite-preview finish=STOP
+[12-07 22:53:15] 模型 w47_ext0 → gemini/gemini-flash-lite-latest finish=STOP
+[12-07 22:53:15] 第47章 续写第1轮不合格，丢弃
+[12-07 22:53:20] 模型 w47_ext1 → gemini/gemini-flash-lite-latest finish=STOP
+[12-07 22:53:20] 第47章 续写缺失场景 2520→3893字
+[12-07 22:53:31] 模型 w47_cmp0 → gemini/gemini-flash-lite-latest finish=STOP
+[12-07 22:53:31] 第47章 压缩稿字数1210不可用
+[12-07 22:53:41] 模型 w47_cmp1 → gemini/gemini-flash-lite-latest finish=STOP
+[12-07 22:53:41] 第47章 压缩 3893→2904字
+[12-07 22:53:41] 第47章 体检未过（指数90），修第1轮
+[12-07 22:55:51] 模型 w47_pol0_edit0 → gemini/gemma-4-26b-a4b-it finish=STOP
+[12-07 22:55:51] 第47章 体检未过（指数90），修第2轮
+[12-07 22:55:58] 模型 w47_pol1_edit0 → gemini/gemini-3.5-flash-lite finish=STOP
+[12-07 23:00:19] 模型 w47_trk_j0 → gemini/gemma-4-26b-a4b-it finish=STOP
