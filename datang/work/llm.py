@@ -52,8 +52,9 @@ def chains():
     ZA = [("zai", "glm-4.7-flash")] if Z else []
     GQ = [("groq", "openai/gpt-oss-120b"), ("groq", "qwen/qwen3.8-27b")] if Q else []
     OR = [("openrouter", "deepseek/deepseek-chat-v3-0324:free")] if O else []
-    return {"plan": GF + GL + ZA + GE + GQ, "draft": GL + GF + ZA + GE + OR + GQ,
-            "fix": GE + GL + ZA + OR + GQ, "track": GE + GL + ZA + GQ}
+    # 2026-12-07：统一按 Gemini → Gemma → Groq → Z.ai 降级
+    return {"plan": GF + GL + GE + GQ + ZA, "draft": GL + GF + GE + GQ + ZA + OR,
+            "fix": GL + GE + GQ + ZA + OR, "track": GL + GE + GQ + ZA}
 
 def _load():
     try: d = json.load(open(BREAKER))

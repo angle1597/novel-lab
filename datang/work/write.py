@@ -162,4 +162,4 @@ if __name__ == "__main__":
     try:
         main()
     except core.llm.LLMUnavailable as e:
-        log(f"模型不可用，交给下一轮：{e}"); core.summary(f"- 卷{VOL}：模型不可用，本轮停在这里（{e}）")
+        log(f"模型不可用，交给下一轮：{e}"); core.summary(f"- 卷{VOL}：模型不可用，本轮停在这里（{e}）"); sys.exit(3)

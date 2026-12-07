@@ -32,6 +32,34 @@ def modern_lines(text):
         out += [w for w in cfg.BANNED_TEXT if w in line and w != "全书完"]
     return sorted(set(out))
 
+
+# ---------------- 放宽规则（2026-12-07 晚）----------------
+# 每次生成最多 4 次（1 次 + 重试 3 次）。仍不合格时，只要没有“硬错误”（结构缺失/章号/起止/截断），
+# 就取问题最少的一稿放宽收下，剩余问题记入 novel/outline/review_queue.md 待复核，不再卡死整条流水线。
+HARD = re.compile(r"^(缺少卷|卷\d章号|卷\d起止|输出被截断|缺“## 贯穿型对手|缺章|缺第\d+章|第\d+章缺字段)")
+TRIES = 4
+
+def hard_errs(errs): return [e for e in errs if HARD.search(e)]
+
+def queue_review(what, errs):
+    p = "novel/outline/review_queue.md"
+    old = rd(p) or "# 待复核队列（校验放宽收下的稿，复核时逐条处理）\n"
+    wr(p, old.rstrip() + f"\n\n## {time.strftime('%m-%d %H:%M')} {what}\n" + "\n".join(f"- {e}" for e in errs) + "\n")
+    log(f"{what}：放宽收下，{len(errs)} 条问题进待复核队列")
+    core.summary(f"- {what}：校验 {TRIES} 次未全过，放宽收下，{len(errs)} 条进待复核队列")
+
+FORBID_HEAD = re.compile(r"不能写|不得写|禁写|不可写|留给后|属于后卷|本卷禁")
+def strip_forbid(text):
+    """去掉每卷“本卷不能写的事”小节（模型按提示列出的后卷事件，例如“太宗驾崩（卷八）”），其余照常校验。"""
+    out, skip = [], False
+    for l in text.splitlines():
+        st = l.strip()
+        if FORBID_HEAD.search(st): skip = True; continue
+        if skip and (st.startswith("#") or re.match(r"^(\*\*|【|[0-9一二三四五六七八九十]+[、.．])", st) or re.match(r"^[-*]\s*\*\*", st)):
+            skip = False
+        if not skip: out.append(l)
+    return "\n".join(out)
+
 # ---------------- 1. 设定集 v2 + 总纲 v3 ----------------
 def vol_sections(g):
     secs = {}
@@ -79,7 +107,8 @@ def check_master(g):
         if miss: errs.append(f"贯穿型对手{foe}在卷{miss}未出现")
     for k in range(1, 8):
         for w in ("驾崩", "全书完", "大结局"):
-            if any(w in l and not NEG.search(l) for l in t(k).splitlines()): errs.append(f"卷{k}不得出现“{w}”（只有卷八可以写）")
+            if any(w in l and not NEG.search(l) and not re.search(r"卷八|卷8|二十三年|第320章|全书", l.replace(w, "")) for l in strip_forbid(t(k)).splitlines()):
+                errs.append(f"卷{k}不得出现“{w}”（只有卷八可以写）")
     errs += [f"出现禁用物件/词：{w}" for w in modern_lines(g)]
     return errs
 
@@ -152,8 +181,8 @@ def bible():
    每卷标题下写：本卷时间推进（按月）、本卷主线节拍（500–800字，按时间顺序）、本卷一次性事件、卷末状态（人在哪、什么官、谁死了、谁成了敌人）、本卷不能写的事（属于后卷的）。
 3. 主线与暗线、节奏规则、续作尾巴（第320章）。
 卷一按已写正文摘要概括。各卷首尾相接：后一卷的开头紧接前一卷卷末状态。不要输出任何解释。"""
-    fb = ""
-    for i in range(4):
+    fb = ""; best = None
+    for i in range(TRIES):
         out = core.ask(p + fb, "plan", f"bible_master_{i}")
         txt = out["text"].strip(); txt = txt[txt.find("#"):] if "#" in txt else txt
         errs = check_master(txt) + (["输出被截断"] if out["finish"] == "MAX_TOKENS" else [])
@@ -161,8 +190,12 @@ def bible():
             wr("novel/02-总纲.md", txt + "\n"); open(N("novel/outline/bible.done"), "w").write("ok\n")
             save("datang 总纲 v3（逐卷首尾相接）"); log("总纲 v3 通过"); return
         log(f"总纲 v3 第{i+1}次不合格：{errs}")
+        if not hard_errs(errs) and (best is None or len(errs) < len(best[1])): best = (txt, errs)
         fb = "\n\n【上一稿不合格，必须改正下列问题；在上一稿基础上修改，输出完整总纲】\n" + "\n".join(f"- {e}" for e in errs[:20]) + "\n【上一稿】\n" + txt[:16000]
-    raise SystemExit("总纲 v3 四次不合格，停止")
+    if best:
+        wr("novel/02-总纲.md", best[0] + "\n"); open(N("novel/outline/bible.done"), "w").write("ok\n")
+        queue_review("总纲 v3", best[1]); save("datang 总纲 v3（放宽收下，问题进待复核）"); return
+    raise SystemExit(f"总纲 v3 {TRIES} 次都有结构性错误，停止：{hard_errs(errs)[:5]}")
 
 # ---------------- 2/3. 卷末状态卡 + 账本 ----------------
 CARD_NEED = ["①", "②", "③", "④", "⑤", "⑥", "⑦"]
@@ -275,7 +308,7 @@ def check_skeleton(k, rows):
 
 def skeleton(k):
     p0 = rd(f"novel/outline/vol{k}.skeleton.md").strip()
-    if p0 and not check_skeleton(k, parse_rows(p0)): return parse_rows(p0)
+    if p0 and not hard_errs(check_skeleton(k, parse_rows(p0))): return parse_rows(p0)
     lo, hi = cfg.VOLS[k - 1]
     allowed = [e for e, vs in cfg.ONCE_EVENTS.items() if k in vs]
     later = [f"卷{kk}：{'、'.join(cfg.LATER_PLACES[kk])}" for kk in range(k + 1, 9) if cfg.LATER_PLACES.get(kk)]
@@ -295,18 +328,23 @@ def skeleton(k):
 - 已死人物不得出场。
 - 卷首3章承接上一卷结尾；卷中两个小高潮；最后5章是卷末大战、升迁和新麻烦（钩向下一卷，但不提前写下一卷的事）。
 - 每3章至少一个适合拍短剧的名场面；同一种爽法本卷最多用三次；不重复“被弹劾→算账打脸”。"""
-    fb = ""
-    for i in range(3):
+    fb = ""; best = None
+    def keep(rows):
+        txt = "\n".join(f"第{n}章｜{r['title']}｜{r['time']}｜{r['place']}｜{r['who']}｜{r['tag']}｜{r['event']}" for n, r in sorted(rows.items()) if lo <= n <= hi)
+        wr(f"novel/outline/vol{k}.skeleton.md", txt + "\n")
+        return {n: r for n, r in rows.items() if lo <= n <= hi}
+    for i in range(TRIES):
         out = core.ask(p + fb, "plan", f"skel_v{k}_{i}")
         rows = parse_rows(out["text"])
         errs = check_skeleton(k, rows) + (["输出被截断，请精简每行"] if out["finish"] == "MAX_TOKENS" else [])
         if not errs:
-            txt = "\n".join(f"第{n}章｜{r['title']}｜{r['time']}｜{r['place']}｜{r['who']}｜{r['tag']}｜{r['event']}" for n, r in sorted(rows.items()) if lo <= n <= hi)
-            wr(f"novel/outline/vol{k}.skeleton.md", txt + "\n"); save(f"datang 卷{k}骨架")
-            log(f"卷{k}骨架通过（第{i+1}次）"); return {n: r for n, r in rows.items() if lo <= n <= hi}
+            r = keep(rows); save(f"datang 卷{k}骨架"); log(f"卷{k}骨架通过（第{i+1}次）"); return r
         log(f"卷{k}骨架第{i+1}次不合格（{len(errs)}条）：{errs[:8]}")
+        if not hard_errs(errs) and (best is None or len(errs) < len(best[1])): best = (rows, errs)
         fb = "\n\n【上一次不合格，必须逐条改正】\n" + "\n".join(f"- {e}" for e in errs[:25])
-    raise SystemExit(f"卷{k}骨架三次不合格，停止")
+    if best:
+        r = keep(best[0]); queue_review(f"卷{k}骨架", best[1]); save(f"datang 卷{k}骨架（放宽收下）"); return r
+    raise SystemExit(f"卷{k}骨架 {TRIES} 次都缺章/截断，停止：{hard_errs(errs)[:5]}")
 
 # ---------------- 细纲 ----------------
 FIELDS = ["时间", "地点", "出场人物", "史料锚点", "核心事件", "章尾钩子"]
@@ -355,15 +393,17 @@ def details(k, rows):
 每章以“### 第 N 章：章名”开头，下面逐行写（每行“- 字段：内容”）：时间（与骨架一致）、地点、出场人物、史料锚点（人名或地名关键词，顿号分隔）、核心事件、目标情绪、主角目标/关键选择、章首钩子、爽点及其打断点（延迟/不给/代价三选一）、转折、生活细节（一个真实的唐代生活小细节，不灵异）、配角自主议题、分场（2–4场）、章尾钩子。
 陆兴汉有私心和小算计、会算错，不是最优解机器。已死人物不得出场；不得写骨架以外、属于后面卷的事。
 只输出第{s}–{e}章的细纲，不要其他说明。"""
-        fb = ""
-        for i in range(3):
+        fb = ""; best = None
+        for i in range(TRIES):
             out = core.ask(p + fb, "plan", f"detail_v{k}_{s}_{i}")
             errs = check_details(k, out["text"], s, e, rows) + (["输出被截断"] if out["finish"] == "MAX_TOKENS" else [])
             if not errs: break
             log(f"卷{k}第{s}–{e}章细纲第{i+1}次不合格：{errs[:8]}")
+            if not hard_errs(errs) and (best is None or len(errs) < len(best[1])): best = (out, errs)
             fb = "\n\n【上一次不合格，必须改正】\n" + "\n".join(f"- {x}" for x in errs[:20])
         else:
-            raise SystemExit(f"卷{k}第{s}–{e}章细纲三次不合格，停止")
+            if not best: raise SystemExit(f"卷{k}第{s}–{e}章细纲 {TRIES} 次都缺章/缺字段，停止：{hard_errs(errs)[:5]}")
+            out = best[0]; queue_review(f"卷{k}第{s}–{e}章细纲", best[1])
         t = out["text"]; t = t[re.search(rf"^### 第 ?{s} ?章", t, re.M).start():].strip()
         t = re.split(rf"^### 第 ?{e + 1} ?章", t, flags=re.M)[0].strip()
         have = (have.rstrip() + "\n\n" + t + "\n").lstrip()
@@ -418,3 +458,4 @@ if __name__ == "__main__":
     except core.llm.LLMUnavailable as e:
         log(f"模型不可用，交给下一轮：{e}")
         core.summary(f"- 细纲：模型不可用，本轮停在这里（{e}）")
+        sys.exit(3)
