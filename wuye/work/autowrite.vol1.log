@@ -1,0 +1,26 @@
+[12-07 05:12:42] 第1章细纲未就绪，等细纲流水线（60秒后拉取）
+[12-07 05:13:43] 第1章细纲未就绪，等细纲流水线（60秒后拉取）
+[12-07 05:15:20] llm ok ch1_draft gemini/gemini-3-flash-preview（前面失败：gemini/gemma-4-31b-it: 429 b'{\n  "error": {\n    "code": 429,\n    "message":  | gemini/gemma-4-26b-a4b-it: 429 b'{\n  "error": {\n    "code": 429,\n    "messag | groq/qwen/qwen3.8-27b: 403 b'error code: 1010\n' | groq/openai/gpt-oss-120b: 403 b'error code: 1010\n'）
+[12-07 05:15:21] 第1章 第1轮体检: ok=False 去味指数=88 字数=4839
+[12-07 05:20:21] llm fail ch1_fix1: 0b: 403 b'error code: 1010\n'
+[llm] fail groq/qwen/qwen3.8-27b: 403 b'error code: 1010\n'
+[llm] fail groq/openai/gpt-oss-120b: 403 b'error code: 1010\n'
+[llm] fail groq/qwen/qwen3.8-27b: 403 b'error code: 1010\n'
+[llm] fail groq/openai/gpt-oss-120b: 403 b'error code: 1010\n'
+[llm] all models failed
+
+[12-07 05:26:21] llm fail ch1_fix1: 0b: 403 b'error code: 1010\n'
+[llm] fail groq/qwen/qwen3.8-27b: 403 b'error code: 1010\n'
+[llm] fail groq/openai/gpt-oss-120b: 403 b'error code: 1010\n'
+[llm] fail groq/qwen/qwen3.8-27b: 403 b'error code: 1010\n'
+[llm] fail groq/openai/gpt-oss-120b: 403 b'error code: 1010\n'
+[llm] all models failed
+
+[12-07 05:33:22] llm fail ch1_fix1: 0b: 403 b'error code: 1010\n'
+[llm] fail groq/qwen/qwen3.8-27b: 403 b'error code: 1010\n'
+[llm] fail groq/openai/gpt-oss-120b: 403 b'error code: 1010\n'
+[llm] fail groq/qwen/qwen3.8-27b: 403 b'error code: 1010\n'
+[llm] fail groq/openai/gpt-oss-120b: 403 b'error code: 1010\n'
+[llm] all models failed
+
+[12-07 05:36:22] 所有模型失败，停止
