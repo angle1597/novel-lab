@@ -75,3 +75,10 @@
 [12-07 06:59:30] 第6章 2轮未全过，先收下（标记待精修）
 [12-07 06:59:30] 第6章《深夜的静音规范》定稿 3926字 去味指数84
 [12-07 07:00:07] llm ok ch6_track groq/qwen/qwen3.8-27b（前面失败：gemini/gemma-4-31b-it: 503 { "error": { "code": 503, "message": "This model is  | gemini/gemma-4-26b-a4b-it: 503 { "error": { "code": 503, "message": "This model）
+[12-07 07:08:49] llm fail ch7_draft（第1次）:  may be temporarily overloaded, please t | gemini/gemma-4-31b-it: 503 { "error": { "code": 503, "message": "This model is currently experiencing high de | gemini/gemma-4-26b-a4b-it: 503 { "error": { "code": 503, "message": "This model is currently experiencing hig | zai/glm-4.7-flash: 429 {"error":{"code":"1305","message":"The service may be temporarily overloaded, please t | gemini/gemini-3.7-flash: 429 { "error": { "code": 429, "message": "You exceeded your current quota, please ch | gemini/gemini-3.6-flash: 429 { "error": { "code": 429, "message": "You exceeded your current quota, please ch
+[12-07 07:18:07] llm ok ch7_draft gemini/gemma-4-26b-a4b-it（前面失败：gemini/gemma-4-31b-it: 503 { "error": { "code": 503, "message": "This model is  | gemini/gemma-4-26b-a4b-it: 503 { "error": { "code": 503, "message": "This model | zai/glm-4.7-flash: 429 {"error":{"code":"1305","message":"The service may be te | gemini/gemini-3.5-flash: 429 { "error": { "code": 429, "message": "You exceeded）
+[12-07 07:18:07] 第7章 第1轮体检: ok=False 去味指数=75 字数=2368
+[12-07 07:18:13] llm ok ch7_fix1 groq/qwen/qwen3.8-27b（前面失败：gemini/gemma-4-26b-a4b-it: 503 { "error": { "code": 503, "message": "This model）
+[12-07 07:18:13] 第7章 第2轮体检: ok=False 去味指数=75 字数=3684
+[12-07 07:18:13] 第7章 2轮未全过，先收下（标记待精修）
+[12-07 07:18:13] 第7章《电梯里的生死博弈》定稿 3684字 去味指数75
