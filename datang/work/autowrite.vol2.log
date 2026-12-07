@@ -83,3 +83,9 @@
 [12-07 00:51:55] 第51章 2轮未全过，先收下（标记待精修），继续冲刺
 [12-07 00:53:23] gemini ok ch51_track gemini/gemma-4-31b-it
 [12-07 00:53:23] 第51章《冰融与春算》定稿 6319字 去味指数98；累计177章 572007字
+[12-07 00:53:40] gemini ok ch52_draft gemini/gemini-3.1-flash-lite-preview
+[12-07 00:53:41] 第52章 第1轮体检: ok=False 去味指数=91 字数=2278
+[12-07 00:53:53] gemini ok ch52_fix1 gemini/gemini-3.1-flash-lite-preview
+[12-07 00:53:53] 第52章 第2轮体检: ok=True 去味指数=93 字数=3086
+[12-07 00:55:21] gemini ok ch52_track gemini/gemma-4-31b-it
+[12-07 00:55:21] 第52章《船坞里的竹骨帆》定稿 3086字 去味指数93；累计185章 597764字
