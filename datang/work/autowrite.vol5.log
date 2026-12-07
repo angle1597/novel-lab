@@ -167,3 +167,12 @@
 [12-07 00:36:51] gemini ok ch177_track gemini/gemma-4-26b-a4b-it
 [12-07 00:36:51] 追踪 JSON 解析失败: Expecting property name enclosed in double quotes: line 1 column 2 (char 1)
 [12-07 00:36:51] 第177章《辽东城头起硬帆》定稿 4986字 去味指数77；累计92章 294315字
+[12-07 00:37:02] gemini ok ch178_draft gemini/gemini-3.5-flash-lite
+[12-07 00:37:03] 第178章 第1轮体检: ok=False 去味指数=83 字数=2243
+[12-07 00:37:09] gemini ok ch178_fix1 gemini/gemini-3.5-flash-lite
+[12-07 00:37:09] 第178章 第2轮体检: ok=False 去味指数=87 字数=2420
+[12-07 00:37:15] gemini ok ch178_fix2 gemini/gemini-3.5-flash-lite
+[12-07 00:37:16] 第178章 第3轮体检: ok=False 去味指数=87 字数=2713
+[12-07 00:37:16] 第178章 3轮未全过，先收下（标记待精修），继续冲刺
+[12-07 00:37:19] gemini ok ch178_track gemini/gemini-3.5-flash-lite
+[12-07 00:37:19] 第178章《白江口夜袭破鬼室》定稿 2713字 去味指数87；累计115章 367571字
