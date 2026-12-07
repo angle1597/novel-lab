@@ -69,3 +69,16 @@
 [12-08 06:51:33] 模型 seam7_j0 → gemini/gemma-4-31b-it finish=STOP
 [12-08 06:54:06] 模型 seam7_242_edit0 → gemini/gemma-4-31b-it finish=STOP
 [12-08 06:56:39] 模型 seam7_243_edit0 → gemini/gemma-4-31b-it finish=STOP
+[12-08 07:04:23] ===== 第244章 开写
+[12-08 07:04:36] 模型 w244_d0 → gemini/gemini-3.1-flash-lite finish=STOP
+[12-08 07:04:36] 第244章 初稿被输出门拦下（第1次）：找不到“# 第244章”章头
+[12-08 07:04:47] 模型 w244_d1 → gemini/gemini-3.1-flash-lite finish=STOP
+[12-08 07:04:48] 第244章 初稿被输出门拦下（第2次）：出现禁用词：算盘
+[12-08 07:05:05] 模型 w244_d2 → gemini/gemini-3.1-flash-lite-preview finish=STOP
+[12-08 07:05:11] 模型 w244_ext0 → gemini/gemini-flash-lite-latest finish=STOP
+[12-08 07:05:11] 第244章 续写缺失场景 1896→3224字
+[12-08 07:05:11] 第244章 质检第1轮未过：['禁用/句式：禁用词「一丝」×1', '禁用/句式：不是A而是B ×1', '去味指数76<85']
+[12-08 07:09:06] 模型 w244_p0_0_j0 → gemini/gemma-4-31b-it finish=STOP
+[12-08 07:09:46] 模型 w244_p0_12_j0 → gemini/gemma-4-26b-a4b-it finish=STOP
+[12-08 07:11:19] 模型 w244_trk_j0 → gemini/gemma-4-26b-a4b-it finish=STOP
+[12-08 07:11:19] 第244章 约束卡核对给了不合格但没写理由，视为误判：{'must': True, 'forbid_hit': True, 'time': True, 'ending': True, 'why': ''}
