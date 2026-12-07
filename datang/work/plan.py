@@ -23,10 +23,12 @@ def vol1_summaries():
 def save(msg):
     core.commit(msg, PATHS)
 
+NEG = re.compile(r"禁|不得|没有|不能|删除|不再|严禁|不用|不写|不许|避免|杜绝|不可|勿|替代|代替|改为|改用|换成|→|而非|不是|❌|×|不出现|不准|红线|取代"+r"|留到|属于后|后卷|下一卷|下卷|之后才")
+
 def modern_lines(text):
     out = []
     for line in text.splitlines():
-        if re.search(r"禁|不得|没有|不能|删除|不再|严禁|不用|不写|不许|避免|杜绝|不可|勿|替代|代替|改为|改用|换成|→|而非|不是|❌|×|不出现|不准|红线|取代", line): continue
+        if NEG.search(line): continue
         out += [w for w in cfg.BANNED_TEXT if w in line and w != "全书完"]
     return sorted(set(out))
 
@@ -64,7 +66,7 @@ def check_master(g):
     if "长安" not in t(4): errs.append("卷四末太宗回长安")
     for k in (5, 6, 7):
         for line in t(k).splitlines():
-            if re.search(r"(李世民|太宗|陛下).{0,8}(亲征|亲临|御驾|督战|登船|临阵)", line): errs.append(f"卷{k}太宗不得再上前线：{line[:40]}")
+            if not NEG.search(line) and re.search(r"(李世民|太宗|陛下).{0,8}(亲征|亲临|御驾|督战|登船|临阵)", line): errs.append(f"卷{k}太宗不得再上前线：{line[:40]}")
     for k in (5, 6, 7, 8):
         if not re.search(r"新罗|金春秋|金庾信", t(k)): errs.append(f"卷{k}必须有新罗线")
     if "生母" not in t(2): errs.append("卷二收生母线")
@@ -77,7 +79,7 @@ def check_master(g):
         if miss: errs.append(f"贯穿型对手{foe}在卷{miss}未出现")
     for k in range(1, 8):
         for w in ("驾崩", "全书完", "大结局"):
-            if w in t(k): errs.append(f"卷{k}不得出现“{w}”")
+            if any(w in l and not NEG.search(l) for l in t(k).splitlines()): errs.append(f"卷{k}不得出现“{w}”（只有卷八可以写）")
     errs += [f"出现禁用物件/词：{w}" for w in modern_lines(g)]
     return errs
 
@@ -104,25 +106,39 @@ def bible():
 【旧总纲 v2】\n{rd('novel/02-总纲.md')}
 【卷一（第1–40章）已写正文的逐章摘要（已发生，不可推翻；其中老秦头第22章重伤未死）】\n{v1}
 """
-    # 设定集 v2
+    # 设定集 v2 = 模型写的《v2 修订》一节（优先）+ v1 原文。免费模型一次写不出 6000 字完整设定，改成只写修订节。
     if not os.path.exists(N("novel/outline/bible.setting.done")):
-        p = base + """任务：输出完整的《设定集 v2》markdown，第一行“# 《大唐：陛下别撤军，臣能打到扶桑》设定集 v2（2026-12-07）”。
-保留 v1 的结构（一句话、创作宪法、金手指边界、唐制、人物、地理与季节、文风），把修正清单逐条写进对应位置：唐制写“十人为火、五十人为队、百人为旅、三百人为团”；表字子安由李勣所赐；张亮的史实结局与刘仁轨接掌水军；倭国 645 年后局面（孝德、中大兄、中臣镰足，苏我入鹿已死，反派为虚构苏我余党与豪族）；太宗卷四末回长安后不上前线；新罗线、贯穿型对手（新增一个虚构人物写进“虚构对手”，长安朝中人物，从卷五斗到卷八）、生母线卷二收、降将线；陆兴汉魂穿无现代物件，账本是自己用麻纸订的、靛蓝粗布封皮，写字用炭条；称呼规矩（崔砚行九、熟人叫九郎；薛仁贵名礼字仁贵）。
-真实人物只按史书写品格。
-篇幅：完整设定集，不少于 6000 字（v1 约 7800 字，结构与细节都要保留）。唐制一节原文照抄“十人为火（火长）、五十人为队（队正）、百人为旅（旅帅）、三百人为团（校尉）”。
-设定集里不要点名列举任何现代物件或禁用词（只写“不得出现任何现代物件、现代文字和超时代火器”这一句即可）。
-不要输出任何解释，只输出设定集正文。"""
+        v1 = rd("novel/01-设定集.md")
+        p = base + """任务：写《设定集 v2 修订》一节，它会放在 v1 设定集的最前面，与 v1 冲突处以它为准。markdown，第一行“# 设定集 v2 修订（2026-12-07，优先于下文 v1）”。
+逐小节写（每小节 150–400 字，合计 2000–4000 字）：
+## 唐制：原文照抄“十人为火（火长）、五十人为队（队正）、百人为旅（旅帅）、三百人为团（校尉）”，折冲府八百至一千二百人
+## 表字：子安，由李勣所赐（何时、为何）
+## 张亮与水军：张亮贞观十九年领水军攻卑沙城，贞观二十年三月以谋反罪被诛；卷三起刘仁轨经陆兴汉举荐转任水军，白江口主帅是他
+## 倭国：645年乙巳之变后，孝德天皇在难波，中大兄皇子为皇太子掌权，中臣镰足辅政；苏我入鹿、虾夷已死；卷七反派是虚构的苏我余党与西国豪族
+## 太宗：卷四末因风疾回长安，此后不上前线；卷七难波受降由李勣持节代行；贞观二十三年五月驾崩
+## 新罗线：金春秋、金庾信卷五到卷八既是盟友也是对手
+## 贯穿型对手：新增一个虚构的长安朝中人物（姓名、官职、出身、动机、与陆兴汉的冲突点、卷五到卷八怎么斗、卷八怎么收）
+## 生母线：卷二收尾，陆兴汉用军功和钱把生母从洛阳老宅接出安置，嫡兄陆承业的态度
+## 降将线：高延寿、高惠真卷三卷四做向导、劝降、内应
+## 物件与称呼：账本是陆兴汉自己用麻纸订的册子，靛蓝粗布封皮（蓝皮账本），写字用炭条，后用毛笔；崔砚行九，熟人当面叫九郎；薛仁贵名礼字仁贵；裴蘅，其父裴济叫她阿蘅
+不要点名列举任何现代物件或禁用词。不要输出任何解释，只输出这一节。"""
         fb = ""
         for i in range(4):
             out = core.ask(p + fb, "plan", f"bible_setting_{i}")
             txt = out["text"].strip()
             txt = txt[txt.find("#"):] if "#" in txt else txt
-            errs = check_bible(txt) + (["输出被截断"] if out["finish"] == "MAX_TOKENS" else [])
+            full = txt + "\n\n---\n\n" + v1.replace("# ", "# （v1）", 1)
+            errs = check_bible(full) + (["输出被截断"] if out["finish"] == "MAX_TOKENS" else [])
+            errs = [e for e in errs if "太短" not in e] + (["修订节太短（应 2000 字以上）"] if len(txt) < 1800 else [])
+            errs += [f"修订节出现禁用物件/词：{w}" for w in modern_lines(txt)]
+            if not re.search(r"三百人为一?团", txt): errs.append("修订节缺唐制原文“三百人为团”")
+            if "贯穿型对手" not in txt: errs.append("修订节缺“## 贯穿型对手”小节")
+            errs = sorted(set(errs))
             if not errs:
-                wr("novel/01-设定集.md", txt + "\n"); open(N("novel/outline/bible.setting.done"), "w").write("ok\n")
-                save("datang 设定集 v2"); log("设定集 v2 通过"); break
+                wr("novel/01-设定集.md", full + "\n"); open(N("novel/outline/bible.setting.done"), "w").write("ok\n")
+                save("datang 设定集 v2（修订节 + v1）"); log("设定集 v2 通过"); break
             log(f"设定集 v2 第{i+1}次不合格：{errs}")
-            fb = "\n\n【上一稿不合格，必须改正下列问题；在上一稿基础上修改补全，输出完整的设定集】\n" + "\n".join(f"- {e}" for e in errs) + "\n【上一稿】\n" + txt[:14000]
+            fb = "\n\n【上一稿不合格，必须改正下列问题；在上一稿基础上修改补全，输出完整的修订节】\n" + "\n".join(f"- {e}" for e in errs) + "\n【上一稿】\n" + txt[:8000]
         else:
             raise SystemExit("设定集 v2 四次不合格，停止")
     # 总纲 v3
