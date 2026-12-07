@@ -88,3 +88,16 @@
 [12-08 07:05:46] 模型 w289_p0_0_j0 → groq/openai/gpt-oss-120b finish=stop
 [12-08 07:06:37] 模型 w289_trk_j0 → gemini/gemma-4-26b-a4b-it finish=STOP
 [12-08 07:06:37] 第289章 约束卡核对给了不合格但没写理由，视为误判：{'must': True, 'forbid_hit': True, 'time': True, 'ending': True, 'why': ''}
+[12-08 07:06:38] 第289章 定稿：3460字 指数88 
+[12-08 07:06:38] ===== 第290章 开写
+[12-08 07:09:42] 模型 w290_d0 → zai/glm-4.7-flash finish=stop
+[12-08 07:13:05] 模型 w290_cmp0 → gemini/gemma-4-31b-it finish=STOP
+[12-08 07:13:05] 第290章 压缩稿字数4562不可用
+[12-08 07:16:00] 模型 w290_cmp1 → gemini/gemma-4-26b-a4b-it finish=MAX_TOKENS
+[12-08 07:16:00] 第290章 压缩稿被输出门拦下：finishReason=MAX_TOKENS（被截断）
+[12-08 07:16:00] 第290章 质检第1轮未过：['禁用/句式：禁用词「仿佛」×1', '禁用/句式：禁用词「一丝」×2', '禁用/句式：禁用词「一抹」×1', '禁用/句式：禁用词「嘴角勾起」×1', '禁用/句式：禁用词「眼中闪过」×1', '去味指数73<85']
+[12-08 07:19:12] 模型 w290_p0_0_j0 → gemini/gemma-4-31b-it finish=STOP
+[12-08 07:20:57] 模型 w290_p0_12_j0 → gemini/gemma-4-31b-it finish=STOP
+[12-08 07:24:21] 模型 w290_p0_24_j0 → gemini/gemma-4-31b-it finish=STOP
+[12-08 07:31:34] 模型 w290_trk_j0 → gemini/gemma-4-31b-it finish=STOP
+[12-08 07:31:34] 第290章 约束卡核对给了不合格但没写理由，视为误判：{'must': True, 'forbid_hit': True, 'time': True, 'ending': True, 'why': ''}
