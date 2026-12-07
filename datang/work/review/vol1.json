@@ -41,5 +41,24 @@
   "fixed": false,
   "chars_after": 4610,
   "index_after": 94
+ },
+ "3": {
+  "score": 0,
+  "chars_before": 4790,
+  "issues": [
+   {
+    "type": "硬检",
+    "desc": "字数过多：4790字，多半有重复或拖沓，压到3300–3600",
+    "how": ""
+   },
+   {
+    "type": "解析失败",
+    "desc": "番茄男频历史文《大唐：陛下别撤军，臣能打到扶桑》责任编辑。\n严格审核第3章。\n只输出一个 JSON，不要别的。\n\n        *   时间：六月二十二日–二十三日，驻跸山之战。\n        *   核心事件：陆兴汉因“违令挪营”面临审判 $\\rightarrow$ 用情报保命 $\\rightarrow$ 提议“惊牛计” $\\rightarrow$ 实施计谋 $\\rightarrow$ 功劳",
+    "how": ""
+   }
+  ],
+  "fixed": true,
+  "chars_after": 2898,
+  "index_after": 94
  }
 }
