@@ -266,3 +266,11 @@
 [12-07 01:02:12] gemini ok ch271_track gemini/gemini-3.1-flash-lite-preview
 [12-07 01:02:12] 追踪 JSON 解析失败: Invalid control character at: line 5 column 19 (char 479)
 [12-07 01:02:12] 第271章《疏勒城下商战急》定稿 2975字 去味指数85；累计201章 656147字
+[12-07 01:02:21] gemini ok ch272_draft gemini/gemini-3.1-flash-lite-preview
+[12-07 01:02:21] 第272章 第1轮体检: ok=False 去味指数=74 字数=1893
+[12-07 01:02:28] gemini ok ch272_fix1 gemini/gemini-3.1-flash-lite-preview
+[12-07 01:02:29] 第272章 第2轮体检: ok=False 去味指数=94 字数=2607
+[12-07 01:02:45] gemini ok ch272_fix2 gemini/gemini-3.1-flash-lite-preview
+[12-07 01:02:46] 第272章 第3轮体检: ok=True 去味指数=94 字数=3176
+[12-07 01:02:50] gemini ok ch272_track gemini/gemini-3.1-flash-lite-preview
+[12-07 01:02:50] 第272章《葱岭冰川铁蹄过》定稿 3176字 去味指数94；累计204章 671714字
