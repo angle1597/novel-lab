@@ -6,11 +6,11 @@
 - Gemma 4 每模型 14400 次/天、30 RPM：体检修改(fix)和追踪(track)主力。
 - Z.ai glm-4.7-flash 只允许 1 个并发：作兜底。Groq 12-14 起 100 次/天且 8K TPM：最后兜底。
 遇 429 记入 /tmp/llm_exhausted.json 半小时内跳过。用法: LLM_ROLE=draft python3 work/llm.py prompt.txt"""
-import sys, os, json, time, urllib.request, urllib.error
+import sys, os, re, json, time, urllib.request, urllib.error
 prompt = open(sys.argv[1], encoding="utf-8").read() if len(sys.argv) > 1 else sys.stdin.read()
 ROLE = os.getenv("LLM_ROLE", "draft")
 G, Q, O, Z = os.getenv("GEMINI_API_KEY"), os.getenv("GROQ_API_KEY"), os.getenv("OPENROUTER_API_KEY"), os.getenv("ZAI_API_KEY")
-EX = "/tmp/llm_exhausted.json"; CACHE = "/tmp/gemini_models.json"
+EX = "/tmp/wuye_llm_exhausted.json"; CACHE = "/tmp/gemini_models.json"
 
 def post(url, body, headers, timeout=int(os.getenv("LLM_TIMEOUT", "300"))):
     req = urllib.request.Request(url, data=json.dumps(body).encode(), headers={"Content-Type": "application/json", "User-Agent": "Mozilla/5.0 (X11; Linux x86_64) hark-novel/1.0", **headers})
@@ -59,11 +59,12 @@ if PREFER:
     CHAIN = [x for g in PREFER.split(",") for x in GROUPS.get(g.strip(), [])]
 
 def exhausted():
+    """值是到期时间戳。按天的限额跳过30分钟；按分钟的限额(TPM/RPM)只跳过2分钟，避免把每分钟限流当成用完。"""
     try: d = json.load(open(EX))
     except Exception: d = {}
-    return {k: v for k, v in d.items() if time.time() - v < 1800}
-def mark(k):
-    d = exhausted(); d[k] = time.time(); json.dump(d, open(EX, "w"))
+    return {k: v for k, v in d.items() if v > time.time()}
+def mark(k, secs=1800):
+    d = exhausted(); d[k] = time.time() + secs; json.dump(d, open(EX, "w"))
 
 call = {"gemini": gemini, "zai": lambda m: oai("https://api.z.ai/api/paas/v4", Z, m),
         "groq": lambda m: oai("https://api.groq.com/openai/v1", Q, m),
@@ -79,9 +80,14 @@ for attempt in range(4):
                 sys.stdout.write(out); sys.stderr.write(f"[llm] model={k} role={ROLE}\n"); sys.exit(0)
             sys.stderr.write(f"[llm] empty {k}\n")
         except urllib.error.HTTPError as e:
-            body = e.read()[:150]; sys.stderr.write(f"[llm] fail {k}: {e.code} {body!r}\n")
-            if e.code in (429, 404, 400, 413) and not (prov == "zai" and b"1302" in body): mark(k)
+            full = e.read(); body = full[:150]
+            msg = " ".join(full.decode("utf-8", "ignore").split())[:260]
+            sys.stderr.write(f"[llm] fail {k}: {e.code} {msg}\n")
+            if e.code == 429:
+                mark(k, 1800 if (b"PerDay" in full or b"per day" in full.lower() or b"daily" in full.lower()) else 120)
+            elif e.code in (404, 400, 413) and not (prov == "zai" and b"1302" in body): mark(k)
+            elif e.code in (500, 502, 503): mark(k, 90)
         except Exception as e:
             sys.stderr.write(f"[llm] fail {k}: {str(e)[:150]}\n")
-    time.sleep(30 * (attempt + 1))
+    time.sleep(45 * (attempt + 1))
 sys.stderr.write("[llm] all models failed\n"); sys.exit(1)

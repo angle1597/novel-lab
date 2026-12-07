@@ -55,15 +55,16 @@ def llm(prompt, tag):
     pf = N(f"work/tmp/{tag}.prompt.txt"); os.makedirs(os.path.dirname(pf), exist_ok=True)
     open(pf, "w", encoding="utf-8").write(prompt)
     role = "plan" if (tag.startswith(("outline", "bible")) or "card" in tag) else "fix" if "_fix" in tag else "track" if "track" in tag else "draft"
-    for attempt in range(3):
+    for attempt in range(8):   # 免费额度常被限流：最多等约40分钟再放弃
         r = subprocess.run([sys.executable, N("work/llm.py"), pf], capture_output=True, text=True, timeout=1800, env={**os.environ, "LLM_ROLE": role})
         if r.returncode == 0 and r.stdout.strip():
             m = re.search(r"model=(\S+)", r.stderr)
             fails = [l[11:90] for l in r.stderr.splitlines() if l.startswith("[llm] fail")]
             log(f"llm ok {tag} {m.group(1) if m else ''}" + (f"（前面失败：{' | '.join(fails[:4])}）" if fails else ""))
             return r.stdout
-        log(f"llm fail {tag}: {r.stderr[-300:]}")
-        time.sleep(60 * (attempt + 1))
+        log(f"llm fail {tag}（第{attempt+1}次）: " + " | ".join(l[11:120] for l in r.stderr.splitlines() if l.startswith("[llm] fail"))[-600:])
+        if os.path.exists(N("STOP")): break
+        time.sleep(300)
     log("所有模型失败，停止"); sys.exit(3)
 gemini = llm  # review.py 兼容
 
