@@ -55,3 +55,12 @@
 [12-07 18:39:48] 第81章骨架未就绪，等骨架流水线（60秒后拉取）
 [12-07 18:41:04] llm ok volcard_3 gemini/gemini-3.5-flash-lite 15秒
 [12-07 18:42:05] llm ok detail_81_0 gemini/gemini-3.5-flash 58秒
+[12-07 18:43:00] llm ok ch81_draft zai/glm-4.5-flash 52秒
+[12-07 18:43:00] 第81章 体检(修0轮后): ok=False 去味指数=95 字数=600
+[12-07 18:43:09] llm ok ch81_fix1 gemini/gemini-flash-lite-latest 9秒
+[12-07 18:43:10] 第81章 体检(修1轮后): ok=False 去味指数=95 字数=1560
+[12-07 18:43:15] llm ok ch81_fix2 gemini/gemini-flash-lite-latest 5秒
+[12-07 18:43:15] 第81章 体检(修2轮后): ok=False 去味指数=82 字数=1861
+[12-07 18:43:21] llm ok ch81_fix3 gemini/gemini-flash-lite-latest 5秒
+[12-07 18:43:22] 第81章 体检(修3轮后): ok=False 去味指数=83 字数=2222
+[12-07 18:43:22] 第81章修3轮仍不达收稿门槛（去味83<85；字数2222），草稿存 work/repair/，进待精修队列，跳过
