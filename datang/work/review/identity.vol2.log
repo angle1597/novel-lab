@@ -18,3 +18,10 @@
 [12-07 03:27:08] 第52章 改2段
 [12-07 03:28:36] gemini ok id54_track gemini/gemma-4-31b-it
 [12-07 03:28:36] 第54章 改2段
+[12-07 03:34:56] gemini fail id55_track: n  "error": {\n    "code": 503,\n    "message": "This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try a'
+[llm] fail groq/qwen/qwen3.8-27b: 403 b'error code: 1010\n'
+[llm] fail groq/openai/gpt-oss-120b: 403 b'error code: 1010\n'
+[llm] all models failed
+
+[12-07 03:37:02] gemini ok id55_track gemini/gemma-4-26b-a4b-it
+[12-07 03:37:02] 第55章 解析失败 Extra data: line 1 column 61 (char 60)
