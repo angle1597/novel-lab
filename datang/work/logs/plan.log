@@ -49,3 +49,6 @@
 [12-07 22:14:25] 模型 endcard_v2_0_j0 → gemini/gemini-flash-lite-latest finish=STOP
 [12-07 22:14:25] 卷2结尾卡不合格：732字，缺栏[]
 [12-07 22:15:08] 模型 endcard_v2_1_j0 → gemini/gemini-3-flash-preview finish=STOP
+[12-07 22:15:09] ===== 卷2 细纲定稿
+[12-07 22:15:09] ===== 卷3 细纲开始
+[12-07 22:25:35] 模型 skel_v3_0 → gemini/gemma-4-26b-a4b-it finish=STOP
