@@ -18,9 +18,9 @@ def vol_reviewed(k):
     return os.path.exists(N(f"{cfg.STATE}/fix1.done")) if k == 1 else os.path.exists(N(f"{cfg.STATE}/review/vol{k}.done"))
 
 def slots():
-    """滚动复核：卷写完必须复核完才腾出名额。名额 3 个，按卷号取“缺章或未复核”的前 3 卷。
+    """滚动复核：卷写完必须复核完才腾出名额。名额 7 个（2026-12-08 提速，卷2–8 全开），按卷号取“缺章或未复核”的卷。
     返回 (写作卷, 复核卷)。"""
-    open_vols = [k for k, (lo, hi) in enumerate(cfg.VOLS, 1) if k > 1 and (any(not core.have(n) for n in range(lo, hi + 1)) or not vol_reviewed(k))][:3]
+    open_vols = [k for k, (lo, hi) in enumerate(cfg.VOLS, 1) if k > 1 and (any(not core.have(n) for n in range(lo, hi + 1)) or not vol_reviewed(k))][:7]
     w = [k for k in open_vols if any(not core.have(n) for n in range(cfg.VOLS[k - 1][0], cfg.VOLS[k - 1][1] + 1))]
     r = [k for k in open_vols if k not in w]
     return w, r

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """《大唐》写章（2026-12-07 重做）。在 datang/ 下运行：python3 work/write.py --vol K --minutes 300 [--wait 200]
 - 卷K细纲 done（novel/outline/volK.done）才开写；没 done 就每 5 分钟拉一次仓库等，最多 --wait 分钟。
-- 卷内严格串行；同时最多 3 卷由工作流 matrix 控制。
+- 卷内严格串行；同时最多 7 卷（卷2–8 全部）由工作流 matrix 控制，各路用 LLM_LANE 错开首选模型。
 - 提示带：事实账本（截至本章前）、上一卷结尾卡（volK.start.md）、最近 5 章摘要、上一章结尾、本章与下一章细纲、史料片段。
 - 输出门 → 字数（不足续写缺失场景，超了压缩）→ 去AI味体检（最多修 2 轮，择优）→ 不在硬区间进重写队列并停本卷。
 - 每章写完只提交自己的文件：正文、work/state/ch/NNN.json、work/state/redo/NNN.json、本卷日志。
@@ -66,7 +66,8 @@ def write_one(n, note=""):
     if core.count_chars(text) > cfg.TARGET[1]: text = ops.compress(n, text, title, tag)
     text, ok, idx, probs = polish(n, text, title, tag)
     c = core.count_chars(text)
-    if not core.in_hard(c): return None, f"字数{c}不在硬区间{cfg.HARD}", idx, ok
+    # 2026-12-08 提速：修 3 轮后字数仍不在硬区间，不再退回重写队列堵住本卷；正文按“未过质检”收下（不算定稿），进待修队列，卷完复核再修
+    if not core.in_hard(c): return text, f"字数{c}不在硬区间{cfg.HARD}" + ("" if ok else "；" + "；".join(probs)), idx, False
     return text, ("ok" if ok else "；".join(probs)), idx, ok
 
 def accept(n, text, idx, ok, extra=None, why=""):

@@ -9,6 +9,9 @@
 import sys, os, re, json, time, datetime, urllib.request, urllib.error
 
 G, Q, O, Z = (os.getenv(k) for k in ("GEMINI_API_KEY", "GROQ_API_KEY", "OPENROUTER_API_KEY", "ZAI_API_KEY"))
+MS = os.getenv("MODELSCOPE_API_KEY")   # 魔搭 api-inference（Qwen 系每日免费额度）；没配 secret 就不进链
+# 2026-12-08：Hugging Face Inference Providers 实测要预付费额度（账号 billingMode=prepaid），不接入。
+# OpenRouter 只用 id 以 “:free” 结尾的模型，_call 里再硬校验一次，绝不走付费模型。
 BREAKER = "/tmp/datang_llm_breaker.json"; CACHE = "/tmp/datang_gemini_models.json"
 UA = "Mozilla/5.0 (X11; Linux x86_64) hark-novel/1.0"
 
@@ -51,10 +54,25 @@ def chains():
     GE = [("gemini", m) for m in gemma] if G else []
     ZA = [("zai", "glm-4.7-flash")] if Z else []
     GQ = [("groq", "openai/gpt-oss-120b"), ("groq", "qwen/qwen3.8-27b")] if Q else []
-    OR = [("openrouter", "deepseek/deepseek-chat-v3-0324:free")] if O else []
-    # 2026-12-07：统一按 Gemini → Gemma → Groq → Z.ai 降级
-    return {"plan": GF + GL + GE + GQ + ZA, "draft": GL + GF + GE + GQ + ZA + OR,
-            "fix": GL + GE + GQ + ZA + OR, "track": GL + GE + GQ + ZA}
+    OR = [("openrouter", m) for m in ("google/gemma-4-31b-it:free", "nvidia/nemotron-3-ultra-550b-a55b:free", "google/gemma-4-26b-a4b-it:free")] if O else []
+    MSC = [("modelscope", m) for m in ("Qwen/Qwen3-235B-A22B-Instruct-2507", "deepseek-ai/DeepSeek-V3.2", "Qwen/Qwen3-Next-80B-A3B-Instruct")] if MS else []
+    base = {"plan": GF + GL + GE + MSC + GQ + ZA + OR, "draft": GL + GE + MSC + GF + GQ + ZA + OR,
+            "fix": GE + GL + MSC + GQ + ZA + OR, "track": GE + GL + GQ + MSC + ZA + OR}
+    # 分路错峰（2026-12-08）：写作并行 6–7 路，每路按 LLM_LANE 把 draft/fix/track 链按“提供方”轮转起点，
+    # 让各路首选不同的模型/密钥，避免同一分钟一起撞同一家的限流；熔断后照常顺链往下切。
+    lane = int(os.getenv("LLM_LANE") or 0)
+    if lane:
+        for r in ("draft", "fix", "track"):
+            c = base[r]; groups = []
+            for x in c:
+                if not groups or groups[-1][0][0] != x[0] or (x[0] == "gemini" and ("gemma" in x[1]) != ("gemma" in groups[-1][0][1])): groups.append([x])
+                else: groups[-1].append(x)
+            # 只在主力组（Gemini Flash-Lite/Flash、Gemma、魔搭、Groq）之间轮转首选；Z.ai（并发 1）和 OpenRouter 免费档（日额度小）始终垫底
+            head = [g for g in groups if g[0][0] not in ("zai", "openrouter")]; tail = [g for g in groups if g[0][0] in ("zai", "openrouter")]
+            if head:
+                i = lane % len(head)
+                base[r] = [y for g in head[i:] + head[:i] + tail for y in g]
+    return base
 
 def _load():
     try: d = json.load(open(BREAKER))
@@ -95,6 +113,8 @@ def _oai(base, key, m, prompt, json_mode, extra=None):
 
 def _call(prov, m, prompt, json_mode):
     if prov == "gemini": return _gemini(m, prompt, json_mode)
+    if prov == "modelscope": return _oai("https://api-inference.modelscope.cn/v1", MS, m, prompt, json_mode)
+    if prov == "openrouter" and not m.endswith(":free"): raise ValueError(f"拒绝非免费 OpenRouter 模型 {m}")
     if prov == "zai": return _oai("https://api.z.ai/api/paas/v4", Z, m, prompt, json_mode)
     if prov == "groq": return _oai("https://api.groq.com/openai/v1", Q, m, prompt, json_mode)
     return _oai("https://openrouter.ai/api/v1", O, m, prompt, json_mode, {"X-Title": "hark-novel"})
@@ -110,6 +130,7 @@ def _classify(prov, key, code, body):
     if code in (401, 403):
         if prov == "groq" and "1010" in body: return _trip(key, 3600, "Groq 1010（UA 被拦）")
         return _trip(key, 86400, f"鉴权/禁止 {code}")
+    if code == 402: return _trip(key, 86400, "要付费/额度用完（402），不用")
     if code == 404: return _trip(key, 86400, "模型不存在")
     if code == 413: return None      # 本次请求太大，换下一个模型，不熔
     if code == 400:
