@@ -42,3 +42,5 @@
 [12-07 03:52:09] 第308章 解析失败 Extra data: line 6 column 5 (char 46)
 [12-07 03:54:23] gemini ok id309_track gemini/gemma-4-26b-a4b-it
 [12-07 03:54:23] 第309章 解析失败 Extra data: line 1 column 40 (char 39)
+[12-07 03:56:56] gemini ok id310_track gemini/gemma-4-31b-it
+[12-07 03:56:56] 第310章 解析失败 Extra data: line 1 column 242 (char 241)
