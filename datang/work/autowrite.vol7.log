@@ -220,3 +220,12 @@
 [12-07 00:58:03] gemini ok ch266_track gemini/gemini-3.1-flash-lite-preview
 [12-07 00:58:03] 追踪 JSON 解析失败: Invalid control character at: line 9 column 19 (char 531)
 [12-07 00:58:03] 第266章《西暖阁中定股谋》定稿 2821字 去味指数88；累计194章 629446字
+[12-07 00:58:11] gemini ok ch267_draft gemini/gemini-3.1-flash-lite-preview
+[12-07 00:58:11] 第267章 第1轮体检: ok=False 去味指数=72 字数=1313
+[12-07 00:58:18] gemini ok ch267_fix1 gemini/gemini-3.1-flash-lite-preview
+[12-07 00:58:19] 第267章 第2轮体检: ok=False 去味指数=90 字数=1911
+[12-07 00:58:27] gemini ok ch267_fix2 gemini/gemini-3.1-flash-lite-preview
+[12-07 00:58:27] 第267章 第3轮体检: ok=False 去味指数=74 字数=2516
+[12-07 00:58:27] 第267章 3轮未全过，先收下（标记待精修），继续冲刺
+[12-07 00:58:31] gemini ok ch267_track gemini/gemini-3.1-flash-lite-preview
+[12-07 00:58:31] 第267章《风清万里账余长》定稿 2516字 去味指数74；累计195章 631962字
