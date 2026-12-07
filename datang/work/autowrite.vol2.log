@@ -259,3 +259,12 @@
 [12-07 01:27:55] 第72章 3轮未全过，先收下（标记待精修），继续冲刺
 [12-07 01:27:58] gemini ok ch72_track gemini/gemini-3.1-flash-lite-preview
 [12-07 01:27:58] 第72章《筑紫第一关》定稿 2826字 去味指数92；累计243章 835584字
+[12-07 01:28:06] gemini ok ch73_draft gemini/gemini-3.1-flash-lite-preview
+[12-07 01:28:06] 第73章 第1轮体检: ok=False 去味指数=96 字数=1371
+[12-07 01:28:12] gemini ok ch73_fix1 gemini/gemini-flash-lite-latest
+[12-07 01:28:12] 第73章 第2轮体检: ok=False 去味指数=95 字数=1819
+[12-07 01:28:18] gemini ok ch73_fix2 gemini/gemini-flash-lite-latest
+[12-07 01:28:18] 第73章 第3轮体检: ok=False 去味指数=94 字数=2244
+[12-07 01:28:18] 第73章 3轮未全过，先收下（标记待精修），继续冲刺
+[12-07 01:28:22] gemini ok ch73_track gemini/gemini-flash-lite-latest
+[12-07 01:28:22] 第73章《宰相的算盘》定稿 2244字 去味指数94；累计244章 837828字
