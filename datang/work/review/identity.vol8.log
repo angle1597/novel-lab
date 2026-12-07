@@ -24,3 +24,5 @@
 [12-07 03:29:02] 第299章 改1段
 [12-07 03:32:27] gemini ok id300_track gemini/gemma-4-26b-a4b-it
 [12-07 03:32:27] 第300章 解析失败 Extra data: line 3 column 5 (char 71)
+[12-07 03:34:00] gemini ok id301_track gemini/gemma-4-31b-it
+[12-07 03:34:00] 第301章 解析失败 Extra data: line 3 column 5 (char 150)
