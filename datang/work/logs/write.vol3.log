@@ -57,3 +57,11 @@
 [12-08 03:21:30] 模型 w85_p0_0_j0 → gemini/gemma-4-31b-it finish=STOP
 [12-08 03:28:20] 模型 w85_p0_12_j0 → gemini/gemma-4-26b-a4b-it finish=STOP
 [12-08 03:35:56] 模型 w85_trk_j0 → gemini/gemma-4-26b-a4b-it finish=STOP
+[12-08 03:35:58] 第85章 未过质检，进待修队列：3152字 指数88 写后核对约束卡未过：
+[12-08 03:35:58] ===== 第86章 开写
+[12-08 04:13:21] 模型 w86_d0 → zai/glm-4.7-flash finish=stop
+[12-08 04:33:04] 模型 w86_cmp0 → gemini/gemma-4-26b-a4b-it finish=STOP
+[12-08 04:33:04] 第86章 压缩 3865→3555字
+[12-08 04:33:04] 第86章 质检第1轮未过：['禁用/句式：不是A而是B ×1']
+[12-08 04:42:37] 模型 w86_p0_0_j0 → zai/glm-4.7-flash finish=stop
+[12-08 04:46:52] 模型 w86_trk_j0 → gemini/gemma-4-31b-it finish=STOP
