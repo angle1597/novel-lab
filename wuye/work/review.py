@@ -8,6 +8,7 @@
 import argparse, json, os, re, subprocess, sys, time
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import autowrite as A
+import qc
 
 BAD = A.CFG.get("bad_words", [])
 
@@ -35,7 +36,17 @@ def local_issues(path):
     if dash > 3: out.append(f"破折号{dash}处，旁白不用破折号")
     hits = [w for w in BAD if w in t]
     if hits: out.append("出现禁用词：" + "、".join(hits))
+    n = int(re.search(r"(\d+)", os.path.basename(path)).group(1))
+    out += qc.issues(t, n)
     return c, out
+
+def gates(path):
+    """正文收稿门槛（与写作流水线一致，不放宽）：去味≥85、禁用词0、字数硬区间、qc 四项。返回未过项列表。"""
+    ok, idx, rep = A.check(path); c, li = local_issues(path)
+    banned = [l for l in rep.splitlines() if "禁用词" in l]
+    acc = A.CFG.get("accept_min_index", 85)
+    return [x for x in [f"去味{idx}<{acc}" if idx < acc else "", f"禁用词{len(banned)}处" if banned else "",
+                        f"字数{c}" if not (A.CHARD <= c <= A.CHMAX) else ""] if x] + li, idx, c
 
 def parse_json(s):
     m = re.search(r"\{.*\}", s, re.S)
@@ -67,6 +78,8 @@ def repair(n, path, issues, chars):
     title = (re.match(r"#\s*第\d+章\s*(.*)", text) or [None, ""])[1].strip()
     p = f"""下面是本书第{n}章和编辑问题单。按问题单修改，输出修改后的完整章节，第一行“# 第{n}章 {title}”，之后直接正文，不要任何说明。
 剧情走向、人物、章末钩子按细纲保留；与上一章衔接；删除重复段落；正文{A.CHARS}（当前约{chars}字），不写书名，不输出说明、思考过程和英文。{'字数不够：在关键交锋、对白往来、具体物件与动作处扩写成完整场景，不灌水不总结。' if chars < A.CMIN else ''}
+分段：叙事段40–120字为主，同一动作同一场景写一段，单句成段不超过15处；全章不重复同一句，结尾不复述前文；章末不用套路悬念句，落在具体规则/事件的未完成动作或新信息上。
+【本章阳寿账（脚本给定，只能用这些数）】{A.ledger_brief(n)}
 对话用全角“”；旁白不用破折号；不写仿佛、不禁、一丝、一抹、嘴角勾起、眼中闪过、深吸一口气、瞬间、猛地、这一刻、不是A而是B。
 【本章细纲】\n{A.outline_of(n) or '（缺）'}
 【上一章结尾】\n{A.rd(f"novel/chapters/第{n-1:03d}章.md")[-1200:]}
@@ -78,17 +91,17 @@ def repair(n, path, issues, chars):
     if not new: return False, chars, 0
     tmp = A.N(f"work/drafts/rv第{n:03d}章.md"); os.makedirs(os.path.dirname(tmp), exist_ok=True)
     open(tmp, "w", encoding="utf-8").write(new)
-    c2, li2 = local_issues(tmp)
-    ok, idx, _ = A.check(tmp)
-    # 择优：新稿字数合规且本地问题不多于原稿才替换
-    _, li1 = local_issues(path)
-    if A.CHARD <= c2 <= A.CHMAX and len(li2) <= len(li1):
+    g2, idx, c2 = gates(tmp)
+    # 只有新稿过全部收稿门槛才替换（门槛不降）
+    if not g2:
         os.replace(tmp, path); return True, c2, idx
+    A.log(f"第{n}章修稿未过门槛：{'；'.join(g2)[:200]}")
     return False, c2, idx
 
 def main():
     ap = argparse.ArgumentParser(); ap.add_argument("--vol", type=int, required=True); ap.add_argument("--minutes", type=int, default=300)
     a = ap.parse_args(); A.VOL = a.vol; A.LOG = A.N(f"work/review/review.vol{a.vol}.log")
+    os.environ["WUYE_DEADLINE"] = str(time.time() + a.minutes * 60)
     os.makedirs(A.N("work/review"), exist_ok=True)
     sp = A.N(f"work/review/vol{a.vol}.json")
     st = json.load(open(sp)) if os.path.exists(sp) else {}
@@ -96,20 +109,37 @@ def main():
     for n in range(lo, hi + 1):
         if time.time() - t0 > a.minutes * 60: A.log("到时间"); break
         if os.path.exists(A.N("STOP")): break
-        path = A.N(f"novel/chapters/第{n:03d}章.md")
-        if str(n) in st or not os.path.exists(path): continue
+        path = A.N(f"novel/chapters/第{n:03d}章.md"); draft = A.N(f"work/repair/第{n:03d}章.md")
         A.unstick()
-        chars, li = local_issues(path)
+        if not os.path.exists(path):
+            # 待修队列里的草稿：最多修3轮，过门槛才转正
+            if not os.path.exists(draft) or st.get(str(n), {}).get("draft_tries", 0) >= 3: continue
+            g, idx, c = gates(draft); rec = st.get(str(n), {"draft_tries": 0})
+            for _ in range(3 - rec["draft_tries"]):
+                rec["draft_tries"] += 1
+                fixed, c, idx = repair(n, draft, [{"type": "门槛", "desc": x, "how": ""} for x in g], c)
+                if fixed: break
+                g, idx, c = gates(draft)
+            st[str(n)] = rec
+            if fixed:
+                os.replace(draft, path); line = f"第{n}章 待修草稿修过门槛，转正（去味{idx}，{c}字）"
+            else:
+                line = f"第{n}章 待修草稿修{rec['draft_tries']}轮仍未过门槛：{'；'.join(g)[:120]}"
+            json.dump(st, open(sp, "w"), ensure_ascii=False, indent=1)
+            open(A.N(f"work/review/vol{a.vol}.md"), "a", encoding="utf-8").write(line + "\n"); A.log(line); A.push(f"复核第{n}章"); continue
+        if str(n) in st: continue
+        g, idx0, chars = gates(path)
         rv = audit(n, path)
-        issues = [{"type": "硬检", "desc": x, "how": ""} for x in li] + list(rv.get("issues") or [])
-        need = bool(li) or rv.get("verdict") != "ok" or int(rv.get("score") or 0) < 8
-        rec = {"score": rv.get("score"), "chars_before": chars, "issues": issues, "fixed": False}
+        issues = [{"type": "门槛", "desc": x, "how": ""} for x in g] + list(rv.get("issues") or [])
+        need = bool(g) or rv.get("verdict") != "ok" or int(rv.get("score") or 0) < 8
+        rec = {"score": rv.get("score"), "chars_before": chars, "index_before": idx0, "gates_before": g, "issues": issues, "fixed": False}
         if need:
             fixed, c2, idx = repair(n, path, issues, chars)
             rec.update(fixed=fixed, chars_after=c2, index_after=idx)
+        rec["gates_after"] = gates(path)[0] if need else g
         st[str(n)] = rec
         json.dump(st, open(sp, "w"), ensure_ascii=False, indent=1)
-        line = f"第{n}章 评分{rec['score']} 字数{chars}{'→'+str(rec.get('chars_after')) if need else ''} {'已修' if rec['fixed'] else ('修稿未采用' if need else '通过')}；" + "；".join(i.get("desc", "")[:40] for i in issues[:4])
+        line = f"第{n}章 评分{rec['score']} 去味{idx0} 字数{chars}{'→'+str(rec.get('chars_after')) if need else ''} {'已修' if rec['fixed'] else ('修稿未过门槛，仍待修' if need else '通过')}；" + "；".join(i.get("desc", "")[:40] for i in issues[:4])
         open(A.N(f"work/review/vol{a.vol}.md"), "a", encoding="utf-8").write(line + "\n"); A.log(line)
         A.push(f"复核第{n}章")
 

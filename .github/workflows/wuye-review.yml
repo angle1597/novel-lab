@@ -1,16 +1,20 @@
 name: wuye-review
-# wuye 复核（同大唐逻辑：本地硬检 + 免费模型审稿 + 按问题单修 + 择优收下），只读写 wuye/。手动触发，不自动续写。
+# wuye 复核（本地硬检+qc 四项 + 免费模型审稿 + 按问题单修，新稿过正文门槛才替换；待修队列草稿修过门槛才转正），只读写 wuye/。手动触发。
+# 2026-12-08：与写作流水线分开 concurrency 组（只改已写章节和 work/review、work/repair，不碰写作路的文件），可与 wuye 主流水线同时跑。
 on:
   workflow_dispatch:
     inputs:
       vols: {description: "复核哪些卷，JSON 数组", default: "[1,2]"}
+      minutes: {description: "每卷最多跑几分钟", default: "300"}
 permissions:
   contents: write
-concurrency: {group: wuye, cancel-in-progress: false}
+concurrency: {group: wuye-review, cancel-in-progress: false}
 env:
   GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
   ZAI_API_KEY: ${{ secrets.ZAI_API_KEY }}
   GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+  MODELSCOPE_API_KEY: ${{ secrets.MODELSCOPE_API_KEY }}
+  OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
 jobs:
   review:
     runs-on: ubuntu-latest
@@ -25,7 +29,7 @@ jobs:
         with: {node-version: 20}
       - run: git config user.name hark-bot && git config user.email hark-bot@users.noreply.github.com
       - working-directory: wuye
-        run: '[ -f STOP ] && exit 0; git pull -q --rebase; python3 work/review.py --vol ${{ matrix.vol }} --minutes 300 && python3 work/dupcheck.py > /dev/null'
+        run: '[ -f STOP ] && exit 0; git pull -q --rebase; LLM_LANE=$(( ${{ matrix.vol }} + 4 )) python3 work/review.py --vol ${{ matrix.vol }} --minutes ${{ inputs.minutes }} && python3 work/dupcheck.py > /dev/null'
       - if: always()
         run: |
           git add -A wuye; git diff --cached --quiet || git commit -qm "wuye 复核卷${{ matrix.vol }} 日志"

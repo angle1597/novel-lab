@@ -1,103 +1,184 @@
 #!/usr/bin/env python3
-"""【wuye 版】在大唐 llm.py 基础上加 LLM_PREFER：逗号分隔的组名顺序（gemma,groq,zai,lite,flash,or），设了就所有用途都按这个顺序，避免挤占大唐常用的 flash-lite/flash。
-免费模型按用途分流（2026-12 实测限额）：
-- Gemini Flash 每模型仅 20 次/天：只留给细纲/开卷卡(plan)。
-- Flash-Lite 每模型 500 次/天、15 RPM：写正文(draft)主力。
-- Gemma 4 每模型 14400 次/天、30 RPM：体检修改(fix)和追踪(track)主力。
-- Z.ai glm-4.7-flash 只允许 1 个并发：作兜底。Groq 12-14 起 100 次/天且 8K TPM：最后兜底。
-遇 429 记入 /tmp/llm_exhausted.json 半小时内跳过。用法: LLM_ROLE=draft python3 work/llm.py prompt.txt"""
-import sys, os, re, json, time, urllib.request, urllib.error
-prompt = open(sys.argv[1], encoding="utf-8").read() if len(sys.argv) > 1 else sys.stdin.read()
-ROLE = os.getenv("LLM_ROLE", "draft")
-G, Q, O, Z = os.getenv("GEMINI_API_KEY"), os.getenv("GROQ_API_KEY"), os.getenv("OPENROUTER_API_KEY"), os.getenv("ZAI_API_KEY")
-EX = "/tmp/wuye_llm_exhausted.json"; CACHE = "/tmp/gemini_models.json"
+"""【wuye 版，2026-12-08 按大唐 llm.py 重做】免费模型调用层。可 import（generate）也可命令行：
+  LLM_ROLE=draft python3 work/llm.py prompt.txt   → 正文写到 stdout；不可用退出码 3
+只用免费源：Gemini（Gemma 4 / Flash-Lite / Flash，免费档）、魔搭 api-inference、Groq、Z.ai glm-*-flash、OpenRouter 仅 “:free” 结尾的模型。
+与大唐错峰：同一提供方内优先用大唐不首选的型号（Gemma 先 26b、Lite 倒序、魔搭用另一批型号、OpenRouter 用另一批 :free）；
+各路按 LLM_LANE 轮转首选组，起点与大唐同号路错开两组。
+熔断（同一 runner 内共享 /tmp/wuye_llm_breaker.json）：429 每分钟→60 秒；日额度→熔到重置（Gemini 北京16:00，其他 1 小时）；
+Z.ai 1302→60 秒；401/403/404/402→24 小时；5xx/超时→90 秒。全部熔断时睡到最早恢复，直到 deadline（WUYE_DEADLINE，epoch 秒）。
+返回 dict(text, model, finish)；finish=MAX_TOKENS 视为截断，调用方当不合格。"""
+import sys, os, re, json, time, datetime, urllib.request, urllib.error
 
-def post(url, body, headers, timeout=int(os.getenv("LLM_TIMEOUT", "300"))):
-    req = urllib.request.Request(url, data=json.dumps(body).encode(), headers={"Content-Type": "application/json", "User-Agent": "Mozilla/5.0 (X11; Linux x86_64) hark-novel/1.0", **headers})
+G, Q, O, Z = (os.getenv(k) for k in ("GEMINI_API_KEY", "GROQ_API_KEY", "OPENROUTER_API_KEY", "ZAI_API_KEY"))
+MS = os.getenv("MODELSCOPE_API_KEY")
+BREAKER = "/tmp/wuye_llm_breaker.json"; CACHE = "/tmp/wuye_gemini_models.json"
+UA = "Mozilla/5.0 (X11; Linux x86_64) hark-novel/1.0"
+GROQ_MAX = int(os.getenv("GROQ_MAX_CHARS", "9000"))   # Groq 免费档 TPM 小，长提示必 413，直接跳过
+
+class LLMUnavailable(Exception):
+    pass
+
+def _err(msg):
+    sys.stderr.write(msg.rstrip() + "\n"); sys.stderr.flush()
+
+def _post(url, body, headers, timeout=None):
+    timeout = timeout or int(os.getenv("LLM_TIMEOUT", "420"))
+    req = urllib.request.Request(url, data=json.dumps(body).encode(), headers={"Content-Type": "application/json", "User-Agent": UA, **headers})
     return json.load(urllib.request.urlopen(req, timeout=timeout))
 
-def gmodels():
-    if os.path.exists(CACHE): return json.load(open(CACHE))
+def _gmodels():
+    if os.path.exists(CACHE):
+        try: return json.load(open(CACHE))
+        except Exception: pass
     names = []
     try:
-        url = "https://generativelanguage.googleapis.com/v1beta/models?pageSize=200"
-        d = json.load(urllib.request.urlopen(urllib.request.Request(url, headers={"x-goog-api-key": G}), timeout=60))
-        names = [m["name"].split("/",1)[1] for m in d.get("models", []) if "generateContent" in m.get("supportedGenerationMethods", [])]
-    except Exception as e: sys.stderr.write(f"[llm] list models fail {e}\n")
-    json.dump(names, open(CACHE, "w")); return names
+        req = urllib.request.Request("https://generativelanguage.googleapis.com/v1beta/models?pageSize=200", headers={"x-goog-api-key": G, "User-Agent": UA})
+        d = json.load(urllib.request.urlopen(req, timeout=60))
+        names = [m["name"].split("/", 1)[1] for m in d.get("models", []) if "generateContent" in m.get("supportedGenerationMethods", [])]
+    except Exception as e:
+        _err(f"[llm] list models fail {e}")
+    if names: json.dump(names, open(CACHE, "w"))
+    return names
 
-def pick(names, must, avoid=()):
+def _pick(names, must, avoid=()):
     out = [n for n in names if all(k in n for k in must) and not any(a in n for a in avoid)]
     return sorted(out, key=lambda n: ("latest" in n, "preview" in n, "exp" in n, [-ord(c) for c in n]))
 
-def gemini(m):
-    d = post(f"https://generativelanguage.googleapis.com/v1beta/models/{m}:generateContent",
-             {"contents": [{"parts": [{"text": prompt}]}], "generationConfig": {"temperature": 1.0, "maxOutputTokens": 16384}},
-             {"x-goog-api-key": G})
-    c = (d.get("candidates") or [{}])[0]
-    fr = c.get("finishReason")
-    if fr not in (None, "STOP"): raise RuntimeError(f"finishReason={fr}")   # MAX_TOKENS/SAFETY 等截断稿不收
-    return "".join(p.get("text", "") for p in (c.get("content") or {}).get("parts", []) if not p.get("thought"))
+def chains(plen=0):
+    names = _gmodels() if G else []
+    flash = _pick(names, ["flash"], ("lite", "image", "tts", "audio", "live", "thinking")) or ["gemini-3.6-flash", "gemini-3-flash-preview"]
+    lite = list(reversed(_pick(names, ["flash-lite"], ("image", "tts", "audio", "live")) or ["gemini-3.5-flash-lite", "gemini-3.1-flash-lite"]))
+    gemma = list(reversed(_pick(names, ["gemma-4"], ("e2b", "e4b")) or ["gemma-4-31b-it", "gemma-4-26b-a4b-it"]))
+    GF = [("gemini", m) for m in flash] if G else []
+    GL = [("gemini", m) for m in lite] if G else []
+    GE = [("gemini", m) for m in gemma] if G else []
+    ZA = [("zai", "glm-4.5-flash"), ("zai", "glm-4.7-flash")] if Z else []
+    GQ = [("groq", "moonshotai/kimi-k2-instruct-0905"), ("groq", "openai/gpt-oss-120b")] if (Q and plen <= GROQ_MAX) else []
+    OR = [("openrouter", m) for m in ("deepseek/deepseek-chat-v3-0324:free", "qwen/qwen3-235b-a22b:free", "google/gemma-4-26b-a4b-it:free")] if O else []
+    MSC = [("modelscope", m) for m in ("Qwen/Qwen3-30B-A3B-Instruct-2507", "moonshotai/Kimi-K2-Instruct-0905", "ZhipuAI/GLM-4.6",
+                                       "Qwen/Qwen3-235B-A22B-Instruct-2507")] if MS else []
+    base = {"plan": GE + MSC + GF + GL + ZA + OR + GQ, "draft": MSC + GE + GL + GF + ZA + OR + GQ,
+            "fix": GE + MSC + GL + ZA + OR + GQ, "track": GE + MSC + GL + GQ + ZA + OR}
+    lane = int(os.getenv("LLM_LANE") or 0)
+    if lane:
+        for r in ("plan", "draft", "fix", "track"):
+            c = base[r]; groups = []
+            for x in c:
+                if not groups or groups[-1][0][0] != x[0] or (x[0] == "gemini" and _gkind(x[1]) != _gkind(groups[-1][0][1])): groups.append([x])
+                else: groups[-1].append(x)
+            head = [g for g in groups if g[0][0] not in ("zai", "openrouter")]; tail = [g for g in groups if g[0][0] in ("zai", "openrouter")]
+            if head:
+                i = (lane + 2) % len(head)
+                base[r] = [y for g in head[i:] + head[:i] + tail for y in g]
+    return base
 
-def oai(base, key, m, extra=None):
-    d = post(base + "/chat/completions", {"model": m, "messages": [{"role": "user", "content": prompt}], "temperature": 0.9, "max_tokens": 8192},
-             {"Authorization": f"Bearer {key}", **(extra or {})})
-    ch = d["choices"][0]
-    if ch.get("finish_reason") not in (None, "stop", "eos"): raise RuntimeError(f"finish_reason={ch.get('finish_reason')}")
-    return ch["message"]["content"]
+def _gkind(m):
+    return "gemma" if "gemma" in m else "lite" if "lite" in m else "flash"
 
-names = gmodels() if G else []
-flash = pick(names, ["flash"], ("lite", "image", "tts", "audio", "live", "thinking")) or ["gemini-3.8-flash", "gemini-3.6-flash", "gemini-3.5-flash"]
-lite = pick(names, ["flash-lite"], ("image", "tts", "audio", "live")) or ["gemini-3.5-flash-lite", "gemini-3.1-flash-lite"]
-gemma = pick(names, ["gemma-4"], ("e2b", "e4b")) or ["gemma-4-31b-it", "gemma-4-26b-a4b-it"]
-G_FL = [("gemini", m) for m in flash]; G_LI = [("gemini", m) for m in lite]; G_GE = [("gemini", m) for m in gemma]
-ZA = [("zai", "glm-4.7-flash")] if Z else []
-GQ = [("groq", "qwen/qwen3.8-27b"), ("groq", "openai/gpt-oss-120b")] if Q else []
-# Groq 免费档 TPM 很小，长提示必 413：提示超过 GROQ_MAX_CHARS（默认6000字符）就整组跳过 Groq
-GROQ_MAX = int(os.getenv("GROQ_MAX_CHARS", "6000"))
-if GQ and len(prompt) > GROQ_MAX:
-    sys.stderr.write(f"[llm] skip groq: prompt {len(prompt)} chars > {GROQ_MAX}\n"); GQ = []
-OR = [("openrouter", "deepseek/deepseek-chat-v3-0324:free")] if O else []
-if not G: G_FL = G_LI = G_GE = []
-CHAINS = {"plan": G_FL + G_LI + ZA + G_GE, "draft": G_LI + ZA + G_FL + G_GE + OR + GQ,
-          "fix": G_GE + G_LI + ZA + OR + GQ, "track": G_GE + G_LI + ZA + GQ}
-CHAIN = CHAINS.get(ROLE, CHAINS["draft"])
-PREFER = os.getenv("LLM_PREFER", "").strip()
-if PREFER:
-    GROUPS = {"gemma": G_GE, "groq": GQ, "zai": ZA, "lite": G_LI, "flash": G_FL, "or": OR}
-    CHAIN = [x for g in PREFER.split(",") for x in GROUPS.get(g.strip(), [])]
-
-def exhausted():
-    """值是到期时间戳。按天的限额跳过30分钟；按分钟的限额(TPM/RPM)只跳过2分钟，避免把每分钟限流当成用完。"""
-    try: d = json.load(open(EX))
+def _load():
+    try: d = json.load(open(BREAKER))
     except Exception: d = {}
-    return {k: v for k, v in d.items() if v > time.time()}
-def mark(k, secs=1800):
-    d = exhausted(); d[k] = time.time() + secs; json.dump(d, open(EX, "w"))
+    now = time.time()
+    return {k: v for k, v in d.items() if v.get("until", 0) > now}
 
-call = {"gemini": gemini, "zai": lambda m: oai("https://api.z.ai/api/paas/v4", Z, m),
-        "groq": lambda m: oai("https://api.groq.com/openai/v1", Q, m),
-        "openrouter": lambda m: oai("https://openrouter.ai/api/v1", O, m, {"X-Title": "hark-novel"})}
-for attempt in range(4):
-    skip = exhausted()
-    for prov, m in CHAIN:
-        k = f"{prov}/{m}"
-        if k in skip: continue
-        try:
-            out = call[prov](m)
-            if out and len(out.strip()) > 50:
-                sys.stdout.write(out); sys.stderr.write(f"[llm] model={k} role={ROLE}\n"); sys.exit(0)
-            sys.stderr.write(f"[llm] empty {k}\n")
-        except urllib.error.HTTPError as e:
-            full = e.read(); body = full[:150]
-            msg = " ".join(full.decode("utf-8", "ignore").split())[:260]
-            sys.stderr.write(f"[llm] fail {k}: {e.code} {msg}\n")
-            if e.code == 429:
-                mark(k, 1800 if (b"PerDay" in full or b"per day" in full.lower() or b"daily" in full.lower()) else 120)
-            elif e.code == 413: pass   # 只是这条提示太长，不拉黑模型（短提示仍可用）
-            elif e.code in (404, 400) and not (prov == "zai" and b"1302" in body): mark(k)
-            elif e.code in (500, 502, 503): mark(k, 90)
-        except Exception as e:
-            sys.stderr.write(f"[llm] fail {k}: {str(e)[:150]}\n")
-    time.sleep(45 * (attempt + 1))
-sys.stderr.write("[llm] all models failed\n"); sys.exit(1)
+def _trip(key, secs, why):
+    d = _load(); d[key] = {"until": time.time() + secs, "why": why}
+    json.dump(d, open(BREAKER, "w"))
+    _err(f"[llm] 熔断 {key} {int(secs)}秒：{why}")
+
+def _gemini_reset_secs():
+    now = datetime.datetime.utcnow()
+    nxt = now.replace(hour=8, minute=5, second=0, microsecond=0)
+    if nxt <= now: nxt += datetime.timedelta(days=1)
+    return (nxt - now).total_seconds()
+
+def _gemini(m, prompt, json_mode):
+    gc = {"temperature": 1.0, "maxOutputTokens": 8192 if "gemma" in m else 32768}
+    if json_mode and "gemma" not in m: gc["responseMimeType"] = "application/json"
+    d = _post(f"https://generativelanguage.googleapis.com/v1beta/models/{m}:generateContent",
+              {"contents": [{"parts": [{"text": prompt}]}], "generationConfig": gc}, {"x-goog-api-key": G})
+    c = (d.get("candidates") or [{}])[0]
+    parts = (c.get("content") or {}).get("parts") or []
+    text = "".join(p.get("text", "") for p in parts if not p.get("thought"))
+    return text, c.get("finishReason", "")
+
+def _oai(base, key, m, prompt, json_mode, extra=None):
+    body = {"model": m, "messages": [{"role": "user", "content": prompt}], "temperature": 0.9,
+            "max_tokens": 16384 if ("gpt-oss" in m or "glm" in m or "Qwen" in m or "qwen" in m or "Kimi" in m or "kimi" in m) else 8192}
+    if json_mode: body["response_format"] = {"type": "json_object"}
+    d = _post(base + "/chat/completions", body, {"Authorization": f"Bearer {key}", **(extra or {})})
+    ch = d["choices"][0]
+    text = re.sub(r"<think>.*?</think>", "", ch["message"].get("content") or "", flags=re.S)
+    fr = ch.get("finish_reason", "")
+    return text, ("MAX_TOKENS" if fr == "length" else fr)
+
+def _call(prov, m, prompt, json_mode):
+    if prov == "gemini": return _gemini(m, prompt, json_mode)
+    if prov == "modelscope": return _oai("https://api-inference.modelscope.cn/v1", MS, m, prompt, json_mode)
+    if prov == "zai": return _oai("https://api.z.ai/api/paas/v4", Z, m, prompt, json_mode)
+    if prov == "groq": return _oai("https://api.groq.com/openai/v1", Q, m, prompt, json_mode)
+    if prov == "openrouter":
+        if not m.endswith(":free"): raise ValueError(f"拒绝非免费 OpenRouter 模型 {m}")
+        return _oai("https://openrouter.ai/api/v1", O, m, prompt, json_mode, {"X-Title": "hark-novel"})
+    raise ValueError(f"未知提供方 {prov}")
+
+def _classify(prov, key, code, body):
+    low = body.lower()
+    if code == 429:
+        if prov == "zai" and "1302" in body: return _trip(key, 60, "Z.ai 1302 并发超限")
+        daily = "perday" in low.replace("_", "").replace(" ", "") or "per day" in low or "daily" in low or "tpd" in low or "rpd" in low
+        if prov == "gemini" and daily: return _trip(key, _gemini_reset_secs(), "Gemini 日额度用完，熔到北京16:00重置")
+        if daily or (prov == "zai" and ("1113" in body or "1308" in body or "1310" in body)): return _trip(key, 3600, f"{prov} 日额度/余额")
+        return _trip(key, 60, "每分钟限额")
+    if code in (401, 403):
+        if prov == "groq" and "1010" in body: return _trip(key, 3600, "Groq 1010（UA 被拦）")
+        return _trip(key, 86400, f"鉴权/禁止 {code}")
+    if code == 402: return _trip(key, 86400, "要付费（402），不用")
+    if code == 404: return _trip(key, 86400, "模型不存在")
+    if code == 413: return None
+    if code == 400:
+        if "api key" in low or "api_key" in low or "model" in low and ("not" in low or "invalid" in low): return _trip(key, 86400, "400 key/模型无效")
+        return None
+    if code >= 500: return _trip(key, 90, f"服务端 {code}")
+    return None
+
+def generate(prompt, role="draft", json_mode=False, deadline=None, tag=""):
+    deadline = deadline or float(os.getenv("WUYE_DEADLINE") or (time.time() + 3600))
+    cs = chains(len(prompt))
+    chain = cs.get(role) or cs["draft"]
+    if not chain: raise LLMUnavailable("没有任何可用的 API key")
+    while True:
+        tried = 0
+        for prov, m in chain:
+            key = f"{prov}/{m}"
+            if key in _load(): continue
+            if time.time() > deadline: raise LLMUnavailable("到 deadline")
+            tried += 1
+            try:
+                text, finish = _call(prov, m, prompt, json_mode)
+                if text and len(text.strip()) > 20:
+                    _err(f"[llm] ok model={key} role={role} finish={finish} tag={tag}")
+                    return {"text": text, "model": key, "finish": finish}
+                _err(f"[llm] empty {key} finish={finish} tag={tag}")
+            except urllib.error.HTTPError as e:
+                body = " ".join(e.read().decode("utf-8", "ignore").split())
+                _err(f"[llm] fail {key} HTTP {e.code} tag={tag}: {body[:300]}")
+                _classify(prov, key, e.code, body)
+            except Exception as e:
+                _err(f"[llm] fail {key} {type(e).__name__} tag={tag}: {str(e)[:200]}")
+                if "timed out" in str(e).lower(): _trip(key, 90, "超时")
+        b = _load()
+        wake = min(v["until"] for v in b.values()) if b else time.time() + 30
+        if tried and wake - time.time() > 30: wake = time.time() + 30
+        if wake > deadline: raise LLMUnavailable("全部模型熔断，最早恢复时间晚于 deadline")
+        _err(f"[llm] 全部不可用，等 {int(wake - time.time())} 秒")
+        time.sleep(max(5, min(wake - time.time(), 900)))
+
+if __name__ == "__main__":
+    p = open(sys.argv[1], encoding="utf-8").read() if len(sys.argv) > 1 else sys.stdin.read()
+    try:
+        r = generate(p, os.getenv("LLM_ROLE", "draft"), os.getenv("LLM_JSON") == "1")
+    except LLMUnavailable as e:
+        _err(f"[llm] {e}"); sys.exit(3)
+    if r["finish"] == "MAX_TOKENS": _err(f"[llm] 截断 model={r['model']}"); sys.exit(5)
+    sys.stdout.write(r["text"]); _err(f"[llm] model={r['model']} finish={r['finish']}")

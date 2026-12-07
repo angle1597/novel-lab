@@ -14,12 +14,12 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 N = lambda p: os.path.join(ROOT, p)
 sys.path.insert(0, os.path.join(ROOT, "work"))
 import ledger as LG
+import qc
 CFG = json.load(open(N("book.json"), encoding="utf-8"))
 BOOK = CFG["title"]; SLUG = CFG.get("slug", "wuye"); HERO = CFG["protagonist"]; GENRE = CFG["genre"]
 LAST = CFG["last"]; VOLS = [tuple(v) for v in CFG["vols"]]
 CMIN, CMAX, CHARD, CHMAX = CFG["chars_min"], CFG["chars_max"], CFG["chars_hard_min"], CFG["chars_hard_max"]
 CHARS = f"{CMIN}–{CMAX}字（硬区间{CHARD}–{CHMAX}字，超出即不合格）"
-os.environ.setdefault("LLM_PREFER", CFG.get("llm_prefer", "gemma,groq,zai,lite,flash"))
 FACTS = N("novel/facts.md")
 LOG = N("work/autowrite.log")
 VOL = 0
@@ -59,21 +59,25 @@ def push(msg):
     if r.returncode != 0:
         log(f"push 失败：{msg}"); sys.exit(4)
 
+import llm as LLM
+
 def llm(prompt, tag):
+    """调免费模型（进程内调用 llm.generate，带熔断/错峰）。截断稿重试；到 deadline 仍无模型可用 → 显性失败（退出码3）。"""
     pf = N(f"work/tmp/{tag}.prompt.txt"); os.makedirs(os.path.dirname(pf), exist_ok=True)
     open(pf, "w", encoding="utf-8").write(prompt)
-    role = "plan" if (tag.startswith(("outline", "bible", "ledger", "judge")) or "card" in tag) else "fix" if "_fix" in tag else "track" if "track" in tag else "draft"
-    for attempt in range(8):   # 免费额度常被限流：最多等约40分钟再放弃
-        r = subprocess.run([sys.executable, N("work/llm.py"), pf], capture_output=True, text=True, timeout=2400, env={**os.environ, "LLM_ROLE": role})
-        if r.returncode == 0 and r.stdout.strip():
-            m = re.search(r"model=(\S+)", r.stderr)
-            fails = [l[11:90] for l in r.stderr.splitlines() if l.startswith("[llm] fail")]
-            log(f"llm ok {tag} {m.group(1) if m else ''}" + (f"（前面失败：{' | '.join(fails[:4])}）" if fails else ""))
-            return r.stdout
-        log(f"llm fail {tag}（第{attempt+1}次）: " + " | ".join(l[11:120] for l in r.stderr.splitlines() if l.startswith("[llm] fail"))[-600:])
-        if os.path.exists(N("STOP")): break
-        time.sleep(300)
-    log("所有模型失败，停止"); sys.exit(3)
+    role = "plan" if (tag.startswith(("outline", "skel", "bible", "ledger", "judge", "detail")) or "card" in tag) else "fix" if "_fix" in tag else "track" if "track" in tag else "draft"
+    dl = min(float(os.getenv("WUYE_DEADLINE") or time.time() + 3600), time.time() + 60 * int(os.getenv("WUYE_CALL_MINUTES", "45")))
+    last = None
+    for attempt in range(3):
+        t0 = time.time()
+        try:
+            r = LLM.generate(prompt, role=role, deadline=dl, tag=tag)
+        except LLM.LLMUnavailable as e:
+            log(f"llm 不可用 {tag}：{e}"); log("所有模型失败，停止"); sys.exit(3)
+        log(f"llm ok {tag} {r['model']} {int(time.time()-t0)}秒" + ("（被截断，重试）" if r["finish"] == "MAX_TOKENS" else ""))
+        last = r["text"]
+        if r["finish"] != "MAX_TOKENS": return last
+    return last
 gemini = llm  # review.py 兼容
 
 def unstick():
@@ -84,9 +88,12 @@ def chapter_files():
     return sorted(f for f in os.listdir(N("novel/chapters")) if re.match(r"第\d{3}章\.md$", f))
 
 def outline_of(n):
-    s = rd("novel/03-细纲.md")
-    m = re.search(rf"^### 第 ?{n} ?章[：:].*?(?=^### 第 ?\d+ ?章|^## |\Z)", s, re.S | re.M)
-    return m.group(0).strip() if m else None
+    """细纲：第1–20章在 03-细纲.md（老流水线），之后各卷在 novel/outline/volK.md（各写作路自己生成，互不冲突）。"""
+    for src in ("novel/03-细纲.md", f"novel/outline/vol{vol_of(n)}.md"):
+        s = rd(src)
+        m = re.search(rf"^### 第 ?{n} ?章[：:].*?(?=^### 第 ?\d+ ?章|^## |\Z)", s, re.S | re.M)
+        if m: return m.group(0).strip()
+    return None
 
 def segment_for(n):
     """总纲里覆盖第 n 章的卷行和节拍行（“（a–b）”或“**a–b章**”两种写法）。"""
@@ -265,6 +272,193 @@ def outline_all():
     for k in range(2, len(VOLS) + 1): volcard(k)
     log("细纲与开卷卡全部就绪")
 
+# ======================= 2026-12-08 提速：骨架（串行，带账本）+ 各卷细纲（各写作路按需生成，并行） =======================
+# 骨架：每20章一次，一章一行 + 逐章账目 JSON，账本机械校验 + 模型对照总纲复核；最多 TRIES 次，仍不过就收问题最少的一稿，
+#       问题记 novel/outline/review_queue.skeleton.md，不卡死。缺行/账目解析不了算硬错，4 次全是硬错才显性失败（退出码2）。
+# 细纲：各卷写作路写到某章发现没细纲，就按本卷骨架+账本生成这一段10章细纲，写 novel/outline/volK.md（每卷一个文件，各路互不冲突）。
+#       同样最多 TRIES 次、收最优稿、问题进 novel/outline/review_queue.volK.md。放宽只作用于骨架/细纲，正文收稿门槛不变。
+TRIES = 4
+SKEL_CHUNK = 20
+SKEL_FAILED = "novel/outline/skeleton.failed"
+ROWRE = re.compile(r"^\s*第\s*(\d+)\s*章\s*[｜|](.*)$", re.M)
+
+def skel_path(k): return f"novel/outline/vol{k}.skeleton.md"
+
+def skel_rows(k):
+    rows = {}
+    for m in ROWRE.finditer(rd(skel_path(k))):
+        rows[int(m.group(1))] = "第%d章｜%s" % (int(m.group(1)), m.group(2).strip())
+    return rows
+
+def skel_row(n): return skel_rows(vol_of(n)).get(n)
+
+def queue_review(fname, what, probs):
+    p = f"novel/outline/{fname}"
+    old = rd(p) or "# 待复核队列（骨架/细纲 4 次校验未全过、放宽收下的稿；复核时逐条处理）\n"
+    wr(p, old.rstrip() + f"\n\n## {datetime.datetime.utcnow():%m-%d %H:%M} UTC {what}\n" + "\n".join(f"- {x}" for x in probs[:20]) + "\n")
+    log(f"{what}：放宽收下，{len(probs)} 条问题进待复核队列")
+
+def parse_rows(out, start, end):
+    rows = {}
+    for m in ROWRE.finditer(out):
+        n = int(m.group(1)); f = [x.strip() for x in re.split(r"[｜|]", m.group(2))]
+        if start <= n <= end and len(f) >= 6 and all(f[:6]): rows[n] = f"第{n}章｜" + "｜".join(f)
+    return rows
+
+def make_skeleton(start, end):
+    k = vol_of(start); a, b = VOLS[k - 1]; L = LG.load(FACTS)
+    prev_rows = [r for i, r in sorted({**skel_rows(k), **(skel_rows(k - 1) if k > 1 else {})}.items()) if i < start][-8:]
+    prev = "\n".join(prev_rows) or "\n\n".join(filter(None, (outline_of(i) for i in range(max(1, start - 3), start)))) or "（本书开篇）"
+    beat = "\n".join(l for l in rd("novel/02-总纲.md").split("## 四")[0].split("## 三")[-1].splitlines() if l.strip()) if k == 1 else ""
+    pace = rd("novel/02-总纲.md").split("## 四")[-1][:2500] if "## 四" in rd("novel/02-总纲.md") else ""
+    pos = "本段是卷首，前3章承接上一卷结尾，开出本卷核心冲突" if start == a else ("本段包含卷末：最后5章是本卷卷末高潮、升级/代价兑现、打脸，再给下一卷留钩子（不提前写下一卷的事）" if end == b else "本段是卷中，安排一个小高潮")
+    base = f"""你是番茄男频网文的总编（{GENRE}）。为本书卷{k}（第{a}–{b}章）的第{start}–{end}章写章节骨架和逐章账目。{pos}。
+{ANTI_COPY}
+【种子简报】\n{seed()}
+【设定集】\n{rd('novel/01-设定集.md')}
+【总纲·本卷（必须严格按本卷核心冲突、主要通知、卷末高潮推进，不得提前写后面卷的地盘、对手和事件）】\n{segment_for(start)}
+{('【卷一节拍】' + chr(10) + beat) if beat else ''}
+【节奏规则】\n{pace}
+【事实账本（截至第{start-1}章，唯一事实来源）】\n{LG.summary(L, CFG, start - 1)}
+【紧接其前】\n{prev}
+输出格式：先输出骨架，每章一行，8栏用全角竖线分隔，严格是：
+第N章｜章名｜第几天（如 第12天）｜场景地点（楼道/电梯/物业办公室/地下车库/业主群之类）｜出场人物（顿号分隔）｜本章通知（编号+「原文一句」，没有写“无”）｜本章发生的具体事（40–80字，含{HERO}的选择与代价、名场面）｜章尾钩子（15–30字）
+第{start}章到第{end}章一章不缺，行内不换行。骨架之后只附账目。
+要求：每章一份通知原文当钩子（条款藏漏洞或写明代价）；业主请求写成两难；每次动用规则的阳寿代价写进账目、具体可数；打脸当众进行；每3章至少一个可拍短剧的名场面；同一种爽法本段最多两次；{HERO}有私心、会算错一次；
+章尾钩子落在具体规则/事件的未完成动作或新信息上，不用套路悬念句，类型按章指定：{"；".join(f"第{i}章 {hook_type(i).split('：')[0]}" for i in range(start, end + 1))}；红线：{CFG['redlines']}{opening(start)}
+{"【终卷要求】第%d章是全书大结局，不写番外。" % LAST if end == LAST else ""}
+不要写书名。
+{LEDGER_SPEC}"""
+    extra = ""; best = None
+    for t in range(TRIES):
+        log(f"骨架 第{start}–{end}章（第{t+1}次）")
+        out = strip_title(llm(base + extra, f"skel_{start}_{t}"))
+        rows = parse_rows(out, start, end)
+        _, data, _ = parse_batch(out, start, end)
+        hard = [f"缺第{n}章骨架行（8栏用｜分隔）" for n in range(start, end + 1) if n not in rows]
+        if data is None: hard.append("没有找到账目 JSON 代码块或 JSON 解析失败")
+        P, res = [], None
+        if data is not None:
+            P, res = LG.validate(L, data, start, end, CFG, rows)
+            hard += [x for x in P if "缺账目" in x or "缺章号" in x]; P = [x for x in P if x not in hard]
+        P += [f"第{n}章出现禁用词{w}" for n, r in rows.items() for w in CFG["bad_words"] if w in r]
+        if not hard and not P:
+            P = judge(start, end, "\n".join(rows[n] for n in range(start, end + 1)))
+        if not hard and not P:
+            best = (rows, res, []); break
+        log(f"骨架 第{start}–{end}章 第{t+1}次不合格：" + "；".join(hard + P)[:700])
+        if not hard and (best is None or len(P) < len(best[2])): best = (rows, res, P)
+        extra = "\n\n【上一次被退回，问题如下，这次必须全部改掉】\n- " + "\n- ".join((hard + P)[:15])
+    if not best:
+        wr(SKEL_FAILED, f"{datetime.datetime.utcnow():%m-%d %H:%M} UTC 第{start}–{end}章骨架 {TRIES} 次都缺行/账目解析不了\n")
+        log(f"骨架 第{start}–{end}章 {TRIES} 次都是硬错，停止"); push(f"骨架失败 第{start}章起"); sys.exit(2)
+    rows, res, P = best
+    if P: queue_review("review_queue.skeleton.md", f"第{start}–{end}章骨架", P)
+    old = rd(skel_path(k)).rstrip()
+    wr(skel_path(k), (old + "\n" if old else f"# 卷{k}骨架（第{a}–{b}章，一章一行；账目在 facts.md）\n") + "\n".join(rows[n] for n in range(start, end + 1)) + "\n")
+    LG.save(FACTS, LG.apply(L, res, end), CFG)
+    push(f"骨架 第{start}–{end}章" + ("（放宽收下）" if P else ""))
+    return True
+
+def skeleton_all():
+    """全书骨架串行补齐（单写者，唯一改 facts.md 的地方）。已有细纲+账目的章跳过。"""
+    while True:
+        if os.path.exists(N("STOP")): log("发现 STOP 文件，停止"); return
+        L = LG.load(FACTS); n = L["upto"] + 1
+        if n > LAST: break
+        k = vol_of(n); a, b = VOLS[k - 1]
+        if outline_of(n) or skel_row(n):
+            log(f"第{n}章已有细纲/骨架但账本只到第{L['upto']}章，补记账目")
+            e = n
+            while e + 1 <= min(n + 9, b) and (outline_of(e + 1) or skel_row(e + 1)): e += 1
+            if not ledger_for_existing(n, e): log(f"第{n}–{e}章补记账目不过，停止"); sys.exit(2)
+            push(f"补记账目 第{n}章起"); continue
+        e = min(b, n + SKEL_CHUNK - 1)
+        if b - e < 8: e = b          # 卷尾不留零头
+        make_skeleton(n, e)
+    log("全书骨架就绪")
+
+DETAIL_FIELDS = "时间地点（第几天）、总纲对应、本章通知（若有：编号+「原文」）、章首钩子、核心事件、目标情绪、主角目标/关键选择、爽点及其打断点（延迟/不给/代价三选一）、代价、转折、生活细节、怪异预算、配角自主议题、短剧名场面、分场（2–4场）、章尾钩子"
+
+def make_details(s, e):
+    k = vol_of(s); a, b = VOLS[k - 1]; L = LG.load(FACTS)
+    rows = skel_rows(k)
+    acct = json.dumps([L["chapters"].get(str(n)) for n in range(s, e + 1)], ensure_ascii=False)
+    prev = "\n\n".join(filter(None, (outline_of(i) for i in range(max(1, s - 2), s)))) or "\n".join(r for i, r in sorted({**rows, **(skel_rows(k - 1) if k > 1 else {})}.items()) if s - 3 <= i < s)
+    base = f"""你是番茄男频网文的主笔（{GENRE}）。按已定稿的卷{k}骨架和逐章账目，为第{s}–{e}章写细纲。骨架里的章名、第几天、地点、人物、通知、事件、钩子必须照着展开，不得改动、不得提前写后面的事。
+{ANTI_COPY}
+【设定集】\n{rd('novel/01-设定集.md')}
+【总纲·本卷】\n{segment_for(s)}
+【事实账本（截至第{s-1}章）】\n{LG.summary(L, CFG, s - 1)}
+【本段逐章账目（已定，细纲里的通知编号/原文、阳寿数字必须与之一致）】\n{acct}
+【卷{k}骨架（已定稿）】\n{chr(10).join(rows[i] for i in sorted(rows))}
+【紧接其前】\n{prev}
+每章以“### 第 N 章：章名”开头，下面逐条“- 字段：内容”写：{DETAIL_FIELDS}。生活细节：{CFG['detail_rule']}；怪异预算：{CFG['weird_rule']}；{HERO}要有私心或算错一次。业主请求写成两难；阳寿代价写具体数（只用账目里的数）；打脸当众进行。
+章尾钩子落在具体规则/事件的未完成动作或新信息上，不用套路悬念句，类型：{"；".join(f"第{i}章 {hook_type(i)}" for i in range(s, e + 1))}。
+红线：{CFG['redlines']}{opening(s)}
+只输出第{s}–{e}章细纲，不要书名、不要账目、不要其他说明。"""
+    extra = ""; best = None
+    for t in range(TRIES):
+        out = llm(base + extra, f"detail_{s}_{t}")
+        text, _, outs = parse_batch(out, s, e)
+        miss = [n for n in range(s, e + 1) if n not in outs]
+        P = []
+        for n, blk in outs.items():
+            ent = L["chapters"].get(str(n)) or {}
+            for r in ent.get("new_rules") or []:
+                if str(r.get("id")) and str(r.get("id")) not in blk: P.append(f"第{n}章细纲没写账目里的通知{r.get('id')}")
+            P += [f"第{n}章出现禁用词{w}" for w in CFG["bad_words"] if w in blk]
+            for g, gn in L["gone"].items():
+                if n > int(gn) and len(g) >= 2 and g in blk and not re.search(r"回忆|遗物|照片|遗像|想起|提起|生前|悼念", blk):
+                    P.append(f"第{n}章出现已退场角色{g}（第{gn}章退场）")
+        if not miss and not P: best = (outs, [], []); break
+        log(f"细纲 第{s}–{e}章 第{t+1}次不合格：缺{miss}；" + "；".join(P)[:500])
+        if outs and (best is None or (len(miss), len(P)) < (len(best[1]), len(best[2]))): best = (outs, miss, P)
+        extra = "\n\n【上一次被退回，问题如下，这次必须全部改掉】\n- " + "\n- ".join(([f"缺第{n}章（每章以“### 第 {n} 章：章名”开头）" for n in miss] + P)[:15])
+    if not best:
+        log(f"细纲 第{s}–{e}章 {TRIES} 次一章都没解析出来"); return False
+    outs, miss, P = best
+    if miss or P: queue_review(f"review_queue.vol{k}.md", f"第{s}–{e}章细纲", [f"缺第{n}章，下次重生" for n in miss] + P)
+    old = rd(f"novel/outline/vol{k}.md").rstrip()
+    wr(f"novel/outline/vol{k}.md", (old + "\n\n" if old else f"# 卷{k}细纲（按骨架逐段生成）\n\n") + "\n\n".join(strip_title(outs[n]) for n in sorted(outs)) + "\n")
+    push(f"卷{k}细纲 第{min(outs)}–{max(outs)}章")
+    return True
+
+def wait_skeleton(n, minutes):
+    """等骨架流水线写到第 n 章。骨架失败标记出现 → 显性失败。"""
+    t0 = time.time()
+    while not (outline_of(n) or skel_row(n)):
+        if os.path.exists(N(SKEL_FAILED)): log("骨架流水线失败（见 novel/outline/skeleton.failed），本路退出"); sys.exit(2)
+        if os.path.exists(N("STOP")) or time.time() - t0 > minutes * 60: return False
+        log(f"第{n}章骨架未就绪，等骨架流水线（60秒后拉取）"); time.sleep(60)
+        subprocess.run(["bash", "-c", "git pull -q --rebase || { git rebase --abort; false; }"], cwd=ROOT, check=True)
+    return True
+
+def ensure_outline(n):
+    if outline_of(n): return outline_of(n)
+    k = vol_of(n); b = VOLS[k - 1][1]
+    for _ in range(2):
+        e = n
+        while e + 1 <= min(n + 9, b) and not outline_of(e + 1) and skel_row(e + 1): e += 1
+        make_details(n, e)
+        if outline_of(n): return outline_of(n)
+    log(f"第{n}章细纲两轮（{2*TRIES}次）都没生成出来，停止"); sys.exit(2)
+
+def volcard2(k):
+    """开卷卡（各写作路自己生成）：上一卷还没写完，用上一卷骨架末15行/细纲 + 账本推算。"""
+    a, b = VOLS[k - 1]
+    card = f"novel/tracking/vol{k}/context-card.md"
+    if os.path.exists(N(card)): return
+    pr = skel_rows(k - 1)
+    prev = "\n".join(pr[i] for i in sorted(pr) if i >= a - 15) or "\n\n".join(filter(None, (outline_of(i) for i in range(max(1, a - 15), a))))
+    p = f"""你是本书（{GENRE}）的连续性编辑。第{a}章起是新的一卷，前面的章节还在另一条流水线里写。请根据设定集、总纲、事实账本和上一卷最后15章骨架，推算第{a}章开始时的状态，写一张上下文卡，≤5000字，7栏：{CFG['context_cols']}。阳寿与通知清单必须照抄事实账本。不要写书名。只输出卡片正文。
+【设定集】\n{rd('novel/01-设定集.md')}
+【总纲】\n{rd('novel/02-总纲.md')}
+【事实账本（截至第{a-1}章）】\n{LG.summary(LG.load(FACTS), CFG, a - 1)}
+【上一卷最后15章骨架】\n{prev}"""
+    wr(card, f"# 上下文卡（卷{k}开卷，推算）\n" + strip_title(llm(p, f"volcard_{k}")).strip() + "\n")
+    push(f"卷{k}开卷卡")
+
 def check(path):
     r = subprocess.run(["bash", N("work/check_chapter.sh"), path], capture_output=True, text=True, timeout=600)
     out = r.stdout + r.stderr
@@ -288,7 +482,7 @@ def gate(raw, n, title):
     if not m: return None, "没有“# 第N章”标题行"
     body = raw[m.end():]
     body = re.split(r"\n\s*(?:---+|\*\*\*+|＊＊＊)\s*\n(?=[^\n]*(?:说明|修改|字数|注|Note))", body)[0]
-    text = f"# 第{n}章 {title}\n" + body.strip() + "\n"
+    text = qc.merge_fragments(f"# 第{n}章 {title}\n" + body.strip() + "\n")   # 排版归并碎段（不改字）
     hits = [w for w in META if w in body]
     latin = len(re.findall(r"[A-Za-z]{3,}", body))
     if re.search(r"^\s*(Task|Plan|Thinking|Okay|Let me|I will|I'll|Here is|Note)\b", body, re.M | re.I): hits.append("英文思考稿")
@@ -305,16 +499,36 @@ def gen_gated(prompt, tag, n, title, tries=3):
         log(f"第{n}章输出门退回（{tag}）：{why}")
     return None
 
+HOOKS = ["未完成动作：停在某人正在做、还没做完的具体动作上（伸手、盖章、开门之半）",
+         "新通知落地：一条新贴出的通知/规则原文刚出现，条款里藏着下一章的麻烦",
+         "新信息揭露：一个具体的新事实被看见或说出（名单、账目、监控画面里的东西）",
+         "两难抛出：业主/配角当面提出一个请求，答应和拒绝都要付代价，话音刚落",
+         "账算错露馅：沈一算的某笔账（阳寿/物业费/人数）被发现差了一个具体数",
+         "敲门或来电：具体的人在具体时间来敲门/打电话/发语音，只露第一句话",
+         "反转对白：一句台词把本章刚定下的事翻过来",
+         "倒计时：通知或规则里写明的期限只剩具体的时间",
+         "代价落地：刚扣的阳寿在身体上显出一个具体症状",
+         "身份松动：某个人的身份被一个具体细节戳破一角",
+         "业主群新消息：群里弹出一条具体消息（谁发的、几个字）",
+         "规则冲突：两条已生效的规则在同一件事上撞了，当场卡住",
+         "物件异常：一件具体物件（公章、钥匙、收据）出现与规则相关的变化"]
+def hook_type(n): return HOOKS[(n * 5) % len(HOOKS)]   # 相邻三章必不同型
+
+def ledger_brief(n):
+    """脚本算好的本章阳寿增量与余额；模型只许用这些数。"""
+    L = LG.load(FACTS); e = L["chapters"].get(str(n))
+    if not e: return "（本章账目缺，正文不写具体阳寿数字）"
+    start = CFG["ledger"]["start_lifespan_months"]
+    fm = lambda m: f"{m:g}个月" + (f"（约{m*30:.0f}天）" if m < 1 else f"（{m/12:g}年）" if m >= 12 and m % 12 == 0 else "")
+    rs = "；".join(f"{r.get('id')}「{r.get('text')}」覆盖{r.get('scope')}，花{fm(LG.num(r.get('cost_months')))}" for r in e.get("new_rules") or []) or "本章不发新通知"
+    return (f"本章新通知与花费：{rs}；本章反噬扣 {fm(LG.num(e.get('penalty_months')))}；本章回填 {fm(LG.num(e.get('earned_months')))}；"
+            f"章前账面余额 {start - LG.totals(L, n - 1):g}个月，章后 {start - LG.totals(L, n):g}个月（{HERO}自己只知大概，正文若写余额只能写这个数）。"
+            "正文里凡写沈一花/扣/预支/反噬/回填多少阳寿，只能用上面这些数字（可换算成天/年），不得自己另算；别人欠缴的阳寿不受此限。")
+
 def write_chapter(n):
-    ol = outline_of(n)
-    if not ol:
-        for _ in range(150):
-            log(f"第{n}章细纲未就绪，等细纲流水线（60秒后拉取）"); time.sleep(60)
-            subprocess.run(["bash","-c","git pull -q --rebase || git rebase --abort"], cwd=ROOT); ol = outline_of(n)
-            if ol: break
-    if not ol: log(f"第{n}章细纲缺失"); sys.exit(2)
+    ol = ensure_outline(n)
     title = re.search(r"### 第 ?\d+ ?章[：:]\s*([^（\n]+)", ol).group(1).strip()
-    prev = rd(f"novel/chapters/第{n-1:03d}章.md")[-1500:] or ("（上一章尚未写出，这是上一章细纲，按它衔接）\n" + (outline_of(n-1) or "（本章是开篇）"))
+    prev = rd(f"novel/chapters/第{n-1:03d}章.md")[-1500:] or ("（上一章尚未写出，这是上一章细纲/骨架，按它衔接）\n" + (outline_of(n-1) or skel_row(n-1) or "（本章是开篇）"))
     voice = rd("novel/chapters/第001章.md")[:1500] if n > 1 else ""
     base = f"""你是番茄男频网文的主笔（{GENRE}）。写本书第{n}章正文。
 {ANTI_COPY}
@@ -328,11 +542,14 @@ def write_chapter(n):
 硬性要求：
 - 正文{CHARS}，第一行写“# 第{n}章 {title}”，之后直接正文。不要任何说明、小标题、分割线、思考过程，不写书名，不出现“细纲”二字，不用英文。
 - 对话用中文全角引号“”，不要用半角引号；旁白不用破折号；不用冒号引出解释。通知原文用「」括起，单独成段。
-- 竖屏短段，每段多数20–40字，但别连着出现四五个八个字以内的碎句；每百字5–8个句号。
+- 分段：叙事段以40–120字为主，同一动作、同一场景的句子写在一段里；单句成段每章不超过15处；对白一人一段。每百字5–8个句号。不用markdown。
 - 绝对不写：仿佛、不禁、一丝、一抹、嘴角勾起、眼中闪过、深吸一口气、瞬间、猛地、这一刻、命运、他知道/他意识到……是、不是A而是B、才刚刚开始。
 - 用具体动作、物件、对白推剧情；{HERO}嘴毒心软、爱算账、有小算计、会算错；业主各有各的口音和算盘；至少一处与主线无关的闲笔，一个配角在忙自己的事。
 - 红线：{CFG['redlines']}
-- 章末停在具体动作或台词上，留钩子，不总结不升华。"""
+- 【本章阳寿账（脚本给定）】{ledger_brief(n)}
+- 【诡异小区硬要求】本章至少一份物业通知原文（标题、条款、落款、盖章，用「」单独成段），规则原文本身就是钩子：条款要么藏漏洞、要么写明代价；业主/配角的请求写成两难（答应和拒绝都要付代价）；每次动用规则都写清扣多少阳寿，代价具体可数，不写没有代价的胜利；打脸当众进行（业主群、大堂、电梯），写出旁观者的反应。靠阳寿代价和当众打脸跟同类“保安/登记/投票”型规则小区文拉开差距；诡异只能按已立的规则被击败，新规则前文要有铺垫。
+- 单一主角第三人称限知，非主角视角最多一场且不得用它收尾；设定解释每次不超过3句，用冲突和对话带出；同一句话全章不重复，结尾不复述前文句子。
+- 【章末】本章结尾方式：{hook_type(n)}。落在具体规则/事件的未完成动作或新信息上，停在动作或台词的半截；禁用固定悬念套话（这只是开始、才刚刚开始、他不知道的是、没有人知道、一场风暴正在酝酿、暗处有一双眼睛、真正的考验、等待他的是、今夜注定、命运），不总结不升华。"""
     draft = gen_gated(base, f"ch{n}_draft", n, title)
     if not draft: log(f"第{n}章初稿三次过不了输出门，停止"); sys.exit(2)
     rel = f"work/drafts/第{n:03d}章.md"; path = N(rel); wr(rel, draft)
@@ -344,11 +561,13 @@ def write_chapter(n):
         banned = [l for l in issues.splitlines() if "禁用词" in l]
         if not (CHARD <= chars <= CHMAX): ok = False; issues += f"\n[FAIL] 字数{chars}，硬区间{CHARD}–{CHMAX}"
         if dup: ok = False; issues += "\n" + dup
+        extra = qc.issues(open(path, encoding="utf-8").read(), n)
+        if extra: ok = False; issues += "\n" + "\n".join("[FAIL] " + x for x in extra)
         # 收稿门槛：去味指数≥ACC、禁用词0（以 custom_scan 为准）、字数在硬区间、不查重
         why = "；".join(x for x in [f"去味{idx}<{ACC}" if idx < ACC else "", f"禁用词{len(banned)}处" if banned else "",
-                                    f"字数{chars}" if not (CHARD <= chars <= CHMAX) else "", "查重" if dup else ""] if x)
+                                    f"字数{chars}" if not (CHARD <= chars <= CHMAX) else "", "查重" if dup else ""] + [x[:24] for x in extra] if x)
         log(f"第{n}章 体检(修{rnd}轮后): ok={ok} 去味指数={idx} 字数={chars}{' 禁用词' + str(len(banned)) if banned else ''}{' ' + dup if dup else ''}")
-        if ok or not why: accepted = True; break
+        if not why: accepted = True; break   # 门槛：去味≥85、禁用词0、字数硬区间、不查重 + qc.py 四项（句级/末尾重复、段落过碎、阳寿账、套路钩子）全过才收
         if rnd == RMAX: break
         fix = f"""下面是本书第{n}章的稿子和自动体检报告。请逐条修掉报告里的问题，输出修改后的完整章节（第一行仍是“# 第{n}章 {title}”）。
 只改有问题的句子和段落，剧情、人物、结尾都不变；不要新增套话；不要输出说明、思考过程；不写书名；不用英文。
@@ -356,6 +575,10 @@ def write_chapter(n):
 字数要求{CHARS}（当前约{chars}字）。{"字数不够：在关键交锋、对白往来、具体物件和动作处扩写成完整场景，不要灌水、不要重复、不要加总结。" if chars < CMIN else "超长了：删过场和重复的心理描写，压回%d字以内。" % CMAX if chars > CMAX else ""}
 {"查重报告指出和前面章节有大段重复：把重复的句子全部换成新的写法和新的细节。" if dup else ""}
 {"禁用词必须全部换掉（一个都不能留）：" + "；".join(banned) if banned else ""}
+{"段落过碎：把同一动作、同一场景的连续短句合成40–120字的叙事段，单句成段不超过15处。" if any("段落过碎" in x for x in extra) else ""}
+{"阳寿数字不对：只能用这些数——" + ledger_brief(n) if any("阳寿" in x for x in extra) else ""}
+{"有重复句：删掉或改写重复的句子，结尾不得复述前文。" if any("重复" in x for x in extra) else ""}
+{"章末套路句：删掉，改成“%s”" % hook_type(n) if any("钩子" in x for x in extra) else ""}
 【反AI味要点】\n{rules()[:2500]}
 【体检报告】\n{issues}
 【当前稿子】\n{open(path, encoding='utf-8').read()}"""
@@ -363,8 +586,9 @@ def write_chapter(n):
         if new: wr(rel, new)
     if not accepted:
         # 不收为定稿：草稿留在 work/drafts/，记入待精修队列，跳过往后写，后续补
-        log(f"第{n}章修{RMAX}轮仍不达收稿门槛（{why}），草稿留 {rel}，进待精修队列，跳过")
+        log(f"第{n}章修{RMAX}轮仍不达收稿门槛（{why}），草稿存 work/repair/，进待精修队列，跳过")
         open(N(f"work/待精修.vol{VOL}.txt"), "a", encoding="utf-8").write(f"{n} 草稿未收：{why}\n")
+        os.makedirs(N("work/repair"), exist_ok=True); os.replace(path, N(f"work/repair/第{n:03d}章.md"))   # 留稿提交，复核流水线接着修
         return None
     final = N(f"novel/chapters/第{n:03d}章.md")
     os.replace(path, final)
@@ -414,7 +638,11 @@ def main():
     global VOL, LOG
     ap = argparse.ArgumentParser(); ap.add_argument("--max", type=int, default=3); ap.add_argument("--minutes", type=int, default=0)
     ap.add_argument("--vol", type=int, default=1); ap.add_argument("--outline-all", action="store_true"); ap.add_argument("--reoutline-from", type=int, default=0)
+    ap.add_argument("--skeleton-all", action="store_true")
     a = ap.parse_args()
+    if a.minutes: os.environ["WUYE_DEADLINE"] = str(time.time() + a.minutes * 60)
+    if a.skeleton_all:
+        LOG = N("work/skeleton.log"); skeleton_all(); return
     if a.outline_all or a.reoutline_from:
         LOG = N("work/outline.log")
         if a.reoutline_from: reoutline_from(a.reoutline_from)
@@ -423,29 +651,32 @@ def main():
     VOL = a.vol
     LOG = N(f"work/autowrite.vol{VOL}.log")
     os.makedirs(N(f"novel/tracking/vol{VOL}"), exist_ok=True)
-    for _ in range(240):
-        if os.path.exists(N(T("context-card.md"))): break
+    t0 = time.time(); skips = 0; lo, hi = VOLS[VOL-1]
+    left = lambda: (a.minutes or 330) - (time.time() - t0) / 60
+    if not wait_skeleton(lo if VOL > 1 else max(lo, min([i for i in range(lo, hi + 1) if not os.path.exists(N(f"novel/chapters/第{i:03d}章.md"))] or [lo])), left()):
+        log("等骨架超时/STOP，本路退出"); return
+    if not os.path.exists(N(T("context-card.md"))):
         if VOL == 1 and os.path.exists(N("novel/tracking/context-card.md")):
-            import shutil; shutil.copy(N("novel/tracking/context-card.md"), N(T("context-card.md"))); break
-        log("开卷卡未就绪，等细纲流水线"); time.sleep(60); subprocess.run(["bash","-c","git pull -q --rebase || git rebase --abort"], cwd=ROOT)
-    t0 = time.time(); skips = 0
+            import shutil; shutil.copy(N("novel/tracking/context-card.md"), N(T("context-card.md")))
+        elif VOL > 1: volcard2(VOL)
     for _ in range(a.max):
         if a.minutes and time.time() - t0 > a.minutes * 60: log("到时间，交给下一轮"); break
         if os.path.exists(N("STOP")): log("发现 STOP 文件，停止"); break
-        lo, hi = VOLS[VOL-1]
         todo = [i for i in range(lo, hi+1) if not os.path.exists(N(f"novel/chapters/第{i:03d}章.md")) and i not in queued()]
         if not todo: log(f"卷{VOL}已写完（或剩下的都在待精修队列）"); break
         n = todo[0]
         unstick()
+        if not wait_skeleton(n, max(1, left() - 20)): log("等骨架超时，交给下一轮"); break
+        c0 = time.time()
         r = write_chapter(n)
         if r is None:
             skips += 1; push(f"第{n}章草稿 进待精修")
-            if skips >= 3: log("连续3章不达收稿门槛，停止本卷，等人工看"); break
+            if skips >= 5: log("连续5章不达收稿门槛，本路显性失败，等人工看"); sys.exit(2)
             continue
         skips = 0
         title, idx, chars = r
-        open(N(f"work/progress.vol{VOL}.txt"),"a",encoding="utf-8").write(f"第{n}章《{title}》 {chars}字 去味指数{idx}\n")
-        log(f"第{n}章《{title}》定稿 {chars}字 去味指数{idx}")
+        open(N(f"work/progress.vol{VOL}.txt"),"a",encoding="utf-8").write(f"第{n}章《{title}》 {chars}字 去味指数{idx} 用时{int((time.time()-c0)/60)}分\n")
+        log(f"第{n}章《{title}》定稿 {chars}字 去味指数{idx} 用时{int((time.time()-c0)/60)}分")
         push(f"第{n}章 {title}")          # 定稿立即提交
         update_tracking(n, title)
         push(f"第{n}章 追踪")
