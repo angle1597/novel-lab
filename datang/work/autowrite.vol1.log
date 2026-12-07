@@ -218,3 +218,12 @@
 [12-07 00:32:28] 第29章 3轮未全过，先收下（标记待精修），继续冲刺
 [12-07 00:32:31] gemini ok ch29_track gemini/gemini-3.1-flash-lite
 [12-07 00:32:31] 第29章《撕裂铁壁》定稿 2857字 去味指数89；累计83章 265512字
+[12-07 00:32:41] gemini ok ch30_draft gemini/gemini-3.1-flash-lite
+[12-07 00:32:42] 第30章 第1轮体检: ok=False 去味指数=90 字数=2088
+[12-07 00:32:48] gemini ok ch30_fix1 gemini/gemini-3.1-flash-lite
+[12-07 00:32:49] 第30章 第2轮体检: ok=False 去味指数=89 字数=2595
+[12-07 00:32:58] gemini ok ch30_fix2 gemini/gemini-3.1-flash-lite
+[12-07 00:32:59] 第30章 第3轮体检: ok=False 去味指数=90 字数=2953
+[12-07 00:32:59] 第30章 3轮未全过，先收下（标记待精修），继续冲刺
+[12-07 00:33:03] gemini ok ch30_track gemini/gemini-3.1-flash-lite
+[12-07 00:33:03] 第30章《白旗与不屠》定稿 2953字 去味指数90；累计85章 269917字
