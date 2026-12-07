@@ -166,3 +166,27 @@
 [12-07 00:37:24] 第220章 3轮未全过，先收下（标记待精修），继续冲刺
 [12-07 00:37:27] gemini ok ch220_track gemini/gemini-flash-lite-latest
 [12-07 00:37:27] 第220章《盖马铁骑踏冰原》定稿 2414字 去味指数82；累计116章 370301字
+[12-07 00:39:03] gemini ok ch221_draft zai/glm-4.7-flash
+[12-07 00:39:04] 第221章 第1轮体检: ok=False 去味指数=93 字数=4588
+[12-07 00:44:05] gemini fail ch221_fix1: 0b: 403 b'error code: 1010\n'
+[llm] fail groq/qwen/qwen3.8-27b: 403 b'error code: 1010\n'
+[llm] fail groq/openai/gpt-oss-120b: 403 b'error code: 1010\n'
+[llm] fail groq/qwen/qwen3.8-27b: 403 b'error code: 1010\n'
+[llm] fail groq/openai/gpt-oss-120b: 403 b'error code: 1010\n'
+[llm] all models failed
+
+[12-07 00:50:05] gemini fail ch221_fix1: 0b: 403 b'error code: 1010\n'
+[llm] fail groq/qwen/qwen3.8-27b: 403 b'error code: 1010\n'
+[llm] fail groq/openai/gpt-oss-120b: 403 b'error code: 1010\n'
+[llm] fail groq/qwen/qwen3.8-27b: 403 b'error code: 1010\n'
+[llm] fail groq/openai/gpt-oss-120b: 403 b'error code: 1010\n'
+[llm] all models failed
+
+[12-07 00:57:06] gemini fail ch221_fix1: 0b: 403 b'error code: 1010\n'
+[llm] fail groq/qwen/qwen3.8-27b: 403 b'error code: 1010\n'
+[llm] fail groq/openai/gpt-oss-120b: 403 b'error code: 1010\n'
+[llm] fail groq/qwen/qwen3.8-27b: 403 b'error code: 1010\n'
+[llm] fail groq/openai/gpt-oss-120b: 403 b'error code: 1010\n'
+[llm] all models failed
+
+[12-07 01:00:06] 所有模型失败，停止
