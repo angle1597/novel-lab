@@ -46,3 +46,5 @@
 [12-07 03:57:27] 第103章 解析失败 Extra data: line 3 column 5 (char 91)
 [12-07 03:58:01] gemini ok id104_track gemini/gemini-3.1-flash-lite-preview
 [12-07 03:58:01] 第104章 改5段
+[12-07 03:59:52] gemini ok id105_track gemini/gemma-4-26b-a4b-it
+[12-07 03:59:52] 第105章 解析失败 Extra data: line 1 column 83 (char 82)
