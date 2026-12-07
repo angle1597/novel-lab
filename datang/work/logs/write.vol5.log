@@ -42,3 +42,12 @@
 [12-08 04:25:38] 第163章 质检第1轮未过：['禁用/句式：禁用词「不容置疑」×1']
 [12-08 04:30:45] 模型 w163_p0_0_j0 → gemini/gemma-4-26b-a4b-it finish=STOP
 [12-08 04:35:13] 模型 w163_trk_j0 → gemini/gemma-4-26b-a4b-it finish=STOP
+[12-08 04:35:15] 第163章 未过质检，进待修队列：3228字 指数95 写后核对约束卡未过：
+[12-08 04:37:47] 模型 seam5_j0 → gemini/gemma-4-31b-it finish=STOP
+[12-08 04:39:57] 模型 seam5_161_edit0 → zai/glm-4.7-flash finish=stop
+[12-08 04:39:57] 第161章 修改稿缩水 3287→2598，不收
+[12-08 04:46:28] 模型 seam5_161_edit1 → gemini/gemma-4-26b-a4b-it finish=STOP
+[12-08 04:46:28] 第161章 修改稿缩水 3287→1836，不收
+[12-08 04:50:35] 模型 seam5_163_edit0 → gemini/gemma-4-26b-a4b-it finish=STOP
+[12-08 04:50:35] 第163章 修改稿缩水 3228→2725，不收
+[12-08 04:53:19] 模型 seam5_163_edit1 → gemini/gemma-4-31b-it finish=STOP
