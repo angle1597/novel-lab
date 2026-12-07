@@ -213,16 +213,19 @@ def end_card_and_facts(k, material):
 【设定集】\n{rd('novel/01-设定集.md')[:9000]}
 【截至卷{k-1}末的事实账本】\n{F.render(d, lo)}
 【材料】\n{material}"""
-    for i in range(3):
+    best = None
+    for i in range(TRIES):
         o = core.ask_json(p, "plan", f"endcard_v{k}_{i}", need=["end_card"])
         if not o: continue
         card = o.get("end_card") if isinstance(o.get("end_card"), str) else json.dumps(o.get("end_card"), ensure_ascii=False, indent=1)
         miss = [c for c in CARD_NEED if c not in card]
         if len(card) >= 1500 and not miss: break
         log(f"卷{k}结尾卡不合格：{len(card)}字，缺栏{miss}")
+        if not miss and len(card) >= 600 and (best is None or len(card) > len(best[1])): best = (o, card)
         p += f"\n（上一次结尾卡只有{len(card)}字或缺栏{miss}，必须 1500 字以上且七栏齐全。）"
     else:
-        raise SystemExit(f"卷{k}结尾状态卡三次不合格")
+        if not best: raise SystemExit(f"卷{k}结尾状态卡 {TRIES} 次都缺栏或过短，停止")
+        o, card = best; queue_review(f"卷{k}结尾状态卡", [f"只有{len(card)}字（要求1500字）"])
     wr(f"novel/outline/vol{k}.end.md", f"# 卷{k}结尾状态卡（第{hi}章末）\n\n" + card.strip() + "\n")
     names = {x["name"] for x in d["dead"]}
     for x in o.get("dead") or []:
