@@ -112,3 +112,4 @@
 [12-08 02:08:50] 模型 detail_v6_201_1 → gemini/gemini-3.1-flash-lite-preview finish=STOP
 [12-08 02:11:41] 模型 detail_v6_211_0 → gemini/gemma-4-26b-a4b-it finish=STOP
 [12-08 02:23:01] 模型 detail_v6_221_0 → gemini/gemma-4-26b-a4b-it finish=STOP
+[12-08 02:27:14] 模型 detail_v6_231_0 → gemini/gemma-4-31b-it finish=STOP
