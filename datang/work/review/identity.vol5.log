@@ -34,3 +34,5 @@
 [12-07 03:38:38] 第179章 改2段
 [12-07 03:39:24] gemini ok id180_track gemini/gemma-4-26b-a4b-it
 [12-07 03:39:24] 第180章 解析失败 Extra data: line 1 column 66 (char 65)
+[12-07 03:41:45] gemini ok id182_track zai/glm-4.7-flash
+[12-07 03:41:45] 第182章 解析失败 'NoneType' object has no attribute 'group'
