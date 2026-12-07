@@ -181,3 +181,13 @@
 [12-07 00:29:47] 第25章 3轮未全过，先收下（标记待精修），继续冲刺
 [12-07 00:29:51] gemini ok ch25_track gemini/gemini-3.5-flash-lite
 [12-07 00:29:51] 第25章《陛下别撤军！》定稿 2543字 去味指数93；累计65章 199581字
+[12-07 00:30:04] gemini ok ch26_draft gemini/gemini-3.5-flash-lite
+[12-07 00:30:04] 第26章 第1轮体检: ok=False 去味指数=93 字数=2345
+[12-07 00:30:11] gemini ok ch26_fix1 gemini/gemini-3.5-flash-lite
+[12-07 00:30:12] 第26章 第2轮体检: ok=False 去味指数=93 字数=2823
+[12-07 00:30:17] gemini ok ch26_fix2 gemini/gemini-3.5-flash-lite
+[12-07 00:30:18] 第26章 第3轮体检: ok=False 去味指数=93 字数=2868
+[12-07 00:30:18] 第26章 3轮未全过，先收下（标记待精修），继续冲刺
+[12-07 00:30:23] gemini ok ch26_track gemini/gemini-3.5-flash-lite
+[12-07 00:30:23] 追踪 JSON 解析失败: Invalid control character at: line 1 column 634 (char 633)
+[12-07 00:30:23] 第26章《十日死契》定稿 2868字 去味指数93；累计68章 208842字
