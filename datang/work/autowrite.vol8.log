@@ -76,3 +76,13 @@
 [12-07 00:30:15] 第294章 3轮未全过，先收下（标记待精修），继续冲刺
 [12-07 00:30:18] gemini ok ch294_track gemini/gemini-3.1-flash-lite
 [12-07 00:30:18] 第294章《盐铁专营新局开》定稿 3553字 去味指数85；累计66章 203624字
+[12-07 00:30:26] gemini ok ch295_draft gemini/gemini-3.1-flash-lite
+[12-07 00:30:26] 第295章 第1轮体检: ok=False 去味指数=92 字数=1388
+[12-07 00:30:33] gemini ok ch295_fix1 gemini/gemini-3.1-flash-lite
+[12-07 00:30:34] 第295章 第2轮体检: ok=False 去味指数=91 字数=2119
+[12-07 00:30:42] gemini ok ch295_fix2 gemini/gemini-3.1-flash-lite
+[12-07 00:30:42] 第295章 第3轮体检: ok=False 去味指数=90 字数=2898
+[12-07 00:30:42] 第295章 3轮未全过，先收下（标记待精修），继续冲刺
+[12-07 00:30:45] gemini ok ch295_track gemini/gemini-3.1-flash-lite
+[12-07 00:30:45] 追踪 JSON 解析失败: Invalid control character at: line 5 column 19 (char 560)
+[12-07 00:30:45] 第295章《扶桑都督还乡记》定稿 2898字 去味指数90；累计71章 222166字
