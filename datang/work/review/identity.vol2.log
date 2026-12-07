@@ -58,3 +58,5 @@
 [12-07 04:18:19] gemini ok id74_track gemini/gemma-4-26b-a4b-it
 [12-07 04:20:39] gemini ok id76_track gemini/gemma-4-26b-a4b-it
 [12-07 04:20:39] 第76章 解析失败 Extra data: line 3 column 5 (char 20)
+[12-07 04:23:49] gemini ok id77_track gemini/gemma-4-26b-a4b-it
+[12-07 04:23:49] 第77章 解析失败 Extra data: line 1 column 41 (char 40)
