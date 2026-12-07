@@ -173,7 +173,7 @@ def make_outlines(start):
 不要写书名。先输出第{start}–{end}章细纲，每章以“### 第 N 章：章名”开头；最后附账目。
 {LEDGER_SPEC}"""
     extra = ""
-    for t in range(3):
+    for t in range(5):
         log(f"生成细纲 第{start}–{end}章（第{t+1}次）")
         out = llm(base + extra, f"outline_{start}_{t}")
         text, data, outs = parse_batch(out, start, end)
@@ -182,7 +182,14 @@ def make_outlines(start):
         res = None
         if data is not None:
             P2, res = LG.validate(L, data, start, end, CFG, outs); P += P2
+        mech_ok = not P and res is not None
         if not P: P = judge(start, end, text)
+        soft = False
+        if P and mech_ok and t >= 2:   # 机械校验已过，只剩模型挑刺：第3次起放行并记入待复核队列，避免整条流水线卡死
+            soft = True
+            with open(N("novel/outline-review_queue.md"), "a", encoding="utf-8") as f:
+                f.write(f"- 第{start}–{end}章细纲（{datetime.date.today()}）放行但待复核：" + "；".join(P)[:500] + "\n")
+            log(f"细纲 第{start}–{end}章 机械校验已过，模型挑刺{len(P)}条，放行并记入待复核队列"); P = []
         if not P:
             body = "\n\n".join(outs[n] for n in range(start, end + 1))
             with open(N("novel/03-细纲.md"), "a", encoding="utf-8") as f:
