@@ -1,0 +1,6 @@
+[12-07 14:37:26] ===== fix1 第1章
+[12-07 14:40:32] 模型 f1_1_cmp0 → gemini/gemma-4-26b-a4b-it finish=STOP
+[12-07 14:40:32] 第1章 压缩稿字数2726不可用
+[12-07 14:43:27] 模型 f1_1_cmp1 → gemini/gemma-4-26b-a4b-it finish=STOP
+[12-07 14:43:27] 第1章 压缩 4306→3152字
+[12-07 14:44:36] 模型 f1_1_trk_j0 → gemini/gemma-4-31b-it finish=STOP
