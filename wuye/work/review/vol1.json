@@ -447,5 +447,23 @@
   "chars_after": 3346,
   "index_after": 91,
   "gates_after": []
+ },
+ "15": {
+  "score": 8,
+  "chars_before": 2991,
+  "index_before": 85,
+  "gates_before": [],
+  "issues": [
+   {
+    "type": "7",
+    "desc": "章尾未体现细纲要求的钩子‘涂改的笔迹似曾相识’，结尾仅以群消息‘沈经理，你现在在电梯里，对吧？’收尾，未能呼应细纲钩子",
+    "how": "在沈一看到涂改照片后，添加细节描述他盯着‘共赴黄泉’字迹，回忆起某个相似笔迹（如陈建国或小赵），再自然过渡到电梯钩子"
+   }
+  ],
+  "fixed": true,
+  "tries": 1,
+  "chars_after": 3207,
+  "index_after": 85,
+  "gates_after": []
  }
 }
