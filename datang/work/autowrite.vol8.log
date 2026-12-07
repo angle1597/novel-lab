@@ -86,3 +86,12 @@
 [12-07 00:30:45] gemini ok ch295_track gemini/gemini-3.1-flash-lite
 [12-07 00:30:45] 追踪 JSON 解析失败: Invalid control character at: line 5 column 19 (char 560)
 [12-07 00:30:45] 第295章《扶桑都督还乡记》定稿 2898字 去味指数90；累计71章 222166字
+[12-07 00:30:55] gemini ok ch296_draft gemini/gemini-3.1-flash-lite
+[12-07 00:30:55] 第296章 第1轮体检: ok=False 去味指数=93 字数=2240
+[12-07 00:31:04] gemini ok ch296_fix1 gemini/gemini-3.1-flash-lite
+[12-07 00:31:04] 第296章 第2轮体检: ok=False 去味指数=93 字数=2770
+[12-07 00:31:16] gemini ok ch296_fix2 gemini/gemini-3.1-flash-lite
+[12-07 00:31:16] 第296章 第3轮体检: ok=False 去味指数=86 字数=3259
+[12-07 00:31:16] 第296章 3轮未全过，先收下（标记待精修），继续冲刺
+[12-07 00:31:21] gemini ok ch296_track gemini/gemini-3.1-flash-lite
+[12-07 00:31:21] 第296章《永徽元年的第一笔税》定稿 3259字 去味指数86；累计74章 235416字
