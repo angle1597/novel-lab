@@ -1,0 +1,21 @@
+{
+ "241": {
+  "score": 9,
+  "chars_before": 7185,
+  "issues": [
+   {
+    "type": "硬检",
+    "desc": "字数过多：7185字，多半有重复或拖沓，压到3300–3600",
+    "how": ""
+   },
+   {
+    "type": "硬检",
+    "desc": "有半角引号，对白改用全角“”",
+    "how": ""
+   }
+  ],
+  "fixed": false,
+  "chars_after": 2635,
+  "index_after": 94
+ }
+}
