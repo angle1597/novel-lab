@@ -27,5 +27,19 @@
   "fixed": true,
   "chars_after": 2811,
   "index_after": 88
+ },
+ "202": {
+  "score": 9,
+  "chars_before": 4767,
+  "issues": [
+   {
+    "type": "硬检",
+    "desc": "字数过多：4767字，多半有重复或拖沓，压到3300–3600",
+    "how": ""
+   }
+  ],
+  "fixed": true,
+  "chars_after": 2822,
+  "index_after": 87
  }
 }
