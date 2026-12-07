@@ -2,7 +2,9 @@
 """全书复核（免费模型，2026-12-07 重做）。在 datang/ 下运行：python3 work/review.py --vol K [--minutes 300]
 每章：本地硬检（字数取 cfg.HARD/TARGET、重复段、半角引号、破折号、禁用词、元文字）→ 模型审稿（细纲、上一章结尾、事实账本）
 → 需要修的按问题单整章修改（过输出门、在硬区间、本地问题不增加才收）。
-状态 work/state/review/volK.json（可续跑），报告 work/state/review/volK.md。只提交本卷章节与这两个文件和本卷日志。"""
+状态 work/state/review/volK.json（可续跑），报告 work/state/review/volK.md。只提交本卷章节与这两个文件和本卷日志。
+2026-12-07 晚起为“滚动复核”：每卷写完立刻跑本脚本；每章审稿修改后再过收稿质检（ops.qc_repair，去味≥85、零禁用词、无现代物、硬区间），
+过了才算定稿（清掉 work/state/repair/NNN.json），不过留在待修队列。全卷每章都复核过即写 work/state/review/volK.done，腾出写作名额。"""
 import argparse, json, os, re, sys, time
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import cfg, core, ops, facts as F
@@ -66,11 +68,26 @@ def main():
                 c2, li2 = local_issues(t2)
                 if core.in_hard(c2) and len(li2) <= len(li):
                     wr(core.ch_path(n), t2); rec.update(fixed=True, chars_after=c2)
+        cur = rd(core.ch_path(n))
+        t3, ok3, probs3, idx3, did3 = ops.qc_repair(n, cur, core.title_of(n), f"rq{n}", core.outline_of(n) or "", rounds=3)
+        if t3 != cur and (ok3 or len(probs3) < len(core.qc(cur, n)[1])): wr(core.ch_path(n), t3); rec["qc_fixed"] = did3
+        rp_n = f"{cfg.STATE}/repair/{n:03d}.json"
+        cs = ops.ch_state(n); cs.update({"check_ok": ok3, "final": ok3, "index": idx3, "chars": core.count_chars(rd(core.ch_path(n)))}); ops.save_ch_state(n, cs)
+        if ok3:
+            if os.path.exists(N(rp_n)): os.remove(N(rp_n))
+        else:
+            wr(rp_n, json.dumps({"n": n, "reason": "复核后质检仍未过：" + "；".join(probs3), "at": ops.now()}, ensure_ascii=False) + "\n")
+        rec.update(qc_ok=ok3, qc_left="；".join(probs3), index=idx3)
         st[str(n)] = rec
         wr(sp, json.dumps(st, ensure_ascii=False, indent=1) + "\n")
         line = f"第{n}章 评分{rec['score']} 字数{chars}{'→' + str(rec.get('chars_after')) if rec.get('fixed') else ''} {'已修' if rec['fixed'] else ('修稿未采用' if need else '通过')}；" + "；".join(str(i.get('desc', ''))[:40] for i in issues[:4])
         open(N(rp), "a", encoding="utf-8").write(line + "\n"); log(line)
-        core.commit(f"datang 复核第{n}章", [core.ch_path(n), sp, rp, f"work/logs/review.vol{k}.log"])
+        core.commit(f"datang 复核第{n}章{'（定稿）' if ok3 else '（仍在待修）'}", [core.ch_path(n), sp, rp, rp_n, ops.ch_state_path(n), f"work/logs/review.vol{k}.log"])
+    if all(str(n) in st for n in range(lo, hi + 1)) and all(core.have(n) for n in range(lo, hi + 1)):
+        dp = f"{cfg.STATE}/review/vol{k}.done"
+        bad = [n for n in range(lo, hi + 1) if not st[str(n)].get("qc_ok")]
+        wr(dp, ops.now() + f"\n待修 {bad}\n"); core.commit(f"datang 卷{k}滚动复核完成（待修{len(bad)}章）", [dp])
+        core.summary(f"- **卷{k}复核完成**，待修 {bad}")
 
 if __name__ == "__main__":
     try:

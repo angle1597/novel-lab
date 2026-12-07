@@ -1,26 +1,22 @@
 #!/usr/bin/env python3
-"""第1–40章清理（fix1，2026-12-07 审计后）。在 datang/ 下运行：python3 work/fix1.py --minutes 300
-脚本只做确定性的清理（章头、思考稿截断、称呼替换），凡是要动文字的改动全部交免费模型，结果过输出门才收：
- 1. 第19章（整章英文思考稿）按细纲整章重写
- 2. 第22章 老秦头改为重伤未死（只改相关段落）
- 3. 叙述第一人称的章（引号外“我”>10）改回第三人称
- 4. 现代/超自然物件（圆珠笔、鸿运婚庆、算盘、家人们、风油精、幺鸡牌、腻子粉、会析油的木牌…）换成唐代合理物件
- 5. 不足 2800 字续写缺失场景；超 4300 压缩
-每章完成后只提交本章文件和 work/state/fix1/NNN.json；40 章都完成（或试满 3 次放行）才写 work/state/fix1.done；卷一摘要由 aggregate.py 生成。"""
-import argparse, os, re, sys, time, json
+"""第1–40章复修（fix1 v2，2026-12-07 23:30 用户要求“大唐先把前 40 章全部弄好”）。在 datang/ 下运行：python3 work/fix1.py --minutes 320
+标准（正文不放宽）：过输出门、自制扫描零 FAIL（零禁用词）、无现代物、无叙述第一人称、去味指数≥85、字数 3000–4300。
+每章：确定性清理（章头、思考稿截断、崔九→九郎、叙述薛礼→薛仁贵）→ 质检 → 不过交免费模型修（逐段小修 / 整章按问题单改 / 续写缺失场景 / 压缩）
+→ 再质检；每次尝试内最多 3 轮，每章最多 3 次尝试，仍不过记入待修队列（work/review/待重修.txt 由 aggregate.write_queue 生成）。
+每章只提交本章正文、work/state/fix1v2/NNN.json、work/state/ch/NNN.json。40 章都“通过或试满 3 次”才写 work/state/fix1.done。"""
+import argparse, os, re, sys, time, json, threading
+from concurrent.futures import ThreadPoolExecutor
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-import cfg, core, ops
+import cfg, core, ops, aggregate
 from core import rd, wr, log, N
 
-OBJ = re.compile("|".join(map(re.escape, ["圆珠笔", "铅笔", "鸿运", "婚庆", "算盘", "家人们", "风油精", "幺鸡", "麻将", "腻子", "打火机", "手表", "硬币", "塑料", "易拉罐", "二维码", "手机", "火炮", "火枪", "石见", "世袭罔替"])) + r"|析出|析油|渗出油|冒油|发光|变了字|自己动")
-OBJ_RULE = """把段落里的现代物件或超自然细节换成唐代合理的东西，改动尽量小，语气和情节不变：
-- 圆珠笔/铅笔 → 他自己削的炭条（后期可用毛笔）；“鸿运婚庆”字样、任何现代印刷品 → 删掉，账本就是他自己用麻纸订的册子，封皮包一块靛蓝粗布（兵们叫“蓝皮账本”）
-- 算盘 → 算筹；风油精 → 薄荷膏或醋；幺鸡牌、麻将 → 唐代博戏樗蒲或双陆；腻子粉 → 石灰泥或桐油灰
-- 口癖“家人们” → 删掉，换成唐代军中口语（如“弟兄们”）或直接删去该句
-- 会析出油脂、发光、自己变字之类的超自然细节 → 换成真实可信的唐代生活小细节，一句带过
-- 火炮、火枪、石见银山、世袭罔替等超时代说法 → 换成当时有的东西或删去"""
+MIN_FIX = 3000
+LOCK = threading.Lock()
 
-def st_path(n): return f"{cfg.STATE}/fix1/{n:03d}.json"
+def st_path(n): return f"{cfg.STATE}/fix1v2/{n:03d}.json"
+def load(n):
+    try: return json.loads(rd(st_path(n)) or "{}")
+    except Exception: return {}
 
 def deterministic(n, t):
     """章头规范化、截掉章头前的思考稿、称呼替换。不新增任何文字。"""
@@ -37,52 +33,17 @@ def deterministic(n, t):
     body = re.sub(r'"([^"\n]*)"', r"“\1”", body)
     return head + "\n\n" + body.strip() + "\n"
 
-def para_fix(n, t, idxs, rule, tag):
-    """逐段 JSON 修改：只改 idxs 里的段落。返回 (新文本, 改了几段)。"""
-    paras = t.split("\n"); changed = 0
-    for s in range(0, len(idxs), 12):
-        chunk = idxs[s:s + 12]
-        q = {str(i): paras[i] for i in chunk}
-        p = f"""你在给历史网文{cfg.BOOK}第{n}章做小修。下面是若干段落（JSON，键是段号）。
-{rule}
-每段只改必须改的词句，长度变化不超过40字；不需要改的段原样返回。对白用全角引号“”，不用破折号，不加解释。
-只输出同样键的一个 JSON 对象。
-【本章上下文（只供理解，不要改）】\n{core.body_of(t)[:1500]}
-【要处理的段落】\n{json.dumps(q, ensure_ascii=False)}"""
-        o = core.ask_json(p, "fix", f"{tag}_{s}")
-        if not isinstance(o, dict): log(f"第{n}章 逐段修改 JSON 失败（{tag}）"); continue
-        for k, v in o.items():
-            if not str(k).isdigit(): continue
-            i = int(k)
-            if i in chunk and isinstance(v, str) and v.strip() and v != paras[i] and abs(len(v) - len(paras[i])) <= 80 \
-               and not core.ENGLISH.search(v) and not core.META.search(v):
-                paras[i] = v.strip(); changed += 1
-    return "\n".join(paras), changed
-
-def bad_paras(t):
-    paras = t.split("\n")
-    return [i for i, x in enumerate(paras) if i > 0 and OBJ.search(x)]
-
-def problems(n, t):
-    out = []
-    g, why = core.gate(t, n)
-    if not g: out.append(why)
-    c = core.count_chars(t)
-    if not core.in_hard(c): out.append(f"字数{c}")
-    if bad_paras(t): out.append("现代/超自然物件残留")
-    if ops.narration_first_person(t) > 10: out.append("叙述第一人称")
-    return out
+QIN_DEAD = re.compile(r"老秦头?[^。！\n]{0,30}(死了|断了气|咽了气|没了气息|阵亡|战死|尸身|收尸|下葬)")
 
 def fix_one(n):
-    tag = f"f1_{n}"
+    tag = f"f2_{n}_{load(n).get('tries', 0)}"
     t = deterministic(n, rd(core.ch_path(n)))
     title = core.title_of(n); ol = core.outline_of(n) or ""
     did = []
-    # 1. 整章重写（第19章或正文已不可用）
     g, why = core.gate(t, n)
-    if n == 19 or (not g and ("英文" in why or "元文字" in why)):
+    if not g and ("英文" in why or "元文字" in why or "章头" in why):   # 正文不可用（如原第19章英文思考稿）→ 按细纲整章重写
         for i in range(3):
-            res = core.ask(f"""你是{cfg.BOOK}的主笔。第{n}章原稿是一份英文思考稿，作废。请严格按本章细纲重写第{n}章正文。
+            res = core.ask(f"""你是{cfg.BOOK}的主笔。第{n}章原稿不可用，作废。请严格按本章细纲重写第{n}章正文。
 【剧情与设定修正清单】\n{ops.fixes()}
 【设定集】\n{rd('novel/01-设定集.md')[:8000]}
 【本章细纲】\n{ol}
@@ -91,85 +52,63 @@ def fix_one(n):
 【文风样本】\n{core.body_of(rd(core.ch_path(1)))[:1500]}
 【反AI味手册】\n{ops.rules()[:5000]}
 {ops.HARD_RULES.replace('第一行写章头', f'第一行写“# 第{n}章 {title}”')}""", "draft", f"{tag}_rw{i}")
-            t2, why = core.gate(res["text"], n, res["finish"])
-            if t2: t = deterministic(n, t2); did.append("按细纲重写"); break
-            log(f"第{n}章 重写稿被拦（{why}）")
-        else:
-            return t, did, "重写三次没过输出门"
-    # 2. 第22章 老秦头不死
-    if n == 22:
-        ins = "本章原稿写老秦头死了。改为：老秦头身受重伤、昏迷不醒但没有死，被抬下去救治（后文第26章起他还活着出场）。删掉一切死亡、断气、收尸、下葬、祭奠、哭灵的描写，换成重伤、抢救、昏迷、军医接手的描写；与老秦头无关的内容一字不改。"
-        t2 = ops.edit_full(n, t, title, ins, f"{tag}_qin", ol, min_ratio=0.9)
+            t2, why2 = core.gate(res["text"], n, res["finish"])
+            if t2: t = deterministic(n, t2); did.append("按细纲整章重写"); break
+            log(f"第{n}章 重写稿被拦（{why2}）")
+    if n == 22 and QIN_DEAD.search(core.body_of(t)):
+        t2 = ops.edit_full(n, t, title, "本章原稿写老秦头死了。改为：老秦头身受重伤、昏迷不醒但没有死，被抬下去救治（后文他还活着出场）。删掉一切死亡、断气、收尸、下葬、祭奠的描写，换成重伤、抢救、昏迷、军医接手；与老秦头无关的内容一字不改。", f"{tag}_qin", ol, min_ratio=0.9)
         if t2: t = deterministic(n, t2); did.append("老秦头改重伤未死")
-        else:
-            idx = [i for i, x in enumerate(t.split("\n")) if i > 0 and "老秦" in x]
-            t, c = para_fix(n, t, idx, ins, f"{tag}_qin")
-            if c: did.append(f"老秦头改重伤{c}段")
-            else: return t, did, "老秦头修改未成功"
-    # 3. 第一人称 → 第三人称
-    if ops.narration_first_person(t) > 10:
-        t2 = ops.edit_full(n, t, title, "本章叙述混成了第一人称“我”。把所有叙述（引号外）里指陆兴汉的“我/我的/我们（指他自己时）”改回第三人称“陆兴汉/他/他的”，视角跟着陆兴汉；对白引号里的“我”不改；其他内容一字不动。", f"{tag}_pov", ol, min_ratio=0.9)
-        if t2 and ops.narration_first_person(t2) <= 10: t = deterministic(n, t2); did.append("第一人称改第三人称")
-        else: log(f"第{n}章 人称修改未通过")
-    # 4. 现代/超自然物件
-    for r in range(2):
-        idx = bad_paras(t)
-        if not idx: break
-        t, c = para_fix(n, t, idx, OBJ_RULE, f"{tag}_obj{r}")
-        if c: did.append(f"物件替换{c}段")
-    # 5. 字数
-    c = core.count_chars(t)
-    if c < cfg.HARD[0]:
-        t = deterministic(n, ops.extend(n, t, title, ol, tag, rounds=3)); did.append(f"续写缺失场景{c}→{core.count_chars(t)}")
-    if core.count_chars(t) > cfg.HARD[1]:
-        t = deterministic(n, ops.compress(n, t, title, tag, rounds=3)); did.append(f"压缩{c}→{core.count_chars(t)}")
-    left = problems(n, t)
-    return t, did, "；".join(left)
-
-import threading
-from concurrent.futures import ThreadPoolExecutor
-LOCK = threading.Lock()
+    t, ok, probs, idx, d2 = ops.qc_repair(n, t, title, tag, ol, rounds=3, min_chars=MIN_FIX)
+    t = deterministic(n, t)
+    return t, did + d2, ok, probs, idx
 
 def do_chapter(n, t0, minutes):
-    st = json.loads(rd(st_path(n)) or "{}")
+    st = load(n)
     if st.get("ok") or st.get("tries", 0) >= 3: return
     if time.time() - t0 > minutes * 60 - 25 * 60 or core.stopped(): return
-    log(f"===== fix1 第{n}章")
-    t, did, left = fix_one(n)
-    ok = not left
-    st = {"n": n, "ok": ok, "did": did, "left": left, "chars": core.count_chars(t), "tries": st.get("tries", 0) + 1, "at": ops.now()}
-    cs = ops.ch_state(n)
-    cs.update({"n": n, "title": core.title_of(n), "chars": st["chars"], "at": ops.now()})
-    if ok or not cs.get("summary"): cs.update(ops.track(n, t, f"f1_{n}"))
-    with LOCK:   # 写文件 + 提交在同一把锁里，别的线程不会在 rebase 时改到已跟踪文件
-        wr(core.ch_path(n), t); ops.save_ch_state(n, cs)
+    log(f"===== fix1 第{n}章（第{st.get('tries', 0) + 1}次）")
+    orig = rd(core.ch_path(n))
+    t, did, ok, probs, idx = fix_one(n)
+    oq = core.qc(orig, n)
+    nq = core.qc(t, n)
+    keep_new = ok or (len(nq[1]) <= len(oq[1]) and t != orig)
+    st = {"n": n, "ok": ok, "did": did, "left": "；".join(probs), "index": idx, "chars": core.count_chars(t), "tries": st.get("tries", 0) + 1, "at": ops.now()}
+    paths = [st_path(n)]
+    if keep_new:
+        cs = ops.ch_state(n)
+        cs.update({"n": n, "title": core.title_of(n), "chars": st["chars"], "index": idx, "check_ok": ok, "final": ok, "at": ops.now()})
+        if did: cs.update(ops.track(n, t, f"f2_{n}"))
+        paths += [core.ch_path(n), ops.ch_state_path(n)]
+    with LOCK:
+        if keep_new:
+            wr(core.ch_path(n), t); ops.save_ch_state(n, cs)
         wr(st_path(n), json.dumps(st, ensure_ascii=False) + "\n")
-        core.commit(f"datang fix1 第{n}章：{'、'.join(did) or '确定性清理'}{'' if ok else '（未完：' + left[:30] + '）'}",
-                    [core.ch_path(n), st_path(n), ops.ch_state_path(n)])
-        core.summary(f"- fix1 第{n}章：{'完成' if ok else '未完（' + left + '）'}；{'、'.join(did) or '确定性清理'}；{st['chars']}字")
-    log(f"第{n}章 {'完成' if ok else '未完'}：{did}｜{left}")
+        core.commit(f"datang fix1v2 第{n}章：{'通过' if ok else '未过'}｜{'、'.join(did) or '确定性清理'}"[:120], paths)
+        core.summary(f"- fix1 第{n}章：{'通过' if ok else '未过（' + st['left'] + '）'}；{'、'.join(did) or '确定性清理'}；{st['chars']}字，指数{idx}")
+    log(f"第{n}章 {'通过' if ok else '未过'}：{did}｜{st['left']}")
 
 def main():
-    ap = argparse.ArgumentParser(); ap.add_argument("--minutes", type=int, default=300); ap.add_argument("--workers", type=int, default=4); a = ap.parse_args()
-    core.LOG[0] = N("work/tmp/fix1.log")   # 多线程期间日志不进仓库（rebase 安全），Step Summary 里有逐章结果
+    ap = argparse.ArgumentParser(); ap.add_argument("--minutes", type=int, default=320); ap.add_argument("--workers", type=int, default=4); a = ap.parse_args()
+    core.LOG[0] = N("work/tmp/fix1.log")
     t0 = time.time(); os.environ["DATANG_DEADLINE"] = str(t0 + a.minutes * 60)
     if core.stopped(): log("STOP，退出"); return
     if os.path.exists(N(f"{cfg.STATE}/fix1.done")): log("fix1 已完成"); return
-    order = [19, 22] + [n for n in range(1, 41) if n not in (19, 22)]
-    for _ in range(3):   # 没过的章同一轮里再试（每章最多 3 次）
+    order = [19, 22, 38, 6, 7, 14, 21, 36] + [n for n in range(1, 41) if n not in (19, 22, 38, 6, 7, 14, 21, 36)]
+    for _ in range(3):
         with ThreadPoolExecutor(a.workers) as ex:
             list(ex.map(lambda n: do_chapter(n, t0, a.minutes), order))
-        if all(json.loads(rd(st_path(n)) or "{}").get("ok") or json.loads(rd(st_path(n)) or "{}").get("tries", 0) >= 3 for n in order): break
+        if all(load(n).get("ok") or load(n).get("tries", 0) >= 3 for n in order): break
         if time.time() - t0 > a.minutes * 60 - 25 * 60: break
-    sts = [json.loads(rd(st_path(n)) or "{}") for n in range(1, 41)]
-    bad = [s.get("n") for s in sts if not s.get("ok") and s.get("tries", 0) < 3]
-    warn = [f"第{s.get('n')}章（{s.get('left')}）" for s in sts if s and not s.get("ok") and s.get("tries", 0) >= 3]
-    if warn: log("fix1 试满 3 次仍有残留、按现状放行：" + "；".join(warn)); core.summary("- fix1 放行但有残留：" + "；".join(warn))
-    if bad:
-        log(f"fix1 未全部完成：{bad}"); core.summary(f"- fix1 未完成的章：{bad}"); return
-    wr(f"{cfg.STATE}/fix1.done", ops.now() + "\n")
-    core.commit("datang fix1 完成：第1–40章清理", [f"{cfg.STATE}/fix1.done"])
-    log("fix1 完成"); core.summary("- **fix1 完成**")
+    sts = [load(n) for n in range(1, 41)]
+    todo = [n for n, s in zip(range(1, 41), sts) if not s.get("ok") and s.get("tries", 0) < 3]
+    with LOCK:
+        aggregate.write_queue(); core.commit("datang 待重修队列更新（fix1）", ["work/review/待重修.txt"])
+    if todo:
+        log(f"fix1 未完成：{todo}"); core.summary(f"- fix1 本轮未完成的章：{todo}"); return
+    bad = [n for n, s in zip(range(1, 41), sts) if not s.get("ok")]
+    wr(f"{cfg.STATE}/fix1.done", ops.now() + f"\n通过 {40 - len(bad)} 章；进待修队列 {bad}\n")
+    core.commit("datang fix1v2 完成：第1–40章复修", [f"{cfg.STATE}/fix1.done"])
+    log("fix1 完成"); core.summary(f"- **fix1 完成**：通过 {40 - len(bad)} 章，待修 {bad}")
 
 if __name__ == "__main__":
     try:

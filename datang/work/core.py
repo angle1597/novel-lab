@@ -160,3 +160,48 @@ def ask_json(prompt, role, tag, need=None, tries=2):
         if o is not None: return o
         log(f"{tag} JSON 解析失败（第{i+1}次）：{r['text'][:120]!r}")
     return None
+
+# ---------------- 收稿质检（正文唯一标准：去味≥MIN_INDEX、自制扫描零 FAIL、无现代物、字数在硬区间、无叙述第一人称、过输出门） ----------------
+REFS = os.path.join(os.path.dirname(ROOT), "refs")
+
+def humanizer(path):
+    try:
+        r = subprocess.run(["node", os.path.join(REFS, "humanizer-novel/engine/cli.js"), N(path), "--model", "claude"], capture_output=True, text=True, timeout=120)
+        return json.loads(r.stdout)
+    except Exception as e:
+        log(f"去味指数计算失败：{e}"); return {"index": 0, "breakdown": [], "modifier_words": []}
+
+def custom_fails(path):
+    r = subprocess.run([sys.executable, N("work/custom_scan.py"), N(path)], capture_output=True, text=True, timeout=60)
+    return [l.replace("[FAIL]", "").strip() for l in r.stdout.splitlines() if l.startswith("[FAIL]")]
+
+def modern_hits(text):
+    b = body_of(text)
+    hits = [w for w in cfg.MODERN_HARD if w in b]
+    hits += sorted(set(re.findall(cfg.MODERN_RE, b)))
+    return hits
+
+def first_person(text):
+    return re.sub(r"“[^”\n]*”", "", body_of(text)).count("我")
+
+def qc(text, n):
+    """返回 (ok, problems:list[str], idx, hz:dict)。"""
+    tmp = f"work/tmp/qc_{n:03d}_{os.getpid()}.md"
+    wr(tmp, text)
+    probs = []
+    g, why = gate(text, n)
+    if not g: probs.append("输出门：" + why)
+    c = count_chars(text)
+    if not in_hard(c): probs.append(f"字数{c}（要求{cfg.HARD[0]}–{cfg.HARD[1]}）")
+    probs += ["禁用/句式：" + x for x in custom_fails(tmp)]
+    mh = modern_hits(text)
+    if mh: probs.append("现代物/现代词：" + "、".join(mh))
+    if first_person(text) > 10: probs.append("叙述第一人称")
+    hz = humanizer(tmp); idx = int(hz.get("index") or 0)
+    if idx < cfg.MIN_INDEX: probs.append(f"去味指数{idx}<{cfg.MIN_INDEX}")
+    try: os.remove(N(tmp))
+    except OSError: pass
+    return (not probs), probs, idx, hz
+
+import ast as _ast
+STYLE_BANNED = _ast.literal_eval(re.search(r"banned = (\[.*?\])", open(N("work/custom_scan.py"), encoding="utf-8").read(), re.S).group(1))

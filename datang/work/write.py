@@ -20,7 +20,7 @@ def load_json(p):
     except Exception: return None
 
 def paths(n):
-    return [core.ch_path(n), ops.ch_state_path(n), redo_path(n), f"work/logs/write.vol{VOL}.log"]
+    return [core.ch_path(n), ops.ch_state_path(n), redo_path(n), f"{cfg.STATE}/repair/{n:03d}.json", f"work/logs/write.vol{VOL}.log"]
 
 def voice():
     return core.body_of(rd(core.ch_path(1)))[:1500]
@@ -42,19 +42,12 @@ def draft_prompt(n, title, ol, note=""):
 {ops.HARD_RULES.replace('第一行写章头', f'第一行写“# 第{n}章 {title}”')}
 {('【上次此章没过关的原因，这次必须避免】' + chr(10) + note) if note else ''}"""
 
+def repair_path(n): return f"{cfg.STATE}/repair/{n:03d}.json"
+
 def polish(n, text, title, tag):
-    """去AI味体检，最多修 2 轮，择优。返回 (text, ok, idx)。"""
-    tmp = f"work/tmp/第{n:03d}章.check.md"
-    wr(tmp, text); ok, idx, issues = core.check(tmp)
-    best = (ok, idx, text)
-    for r in range(2):
-        if best[0]: break
-        log(f"第{n}章 体检未过（指数{best[1]}），修第{r+1}轮")
-        t2 = ops.edit_full(n, best[2], title, "逐条修掉下面体检报告指出的问题（AI腔句式、退化重复、标点、禁用词），不动剧情。\n【体检报告】\n" + issues[:4000], f"{tag}_pol{r}", tries=1)
-        if not t2 or not core.in_hard(core.count_chars(t2)): continue
-        wr(tmp, t2); ok2, idx2, issues2 = core.check(tmp)
-        if (ok2, idx2) > (best[0], best[1]): best = (ok2, idx2, t2); issues = issues2
-    return best[2], best[0], best[1]
+    """收稿质检（正文不放宽）：去味≥85、零禁用词、无现代物、硬区间字数。最多修 3 轮择优。返回 (text, ok, idx, probs)。"""
+    t, ok, probs, idx, did = ops.qc_repair(n, text, title, tag, core.outline_of(n) or "", rounds=3)
+    return t, ok, idx, probs
 
 def write_one(n, note=""):
     ol = core.outline_of(n)
@@ -71,21 +64,26 @@ def write_one(n, note=""):
     c = core.count_chars(text)
     if c < cfg.TARGET[0]: text = ops.extend(n, text, title, ol, tag)
     if core.count_chars(text) > cfg.TARGET[1]: text = ops.compress(n, text, title, tag)
-    text, ok, idx = polish(n, text, title, tag)
+    text, ok, idx, probs = polish(n, text, title, tag)
     c = core.count_chars(text)
     if not core.in_hard(c): return None, f"字数{c}不在硬区间{cfg.HARD}", idx, ok
-    return text, "ok", idx, ok
+    return text, ("ok" if ok else "；".join(probs)), idx, ok
 
-def accept(n, text, idx, ok, extra=None):
+def accept(n, text, idx, ok, extra=None, why=""):
+    """质检通过才算定稿（final）。没过：正文先放着供后文衔接，但不算定稿，进待修队列（work/state/repair/NNN.json），卷完复核时再修。"""
     wr(core.ch_path(n), text)
-    st = {"n": n, "title": core.title_of(n), "chars": core.count_chars(text), "index": idx, "check_ok": ok, "at": ops.now()}
+    st = {"n": n, "title": core.title_of(n), "chars": core.count_chars(text), "index": idx, "check_ok": ok, "final": ok, "at": ops.now()}
+    if ok:
+        if os.path.exists(N(repair_path(n))): os.remove(N(repair_path(n)))
+    else:
+        wr(repair_path(n), json.dumps({"n": n, "reason": f"写作质检未过：{why}", "at": ops.now()}, ensure_ascii=False) + "\n")
     st.update(ops.track(n, text, f"w{n}"))
     if extra: st.update(extra)
     ops.save_ch_state(n, st)
     if os.path.exists(N(redo_path(n))): os.remove(N(redo_path(n)))
     core.commit(f"datang 第{n}章 {st['title']}（{st['chars']}字）", paths(n))
-    log(f"第{n}章 收下：{st['chars']}字 指数{idx} 体检{'过' if ok else '未过'}")
-    core.summary(f"- 第{n}章 {st['title']}：{st['chars']}字，去味指数 {idx}，体检{'通过' if ok else '未过（已在硬区间内收下）'}")
+    log(f"第{n}章 {'定稿' if ok else '未过质检，进待修队列'}：{st['chars']}字 指数{idx} {why if not ok else ''}")
+    core.summary(f"- 第{n}章 {st['title']}：{st['chars']}字，去味指数 {idx}，{'质检通过（定稿）' if ok else '质检未过，进待修队列（不算定稿）：' + why}")
 
 def seam(k):
     lo = cfg.VOLS[k - 1][0]
@@ -154,7 +152,7 @@ def main():
             log(f"第{n}章 进重写队列：{why}"); core.summary(f"- 第{n}章 进重写队列：{why}")
             if r["tries"] % 2 == 0: break     # 同一轮连续两次失败，停本卷，下一轮再来
             continue
-        accept(n, text, idx, ok); wrote += 1
+        accept(n, text, idx, ok, why=why); wrote += 1
     seam(k)
     log(f"卷{k} 本轮写了 {wrote} 章")
 

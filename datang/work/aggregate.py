@@ -11,8 +11,36 @@ from core import rd, wr, N
 def counts():
     ch = sum(core.have(n) for n in range(1, cfg.LAST + 1))
     ol = sum(core.outline_done(k) for k in range(2, 9))
-    fx = sum(1 for p in glob.glob(N(f"{cfg.STATE}/fix1/*.json")) if json.load(open(p)).get("ok") or json.load(open(p)).get("tries", 0) >= 3)
+    fx = sum(1 for p in glob.glob(N(f"{cfg.STATE}/fix1v2/*.json")) if json.load(open(p)).get("ok") or json.load(open(p)).get("tries", 0) >= 3)
     return ch, ol, fx
+
+def vol_reviewed(k):
+    return os.path.exists(N(f"{cfg.STATE}/fix1.done")) if k == 1 else os.path.exists(N(f"{cfg.STATE}/review/vol{k}.done"))
+
+def slots():
+    """滚动复核：卷写完必须复核完才腾出名额。名额 3 个，按卷号取“缺章或未复核”的前 3 卷。
+    返回 (写作卷, 复核卷)。"""
+    open_vols = [k for k, (lo, hi) in enumerate(cfg.VOLS, 1) if k > 1 and (any(not core.have(n) for n in range(lo, hi + 1)) or not vol_reviewed(k))][:3]
+    w = [k for k in open_vols if any(not core.have(n) for n in range(cfg.VOLS[k - 1][0], cfg.VOLS[k - 1][1] + 1))]
+    r = [k for k in open_vols if k not in w]
+    return w, r
+
+def repair_list():
+    """待修队列：fix1v2 未过的章 + 写作/复核质检未过的章（work/state/repair/NNN.json）。"""
+    out = {}
+    for p in sorted(glob.glob(N(f"{cfg.STATE}/fix1v2/*.json"))):
+        d = json.load(open(p))
+        if not d.get("ok") and d.get("tries", 0) >= 3: out[d["n"]] = f"fix1 试满3次：{d.get('left','')}"
+    for p in sorted(glob.glob(N(f"{cfg.STATE}/repair/*.json"))):
+        d = json.load(open(p)); out[d["n"]] = d.get("reason", "")
+    return dict(sorted(out.items()))
+
+def write_queue():
+    q = repair_list()
+    L = [f"# 待重修（{ops.now()} 北京时间，脚本生成；质检标准：去味≥{cfg.MIN_INDEX}、零禁用词、无现代物、字数{cfg.HARD[0]}–{cfg.HARD[1]}）"]
+    L += [f"第{n}章：{why}" for n, why in q.items()] or ["（空）"]
+    wr("work/review/待重修.txt", "\n".join(L) + "\n")
+    return q
 
 def main():
     ap = argparse.ArgumentParser(); ap.add_argument("--commit", action="store_true")
@@ -21,7 +49,8 @@ def main():
     a = ap.parse_args()
     ch, ol, fx = counts()
     if a.print_counts:
-        print(f"chapters={ch}\noutlines={ol}\nfix={fx}"); return
+        w, r = slots()
+        print(f"chapters={ch}\noutlines={ol}\nfix={fx}\nvols={json.dumps(w)}\nrvols={json.dumps(r)}\nall_done={1 if ch == cfg.LAST and all(vol_reviewed(k) for k in range(1, 9)) else 0}"); return
     now = ops.now()
     L = [f"# 《大唐》进度（汇总脚本生成，{now} 北京时间）", ""]
     fix_done = os.path.exists(N(f"{cfg.STATE}/fix1.done"))
@@ -35,7 +64,7 @@ def main():
     for k, (lo, hi) in enumerate(cfg.VOLS, 1):
         sts = [ops.ch_state(n) for n in range(lo, hi + 1) if core.have(n)]
         cs = [s.get("chars") or core.count_chars(rd(core.ch_path(s.get("n") or 0))) for s in sts if s]
-        okc = sum(1 for s in sts if s.get("check_ok"))
+        okc = sum(1 for s in sts if s.get("check_ok") and s.get("final", True))
         sm = json.loads(rd(f"{cfg.STATE}/seam/vol{k}.json") or "null")
         seam = "—" if not sm else ("通过" if sm.get("ok") else "%d处，改%s" % (len(sm.get("problems") or []), sm.get("fixed")))
         avg = int(sum(cs) / len(cs)) if cs else "—"
@@ -44,6 +73,8 @@ def main():
         if sts:
             S = [f"# 卷{k}逐章摘要（汇总脚本生成）", ""] + [f"## 第{s.get('n')}章 {s.get('title','')}\n{s.get('summary','')}\n" for s in sts]
             wr(f"novel/tracking/vol{k}/summaries.md", "\n".join(S))
+    q = write_queue()
+    L += ["", f"## 待修队列（不算定稿）：{len(q)} 章", "见 work/review/待重修.txt"]
     redo = [json.loads(open(p).read()) for p in sorted(glob.glob(N(f"{cfg.STATE}/redo/*.json")))]
     if redo:
         L += ["", "## 重写队列"] + [f"- 第{r['n']}章：{r.get('reason','')}（第{r.get('tries')}次）" for r in redo]
@@ -61,7 +92,7 @@ def main():
         open(out, "a").write(f"chapters={ch}\noutlines={ol}\nfix={fx}\nprogress={1 if prog else 0}\n")
     core.summary("\n".join(L[:5]) + f"\n- 本轮新增：章 {ch - max(a.before_chapters, 0) if a.before_chapters >= 0 else '?'}，细纲卷 {ol - max(a.before_outlines, 0) if a.before_outlines >= 0 else '?'}，fix1 章 {fx - max(a.before_fix, 0) if a.before_fix >= 0 else '?'}")
     if a.commit:
-        core.commit(f"datang 汇总：{ch}/{cfg.LAST} 章，细纲 {ol}/7 卷", ["novel/progress.md"] + [f"novel/tracking/vol{k}/summaries.md" for k in range(1, 9)])
+        core.commit(f"datang 汇总：{ch}/{cfg.LAST} 章，细纲 {ol}/7 卷", ["novel/progress.md", "work/review/待重修.txt"] + [f"novel/tracking/vol{k}/summaries.md" for k in range(1, 9)])
 
 if __name__ == "__main__":
     main()

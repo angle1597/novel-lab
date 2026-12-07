@@ -1,7 +1,8 @@
 name: datang-main
 # 《大唐》唯一主工作流（2026-12-07 重做）。所有写 datang/ 的 job 都在这一个 concurrency 组里。
 # 顺序：fix1（第1–40章清理）→ plan（设定 v2/总纲 v3/卷2–8 串行细纲）‖ write（细纲定稿的卷，最多 3 卷同时，卷内串行）→ aggregate（唯一写 progress/tracking 汇总）→ 有推进且 rounds_left>0 才续跑。
-# 320 章写完后 stage=review 并行复核。datang/STOP 存在即全部退出。
+# 滚动复核（2026-12-07 晚）：最多 3 卷同时占名额，卷写完立刻复核+修稿（review job），复核完才腾出名额放下一卷。
+# 正文收稿不放宽：质检不过的章进待修队列（work/state/repair），不算定稿。datang/STOP 存在即全部退出。
 on:
   workflow_dispatch:
     inputs:
@@ -23,6 +24,8 @@ jobs:
       sha: ${{ steps.s.outputs.sha }}
       outlines: ${{ steps.s.outputs.outlines }}
       fix: ${{ steps.s.outputs.fix }}
+      rvols: ${{ steps.s.outputs.rvols }}
+      all_done: ${{ steps.s.outputs.all_done }}
     steps:
       - uses: actions/checkout@v4
       - id: s
@@ -37,9 +40,6 @@ jobs:
           import cfg, core
           todo = [k for k in range(2, 9) if not core.outline_done(k)]
           print("plan_todo=" + ("1" if todo else "0"))
-          # 有缺章的卷，按卷号取最前面 3 个（细纲没好的卷由 write.py 自己等）
-          vols = [k for k, (lo, hi) in enumerate(cfg.VOLS, 1) if k > 1 and any(not core.have(n) for n in range(lo, hi + 1))][:3]
-          print("vols=" + json.dumps(vols))
           EOF
           cat "$GITHUB_OUTPUT" | tee -a "$GITHUB_STEP_SUMMARY"
 
@@ -50,6 +50,8 @@ jobs:
     timeout-minutes: 340
     steps:
       - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: {node-version: 20}
       - run: git config user.name hark-bot && git config user.email hark-bot@users.noreply.github.com
       - id: run
         working-directory: datang
@@ -57,7 +59,9 @@ jobs:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           ZAI_API_KEY: ${{ secrets.ZAI_API_KEY }}
           GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
-        run: python3 work/fix1.py --minutes 320
+        run: |
+          python3 work/outline_fix.py
+          python3 work/fix1.py --minutes 310 --workers 4
       - if: ${{ failure() }}
         working-directory: datang
         run: |
@@ -113,17 +117,22 @@ jobs:
           { echo "### 卷${{ matrix.vol }} 写作脚本失败，原因（日志末尾）："; echo '```'; tail -n 15 work/logs/*.log 2>/dev/null | cut -c1-300; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
 
   review:
+    # 滚动复核：prep 算出“已写完但未复核”的卷
     needs: prep
-    if: ${{ needs.prep.outputs.stop == '0' && (inputs.stage == 'review' || (inputs.stage == 'auto' && needs.prep.outputs.chapters == '320')) }}
+    if: ${{ needs.prep.outputs.stop == '0' && needs.prep.outputs.rvols != '[]' && (inputs.stage == 'auto' || inputs.stage == 'review') }}
     runs-on: ubuntu-latest
     timeout-minutes: 340
     strategy:
       fail-fast: false
       max-parallel: 3
-      matrix: {vol: [1, 2, 3, 4, 5, 6, 7, 8]}
+      matrix:
+        vol: ${{ fromJSON(needs.prep.outputs.rvols) }}
     steps:
       - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: {node-version: 20}
       - run: git config user.name hark-bot && git config user.email hark-bot@users.noreply.github.com
+      - run: git pull -q --rebase
       - id: run
         working-directory: datang
         env:
@@ -152,7 +161,7 @@ jobs:
         id: oc
         run: |
           # 本轮 datang/novel 有任何新提交（含部分细纲、设定、总纲）都算推进
-          if git diff --quiet ${{ needs.prep.outputs.sha }} HEAD -- datang/novel/outline datang/novel/chapters datang/novel/01-设定集.md datang/novel/02-总纲.md; then
+          if git diff --quiet ${{ needs.prep.outputs.sha }} HEAD -- datang/novel/outline datang/novel/chapters datang/novel/01-设定集.md datang/novel/02-总纲.md datang/work/state/review datang/work/state/fix1v2 datang/work/state/fix1.done; then
             echo "moved=0" >> "$GITHUB_OUTPUT"
           else echo "moved=1" >> "$GITHUB_OUTPUT"; fi
           echo "- 各 job 结果：fix1=${{ needs.fix1.result }} plan=${{ needs.plan.result }} write=${{ needs.write.result }} review=${{ needs.review.result }}" >> "$GITHUB_STEP_SUMMARY"
@@ -161,15 +170,13 @@ jobs:
         env: {GH_TOKEN: "${{ github.token }}"}
         run: |
           [ -f datang/STOP ] && { echo "STOP，不续跑" >> "$GITHUB_STEP_SUMMARY"; exit 0; }
-          if [ "${{ steps.agg.outputs.chapters }}" = "320" ] && [ "${{ needs.review.result }}" = "skipped" ]; then
-            gh workflow run datang-main.yml -f stage=auto -f rounds_left=$(( ${{ inputs.rounds_left }} - 1 )); echo "全书写完，续跑进入复核" >> "$GITHUB_STEP_SUMMARY"; exit 0
-          fi
-          if [ "${{ steps.agg.outputs.progress }}" != "1" ] && [ "${{ steps.oc.outputs.moved }}" != "1" ]; then echo "### 本轮无产出（没有新增章/细纲/设定/总纲），不续跑" >> "$GITHUB_STEP_SUMMARY"; exit 0; fi
-          [ "${{ steps.agg.outputs.chapters }}" = "320" ] && [ "${{ needs.review.result }}" != "skipped" ] && { echo "复核轮结束" >> "$GITHUB_STEP_SUMMARY"; exit 0; }
+          AD=$(cd datang && python3 work/aggregate.py --print-counts | sed -n 's/^all_done=//p')
+          [ "$AD" = "1" ] && { echo "全书写完且各卷复核完，不再续跑" >> "$GITHUB_STEP_SUMMARY"; exit 0; }
+          if [ "${{ steps.agg.outputs.progress }}" != "1" ] && [ "${{ steps.oc.outputs.moved }}" != "1" ]; then echo "### 本轮无产出（没有新增章/细纲/复核/修稿），不续跑" >> "$GITHUB_STEP_SUMMARY"; exit 0; fi
           gh workflow run datang-main.yml -f stage=auto -f rounds_left=$(( ${{ inputs.rounds_left }} - 1 ))
           echo "已续跑，剩 $(( ${{ inputs.rounds_left }} - 1 )) 轮" >> "$GITHUB_STEP_SUMMARY"
       - name: no-output-fails
-        if: ${{ !cancelled() && steps.agg.outputs.progress != '1' && steps.oc.outputs.moved != '1' && needs.prep.outputs.chapters != '320' }}
+        if: ${{ !cancelled() && steps.agg.outputs.progress != '1' && steps.oc.outputs.moved != '1' && needs.prep.outputs.all_done != '1' }}
         run: |
           echo "### 本轮无产出，run 标记为失败（原因见各 job 的 Step Summary）" >> "$GITHUB_STEP_SUMMARY"
           exit 1

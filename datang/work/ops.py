@@ -173,3 +173,86 @@ def track(n, text, tag):
     o = core.ask_json(p, "track", f"{tag}_trk", need=["summary"])
     if not o: return {"summary": "", "track_failed": True}
     return {k: o.get(k) for k in ("summary", "time", "place", "dead", "facts")}
+
+# ---------------- 收稿质检修稿（fix1 / write / review 共用；正文不放宽） ----------------
+FIX_RULE = f"""逐段小修，只动有问题的词句，语气、情节、对白内容不变：
+- 删去或换掉这些套话：{'、'.join(core.STYLE_BANNED)}；少用修饰虚词（一丝、几分、一阵、隐隐、仿佛、似乎、微微、缓缓、淡淡、轻轻、默默、渐渐、骤然、凝视、不由得），能删就删，要么换成具体动作或物件。
+- 叙述里不用破折号，改成逗号或句号；不写“不是A，而是B”，直接写B；不写“他知道/意识到……是……”这类心理总结句，改成动作或台词。
+- 现代物件、现代用语换成唐代说法：圆珠笔/铅笔→他自己削的炭条；“鸿运婚庆”或任何现代印刷品→删掉，账本是他自己用麻纸订的册子、封皮包一块靛蓝粗布（蓝皮账本）；算盘→算筹；风油精→薄荷膏或醋；幺鸡牌/麻将→樗蒲或双陆；腻子粉→石灰泥或桐油灰；玻璃瓶/玻璃→粗陶瓶或琉璃；酒精→烈酒；几秒钟/几分钟→几息/一盏茶工夫；公里→里；公斤→斤；厘米→寸；老板→掌柜；靠谱→稳当；电脑→删去；口癖“家人们”→删掉或换“弟兄们”；会析出油脂、发光、自己变字的东西→换成真实可信的唐代生活小细节，一句带过。
+- 叙述用第三人称（陆兴汉/他），对白里的“我”不改。"""
+
+def target_paras(t, hz=None):
+    words = list(core.STYLE_BANNED) + list(cfg.MODERN_HARD) + ["而是", "知道", "意识到"]
+    if hz and int(hz.get("index") or 0) < cfg.MIN_INDEX:
+        words += ["一丝", "几分", "一阵", "隐隐", "仿佛", "似乎", "微微", "缓缓", "淡淡", "轻轻", "默默", "渐渐", "骤然", "凝视", "不由得", "如同", "宛如", "带着"]
+        words += [b.get("snippet", "") for b in hz.get("breakdown", []) if b.get("snippet")]
+    paras = t.split("\n"); out = []
+    for i, x in enumerate(paras):
+        if i == 0 or not x.strip(): continue
+        nar = QUOTE.sub("", x)
+        if any(w and w in x for w in words) or "——" in nar or re.search(cfg.MODERN_RE, x) or nar.count("我") >= 2: out.append(i)
+    return out
+
+def para_fix(n, t, idxs, rule, tag):
+    """逐段 JSON 修改：只改 idxs 里的段落。返回 (新文本, 改了几段)。"""
+    paras = t.split("\n"); changed = 0
+    for s in range(0, len(idxs), 12):
+        chunk = idxs[s:s + 12]
+        q = {str(i): paras[i] for i in chunk}
+        p = f"""你在给历史网文{cfg.BOOK}第{n}章做小修。下面是若干段落（JSON，键是段号）。
+{rule}
+每段只改必须改的词句，长度变化不超过40字；不需要改的段原样返回。对白用全角引号“”，不加解释。
+只输出同样键的一个 JSON 对象。
+【本章上下文（只供理解，不要改）】\n{core.body_of(t)[:1500]}
+【要处理的段落】\n{json.dumps(q, ensure_ascii=False)}"""
+        o = core.ask_json(p, "fix", f"{tag}_{s}")
+        if not isinstance(o, dict): log(f"第{n}章 逐段修改 JSON 失败（{tag}）"); continue
+        for k, v in o.items():
+            if not str(k).isdigit(): continue
+            i = int(k)
+            if i in chunk and isinstance(v, str) and v.strip() and v != paras[i] and abs(len(v) - len(paras[i])) <= 80 \
+               and not core.ENGLISH.search(v) and not core.META.search(v):
+                paras[i] = v.strip(); changed += 1
+    return "\n".join(paras), changed
+
+def _rank(q):  # q = (ok, probs, idx, hz)
+    return (q[0], -len(q[1]), q[2])
+
+def qc_repair(n, text, title, tag, ol="", rounds=3, min_chars=None):
+    """质检不过就修：逐段小修 → 必要时整章按问题单改 → 字数调整。最多 rounds 轮，择优。返回 (text, ok, probs, idx, did)。
+    min_chars：额外字数下限（fix1 要求 ≥3000）。"""
+    def q_of(t):
+        q = core.qc(t, n)
+        if min_chars and core.count_chars(t) < min_chars and q[0]: q = (False, q[1] + [f"字数{core.count_chars(t)}<{min_chars}"], q[2], q[3])
+        elif min_chars and core.count_chars(t) < min_chars: q[1].append(f"字数{core.count_chars(t)}<{min_chars}")
+        return q
+    best_t, best_q = text, q_of(text); did = []
+    for r in range(rounds):
+        if best_q[0]: break
+        log(f"第{n}章 质检第{r+1}轮未过：{best_q[1]}")
+        t = best_t
+        # 1 逐段小修（禁用词、现代物、破折号、修饰虚词、人称）
+        idxs = target_paras(t, best_q[3])
+        if idxs:
+            t, c = para_fix(n, t, idxs, FIX_RULE, f"{tag}_p{r}")
+            if c: did.append(f"逐段修{c}段")
+        # 2 叙述第一人称 / 去味指数仍低 / 输出门问题 → 整章按问题单改
+        q = q_of(t)
+        heavy = [p for p in q[1] if p.startswith(("叙述第一人称", "去味指数", "输出门"))]
+        if heavy:
+            hits = "、".join(sorted({b.get("snippet", "") for b in q[3].get("breakdown", []) if b.get("snippet")}))[:600]
+            ins = "修掉下列质检问题，不动剧情：\n- " + "\n- ".join(q[1]) + (f"\n- 去味体检点名的 AI 腔片段：{hits}" if hits else "") + \
+                  "\n- 叙述（引号外）一律第三人称，指陆兴汉的“我”改成“陆兴汉/他”。\n" + FIX_RULE
+            t2 = edit_full(n, t, title, ins, f"{tag}_e{r}", ol, min_ratio=0.9, tries=1)
+            if t2 and _rank(q_of(t2)) > _rank(q): t = t2; did.append("整章按问题单改")
+        # 3 字数
+        lo = max(min_chars or 0, cfg.HARD[0])
+        if core.count_chars(t) < lo:
+            c0 = core.count_chars(t); t = extend(n, t, title, ol, f"{tag}_x{r}", rounds=2)
+            if core.count_chars(t) != c0: did.append(f"续写缺失场景{c0}→{core.count_chars(t)}")
+        if core.count_chars(t) > cfg.HARD[1]:
+            c0 = core.count_chars(t); t = compress(n, t, title, f"{tag}_c{r}", rounds=2)
+            if core.count_chars(t) != c0: did.append(f"压缩{c0}→{core.count_chars(t)}")
+        q = q_of(t)
+        if _rank(q) > _rank(best_q): best_t, best_q = t, q
+    return best_t, best_q[0], best_q[1], best_q[2], did
