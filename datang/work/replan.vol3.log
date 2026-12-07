@@ -3,3 +3,11 @@
 [12-07 05:11:11] gemini ok outline_v3_91 gemini/gemini-3-flash-preview
 [12-07 05:13:42] gemini ok outline_v3_101 gemini/gemma-4-26b-a4b-it
 [12-07 05:15:31] gemini ok outline_v3_111 gemini/gemma-4-26b-a4b-it
+[12-07 05:20:33] gemini fail volcard_v3: [llm] fail gemini/gemma-4-26b-a4b-it: 429 b'{\n  "error": {\n    "code": 429,\n    "message": "You exceeded your current quota, please check your plan and billing details. For more information on t'
+[llm] all models failed
+
+[12-07 05:26:33] gemini fail volcard_v3: [llm] all models failed
+
+[12-07 05:33:33] gemini fail volcard_v3: [llm] all models failed
+
+[12-07 05:36:33] 所有模型失败，停止
