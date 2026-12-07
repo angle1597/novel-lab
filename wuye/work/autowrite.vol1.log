@@ -495,3 +495,12 @@
 [12-07 19:48:57] llm ok ch20_track zai/glm-4.5-flash 107秒
 [12-07 19:48:57] 追踪 JSON 解析失败: Expecting ',' delimiter: line 13 column 2 (char 1842)
 [12-07 19:55:22] llm ok detail_21_0 zai/glm-4.5-flash 383秒
+[12-07 19:56:21] llm ok ch21_draft zai/glm-4.5-flash 57秒
+[12-07 19:56:21] 第21章 体检(修0轮后): ok=False 去味指数=90 字数=1376
+[12-07 19:57:13] llm ok ch21_fix1 zai/glm-4.5-flash 52秒
+[12-07 19:57:14] 第21章 体检(修1轮后): ok=False 去味指数=90 字数=1544 禁用词2
+[12-07 19:58:55] llm ok ch21_fix2 zai/glm-4.5-flash 101秒
+[12-07 19:58:56] 第21章 体检(修2轮后): ok=False 去味指数=87 字数=3841 禁用词3
+[12-07 20:02:31] llm ok ch21_fix3 zai/glm-4.5-flash 215秒
+[12-07 20:02:32] 第21章 体检(修3轮后): ok=False 去味指数=89 字数=3836 禁用词3
+[12-07 20:02:32] 第21章修3轮仍不达收稿门槛（禁用词3处），草稿存 work/repair/，进待精修队列，跳过
