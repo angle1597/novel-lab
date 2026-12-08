@@ -92,5 +92,16 @@
   "index_after": 92,
   "orig_tries": 1,
   "gates_after": []
+ },
+ "298": {
+  "score": 10,
+  "chars_before": 3263,
+  "index_before": 91,
+  "gates_before": [],
+  "issues": [],
+  "fixed": false,
+  "tries": 1,
+  "light_rechecked": true,
+  "gates_after": []
  }
 }
