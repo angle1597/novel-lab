@@ -5,7 +5,7 @@ python3 work/aggregate.py [--commit] [--before-chapters N --before-outlines M --
 --before-* 给出本轮开始时的计数，用来算“本轮新增”，结果写到 GITHUB_OUTPUT：progress=1 表示本轮有推进。"""
 import argparse, os, re, sys, json, glob, datetime
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-import cfg, core, ops
+import cfg, core, ops, orig
 from core import rd, wr, N
 
 def counts():
@@ -42,7 +42,11 @@ def queue_vols(qmax=2):
                 try: rq = int(json.load(open(p, encoding="utf-8")).get("rq", 0))
                 except Exception: rq = 0
                 if rq < qmax: out.append(k); break
-    return out
+    # 原创性待修章：卷还没写完/没复核也先修（只修这几章，见 review.queue_todo）
+    for n in orig.pending():
+        k = core.vol_of(n)
+        if k not in out: out.append(k)
+    return sorted(out)
 
 def repair_list():
     """待修队列：fix1v2 未过的章 + 写作/复核质检未过的章（work/state/repair/NNN.json）。"""
@@ -66,6 +70,7 @@ def main():
     ap.add_argument("--before-chapters", type=int, default=-1); ap.add_argument("--before-outlines", type=int, default=-1); ap.add_argument("--before-fix", type=int, default=-1)
     ap.add_argument("--print-counts", action="store_true")
     a = ap.parse_args()
+    synced = orig.sync()   # 2026-12-08 原创性待修章并入待修队列（work/state/repair/NNN.json），prep 判 qvols 与 queue job 都看得到
     ch, ol, fx = counts()
     if a.print_counts:
         w, r = slots()
@@ -114,7 +119,7 @@ def main():
         open(out, "a").write(f"chapters={ch}\noutlines={ol}\nfix={fx}\nprogress={1 if prog else 0}\n")
     core.summary("\n".join(L[:5]) + f"\n- 本轮新增：章 {ch - max(a.before_chapters, 0) if a.before_chapters >= 0 else '?'}，细纲卷 {ol - max(a.before_outlines, 0) if a.before_outlines >= 0 else '?'}，fix1 章 {fx - max(a.before_fix, 0) if a.before_fix >= 0 else '?'}")
     if a.commit:
-        core.commit(f"datang 汇总：{ch}/{cfg.LAST} 章，细纲 {ol}/7 卷", ["novel/progress.md", "work/review/待重修.txt", "novel/tracking/ledger.md"] + [f"novel/tracking/vol{k}/summaries.md" for k in range(1, 9)])
+        core.commit(f"datang 汇总：{ch}/{cfg.LAST} 章，细纲 {ol}/7 卷", ["novel/progress.md", "work/review/待重修.txt", "novel/tracking/ledger.md"] + synced + [f"novel/tracking/vol{k}/summaries.md" for k in range(1, 9)])
 
 if __name__ == "__main__":
     main()

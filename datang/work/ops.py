@@ -5,6 +5,11 @@ import os, re, sys, json, glob, datetime
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import cfg, core, facts as F
 from core import rd, wr, log, N
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "originality")); import prompt_hook as OH
+
+def orig_rules(n):
+    """2026-12-08 原创性审查：修稿/补写提示词都带上禁区；第 n 章若在原创性待修队列，再带上必须换写法的句子。"""
+    return (OH.block("datang") + "\n" + OH.chapter_note("datang", n)).strip()
 
 def now():
     return (datetime.datetime.utcnow() + datetime.timedelta(hours=8)).strftime("%Y-%m-%d %H:%M")
@@ -142,6 +147,7 @@ def extend(n, text, title, ol, tag, rounds=2):
 补写的文字会插在【插入点之前】和【插入点之后】两段之间，必须前后都接得上，不能改变已有情节和章尾。
 只输出要插入的正文段落本身，不要章头、不要任何说明。
 {HARD_RULES}
+{OH.block("datang")}
 【本章细纲】\n{ol or '（缺，按现稿已有情节补细节场景）'}
 【现稿前半（插入点之前，截取）】\n{before[-3500:]}
 【插入点之后（章尾，不要改）】\n{after}"""
@@ -179,6 +185,7 @@ def edit_full(n, text, title, instructions, tag, ol="", min_ratio=0.85, tries=2)
     p = f"""下面是{cfg.BOOK}第{n}章《{title}》。按【修改指令】改稿：只改指令涉及的句子和段落，其余原样保留，剧情走向、人物、章尾钩子不变。
 输出修改后的完整章节，第一行“# 第{n}章 {title}”，之后直接正文，不要任何说明、不要列出改了什么。
 {HARD_RULES}
+{orig_rules(n)}
 【修改指令】\n{instructions}
 {('【本章细纲】' + chr(10) + ol) if ol else ''}
 【原稿（约{c}字）】\n{text}"""

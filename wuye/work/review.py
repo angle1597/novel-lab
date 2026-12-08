@@ -9,6 +9,7 @@ import argparse, json, os, re, subprocess, sys, time
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import autowrite as A
 import qc
+import queue_status as QS
 
 BAD = A.CFG.get("bad_words", [])
 
@@ -145,6 +146,8 @@ def repair(n, path, issues, chars, adopt_better=False):
 【上一章结尾】\n{A.rd(f"novel/chapters/第{n-1:03d}章.md")[-1200:]}
 【卷上下文卡】\n{A.rd(A.T('context-card.md'))[:2500]}
 【反AI味要点】\n{A.rules()[:2000]}
+{A.ANTI_COPY}
+{A.OH.chapter_note("wuye", n)}
 【问题单】\n{json.dumps(issues, ensure_ascii=False, indent=1)}
 【原稿】\n{text}"""
     new = A.gen_gated(p, f"rv{n}_fix", n, title)
@@ -222,17 +225,24 @@ def main():
             json.dump(st, open(sp, "w"), ensure_ascii=False, indent=1)
             line = f"第{n}章 体检漏网复查：{'轻修通过' if done and not old['gates_after'] else ('轻修后仍有：' + '；'.join(old['gates_after'])[:100] if old['gates_after'] else '已无问题')}"
             open(A.N(f"work/review/vol{a.vol}.md"), "a", encoding="utf-8").write(line + "\n"); A.log(line); A.push(f"复核第{n}章 轻修")
-            if not (old["gates_after"] and not light_only(old["gates_after"])): continue
-        if old and (not old.get("gates_after") or old.get("tries", 1) >= 3): continue   # 过门槛或已修3次的不再修
+            if not (old["gates_after"] and not light_only(old["gates_after"])) and not QS.orig_pending(n, old): continue
+        on = QS.orig_pending(n, old or {})   # 2026-12-08 原创性待修章：已复核过也要再修一次（换写法），修稿提示词带禁区和必须换写法的句子
+        if old and (not old.get("gates_after") or old.get("tries", 1) >= 3) and not on: continue   # 过门槛或已修3次的不再修
         g, idx0, chars = gates(path)
         if any(x.startswith(LIGHT) for x in g) and light_fix(n, path, g): g, idx0, chars = gates(path)
         rv = audit(n, path)
         issues = [{"type": "门槛", "desc": x, "how": ""} for x in g] + list(rv.get("issues") or [])
-        need = bool(g) or rv.get("verdict") != "ok" or int(rv.get("score") or 0) < 8
+        if on: issues = [{"type": "原创性", "desc": A.OH.chapter_note("wuye", n)[:1500], "how": "这些句子/设定整体换成新的写法和新的细节，剧情不变"}] + issues
+        need = on or bool(g) or rv.get("verdict") != "ok" or int(rv.get("score") or 0) < 8
         rec = {"score": rv.get("score"), "chars_before": chars, "index_before": idx0, "gates_before": g, "issues": issues, "fixed": False, "tries": (old or {}).get("tries", 0) + 1, "light_rechecked": True}
+        for kk in ("orig_tries", "orig_sig_done"):
+            if (old or {}).get(kk) is not None: rec[kk] = old[kk]
         if need:
             fixed, c2, idx = repair(n, path, issues, chars)
             rec.update(fixed=fixed, chars_after=c2, index_after=idx)
+        if on:
+            rec["orig_tries"] = int(rec.get("orig_tries", 0)) + 1
+            if rec["fixed"]: rec["orig_sig_done"] = A.OH.sig("wuye", n)
         rec["gates_after"] = gates(path)[0] if need else g
         st[str(n)] = rec
         json.dump(st, open(sp, "w"), ensure_ascii=False, indent=1)

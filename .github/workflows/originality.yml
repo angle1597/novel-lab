@@ -22,7 +22,7 @@ env:
 jobs:
   scan:
     runs-on: ubuntu-latest
-    timeout-minutes: 90
+    timeout-minutes: 120
     steps:
       - uses: actions/checkout@v4
       - run: git config user.name hark-bot && git config user.email hark-bot@users.noreply.github.com
@@ -41,3 +41,16 @@ jobs:
           git diff --cached --quiet && exit 0
           git commit -qm "原创性审查 报告与待修队列"
           for i in 1 2 3 4 5 6; do (git pull -q --rebase || { git rebase --abort; false; }) && git push -q && exit 0; sleep $((RANDOM%20+5)); done; exit 1
+      - name: outline-fix
+        # 2026-12-08：outline_targets.json 登记的细纲撞车说法交免费模型改写（Hark 不手写）；两书分进程跑，有失败则本步失败（先提交已成功的）
+        run: |
+          rc=0
+          python3 originality/outline_fix.py --book datang --minutes 12 || rc=1
+          python3 originality/outline_fix.py --book wuye --minutes 12 || rc=1
+          git add originality/state/outline_fix.json datang/novel/outline wuye/novel/outline
+          if ! git diff --cached --quiet; then
+            git commit -qm "细纲原创性修订（模型改写撞车说法）"
+            ok=0; for i in 1 2 3 4 5 6; do if (git pull -q --rebase || { git rebase --abort; false; }) && git push -q; then ok=1; break; fi; sleep $((RANDOM%20+5)); done
+            [ $ok = 1 ] || exit 1
+          fi
+          exit $rc

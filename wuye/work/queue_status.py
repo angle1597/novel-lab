@@ -16,6 +16,13 @@ N = lambda p: os.path.join(ROOT, p)
 CFG = json.load(open(N("book.json"), encoding="utf-8"))
 VOLS = CFG["vols"]
 DRAFT_MAX, RESET_MAX = 3, 2
+ORIG_MAX = 2   # 原创性待修章（originality/待修.wuye.md）每章最多按原创性修 2 次
+sys.path.insert(0, os.path.join(os.path.dirname(ROOT), "originality")); import prompt_hook as OH
+
+def orig_pending(n, rec):
+    """2026-12-08：第 n 章在原创性待修队列、复核记录里这一版还没换写法成功、次数没用完 → 要再复核修稿。"""
+    s = OH.sig("wuye", n)
+    return bool(s) and rec.get("orig_sig_done") != s and int(rec.get("orig_tries", 0)) < ORIG_MAX
 
 def have(n): return os.path.exists(N(f"novel/chapters/第{n:03d}章.md"))
 def draft(n): return os.path.exists(N(f"work/repair/第{n:03d}章.md"))
@@ -45,13 +52,14 @@ def leaks():
     except Exception: return set()
 
 def status():
-    L = leaks(); out = {"write_vols": [], "review_vols": [], "drafts": 0, "stuck": 0, "accepted": 0, "unreviewed": 0, "leak_pending": 0}
+    L = leaks(); out = {"write_vols": [], "review_vols": [], "drafts": 0, "stuck": 0, "accepted": 0, "unreviewed": 0, "leak_pending": 0, "orig_pending": 0}
     for k, (a, b) in enumerate(VOLS, 1):
         q = queued(k); st = review_state(k); need_w = need_r = False
         for n in range(a, b + 1):
             rec = st.get(str(n), {})
             if have(n):
                 out["accepted"] += 1
+                if orig_pending(n, rec): out["orig_pending"] += 1; need_r = True
                 if not rec: out["unreviewed"] += 1; need_r = True
                 elif n in L and not rec.get("light_rechecked"): out["leak_pending"] += 1; need_r = True
                 elif rec.get("gates_after") and rec.get("tries", 1) < 3: need_r = True
@@ -69,6 +77,6 @@ if __name__ == "__main__":
     s = status()
     if "--github" in sys.argv:
         print("vols=" + json.dumps(s["write_vols"])); print("rvols=" + json.dumps(s["review_vols"]))
-        print(f"drafts={s['drafts']}\nstuck={s['stuck']}\naccepted={s['accepted']}")
+        print(f"drafts={s['drafts']}\nstuck={s['stuck']}\naccepted={s['accepted']}\norig_pending={s['orig_pending']}")
     else:
         print(json.dumps(s, ensure_ascii=False))
