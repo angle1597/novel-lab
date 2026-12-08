@@ -50,5 +50,8 @@
  "105": {
   "draft_tries": 0,
   "resets": 1
+ },
+ "110": {
+  "draft_tries": 0
  }
 }
