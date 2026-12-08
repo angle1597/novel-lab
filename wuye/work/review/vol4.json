@@ -162,5 +162,26 @@
   "tries": 1,
   "light_rechecked": true,
   "gates_after": []
+ },
+ "139": {
+  "score": 10,
+  "chars_before": 2982,
+  "index_before": 89,
+  "gates_before": [
+   "正文混入英文单词：approx、times（换成中文）"
+  ],
+  "issues": [
+   {
+    "type": "门槛",
+    "desc": "正文混入英文单词：approx、times（换成中文）",
+    "how": ""
+   }
+  ],
+  "fixed": true,
+  "tries": 1,
+  "light_rechecked": true,
+  "chars_after": 2922,
+  "index_after": 89,
+  "gates_after": []
  }
 }
