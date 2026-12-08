@@ -533,5 +533,15 @@
   "qc_ok": true,
   "qc_left": "",
   "index": 94
+ },
+ "220": {
+  "score": 10,
+  "chars_before": 3110,
+  "issues": [],
+  "fixed": false,
+  "at": "2026-12-08 22:10",
+  "qc_ok": true,
+  "qc_left": "",
+  "index": 93
  }
 }
