@@ -573,3 +573,4 @@
 [12-08 10:23:34] llm ok ch90_fix2 gemini/gemini-3.1-flash-lite-preview 47秒
 [12-08 10:23:34] 第90章 体检(修2轮后): ok=False 去味指数=87 字数=2970
 [12-08 10:23:34] 第90章《强力镇压》定稿 2970字 去味指数87 用时2分
+[12-08 10:23:39] llm ok ch90_track gemini#2/gemini-3.1-flash-lite-preview 2秒
