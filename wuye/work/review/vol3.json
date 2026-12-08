@@ -548,5 +548,24 @@
   "tries": 1,
   "light_rechecked": true,
   "gates_after": []
+ },
+ "117": {
+  "score": 9,
+  "chars_before": 2851,
+  "index_before": 86,
+  "gates_before": [],
+  "issues": [
+   {
+    "type": "违反原创底线",
+    "desc": "公章刻字的描写：正文段落“那枚沉重冰冷的黄铜公章，底部刻着“物业管理专用章”的字样”是逐字重复的句子，上下文卡明确禁止在多章逐字照搬该句式。",
+    "how": "改写为“公章底部的刻痕蚀着‘物业管理专用章’”或“黄铜底座铭刻着物业管理专用章的凹痕”，避免原句重复。"
+   }
+  ],
+  "fixed": true,
+  "tries": 1,
+  "light_rechecked": true,
+  "chars_after": 3261,
+  "index_after": 86,
+  "gates_after": []
  }
 }
