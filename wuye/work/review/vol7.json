@@ -88,5 +88,26 @@
   "tries": 1,
   "light_rechecked": true,
   "gates_after": []
+ },
+ "249": {
+  "score": 10,
+  "chars_before": 3453,
+  "index_before": 89,
+  "gates_before": [
+   "阳寿余额写成负数：阳寿余额：-359.732个月（删掉余额数字，只写他感到的代价，不写账面余额）"
+  ],
+  "issues": [
+   {
+    "type": "门槛",
+    "desc": "阳寿余额写成负数：阳寿余额：-359.732个月（删掉余额数字，只写他感到的代价，不写账面余额）",
+    "how": ""
+   }
+  ],
+  "fixed": true,
+  "tries": 1,
+  "light_rechecked": true,
+  "chars_after": 3315,
+  "index_after": 89,
+  "gates_after": []
  }
 }
