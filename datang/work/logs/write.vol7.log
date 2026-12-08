@@ -371,3 +371,29 @@
 [12-08 16:53:28] 第274章 质检第2轮未过：['禁用/句式：不是A而是B ×1']
 [12-08 16:53:30] 模型 w274_p1_0_j0 → gemini#2/gemini-3.5-flash-lite finish=STOP
 [12-08 16:53:33] 模型 w274_trk_j0 → gemini#2/gemini-3.5-flash-lite finish=STOP
+[12-08 16:53:35] 第274章 定稿：3368字 指数94 
+[12-08 16:53:35] ===== 第275章 开写
+[12-08 16:54:12] 模型 w275_d0 → gemini#2/gemini-3-flash-preview finish=STOP
+[12-08 16:58:20] 模型 w275_cmp0 → gemini/gemma-4-31b-it finish=STOP
+[12-08 16:58:20] 第275章 压缩 4742→4578字
+[12-08 16:58:48] 模型 w275_cmp1 → gemini#2/gemini-3-flash-preview finish=STOP
+[12-08 16:58:48] 第275章 压缩稿字数4987不可用
+[12-08 16:58:48] 第275章 质检第1轮未过：['字数4578（要求2800–4300）', '禁用/句式：禁用词「瞬间」×1']
+[12-08 16:59:55] 模型 w275_p0_0_j0 → gemini#2/gemma-4-31b-it finish=STOP
+[12-08 17:03:09] 模型 w275_c0_cmp0 → gemini/gemma-4-31b-it finish=STOP
+[12-08 17:03:09] 第275章 压缩 4575→4533字
+[12-08 17:03:44] 模型 w275_c0_cmp1 → gemini#2/gemini-3-flash-preview finish=STOP
+[12-08 17:03:44] 第275章 压缩稿字数5445不可用
+[12-08 17:03:44] 第275章 质检第2轮未过：['字数4533（要求2800–4300）']
+[12-08 17:05:26] 模型 w275_p1_0_j0 → gemini#2/gemma-4-26b-a4b-it finish=STOP
+[12-08 17:06:34] 模型 w275_c1_cmp0 → gemini/gemini-3.5-flash-lite finish=STOP
+[12-08 17:06:34] 第275章 压缩 4527→4408字
+[12-08 17:07:10] 模型 w275_c1_cmp1 → gemini/gemini-3-flash-preview finish=STOP
+[12-08 17:07:10] 第275章 压缩稿字数5144不可用
+[12-08 17:07:10] 第275章 质检第3轮未过：['字数4533（要求2800–4300）']
+[12-08 17:07:11] 模型 w275_p2_0_j0 → gemini/gemini-3.5-flash-lite finish=STOP
+[12-08 17:07:25] 模型 w275_c2_cmp0 → gemini/gemini-3.1-flash-lite finish=STOP
+[12-08 17:07:25] 第275章 压缩稿字数2591不可用
+[12-08 17:08:11] 模型 w275_c2_cmp1 → gemini/gemini-3-flash-preview finish=STOP
+[12-08 17:08:11] 第275章 压缩稿字数6102不可用
+[12-08 17:09:36] 模型 w275_trk_j0 → gemini/gemma-4-31b-it finish=STOP
