@@ -368,5 +368,27 @@
   "index_after": 67,
   "orig_tries": 1,
   "gates_after": []
+ },
+ "299": {
+  "score": 9,
+  "chars_before": 3003,
+  "index_before": 85,
+  "gates_before": [],
+  "issues": [
+   {
+    "type": "2",
+    "desc": "在上下文卡（context card）中，上一章内容提要与第299章正文冲突。正文结尾锚点静止，而提要中描述已进入D-7层寻找公章等后续情节，建议后续修正上下文卡以保持连续性。",
+    "how": "保持正文逻辑，更新下一章上下文卡以衔接第300章的办公室敲门剧情。"
+   },
+   {
+    "type": "6",
+    "desc": "部分描写词汇略显刻意，如“像极了某种被强行压缩在狭小空间的违章建筑”，虽体现风格，但略带AI修辞感。",
+    "how": "删减修辞，侧重于视觉的物理描述即可。"
+   }
+  ],
+  "fixed": false,
+  "tries": 1,
+  "light_rechecked": true,
+  "gates_after": []
  }
 }
