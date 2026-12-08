@@ -367,3 +367,13 @@
 [12-08 10:40:43] 模型 w75_p0_12_j0 → gemini/gemma-4-31b-it finish=STOP
 [12-08 10:41:57] 模型 w75_trk_j0 → gemini/gemma-4-31b-it finish=STOP
 [12-08 10:41:57] 第75章 约束卡核对给了不合格但没写理由，视为误判：{'must': True, 'forbid_hit': True, 'time': True, 'ending': True, 'why': ''}
+[12-08 10:41:59] 第75章 定稿：3128字 指数95 
+[12-08 10:41:59] ===== 第76章 开写
+[12-08 10:43:56] 模型 w76_d0 → zai/glm-4.7-flash finish=stop
+[12-08 10:47:35] 模型 w76_cmp0 → gemini/gemma-4-31b-it finish=STOP
+[12-08 10:47:35] 第76章 压缩 4358→3975字
+[12-08 10:50:31] 模型 w76_cmp1 → gemini/gemma-4-31b-it finish=STOP
+[12-08 10:50:31] 第76章 压缩 3975→3919字
+[12-08 10:50:31] 第76章 质检第1轮未过：['禁用/句式：禁用词「一丝」×1']
+[12-08 10:52:39] 模型 w76_p0_0_j0 → gemini/gemma-4-26b-a4b-it finish=STOP
+[12-08 10:54:16] 模型 w76_trk_j0 → gemini/gemma-4-31b-it finish=STOP
