@@ -335,3 +335,12 @@
 [12-08 17:37:35] 模型 w314_p1_0_j0 → gemini/gemma-4-31b-it finish=STOP
 [12-08 17:38:50] 模型 w314_trk_j0 → gemini/gemma-4-31b-it finish=STOP
 [12-08 17:38:50] 第314章 约束卡核对给了不合格但没写理由，视为误判：{'must': True, 'forbid_hit': True, 'time': True, 'ending': True, 'why': ''}
+[12-08 17:38:52] 第314章 定稿：3228字 指数91 
+[12-08 17:38:52] ===== 第315章 开写
+[12-08 17:39:52] 模型 w315_d0 → gemini/gemini-3.1-flash-lite finish=STOP
+[12-08 17:39:58] 模型 w315_ext0 → gemini/gemini-3.1-flash-lite finish=STOP
+[12-08 17:39:58] 第315章 续写缺失场景 2009→3259字
+[12-08 17:39:58] 第315章 质检第1轮未过：['禁用/句式：禁用词「一丝」×1', '禁用/句式：禁用词「这意味着」×1', '现代物/现代词：坐标', '输出门：正文混入英文blockquote（删掉，只留小说正文）']
+[12-08 17:42:34] 模型 w315_p0_0_j0 → gemini/gemma-4-31b-it finish=STOP
+[12-08 17:43:48] 模型 w315_trk_j0 → gemini#2/gemma-4-31b-it finish=STOP
+[12-08 17:43:48] 第315章 约束卡核对给了不合格但没写理由，视为误判：{'must': True, 'forbid_hit': True, 'time': True, 'ending': True, 'why': ''}
