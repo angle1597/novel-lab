@@ -1,11 +1,17 @@
 {
 "book": "wuye",
-"time": "2026-12-08 14:14 CST",
+"time": "2026-12-08 14:39 CST",
 "text": {
 "1": {
 "exact": [],
 "sent": [],
 "self": [
+{
+"other": 130,
+"len": 29,
+"notice": false,
+"ours": "外墙背阴面常年有一块干不透的人形水渍，下雨天颜色反而变浅泛白"
+},
 {
 "other": 14,
 "len": 29,
@@ -28,7 +34,7 @@
 "other": 17,
 "len": 22,
 "notice": false,
-"ours": "的烟盒。  烟盒背面用红圆珠笔写满了密密麻麻的数字"
+"ours": "的烟盒，烟盒背面用红圆珠笔写满了密密麻麻的数字"
 },
 {
 "other": 168,
@@ -71,16 +77,10 @@
 "len": 16,
 "notice": false,
 "ours": "公摊面积也是面积，违规占道按天计罚"
-},
-{
-"other": 76,
-"len": 16,
-"notice": false,
-"ours": "公摊面积也是面积，违规占道按天计罚"
 }
 ],
 "exact_total": 0,
-"self_total": 242
+"self_total": 255
 },
 "2": {
 "exact": [],
@@ -99,6 +99,12 @@
 "ours": "一页，拿起那支快要没水的圆珠笔，在"
 },
 {
+"other": 162,
+"len": 13,
+"notice": false,
+"ours": "拿起那支快要没水的圆珠笔，在"
+},
+{
 "other": 170,
 "len": 13,
 "notice": false,
@@ -106,7 +112,7 @@
 }
 ],
 "exact_total": 0,
-"self_total": 44
+"self_total": 57
 },
 "3": {
 "exact": [],
@@ -159,6 +165,12 @@
 "sent": [],
 "self": [
 {
+"other": 220,
+"len": 14,
+"notice": false,
+"ours": "那个翻烂了边角的人造革记账册"
+},
+{
 "other": 77,
 "len": 14,
 "notice": false,
@@ -189,6 +201,12 @@
 "ours": "这账算不平，这事儿没法干。”  沈一"
 },
 {
+"other": 162,
+"len": 13,
+"notice": false,
+"ours": "这账算不平，这事儿没法干。”  沈一"
+},
+{
 "other": 37,
 "len": 13,
 "notice": false,
@@ -207,32 +225,20 @@
 "ours": "这账算不平，这事儿没法干。”  沈一"
 },
 {
+"other": 172,
+"len": 13,
+"notice": false,
+"ours": "这账算不平，这事儿没法干。”  沈一"
+},
+{
 "other": 176,
-"len": 13,
-"notice": false,
-"ours": "这账算不平，这事儿没法干。”  沈一"
-},
-{
-"other": 308,
-"len": 13,
-"notice": false,
-"ours": "这账算不平，这事儿没法干。”  沈一"
-},
-{
-"other": 62,
-"len": 13,
-"notice": false,
-"ours": "这账算不平，这事儿没法干。”  沈一"
-},
-{
-"other": 63,
 "len": 13,
 "notice": false,
 "ours": "这账算不平，这事儿没法干。”  沈一"
 }
 ],
 "exact_total": 0,
-"self_total": 157
+"self_total": 158
 },
 "6": {
 "exact": [],
@@ -245,6 +251,12 @@
 "ours": "圆珠笔，笔尖在纸上划出刺耳的"
 },
 {
+"other": 122,
+"len": 13,
+"notice": false,
+"ours": "笔尖在纸上划出刺耳的沙沙声"
+},
+{
 "other": 179,
 "len": 13,
 "notice": false,
@@ -252,7 +264,7 @@
 }
 ],
 "exact_total": 0,
-"self_total": 26
+"self_total": 39
 },
 "7": {
 "exact": [],
@@ -284,6 +296,12 @@
 },
 {
 "other": 224,
+"len": 14,
+"notice": false,
+"ours": "那件洗得发白的深蓝色物业制服"
+},
+{
+"other": 162,
 "len": 14,
 "notice": false,
 "ours": "那件洗得发白的深蓝色物业制服"
@@ -323,12 +341,6 @@
 "len": 14,
 "notice": false,
 "ours": "那件洗得发白的深蓝色物业制服"
-},
-{
-"other": 252,
-"len": 14,
-"notice": false,
-"ours": "那件洗得发白的深蓝色物业制服"
 }
 ],
 "exact_total": 0,
@@ -359,12 +371,6 @@
 "sent": [],
 "self": [
 {
-"other": 10,
-"len": 16,
-"notice": true,
-"ours": "锦华物业管理处  （公章）」  印章落下的瞬间"
-},
-{
 "other": 276,
 "len": 15,
 "notice": false,
@@ -381,6 +387,12 @@
 "len": 14,
 "notice": true,
 "ours": "任何试图遮挡、涂改或破坏本通知"
+},
+{
+"other": 10,
+"len": 14,
+"notice": true,
+"ours": "锦华物业管理处  （公章）」  印章落下的"
 },
 {
 "other": 109,
@@ -445,16 +457,16 @@
 "ours": "上，深蓝色制服的领口被冷汗浸透，死死贴在脖"
 },
 {
-"other": 9,
-"len": 16,
-"notice": true,
-"ours": "锦华物业管理处 （公章）」  印章落下的瞬间"
-},
-{
 "other": 73,
 "len": 15,
 "notice": false,
 "ours": "手里攥着那个磕掉漆的保温杯，眼神"
+},
+{
+"other": 9,
+"len": 14,
+"notice": true,
+"ours": "锦华物业管理处 （公章）」  印章落下的"
 },
 {
 "other": 179,
@@ -473,16 +485,10 @@
 "len": 13,
 "notice": false,
 "ours": "出那本翻烂了的人造革记账册"
-},
-{
-"other": 141,
-"len": 13,
-"notice": false,
-"ours": "章落下的瞬间，沈一感觉到胸口"
 }
 ],
 "exact_total": 0,
-"self_total": 86
+"self_total": 73
 },
 "11": {
 "exact": [],
@@ -499,6 +505,12 @@
 "len": 15,
 "notice": false,
 "ours": "起那个拉链咬齿不齐的旧黑皮包，把"
+},
+{
+"other": 164,
+"len": 14,
+"notice": false,
+"ours": "起那个拉链咬齿不齐的旧黑皮包"
 },
 {
 "other": 148,
@@ -519,6 +531,12 @@
 "ours": "那个拉链咬齿不齐的旧黑皮包"
 },
 {
+"other": 16,
+"len": 13,
+"notice": false,
+"ours": "那个拉链咬齿不齐的旧黑皮包"
+},
+{
 "other": 143,
 "len": 13,
 "notice": false,
@@ -531,38 +549,26 @@
 "ours": "那个拉链咬齿不齐的旧黑皮包"
 },
 {
+"other": 153,
+"len": 13,
+"notice": false,
+"ours": "那个拉链咬齿不齐的旧黑皮包"
+},
+{
+"other": 31,
+"len": 13,
+"notice": false,
+"ours": "那个拉链咬齿不齐的旧黑皮包"
+},
+{
 "other": 33,
-"len": 13,
-"notice": false,
-"ours": "那个拉链咬齿不齐的旧黑皮包"
-},
-{
-"other": 293,
-"len": 13,
-"notice": false,
-"ours": "那个拉链咬齿不齐的旧黑皮包"
-},
-{
-"other": 38,
-"len": 13,
-"notice": false,
-"ours": "那个拉链咬齿不齐的旧黑皮包"
-},
-{
-"other": 297,
-"len": 13,
-"notice": false,
-"ours": "那个拉链咬齿不齐的旧黑皮包"
-},
-{
-"other": 43,
 "len": 13,
 "notice": false,
 "ours": "那个拉链咬齿不齐的旧黑皮包"
 }
 ],
 "exact_total": 0,
-"self_total": 145
+"self_total": 146
 },
 "12": {
 "exact": [],
@@ -590,6 +596,12 @@
 },
 {
 "other": 175,
+"len": 31,
+"notice": false,
+"ours": "4栋外墙背阴面常年有一块干不透的人形水渍，下雨天颜色反而变浅泛白"
+},
+{
+"other": 130,
 "len": 31,
 "notice": false,
 "ours": "4栋外墙背阴面常年有一块干不透的人形水渍，下雨天颜色反而变浅泛白"
@@ -647,16 +659,10 @@
 "len": 16,
 "notice": false,
 "ours": "公摊面积也是面积，违规占道按天计罚"
-},
-{
-"other": 1,
-"len": 16,
-"notice": false,
-"ours": "公摊面积也是面积，违规占道按天计罚"
 }
 ],
 "exact_total": 0,
-"self_total": 260
+"self_total": 275
 },
 "15": {
 "exact": [],
@@ -681,6 +687,18 @@
 "ours": "任何试图遮挡、涂改或破坏本通知"
 },
 {
+"other": 164,
+"len": 14,
+"notice": false,
+"ours": "起那个拉链咬齿不齐的旧黑皮包"
+},
+{
+"other": 162,
+"len": 13,
+"notice": false,
+"ours": "浓郁的、刚出锅的油炸带鱼香气"
+},
+{
 "other": 260,
 "len": 13,
 "notice": false,
@@ -688,6 +706,12 @@
 },
 {
 "other": 266,
+"len": 13,
+"notice": false,
+"ours": "那个拉链咬齿不齐的旧黑皮包"
+},
+{
+"other": 16,
 "len": 13,
 "notice": false,
 "ours": "那个拉链咬齿不齐的旧黑皮包"
@@ -705,7 +729,81 @@
 "ours": "那个拉链咬齿不齐的旧黑皮包"
 },
 {
+"other": 153,
+"len": 13,
+"notice": false,
+"ours": "那个拉链咬齿不齐的旧黑皮包"
+},
+{
+"other": 31,
+"len": 13,
+"notice": false,
+"ours": "那个拉链咬齿不齐的旧黑皮包"
+}
+],
+"exact_total": 0,
+"self_total": 133
+},
+"16": {
+"exact": [],
+"sent": [],
+"self": [
+{
 "other": 33,
+"len": 14,
+"notice": false,
+"ours": "着那个拉链咬齿不齐的旧黑皮包"
+},
+{
+"other": 260,
+"len": 13,
+"notice": false,
+"ours": "那个拉链咬齿不齐的旧黑皮包"
+},
+{
+"other": 266,
+"len": 13,
+"notice": false,
+"ours": "那个拉链咬齿不齐的旧黑皮包"
+},
+{
+"other": 11,
+"len": 13,
+"notice": false,
+"ours": "那个拉链咬齿不齐的旧黑皮包"
+},
+{
+"other": 15,
+"len": 13,
+"notice": false,
+"ours": "那个拉链咬齿不齐的旧黑皮包"
+},
+{
+"other": 143,
+"len": 13,
+"notice": false,
+"ours": "那个拉链咬齿不齐的旧黑皮包"
+},
+{
+"other": 152,
+"len": 13,
+"notice": false,
+"ours": "那个拉链咬齿不齐的旧黑皮包"
+},
+{
+"other": 153,
+"len": 13,
+"notice": false,
+"ours": "那个拉链咬齿不齐的旧黑皮包"
+},
+{
+"other": 31,
+"len": 13,
+"notice": false,
+"ours": "那个拉链咬齿不齐的旧黑皮包"
+},
+{
+"other": 164,
 "len": 13,
 "notice": false,
 "ours": "那个拉链咬齿不齐的旧黑皮包"
@@ -721,22 +819,10 @@
 "len": 13,
 "notice": false,
 "ours": "那个拉链咬齿不齐的旧黑皮包"
-},
-{
-"other": 297,
-"len": 13,
-"notice": false,
-"ours": "那个拉链咬齿不齐的旧黑皮包"
-},
-{
-"other": 43,
-"len": 13,
-"notice": false,
-"ours": "那个拉链咬齿不齐的旧黑皮包"
 }
 ],
 "exact_total": 0,
-"self_total": 132
+"self_total": 157
 },
 "17": {
 "exact": [],
@@ -767,6 +853,18 @@
 "ours": "他翻开那本翻烂了边角的人造革记账册"
 },
 {
+"other": 40,
+"len": 17,
+"notice": false,
+"ours": "他翻开那本翻烂了边角的人造革记账册"
+},
+{
+"other": 180,
+"len": 17,
+"notice": false,
+"ours": "他翻开那本翻烂了边角的人造革记账册"
+},
+{
 "other": 188,
 "len": 17,
 "notice": false,
@@ -785,6 +883,12 @@
 "ours": "去找三期业主李姐，她妹子在招生办工作"
 },
 {
+"other": 220,
+"len": 17,
+"notice": true,
+"ours": "归物业管理处所有。  锦华物业管理处  （公章"
+},
+{
 "other": 266,
 "len": 16,
 "notice": false,
@@ -795,28 +899,10 @@
 "len": 16,
 "notice": false,
 "ours": "翻开那本翻烂了边角的人造革记账册"
-},
-{
-"other": 184,
-"len": 16,
-"notice": false,
-"ours": "翻开那本翻烂了边角的人造革记账册"
-},
-{
-"other": 171,
-"len": 16,
-"notice": false,
-"ours": "面用红圆珠笔写满了密密麻麻的数字"
-},
-{
-"other": 128,
-"len": 14,
-"notice": false,
-"ours": "那本翻烂了边角的人造革记账册"
 }
 ],
 "exact_total": 0,
-"self_total": 186
+"self_total": 174
 },
 "18": {
 "exact": [],
@@ -847,6 +933,12 @@
 "ours": "沈一的声音在寂静的楼道里显得"
 },
 {
+"other": 180,
+"len": 13,
+"notice": false,
+"ours": "烟盒背面密密麻麻写满了数字"
+},
+{
 "other": 7,
 "len": 13,
 "notice": false,
@@ -854,7 +946,7 @@
 }
 ],
 "exact_total": 0,
-"self_total": 55
+"self_total": 68
 },
 "19": {
 "exact": [],
@@ -1005,6 +1097,12 @@
 "ours": "底部刻着的“物业管理专用章”几个字在"
 },
 {
+"other": 159,
+"len": 14,
+"notice": false,
+"ours": "她没有看沈一，径直走到办公桌前"
+},
+{
 "other": 229,
 "len": 14,
 "notice": false,
@@ -1030,7 +1128,7 @@
 }
 ],
 "exact_total": 0,
-"self_total": 106
+"self_total": 120
 },
 "25": {
 "exact": [],
@@ -1111,6 +1209,86 @@
 ],
 "exact_total": 0,
 "self_total": 168
+},
+"31": {
+"exact": [],
+"sent": [],
+"self": [
+{
+"other": 183,
+"len": 16,
+"notice": false,
+"ours": "他从那个拉链咬齿不齐的旧黑皮包里"
+},
+{
+"other": 114,
+"len": 16,
+"notice": false,
+"ours": "他从那个拉链咬齿不齐的旧黑皮包里"
+},
+{
+"other": 266,
+"len": 16,
+"notice": false,
+"ours": "他从那个拉链咬齿不齐的旧黑皮包里"
+},
+{
+"other": 206,
+"len": 15,
+"notice": false,
+"ours": "三个月的阳寿。他低头看了看自己的"
+},
+{
+"other": 38,
+"len": 15,
+"notice": false,
+"ours": "从那个拉链咬齿不齐的旧黑皮包里"
+},
+{
+"other": 241,
+"len": 15,
+"notice": false,
+"ours": "从那个拉链咬齿不齐的旧黑皮包里"
+},
+{
+"other": 152,
+"len": 15,
+"notice": false,
+"ours": "从那个拉链咬齿不齐的旧黑皮包里"
+},
+{
+"other": 260,
+"len": 14,
+"notice": false,
+"ours": "那个拉链咬齿不齐的旧黑皮包里"
+},
+{
+"other": 43,
+"len": 14,
+"notice": false,
+"ours": "那个拉链咬齿不齐的旧黑皮包里"
+},
+{
+"other": 199,
+"len": 14,
+"notice": false,
+"ours": "那个拉链咬齿不齐的旧黑皮包里"
+},
+{
+"other": 224,
+"len": 14,
+"notice": false,
+"ours": "那个拉链咬齿不齐的旧黑皮包里"
+},
+{
+"other": 148,
+"len": 13,
+"notice": false,
+"ours": "洗得发白、肩膀处磨起球的物业"
+}
+],
+"exact_total": 0,
+"self_total": 177
 },
 "32": {
 "exact": [],
@@ -1209,6 +1387,12 @@
 "ours": "按规矩办，别跟我扯没用的。”沈一打断"
 },
 {
+"other": 16,
+"len": 14,
+"notice": false,
+"ours": "着那个拉链咬齿不齐的旧黑皮包"
+},
+{
 "other": 260,
 "len": 13,
 "notice": false,
@@ -1245,32 +1429,26 @@
 "ours": "那个拉链咬齿不齐的旧黑皮包"
 },
 {
-"other": 293,
+"other": 153,
 "len": 13,
 "notice": false,
 "ours": "那个拉链咬齿不齐的旧黑皮包"
 },
 {
-"other": 38,
+"other": 31,
 "len": 13,
 "notice": false,
 "ours": "那个拉链咬齿不齐的旧黑皮包"
 },
 {
-"other": 38,
-"len": 13,
-"notice": false,
-"ours": "按规矩办，别跟我扯没用的。”沈一"
-},
-{
-"other": 297,
+"other": 164,
 "len": 13,
 "notice": false,
 "ours": "那个拉链咬齿不齐的旧黑皮包"
 }
 ],
 "exact_total": 0,
-"self_total": 161
+"self_total": 162
 },
 "34": {
 "exact": [],
@@ -1322,6 +1500,12 @@
 "ours": "洗得发白、肩膀处磨起球的深蓝色物业制服"
 },
 {
+"other": 40,
+"len": 17,
+"notice": false,
+"ours": "他翻开那本翻烂了边角的人造革记账册"
+},
+{
 "other": 168,
 "len": 17,
 "notice": false,
@@ -1329,6 +1513,12 @@
 },
 {
 "other": 17,
+"len": 17,
+"notice": false,
+"ours": "他翻开那本翻烂了边角的人造革记账册"
+},
+{
+"other": 180,
 "len": 17,
 "notice": false,
 "ours": "他翻开那本翻烂了边角的人造革记账册"
@@ -1356,22 +1546,10 @@
 "len": 17,
 "notice": false,
 "ours": "翻开那本翻烂了边角的人造革记账册，在"
-},
-{
-"other": 266,
-"len": 16,
-"notice": false,
-"ours": "翻开那本翻烂了边角的人造革记账册"
-},
-{
-"other": 62,
-"len": 15,
-"notice": false,
-"ours": "那本翻烂了边角的人造革记账册，在"
 }
 ],
 "exact_total": 0,
-"self_total": 211
+"self_total": 214
 },
 "38": {
 "exact": [],
@@ -1444,19 +1622,25 @@
 "ours": "从那个拉链咬齿不齐的旧黑皮包里"
 },
 {
-"other": 224,
-"len": 14,
+"other": 31,
+"len": 15,
 "notice": false,
-"ours": "那个拉链咬齿不齐的旧黑皮包里"
+"ours": "从那个拉链咬齿不齐的旧黑皮包里"
 }
 ],
 "exact_total": 0,
-"self_total": 182
+"self_total": 183
 },
 "39": {
 "exact": [],
 "sent": [],
 "self": [
+{
+"other": 180,
+"len": 15,
+"notice": false,
+"ours": "尖划过粗糙的纸面，发出沙沙的声响"
+},
 {
 "other": 18,
 "len": 14,
@@ -1477,7 +1661,87 @@
 }
 ],
 "exact_total": 0,
-"self_total": 41
+"self_total": 56
+},
+"40": {
+"exact": [],
+"sent": [],
+"self": [
+{
+"other": 255,
+"len": 17,
+"notice": false,
+"ours": "他翻开那本翻烂了边角的人造革记账册"
+},
+{
+"other": 37,
+"len": 17,
+"notice": false,
+"ours": "他翻开那本翻烂了边角的人造革记账册"
+},
+{
+"other": 168,
+"len": 17,
+"notice": false,
+"ours": "他翻开那本翻烂了边角的人造革记账册"
+},
+{
+"other": 17,
+"len": 17,
+"notice": false,
+"ours": "他翻开那本翻烂了边角的人造革记账册"
+},
+{
+"other": 180,
+"len": 17,
+"notice": false,
+"ours": "他翻开那本翻烂了边角的人造革记账册"
+},
+{
+"other": 188,
+"len": 17,
+"notice": false,
+"ours": "他翻开那本翻烂了边角的人造革记账册"
+},
+{
+"other": 266,
+"len": 16,
+"notice": false,
+"ours": "翻开那本翻烂了边角的人造革记账册"
+},
+{
+"other": 143,
+"len": 16,
+"notice": false,
+"ours": "翻开那本翻烂了边角的人造革记账册"
+},
+{
+"other": 184,
+"len": 16,
+"notice": false,
+"ours": "翻开那本翻烂了边角的人造革记账册"
+},
+{
+"other": 255,
+"len": 15,
+"notice": false,
+"ours": "那件深蓝色物业制服，肩膀处磨起的"
+},
+{
+"other": 183,
+"len": 15,
+"notice": false,
+"ours": "那件深蓝色物业制服，肩膀处磨起的"
+},
+{
+"other": 128,
+"len": 14,
+"notice": false,
+"ours": "那本翻烂了边角的人造革记账册"
+}
+],
+"exact_total": 0,
+"self_total": 194
 },
 "43": {
 "exact": [],
@@ -1520,6 +1784,12 @@
 "ours": "那个拉链咬齿不齐的旧黑皮包里"
 },
 {
+"other": 31,
+"len": 14,
+"notice": false,
+"ours": "那个拉链咬齿不齐的旧黑皮包里"
+},
+{
 "other": 38,
 "len": 14,
 "notice": false,
@@ -1545,12 +1815,6 @@
 },
 {
 "other": 241,
-"len": 14,
-"notice": false,
-"ours": "那个拉链咬齿不齐的旧黑皮包里"
-},
-{
-"other": 114,
 "len": 14,
 "notice": false,
 "ours": "那个拉链咬齿不齐的旧黑皮包里"
@@ -1644,6 +1908,24 @@
 "sent": [],
 "self": [
 {
+"other": 122,
+"len": 24,
+"notice": false,
+"ours": "那枚沉重、冰冷，底部刻着物业管理专用章字样的黄铜公章"
+},
+{
+"other": 121,
+"len": 24,
+"notice": false,
+"ours": "那枚沉重、冰冷，底部刻着物业管理专用章字样的黄铜公章"
+},
+{
+"other": 130,
+"len": 24,
+"notice": false,
+"ours": "那枚沉重、冰冷，底部刻着物业管理专用章字样的黄铜公章"
+},
+{
 "other": 163,
 "len": 24,
 "notice": false,
@@ -1692,32 +1974,14 @@
 "ours": "那盒快要干涸、需要哈气才能蘸匀的朱砂红印泥"
 },
 {
-"other": 163,
+"other": 122,
 "len": 19,
 "notice": false,
 "ours": "盒快要干涸、需要哈气才能蘸匀的朱砂红印泥"
-},
-{
-"other": 107,
-"len": 19,
-"notice": false,
-"ours": "盒快要干涸、需要哈气才能蘸匀的朱砂红印泥"
-},
-{
-"other": 171,
-"len": 18,
-"notice": false,
-"ours": "快要干涸、需要哈气才能蘸匀的朱砂红印泥"
-},
-{
-"other": 171,
-"len": 17,
-"notice": false,
-"ours": "那枚沉重、冰冷，底部刻着物业管理专用章"
 }
 ],
 "exact_total": 0,
-"self_total": 253
+"self_total": 271
 },
 "55": {
 "exact": [],
@@ -1954,6 +2218,12 @@
 "ours": "枚公章很沉，底部刻着“物业管理专用章”几个字。由于长"
 },
 {
+"other": 172,
+"len": 17,
+"notice": false,
+"ours": "公摊面积也是面积，违规占道按天计罚。这"
+},
+{
 "other": 176,
 "len": 17,
 "notice": false,
@@ -2012,16 +2282,10 @@
 "len": 16,
 "notice": false,
 "ours": "公摊面积也是面积，违规占道按天计罚"
-},
-{
-"other": 205,
-"len": 16,
-"notice": false,
-"ours": "公摊面积也是面积，违规占道按天计罚"
 }
 ],
 "exact_total": 0,
-"self_total": 203
+"self_total": 204
 },
 "65": {
 "exact": [],
@@ -2158,7 +2422,19 @@
 "ours": "月”。  “这账算不平，这事儿没法干。”他低声"
 },
 {
+"other": 180,
+"len": 14,
+"notice": false,
+"ours": "冰冷的触感让他稍微清醒了一些"
+},
+{
 "other": 296,
+"len": 14,
+"notice": false,
+"ours": "这账算不平，这事儿没法干。”他低声"
+},
+{
+"other": 110,
 "len": 14,
 "notice": false,
 "ours": "这账算不平，这事儿没法干。”他低声"
@@ -2170,13 +2446,13 @@
 "ours": "这账算不平，这事儿没法干。”他低声"
 },
 {
-"other": 311,
+"other": 316,
 "len": 14,
 "notice": false,
 "ours": "这账算不平，这事儿没法干。”他低声"
 },
 {
-"other": 316,
+"other": 311,
 "len": 14,
 "notice": false,
 "ours": "这账算不平，这事儿没法干。”他低声"
@@ -2189,7 +2465,7 @@
 }
 ],
 "exact_total": 0,
-"self_total": 153
+"self_total": 181
 },
 "68": {
 "exact": [],
@@ -2203,6 +2479,18 @@
 },
 {
 "other": 280,
+"len": 17,
+"notice": false,
+"ours": "公摊面积也是面积，违规占道按天计罚。  他"
+},
+{
+"other": 164,
+"len": 17,
+"notice": false,
+"ours": "公摊面积也是面积，违规占道按天计罚。  他"
+},
+{
+"other": 172,
 "len": 17,
 "notice": false,
 "ours": "公摊面积也是面积，违规占道按天计罚。  他"
@@ -2254,22 +2542,10 @@
 "len": 16,
 "notice": false,
 "ours": "公摊面积也是面积，违规占道按天计罚"
-},
-{
-"other": 257,
-"len": 16,
-"notice": false,
-"ours": "公摊面积也是面积，违规占道按天计罚"
-},
-{
-"other": 263,
-"len": 16,
-"notice": false,
-"ours": "公摊面积也是面积，违规占道按天计罚"
 }
 ],
 "exact_total": 0,
-"self_total": 201
+"self_total": 203
 },
 "69": {
 "exact": [],
@@ -2374,6 +2650,12 @@
 "ours": "洗得发白的深蓝色物业制服，肩膀处"
 },
 {
+"other": 122,
+"len": 15,
+"notice": false,
+"ours": "洗得发白的深蓝色物业制服，肩膀处"
+},
+{
 "other": 274,
 "len": 15,
 "notice": false,
@@ -2392,6 +2674,12 @@
 "ours": "洗得发白的深蓝色物业制服，肩膀"
 },
 {
+"other": 120,
+"len": 13,
+"notice": false,
+"ours": "深蓝色物业制服，肩膀处因为长"
+},
+{
 "other": 242,
 "len": 13,
 "notice": false,
@@ -2399,7 +2687,7 @@
 }
 ],
 "exact_total": 0,
-"self_total": 89
+"self_total": 117
 },
 "73": {
 "exact": [],
@@ -2412,16 +2700,22 @@
 "ours": "旧皮包里翻出那本翻烂了边角的人造革记账册"
 },
 {
+"other": 299,
+"len": 19,
+"notice": false,
+"ours": "皮包里翻出那本翻烂了边角的人造革记账册"
+},
+{
 "other": 177,
 "len": 19,
 "notice": false,
 "ours": "皮包里翻出那本翻烂了边角的人造革记账册"
 },
 {
-"other": 299,
-"len": 19,
+"other": 122,
+"len": 18,
 "notice": false,
-"ours": "皮包里翻出那本翻烂了边角的人造革记账册"
+"ours": "猛地收缩了一下，像是被一只冰冷的手狠狠"
 },
 {
 "other": 228,
@@ -2470,16 +2764,10 @@
 "len": 15,
 "notice": false,
 "ours": "出那本翻烂了边角的人造革记账册"
-},
-{
-"other": 22,
-"len": 15,
-"notice": false,
-"ours": "出那本翻烂了边角的人造革记账册"
 }
 ],
 "exact_total": 0,
-"self_total": 193
+"self_total": 196
 },
 "76": {
 "exact": [],
@@ -2584,6 +2872,12 @@
 "ours": "公摊面积也是面积，违规占道按天计罚，懂不懂规矩"
 },
 {
+"other": 153,
+"len": 17,
+"notice": false,
+"ours": "3单元那户空置了五年的毛坯房门缝里"
+},
+{
 "other": 176,
 "len": 17,
 "notice": false,
@@ -2630,16 +2924,10 @@
 "len": 16,
 "notice": false,
 "ours": "公摊面积也是面积，违规占道按天计罚"
-},
-{
-"other": 142,
-"len": 16,
-"notice": false,
-"ours": "公摊面积也是面积，违规占道按天计罚"
 }
 ],
 "exact_total": 0,
-"self_total": 211
+"self_total": 212
 },
 "78": {
 "exact": [],
@@ -2706,13 +2994,13 @@
 "ours": "公摊面积也是面积，违规占道按天计罚"
 },
 {
-"other": 175,
+"other": 164,
 "len": 16,
 "notice": false,
 "ours": "公摊面积也是面积，违规占道按天计罚"
 },
 {
-"other": 176,
+"other": 172,
 "len": 16,
 "notice": false,
 "ours": "公摊面积也是面积，违规占道按天计罚"
@@ -2868,6 +3156,18 @@
 "ours": "公摊面积也是面积，违规占道按天计罚。”他"
 },
 {
+"other": 164,
+"len": 17,
+"notice": false,
+"ours": "公摊面积也是面积，违规占道按天计罚。”他"
+},
+{
+"other": 172,
+"len": 17,
+"notice": false,
+"ours": "公摊面积也是面积，违规占道按天计罚。”他"
+},
+{
 "other": 175,
 "len": 17,
 "notice": false,
@@ -2887,18 +3187,6 @@
 },
 {
 "other": 68,
-"len": 17,
-"notice": false,
-"ours": "公摊面积也是面积，违规占道按天计罚。”他"
-},
-{
-"other": 252,
-"len": 17,
-"notice": false,
-"ours": "公摊面积也是面积，违规占道按天计罚。”他"
-},
-{
-"other": 253,
 "len": 17,
 "notice": false,
 "ours": "公摊面积也是面积，违规占道按天计罚。”他"
@@ -2925,6 +3213,24 @@
 "exact": [],
 "sent": [],
 "self": [
+{
+"other": 121,
+"len": 24,
+"notice": false,
+"ours": "那枚沉重冰冷、底部刻着物业管理专用章字样的黄铜公章"
+},
+{
+"other": 122,
+"len": 24,
+"notice": false,
+"ours": "那枚沉重冰冷、底部刻着物业管理专用章字样的黄铜公章"
+},
+{
+"other": 130,
+"len": 24,
+"notice": false,
+"ours": "那枚沉重冰冷、底部刻着物业管理专用章字样的黄铜公章"
+},
 {
 "other": 163,
 "len": 24,
@@ -2956,6 +3262,12 @@
 "ours": "那枚沉重冰冷、底部刻着物业管理专用章"
 },
 {
+"other": 220,
+"len": 17,
+"notice": false,
+"ours": "沉重冰冷、底部刻着物业管理专用章字样"
+},
+{
 "other": 128,
 "len": 15,
 "notice": false,
@@ -2972,34 +3284,10 @@
 "len": 15,
 "notice": false,
 "ours": "着那本翻烂了边角的人造革记账册"
-},
-{
-"other": 94,
-"len": 15,
-"notice": false,
-"ours": "着那本翻烂了边角的人造革记账册"
-},
-{
-"other": 228,
-"len": 14,
-"notice": false,
-"ours": "那本翻烂了边角的人造革记账册"
-},
-{
-"other": 132,
-"len": 14,
-"notice": false,
-"ours": "那本翻烂了边角的人造革记账册"
-},
-{
-"other": 135,
-"len": 14,
-"notice": false,
-"ours": "那本翻烂了边角的人造革记账册"
 }
 ],
 "exact_total": 0,
-"self_total": 215
+"self_total": 247
 },
 "91": {
 "exact": [],
@@ -3036,6 +3324,12 @@
 "ours": "这账算不平，这事儿没法干。”沈一"
 },
 {
+"other": 162,
+"len": 13,
+"notice": false,
+"ours": "这账算不平，这事儿没法干。”沈一"
+},
+{
 "other": 37,
 "len": 13,
 "notice": false,
@@ -3054,6 +3348,12 @@
 "ours": "这账算不平，这事儿没法干。”沈一"
 },
 {
+"other": 172,
+"len": 13,
+"notice": false,
+"ours": "这账算不平，这事儿没法干。”沈一"
+},
+{
 "other": 176,
 "len": 13,
 "notice": false,
@@ -3061,18 +3361,6 @@
 },
 {
 "other": 62,
-"len": 13,
-"notice": false,
-"ours": "这账算不平，这事儿没法干。”沈一"
-},
-{
-"other": 63,
-"len": 13,
-"notice": false,
-"ours": "这账算不平，这事儿没法干。”沈一"
-},
-{
-"other": 201,
 "len": 13,
 "notice": false,
 "ours": "这账算不平，这事儿没法干。”沈一"
@@ -3087,6 +3375,12 @@
 "self": [
 {
 "other": 76,
+"len": 16,
+"notice": false,
+"ours": "公章底部刻着物业管理专用章的字样"
+},
+{
+"other": 120,
 "len": 16,
 "notice": false,
 "ours": "公章底部刻着物业管理专用章的字样"
@@ -3150,16 +3444,10 @@
 "len": 14,
 "notice": false,
 "ours": "那本翻烂了边角的人造革记账册"
-},
-{
-"other": 141,
-"len": 14,
-"notice": false,
-"ours": "那本翻烂了边角的人造革记账册"
 }
 ],
 "exact_total": 0,
-"self_total": 177
+"self_total": 179
 },
 "96": {
 "exact": [],
@@ -3170,6 +3458,12 @@
 "len": 21,
 "notice": false,
 "ours": "出那枚沉重的黄铜公章。底部刻着物业管理专用章"
+},
+{
+"other": 172,
+"len": 19,
+"notice": false,
+"ours": "一声，“公摊面积也是面积，违规占道按天计罚。这"
 },
 {
 "other": 295,
@@ -3230,16 +3524,10 @@
 "len": 16,
 "notice": false,
 "ours": "公摊面积也是面积，违规占道按天计罚"
-},
-{
-"other": 84,
-"len": 16,
-"notice": false,
-"ours": "公摊面积也是面积，违规占道按天计罚"
 }
 ],
 "exact_total": 0,
-"self_total": 203
+"self_total": 206
 },
 "97": {
 "exact": [],
@@ -3340,6 +3628,12 @@
 "sent": [],
 "self": [
 {
+"other": 162,
+"len": 19,
+"notice": false,
+"ours": "公章，那枚公章底部刻着“物业管理专用章”字样"
+},
+{
 "other": 135,
 "len": 15,
 "notice": false,
@@ -3404,16 +3698,10 @@
 "len": 13,
 "notice": false,
 "ours": "公章底部刻着“物业管理专用章"
-},
-{
-"other": 183,
-"len": 13,
-"notice": false,
-"ours": "公章底部刻着“物业管理专用章"
 }
 ],
 "exact_total": 0,
-"self_total": 165
+"self_total": 171
 },
 "102": {
 "exact": [],
@@ -3433,13 +3721,19 @@
 "ours": "他从那只拉链咬齿不齐的旧黑皮包里掏出"
 },
 {
-"other": 297,
+"other": 220,
+"len": 15,
+"notice": false,
+"ours": "个月的生命力在短短几秒钟内被抽"
+},
+{
+"other": 171,
 "len": 15,
 "notice": false,
 "ours": "那本翻烂了边角的人造革记账册。他"
 },
 {
-"other": 171,
+"other": 297,
 "len": 15,
 "notice": false,
 "ours": "那本翻烂了边角的人造革记账册。他"
@@ -3481,31 +3775,31 @@
 "ours": "拉链咬齿不齐的旧黑皮包里掏出"
 },
 {
+"other": 220,
+"len": 14,
+"notice": false,
+"ours": "拉链咬齿不齐的旧黑皮包里掏出"
+},
+{
 "other": 4,
 "len": 14,
 "notice": true,
 "ours": "锦华物业管理处  （公章）」  随着公章落"
-},
-{
-"other": 128,
-"len": 14,
-"notice": false,
-"ours": "那本翻烂了边角的人造革记账册"
-},
-{
-"other": 132,
-"len": 14,
-"notice": false,
-"ours": "那本翻烂了边角的人造革记账册"
 }
 ],
 "exact_total": 0,
-"self_total": 160
+"self_total": 161
 },
 "106": {
 "exact": [],
 "sent": [],
 "self": [
+{
+"other": 122,
+"len": 17,
+"notice": false,
+"ours": "那件洗得发白的深蓝色物业制服，肩膀处"
+},
 {
 "other": 184,
 "len": 16,
@@ -3526,6 +3820,12 @@
 },
 {
 "other": 224,
+"len": 14,
+"notice": false,
+"ours": "那件洗得发白的深蓝色物业制服"
+},
+{
+"other": 162,
 "len": 14,
 "notice": false,
 "ours": "那件洗得发白的深蓝色物业制服"
@@ -3565,22 +3865,10 @@
 "len": 14,
 "notice": false,
 "ours": "那件洗得发白的深蓝色物业制服"
-},
-{
-"other": 54,
-"len": 14,
-"notice": false,
-"ours": "那件洗得发白的深蓝色物业制服"
-},
-{
-"other": 184,
-"len": 14,
-"notice": false,
-"ours": "那本翻烂了边角的人造革记账册"
 }
 ],
 "exact_total": 0,
-"self_total": 173
+"self_total": 176
 },
 "107": {
 "exact": [],
@@ -3635,6 +3923,12 @@
 "ours": "盒快要干涸、需要哈气才能蘸匀的朱砂红印泥"
 },
 {
+"other": 122,
+"len": 19,
+"notice": false,
+"ours": "盒快要干涸、需要哈气才能蘸匀的朱砂红印泥"
+},
+{
 "other": 169,
 "len": 19,
 "notice": false,
@@ -3651,16 +3945,10 @@
 "len": 18,
 "notice": false,
 "ours": "公摊面积也是面积，违规占道按天计罚。”沈一"
-},
-{
-"other": 171,
-"len": 18,
-"notice": false,
-"ours": "快要干涸、需要哈气才能蘸匀的朱砂红印泥"
 }
 ],
 "exact_total": 0,
-"self_total": 267
+"self_total": 268
 },
 "108": {
 "exact": [],
@@ -3680,6 +3968,12 @@
 },
 {
 "other": 224,
+"len": 14,
+"notice": false,
+"ours": "那件洗得发白的深蓝色物业制服"
+},
+{
+"other": 162,
 "len": 14,
 "notice": false,
 "ours": "那件洗得发白的深蓝色物业制服"
@@ -3721,20 +4015,20 @@
 "ours": "那件洗得发白的深蓝色物业制服"
 },
 {
-"other": 252,
+"other": 122,
 "len": 14,
 "notice": false,
 "ours": "那件洗得发白的深蓝色物业制服"
 },
 {
-"other": 223,
+"other": 252,
 "len": 14,
 "notice": false,
 "ours": "那件洗得发白的深蓝色物业制服"
 }
 ],
 "exact_total": 0,
-"self_total": 166
+"self_total": 180
 },
 "109": {
 "exact": [],
@@ -3816,6 +4110,62 @@
 "exact_total": 0,
 "self_total": 164
 },
+"110": {
+"exact": [],
+"sent": [],
+"self": [
+{
+"other": 296,
+"len": 19,
+"notice": false,
+"ours": "这账算不平，这事儿没法干。”  他低声嘟囔了一句"
+},
+{
+"other": 183,
+"len": 16,
+"notice": false,
+"ours": "这账算不平，这事儿没法干。”  他低声嘟囔"
+},
+{
+"other": 316,
+"len": 16,
+"notice": false,
+"ours": "这账算不平，这事儿没法干。”  他低声嘟囔"
+},
+{
+"other": 37,
+"len": 14,
+"notice": false,
+"ours": "了。”  她的语调平稳得没有任何起伏"
+},
+{
+"other": 179,
+"len": 14,
+"notice": false,
+"ours": "跪在地上。大口地喘着粗气。每一次"
+},
+{
+"other": 67,
+"len": 14,
+"notice": false,
+"ours": "这账算不平，这事儿没法干。”  他低声"
+},
+{
+"other": 14,
+"len": 14,
+"notice": false,
+"ours": "这账算不平，这事儿没法干。”  他低声"
+},
+{
+"other": 311,
+"len": 14,
+"notice": false,
+"ours": "这账算不平，这事儿没法干。”  他低声"
+}
+],
+"exact_total": 0,
+"self_total": 121
+},
 "113": {
 "exact": [],
 "sent": [],
@@ -3887,7 +4237,7 @@
 "ours": "这账算不平，这事儿没法干。”沈一"
 },
 {
-"other": 37,
+"other": 162,
 "len": 13,
 "notice": false,
 "ours": "这账算不平，这事儿没法干。”沈一"
@@ -3907,13 +4257,19 @@
 "ours": "里摸出那本翻烂了边角的人造革记账册"
 },
 {
+"other": 183,
+"len": 16,
+"notice": false,
+"ours": "他从那个拉链咬齿不齐的旧黑皮包里"
+},
+{
 "other": 266,
 "len": 16,
 "notice": false,
 "ours": "他从那个拉链咬齿不齐的旧黑皮包里"
 },
 {
-"other": 183,
+"other": 31,
 "len": 16,
 "notice": false,
 "ours": "他从那个拉链咬齿不齐的旧黑皮包里"
@@ -3965,16 +4321,10 @@
 "len": 15,
 "notice": false,
 "ours": "从那个拉链咬齿不齐的旧黑皮包里"
-},
-{
-"other": 143,
-"len": 15,
-"notice": false,
-"ours": "那本翻烂了边角的人造革记账册，在"
 }
 ],
 "exact_total": 0,
-"self_total": 189
+"self_total": 190
 },
 "115": {
 "exact": [],
@@ -3994,6 +4344,12 @@
 },
 {
 "other": 224,
+"len": 14,
+"notice": false,
+"ours": "那件洗得发白的深蓝色物业制服"
+},
+{
+"other": 162,
 "len": 14,
 "notice": false,
 "ours": "那件洗得发白的深蓝色物业制服"
@@ -4041,13 +4397,7 @@
 "ours": "那件洗得发白的深蓝色物业制服"
 },
 {
-"other": 252,
-"len": 14,
-"notice": false,
-"ours": "那件洗得发白的深蓝色物业制服"
-},
-{
-"other": 223,
+"other": 122,
 "len": 14,
 "notice": false,
 "ours": "那件洗得发白的深蓝色物业制服"
@@ -4075,6 +4425,246 @@
 ],
 "exact_total": 0,
 "self_total": 27
+},
+"120": {
+"exact": [],
+"sent": [],
+"self": [
+{
+"other": 230,
+"len": 23,
+"notice": false,
+"ours": "了那枚沉重的黄铜公章。公章底部刻着“物业管理专用章"
+},
+{
+"other": 183,
+"len": 22,
+"notice": false,
+"ours": "他下意识地扯了扯身上那件深蓝色物业制服，肩膀处"
+},
+{
+"other": 238,
+"len": 22,
+"notice": false,
+"ours": "那枚沉重的黄铜公章。公章底部刻着“物业管理专用章"
+},
+{
+"other": 149,
+"len": 22,
+"notice": false,
+"ours": "那枚沉重的黄铜公章。公章底部刻着“物业管理专用章"
+},
+{
+"other": 135,
+"len": 17,
+"notice": false,
+"ours": "黄铜公章。公章底部刻着“物业管理专用章"
+},
+{
+"other": 76,
+"len": 16,
+"notice": false,
+"ours": "公章底部刻着“物业管理专用章”的字样"
+},
+{
+"other": 94,
+"len": 16,
+"notice": false,
+"ours": "公章底部刻着“物业管理专用章”的字样"
+},
+{
+"other": 123,
+"len": 16,
+"notice": false,
+"ours": "公章底部刻着“物业管理专用章”的字样"
+},
+{
+"other": 264,
+"len": 14,
+"notice": false,
+"ours": "扯了扯身上那件深蓝色物业制服"
+},
+{
+"other": 255,
+"len": 14,
+"notice": false,
+"ours": "身上那件深蓝色物业制服，肩膀处"
+},
+{
+"other": 56,
+"len": 14,
+"notice": false,
+"ours": "了那枚沉重的黄铜公章。公章底部"
+},
+{
+"other": 257,
+"len": 14,
+"notice": false,
+"ours": "公章底部刻着“物业管理专用章”的"
+}
+],
+"exact_total": 0,
+"self_total": 210
+},
+"121": {
+"exact": [],
+"sent": [],
+"self": [
+{
+"other": 122,
+"len": 24,
+"notice": false,
+"ours": "那枚沉重、冰冷，底部刻着物业管理专用章字样的黄铜公章"
+},
+{
+"other": 89,
+"len": 24,
+"notice": false,
+"ours": "那枚沉重、冰冷，底部刻着物业管理专用章字样的黄铜公章"
+},
+{
+"other": 130,
+"len": 24,
+"notice": false,
+"ours": "那枚沉重、冰冷，底部刻着物业管理专用章字样的黄铜公章"
+},
+{
+"other": 163,
+"len": 24,
+"notice": false,
+"ours": "那枚沉重、冰冷，底部刻着物业管理专用章字样的黄铜公章"
+},
+{
+"other": 276,
+"len": 24,
+"notice": false,
+"ours": "那枚沉重、冰冷，底部刻着物业管理专用章字样的黄铜公章"
+},
+{
+"other": 54,
+"len": 24,
+"notice": false,
+"ours": "那枚沉重、冰冷，底部刻着物业管理专用章字样的黄铜公章"
+},
+{
+"other": 189,
+"len": 24,
+"notice": false,
+"ours": "那枚沉重、冰冷，底部刻着物业管理专用章字样的黄铜公章"
+},
+{
+"other": 171,
+"len": 17,
+"notice": false,
+"ours": "那枚沉重、冰冷，底部刻着物业管理专用章"
+},
+{
+"other": 220,
+"len": 17,
+"notice": false,
+"ours": "沉重、冰冷，底部刻着物业管理专用章字样"
+},
+{
+"other": 122,
+"len": 15,
+"notice": false,
+"ours": "着一本翻烂了边角的人造革记账册"
+},
+{
+"other": 22,
+"len": 15,
+"notice": false,
+"ours": "本翻烂了边角的人造革记账册，封面"
+},
+{
+"other": 107,
+"len": 14,
+"notice": false,
+"ours": "一本翻烂了边角的人造革记账册"
+}
+],
+"exact_total": 0,
+"self_total": 246
+},
+"122": {
+"exact": [],
+"sent": [],
+"self": [
+{
+"other": 54,
+"len": 24,
+"notice": false,
+"ours": "那枚沉重冰冷、底部刻着物业管理专用章字样的黄铜公章"
+},
+{
+"other": 163,
+"len": 24,
+"notice": false,
+"ours": "那枚沉重冰冷、底部刻着物业管理专用章字样的黄铜公章"
+},
+{
+"other": 189,
+"len": 24,
+"notice": false,
+"ours": "那枚沉重冰冷、底部刻着物业管理专用章字样的黄铜公章"
+},
+{
+"other": 121,
+"len": 24,
+"notice": false,
+"ours": "那枚沉重冰冷、底部刻着物业管理专用章字样的黄铜公章"
+},
+{
+"other": 130,
+"len": 24,
+"notice": false,
+"ours": "那枚沉重冰冷、底部刻着物业管理专用章字样的黄铜公章"
+},
+{
+"other": 276,
+"len": 24,
+"notice": false,
+"ours": "那枚沉重冰冷、底部刻着物业管理专用章字样的黄铜公章"
+},
+{
+"other": 89,
+"len": 24,
+"notice": false,
+"ours": "那枚沉重冰冷、底部刻着物业管理专用章字样的黄铜公章"
+},
+{
+"other": 54,
+"len": 19,
+"notice": false,
+"ours": "盒快要干涸、需要哈气才能蘸匀的朱砂红印泥"
+},
+{
+"other": 163,
+"len": 19,
+"notice": false,
+"ours": "盒快要干涸、需要哈气才能蘸匀的朱砂红印泥"
+},
+{
+"other": 169,
+"len": 19,
+"notice": false,
+"ours": "盒快要干涸、需要哈气才能蘸匀的朱砂红印泥"
+},
+{
+"other": 107,
+"len": 19,
+"notice": false,
+"ours": "盒快要干涸、需要哈气才能蘸匀的朱砂红印泥"
+},
+{
+"other": 148,
+"len": 19,
+"notice": false,
+"ours": "盒快要干涸、需要哈气才能蘸匀的朱砂红印泥"
+}
+],
+"exact_total": 0,
+"self_total": 263
 },
 "123": {
 "exact": [],
@@ -4106,6 +4696,12 @@
 },
 {
 "other": 94,
+"len": 16,
+"notice": false,
+"ours": "公章底部刻着“物业管理专用章”的字样"
+},
+{
+"other": 120,
 "len": 16,
 "notice": false,
 "ours": "公章底部刻着“物业管理专用章”的字样"
@@ -4145,16 +4741,10 @@
 "len": 13,
 "notice": false,
 "ours": "公章底部刻着“物业管理专用章"
-},
-{
-"other": 149,
-"len": 13,
-"notice": false,
-"ours": "公章底部刻着“物业管理专用章"
 }
 ],
 "exact_total": 0,
-"self_total": 182
+"self_total": 185
 },
 "126": {
 "exact": [],
@@ -4230,6 +4820,12 @@
 "ours": "那本翻烂了边角的人造革记账册，指"
 },
 {
+"other": 180,
+"len": 15,
+"notice": false,
+"ours": "那本翻烂了边角的人造革记账册，指"
+},
+{
 "other": 232,
 "len": 15,
 "notice": false,
@@ -4252,21 +4848,27 @@
 "len": 14,
 "notice": false,
 "ours": "那本翻烂了边角的人造革记账册"
-},
-{
-"other": 266,
-"len": 14,
-"notice": false,
-"ours": "皮包里掏出那枚沉重的黄铜公章"
 }
 ],
 "exact_total": 0,
-"self_total": 177
+"self_total": 178
 },
 "129": {
 "exact": [],
 "sent": [],
 "self": [
+{
+"other": 130,
+"len": 577,
+"notice": false,
+"ours": "周围的空气重新流动起来。那些被压缩的灰雾开始慢慢消散，裂缝边缘的地面裂痕也在愈合。原本混乱的空间重新变回了那个充满了霉味和尘土味的青岩街区。但这片区域里，多了一道看不见的红线，那是沈一刚刚画下的牢笼。  苏曼走过来，轻轻拍了拍沈一颤抖的肩膀。她的手很凉，但在沈一滚烫的皮肤上却带来了点慰藉。  “沈经理，你看。”苏曼指着"
+},
+{
+"other": 130,
+"len": 68,
+"notice": false,
+"ours": "我得回去给公章‘补个墨’，不然这命可真就剩一半了。”  说完，他头也不回地走进了夜色里。只有那件深蓝色的制服在昏暗的路灯下显得格外刺眼，简直像用血染成的一样"
+},
 {
 "other": 38,
 "len": 15,
@@ -4304,6 +4906,12 @@
 "ours": "通知的逻辑，管理权归属唯一执笔人"
 },
 {
+"other": 162,
+"len": 14,
+"notice": false,
+"ours": "了。  “这账算不平，这事儿没法干。”沈一"
+},
+{
 "other": 109,
 "len": 14,
 "notice": false,
@@ -4320,35 +4928,104 @@
 "len": 13,
 "notice": false,
 "ours": "这账算不平，这事儿没法干。”沈一"
-},
-{
-"other": 37,
-"len": 13,
-"notice": false,
-"ours": "这账算不平，这事儿没法干。”沈一"
-},
-{
-"other": 308,
-"len": 13,
-"notice": false,
-"ours": "这账算不平，这事儿没法干。”沈一"
-},
-{
-"other": 62,
-"len": 13,
-"notice": false,
-"ours": "这账算不平，这事儿没法干。”沈一"
 }
 ],
 "exact_total": 0,
-"self_total": 169
+"self_total": 789
+},
+"130": {
+"exact": [],
+"sent": [],
+"self": [
+{
+"other": 129,
+"len": 577,
+"notice": false,
+"ours": "周围的空气重新流动起来，那些被压缩的灰雾开始慢慢消散，裂缝边缘的地面裂痕也在愈合。原本混乱的空间重新变回了那个充满了霉味和尘土味的青岩街区。但这片区域里，多了一道看不见的红线，那是沈一刚刚画下的牢笼。  苏曼走过来，轻轻拍了拍沈一颤抖的肩膀。她的手很凉，但在沈一滚烫的皮肤上却带来了点慰藉。  “沈经理，你看。”苏曼指着"
+},
+{
+"other": 129,
+"len": 68,
+"notice": false,
+"ours": "我得回去给公章补个墨，不然这命可真就剩一半了。”  说完，他头也不回地走进了夜色里。只有那件深蓝色的制服在昏暗的路灯下显得格外刺眼，简直像用血染成的一样"
+},
+{
+"other": 175,
+"len": 32,
+"notice": false,
+"ours": "4栋外墙背阴面常年有一块干不透的人形水渍，下雨天颜色反而变浅泛白，这"
+},
+{
+"other": 14,
+"len": 31,
+"notice": false,
+"ours": "4栋外墙背阴面常年有一块干不透的人形水渍，下雨天颜色反而变浅泛白"
+},
+{
+"other": 1,
+"len": 29,
+"notice": false,
+"ours": "外墙背阴面常年有一块干不透的人形水渍，下雨天颜色反而变浅泛白"
+},
+{
+"other": 276,
+"len": 27,
+"notice": false,
+"ours": "里掏出那枚沉重、冰冷，底部刻着物业管理专用章字样的黄铜公章"
+},
+{
+"other": 163,
+"len": 26,
+"notice": false,
+"ours": "掏出那枚沉重、冰冷，底部刻着物业管理专用章字样的黄铜公章"
+},
+{
+"other": 189,
+"len": 25,
+"notice": false,
+"ours": "出那枚沉重、冰冷，底部刻着物业管理专用章字样的黄铜公章"
+},
+{
+"other": 121,
+"len": 24,
+"notice": false,
+"ours": "那枚沉重、冰冷，底部刻着物业管理专用章字样的黄铜公章"
+},
+{
+"other": 54,
+"len": 24,
+"notice": false,
+"ours": "那枚沉重、冰冷，底部刻着物业管理专用章字样的黄铜公章"
+},
+{
+"other": 89,
+"len": 24,
+"notice": false,
+"ours": "那枚沉重、冰冷，底部刻着物业管理专用章字样的黄铜公章"
+},
+{
+"other": 122,
+"len": 24,
+"notice": false,
+"ours": "那枚沉重、冰冷，底部刻着物业管理专用章字样的黄铜公章"
+}
+],
+"exact_total": 0,
+"self_total": 911
 },
 "131": {
 "exact": [],
 "sent": [],
-"self": [],
+"self": [
+{
+"other": 121,
+"len": 13,
+"notice": false,
+"ours": "洗得发白的深蓝色制服口袋里"
+}
+],
 "exact_total": 0,
-"self_total": 0
+"self_total": 13
 },
 "132": {
 "exact": [],
@@ -4379,13 +5056,13 @@
 "ours": "旧皮包里翻出那本翻烂了边角的人造革记账册"
 },
 {
-"other": 177,
+"other": 299,
 "len": 19,
 "notice": false,
 "ours": "皮包里翻出那本翻烂了边角的人造革记账册"
 },
 {
-"other": 299,
+"other": 177,
 "len": 19,
 "notice": false,
 "ours": "皮包里翻出那本翻烂了边角的人造革记账册"
@@ -4454,16 +5131,34 @@
 "ours": "黄铜公章。公章底部刻着“物业管理专用章"
 },
 {
+"other": 230,
+"len": 17,
+"notice": false,
+"ours": "黄铜公章。公章底部刻着“物业管理专用章"
+},
+{
 "other": 238,
 "len": 17,
 "notice": false,
 "ours": "黄铜公章。公章底部刻着“物业管理专用章"
 },
 {
-"other": 230,
+"other": 120,
 "len": 17,
 "notice": false,
 "ours": "黄铜公章。公章底部刻着“物业管理专用章"
+},
+{
+"other": 162,
+"len": 15,
+"notice": false,
+"ours": "那件洗得发白的深蓝色物业制服在"
+},
+{
+"other": 162,
+"len": 15,
+"notice": false,
+"ours": "公章底部刻着“物业管理专用章”字样"
 },
 {
 "other": 149,
@@ -4473,6 +5168,12 @@
 },
 {
 "other": 54,
+"len": 15,
+"notice": false,
+"ours": "那件洗得发白的深蓝色物业制服在"
+},
+{
+"other": 122,
 "len": 15,
 "notice": false,
 "ours": "那件洗得发白的深蓝色物业制服在"
@@ -4488,34 +5189,10 @@
 "len": 15,
 "notice": false,
 "ours": "公章底部刻着“物业管理专用章”字样"
-},
-{
-"other": 295,
-"len": 15,
-"notice": false,
-"ours": "公章底部刻着“物业管理专用章”字样"
-},
-{
-"other": 96,
-"len": 15,
-"notice": false,
-"ours": "公章底部刻着“物业管理专用章”字样"
-},
-{
-"other": 100,
-"len": 15,
-"notice": false,
-"ours": "公章底部刻着“物业管理专用章”字样"
-},
-{
-"other": 271,
-"len": 14,
-"notice": false,
-"ours": "物业设施严禁被非生物污染。”  沈一"
 }
 ],
 "exact_total": 0,
-"self_total": 188
+"self_total": 191
 },
 "139": {
 "exact": [],
@@ -4640,6 +5317,12 @@
 "ours": "公摊面积也是面积，违规占道按天计罚"
 },
 {
+"other": 172,
+"len": 16,
+"notice": false,
+"ours": "公摊面积也是面积，违规占道按天计罚"
+},
+{
 "other": 76,
 "len": 16,
 "notice": false,
@@ -4692,12 +5375,6 @@
 "len": 16,
 "notice": false,
 "ours": "公摊面积也是面积，违规占道按天计罚"
-},
-{
-"other": 276,
-"len": 16,
-"notice": false,
-"ours": "公摊面积也是面积，违规占道按天计罚"
 }
 ],
 "exact_total": 0,
@@ -4720,6 +5397,12 @@
 "ours": "翻开那本翻烂了边角的人造革记账册，在"
 },
 {
+"other": 40,
+"len": 16,
+"notice": false,
+"ours": "翻开那本翻烂了边角的人造革记账册"
+},
+{
 "other": 168,
 "len": 16,
 "notice": false,
@@ -4733,6 +5416,12 @@
 },
 {
 "other": 17,
+"len": 16,
+"notice": false,
+"ours": "翻开那本翻烂了边角的人造革记账册"
+},
+{
+"other": 180,
 "len": 16,
 "notice": false,
 "ours": "翻开那本翻烂了边角的人造革记账册"
@@ -4766,22 +5455,10 @@
 "len": 15,
 "notice": false,
 "ours": "那本翻烂了边角的人造革记账册，在"
-},
-{
-"other": 62,
-"len": 15,
-"notice": false,
-"ours": "那本翻烂了边角的人造革记账册，在"
-},
-{
-"other": 114,
-"len": 15,
-"notice": false,
-"ours": "那本翻烂了边角的人造革记账册，在"
 }
 ],
 "exact_total": 0,
-"self_total": 190
+"self_total": 192
 },
 "144": {
 "exact": [],
@@ -4888,12 +5565,6 @@
 "ours": "出那本翻烂了边角的人造革记账册，在"
 },
 {
-"other": 177,
-"len": 15,
-"notice": false,
-"ours": "出那本翻烂了边角的人造革记账册"
-},
-{
 "other": 73,
 "len": 15,
 "notice": false,
@@ -4901,6 +5572,12 @@
 },
 {
 "other": 169,
+"len": 15,
+"notice": false,
+"ours": "出那本翻烂了边角的人造革记账册"
+},
+{
+"other": 171,
 "len": 15,
 "notice": false,
 "ours": "出那本翻烂了边角的人造革记账册"
@@ -4968,6 +5645,12 @@
 "ours": "盒快要干涸、需要哈气才能蘸匀的朱砂红印泥"
 },
 {
+"other": 122,
+"len": 19,
+"notice": false,
+"ours": "盒快要干涸、需要哈气才能蘸匀的朱砂红印泥"
+},
+{
 "other": 189,
 "len": 19,
 "notice": false,
@@ -4978,16 +5661,10 @@
 "len": 18,
 "notice": false,
 "ours": "快要干涸、需要哈气才能蘸匀的朱砂红印泥"
-},
-{
-"other": 295,
-"len": 15,
-"notice": false,
-"ours": "他扯了扯洗得发白、肩膀处磨起球的"
 }
 ],
 "exact_total": 0,
-"self_total": 274
+"self_total": 278
 },
 "149": {
 "exact": [],
@@ -5004,6 +5681,12 @@
 "len": 25,
 "notice": false,
 "ours": "那枚沉重的黄铜公章。公章底部刻着“物业管理专用章”几个字"
+},
+{
+"other": 120,
+"len": 22,
+"notice": false,
+"ours": "那枚沉重的黄铜公章。公章底部刻着“物业管理专用章"
 },
 {
 "other": 257,
@@ -5048,26 +5731,20 @@
 "ours": "黄铜公章。公章底部刻着“物业管理专用章"
 },
 {
+"other": 164,
+"len": 17,
+"notice": false,
+"ours": "项。  “公摊面积也是面积，违规占道按天计罚"
+},
+{
 "other": 1,
-"len": 16,
-"notice": false,
-"ours": "公摊面积也是面积，违规占道按天计罚"
-},
-{
-"other": 252,
-"len": 16,
-"notice": false,
-"ours": "公摊面积也是面积，违规占道按天计罚"
-},
-{
-"other": 56,
 "len": 16,
 "notice": false,
 "ours": "公摊面积也是面积，违规占道按天计罚"
 }
 ],
 "exact_total": 0,
-"self_total": 223
+"self_total": 230
 },
 "150": {
 "exact": [],
@@ -5089,10 +5766,30 @@
 "exact_total": 0,
 "self_total": 33
 },
+"151": {
+"exact": [],
+"sent": [],
+"self": [
+{
+"other": 152,
+"len": 19,
+"notice": true,
+"ours": "关于青岩街道临时交通管制之强制执行令：  经"
+}
+],
+"exact_total": 0,
+"self_total": 0
+},
 "152": {
 "exact": [],
 "sent": [],
 "self": [
+{
+"other": 151,
+"len": 19,
+"notice": true,
+"ours": "关于青岩街道临时交通管制之强制执行令：  经"
+},
 {
 "other": 266,
 "len": 17,
@@ -5130,6 +5827,12 @@
 "ours": "从那个拉链咬齿不齐的旧黑皮包里"
 },
 {
+"other": 31,
+"len": 15,
+"notice": false,
+"ours": "从那个拉链咬齿不齐的旧黑皮包里"
+},
+{
 "other": 260,
 "len": 14,
 "notice": false,
@@ -5152,22 +5855,90 @@
 "len": 14,
 "notice": false,
 "ours": "那个拉链咬齿不齐的旧黑皮包里"
-},
-{
-"other": 195,
-"len": 14,
-"notice": false,
-"ours": "拉链咬齿不齐的旧黑皮包里掏出"
-},
-{
-"other": 103,
-"len": 14,
-"notice": false,
-"ours": "拉链咬齿不齐的旧黑皮包里掏出"
 }
 ],
 "exact_total": 0,
-"self_total": 178
+"self_total": 165
+},
+"153": {
+"exact": [],
+"sent": [],
+"self": [
+{
+"other": 77,
+"len": 17,
+"notice": false,
+"ours": "3单元那户空置了五年的毛坯房门缝里"
+},
+{
+"other": 197,
+"len": 14,
+"notice": false,
+"ours": "空置了五年的毛坯房门缝里，不知"
+},
+{
+"other": 197,
+"len": 13,
+"notice": false,
+"ours": "那个拉链咬齿不齐的旧黑皮包"
+},
+{
+"other": 152,
+"len": 13,
+"notice": false,
+"ours": "笔尖在“待回填阳寿”那一栏划拉"
+},
+{
+"other": 152,
+"len": 13,
+"notice": false,
+"ours": "那个拉链咬齿不齐的旧黑皮包"
+},
+{
+"other": 260,
+"len": 13,
+"notice": false,
+"ours": "那个拉链咬齿不齐的旧黑皮包"
+},
+{
+"other": 266,
+"len": 13,
+"notice": false,
+"ours": "那个拉链咬齿不齐的旧黑皮包"
+},
+{
+"other": 11,
+"len": 13,
+"notice": false,
+"ours": "那个拉链咬齿不齐的旧黑皮包"
+},
+{
+"other": 15,
+"len": 13,
+"notice": false,
+"ours": "那个拉链咬齿不齐的旧黑皮包"
+},
+{
+"other": 16,
+"len": 13,
+"notice": false,
+"ours": "那个拉链咬齿不齐的旧黑皮包"
+},
+{
+"other": 143,
+"len": 13,
+"notice": false,
+"ours": "那个拉链咬齿不齐的旧黑皮包"
+},
+{
+"other": 31,
+"len": 13,
+"notice": false,
+"ours": "那个拉链咬齿不齐的旧黑皮包"
+}
+],
+"exact_total": 0,
+"self_total": 161
 },
 "156": {
 "exact": [],
@@ -5188,6 +5959,12 @@
 "sent": [],
 "self": [
 {
+"other": 159,
+"len": 17,
+"notice": false,
+"ours": "毫升阴性精气，72小时就是216毫升"
+},
+{
 "other": 145,
 "len": 13,
 "notice": false,
@@ -5195,7 +5972,7 @@
 }
 ],
 "exact_total": 0,
-"self_total": 13
+"self_total": 30
 },
 "158": {
 "exact": [],
@@ -5250,6 +6027,12 @@
 "ours": "4栋外墙背阴面常年有一块干不透的人形水渍"
 },
 {
+"other": 130,
+"len": 20,
+"notice": false,
+"ours": "4栋外墙背阴面常年有一块干不透的人形水渍"
+},
+{
 "other": 14,
 "len": 20,
 "notice": false,
@@ -5266,16 +6049,140 @@
 "len": 20,
 "notice": false,
 "ours": "4栋外墙背阴面常年有一块干不透的人形水渍"
-},
-{
-"other": 1,
-"len": 18,
-"notice": false,
-"ours": "外墙背阴面常年有一块干不透的人形水渍"
 }
 ],
 "exact_total": 0,
-"self_total": 258
+"self_total": 260
+},
+"159": {
+"exact": [],
+"sent": [],
+"self": [
+{
+"other": 157,
+"len": 17,
+"notice": false,
+"ours": "毫升阴性精气，72小时就是216毫升"
+},
+{
+"other": 263,
+"len": 14,
+"notice": false,
+"ours": "沈一扯了扯洗得发白的制服领口"
+},
+{
+"other": 299,
+"len": 14,
+"notice": false,
+"ours": "沈一扯了扯洗得发白的制服领口"
+},
+{
+"other": 211,
+"len": 14,
+"notice": false,
+"ours": "沈一扯了扯洗得发白的制服领口"
+},
+{
+"other": 276,
+"len": 14,
+"notice": false,
+"ours": "沈一扯了扯洗得发白的制服领口"
+},
+{
+"other": 84,
+"len": 14,
+"notice": false,
+"ours": "沈一扯了扯洗得发白的制服领口"
+},
+{
+"other": 24,
+"len": 14,
+"notice": false,
+"ours": "她没有看沈一，径直走到办公桌前"
+}
+],
+"exact_total": 0,
+"self_total": 101
+},
+"162": {
+"exact": [],
+"sent": [],
+"self": [
+{
+"other": 100,
+"len": 19,
+"notice": false,
+"ours": "公章。那枚公章底部刻着物业管理专用章字样"
+},
+{
+"other": 122,
+"len": 18,
+"notice": false,
+"ours": "他身上那件洗得发白的深蓝色物业制服在"
+},
+{
+"other": 224,
+"len": 15,
+"notice": false,
+"ours": "上那件洗得发白的深蓝色物业制服"
+},
+{
+"other": 135,
+"len": 15,
+"notice": false,
+"ours": "那件洗得发白的深蓝色物业制服在"
+},
+{
+"other": 135,
+"len": 15,
+"notice": false,
+"ours": "公章底部刻着物业管理专用章字样"
+},
+{
+"other": 149,
+"len": 15,
+"notice": false,
+"ours": "那件洗得发白的深蓝色物业制服在"
+},
+{
+"other": 54,
+"len": 15,
+"notice": false,
+"ours": "那件洗得发白的深蓝色物业制服在"
+},
+{
+"other": 223,
+"len": 15,
+"notice": false,
+"ours": "那件洗得发白的深蓝色物业制服在"
+},
+{
+"other": 96,
+"len": 15,
+"notice": false,
+"ours": "公章底部刻着物业管理专用章字样"
+},
+{
+"other": 264,
+"len": 15,
+"notice": false,
+"ours": "公章底部刻着物业管理专用章字样"
+},
+{
+"other": 295,
+"len": 15,
+"notice": false,
+"ours": "公章底部刻着物业管理专用章字样"
+},
+{
+"other": 185,
+"len": 15,
+"notice": false,
+"ours": "物业管理专用章字样，在灯光下泛着"
+}
+],
+"exact_total": 0,
+"self_total": 187
 },
 "163": {
 "exact": [],
@@ -5286,6 +6193,12 @@
 "len": 38,
 "notice": false,
 "ours": "任何试图遮挡、涂改或破坏本通知的行为，将视为对管理权的挑衅，物业将依法进行‘物理抹除"
+},
+{
+"other": 130,
+"len": 26,
+"notice": false,
+"ours": "掏出那枚沉重冰冷、底部刻着物业管理专用章字样的黄铜公章"
 },
 {
 "other": 276,
@@ -5300,6 +6213,12 @@
 "ours": "出那枚沉重冰冷、底部刻着物业管理专用章字样的黄铜公章"
 },
 {
+"other": 121,
+"len": 24,
+"notice": false,
+"ours": "那枚沉重冰冷、底部刻着物业管理专用章字样的黄铜公章"
+},
+{
 "other": 54,
 "len": 24,
 "notice": false,
@@ -5307,6 +6226,12 @@
 },
 {
 "other": 89,
+"len": 24,
+"notice": false,
+"ours": "那枚沉重冰冷、底部刻着物业管理专用章字样的黄铜公章"
+},
+{
+"other": 122,
 "len": 24,
 "notice": false,
 "ours": "那枚沉重冰冷、底部刻着物业管理专用章字样的黄铜公章"
@@ -5334,28 +6259,90 @@
 "len": 19,
 "notice": false,
 "ours": "盒快要干涸、需要哈气才能蘸匀的朱砂红印泥"
-},
-{
-"other": 169,
-"len": 19,
-"notice": false,
-"ours": "盒快要干涸、需要哈气才能蘸匀的朱砂红印泥"
-},
-{
-"other": 212,
-"len": 19,
-"notice": false,
-"ours": "盒快要干涸、需要哈气才能蘸匀的朱砂红印泥"
-},
-{
-"other": 166,
-"len": 19,
-"notice": true,
-"ours": "关于临时禁止非实体接触本楼栋墙体的通知"
 }
 ],
 "exact_total": 0,
-"self_total": 253
+"self_total": 289
+},
+"164": {
+"exact": [],
+"sent": [],
+"self": [
+{
+"other": 252,
+"len": 19,
+"notice": false,
+"ours": "公摊面积也是面积，违规占道按天计罚。”他低声"
+},
+{
+"other": 149,
+"len": 17,
+"notice": false,
+"ours": "项。  “公摊面积也是面积，违规占道按天计罚"
+},
+{
+"other": 264,
+"len": 17,
+"notice": false,
+"ours": "公摊面积也是面积，违规占道按天计罚。”他"
+},
+{
+"other": 280,
+"len": 17,
+"notice": false,
+"ours": "公摊面积也是面积，违规占道按天计罚。”他"
+},
+{
+"other": 172,
+"len": 17,
+"notice": false,
+"ours": "公摊面积也是面积，违规占道按天计罚。”他"
+},
+{
+"other": 175,
+"len": 17,
+"notice": false,
+"ours": "公摊面积也是面积，违规占道按天计罚。”他"
+},
+{
+"other": 308,
+"len": 17,
+"notice": false,
+"ours": "公摊面积也是面积，违规占道按天计罚。”他"
+},
+{
+"other": 189,
+"len": 17,
+"notice": false,
+"ours": "公摊面积也是面积，违规占道按天计罚。”他"
+},
+{
+"other": 68,
+"len": 17,
+"notice": false,
+"ours": "公摊面积也是面积，违规占道按天计罚。”他"
+},
+{
+"other": 84,
+"len": 17,
+"notice": false,
+"ours": "公摊面积也是面积，违规占道按天计罚。”他"
+},
+{
+"other": 242,
+"len": 17,
+"notice": false,
+"ours": "公摊面积也是面积，违规占道按天计罚。”他"
+},
+{
+"other": 253,
+"len": 17,
+"notice": false,
+"ours": "公摊面积也是面积，违规占道按天计罚。”他"
+}
+],
+"exact_total": 0,
+"self_total": 206
 },
 "166": {
 "exact": [],
@@ -5381,6 +6368,12 @@
 },
 {
 "other": 266,
+"len": 18,
+"notice": false,
+"ours": "那本翻烂了边角的人造革记账册，指尖划过"
+},
+{
+"other": 180,
 "len": 18,
 "notice": false,
 "ours": "那本翻烂了边角的人造革记账册，指尖划过"
@@ -5426,16 +6419,10 @@
 "len": 16,
 "notice": false,
 "ours": "掏出那本翻烂了边角的人造革记账册"
-},
-{
-"other": 279,
-"len": 16,
-"notice": false,
-"ours": "出那枚沉重冰冷的黄铜公章，底部刻着"
 }
 ],
 "exact_total": 0,
-"self_total": 174
+"self_total": 176
 },
 "168": {
 "exact": [],
@@ -5452,6 +6439,12 @@
 "len": 26,
 "notice": true,
 "ours": "R050执行三次，反噬扣2.0月，回填1.5月」。  净亏损0.5个月"
+},
+{
+"other": 130,
+"len": 20,
+"notice": false,
+"ours": "4栋外墙背阴面常年有一块干不透的人形水渍"
 },
 {
 "other": 14,
@@ -5502,20 +6495,14 @@
 "ours": "公章底部刻着的“物业管理专用章”字样在"
 },
 {
-"other": 37,
-"len": 17,
-"notice": false,
-"ours": "他翻开那本翻烂了边角的人造革记账册"
-},
-{
-"other": 188,
+"other": 180,
 "len": 17,
 "notice": false,
 "ours": "他翻开那本翻烂了边角的人造革记账册"
 }
 ],
 "exact_total": 0,
-"self_total": 167
+"self_total": 170
 },
 "169": {
 "exact": [],
@@ -5564,6 +6551,12 @@
 "ours": "盒快要干涸、需要哈气才能蘸匀的朱砂红印泥"
 },
 {
+"other": 122,
+"len": 19,
+"notice": false,
+"ours": "盒快要干涸、需要哈气才能蘸匀的朱砂红印泥"
+},
+{
 "other": 163,
 "len": 19,
 "notice": false,
@@ -5586,16 +6579,10 @@
 "len": 16,
 "notice": false,
 "ours": "摸出那本翻烂了边角的人造革记账册"
-},
-{
-"other": 171,
-"len": 16,
-"notice": false,
-"ours": "摸出那本翻烂了边角的人造革记账册"
 }
 ],
 "exact_total": 0,
-"self_total": 215
+"self_total": 218
 },
 "170": {
 "exact": [],
@@ -5620,6 +6607,24 @@
 "ours": "咽了口唾沫，喉咙里发出“咕噜”一声"
 },
 {
+"other": 40,
+"len": 13,
+"notice": false,
+"ours": "沈一靠在椅背上，手指无意识地"
+},
+{
+"other": 120,
+"len": 13,
+"notice": false,
+"ours": "手指无意识地敲击着桌面，发出"
+},
+{
+"other": 162,
+"len": 13,
+"notice": false,
+"ours": "拿起那支快要没水的圆珠笔，在"
+},
+{
 "other": 2,
 "len": 13,
 "notice": false,
@@ -5633,7 +6638,7 @@
 }
 ],
 "exact_total": 0,
-"self_total": 84
+"self_total": 123
 },
 "171": {
 "exact": [],
@@ -5659,6 +6664,12 @@
 },
 {
 "other": 107,
+"len": 18,
+"notice": false,
+"ours": "快要干涸、需要哈气才能蘸匀的朱砂红印泥"
+},
+{
+"other": 122,
 "len": 18,
 "notice": false,
 "ours": "快要干涸、需要哈气才能蘸匀的朱砂红印泥"
@@ -5704,21 +6715,101 @@
 "len": 17,
 "notice": false,
 "ours": "这账算不平，这事儿没法干。”沈一低声咒骂"
-},
-{
-"other": 163,
-"len": 17,
-"notice": false,
-"ours": "那枚沉重冰冷、底部刻着“物业管理专用章"
 }
 ],
 "exact_total": 0,
-"self_total": 230
+"self_total": 231
+},
+"172": {
+"exact": [],
+"sent": [],
+"self": [
+{
+"other": 96,
+"len": 18,
+"notice": false,
+"ours": "一声，“公摊面积也是面积，违规占道按天计罚"
+},
+{
+"other": 84,
+"len": 17,
+"notice": false,
+"ours": "公摊面积也是面积，违规占道按天计罚，他"
+},
+{
+"other": 107,
+"len": 17,
+"notice": false,
+"ours": "公摊面积也是面积，违规占道按天计罚，这"
+},
+{
+"other": 264,
+"len": 17,
+"notice": false,
+"ours": "公摊面积也是面积，违规占道按天计罚，他"
+},
+{
+"other": 280,
+"len": 17,
+"notice": false,
+"ours": "公摊面积也是面积，违规占道按天计罚，他"
+},
+{
+"other": 164,
+"len": 17,
+"notice": false,
+"ours": "公摊面积也是面积，违规占道按天计罚，他"
+},
+{
+"other": 175,
+"len": 17,
+"notice": false,
+"ours": "公摊面积也是面积，违规占道按天计罚，他"
+},
+{
+"other": 176,
+"len": 17,
+"notice": false,
+"ours": "公摊面积也是面积，违规占道按天计罚，这"
+},
+{
+"other": 308,
+"len": 17,
+"notice": false,
+"ours": "公摊面积也是面积，违规占道按天计罚，他"
+},
+{
+"other": 189,
+"len": 17,
+"notice": false,
+"ours": "公摊面积也是面积，违规占道按天计罚，他"
+},
+{
+"other": 63,
+"len": 17,
+"notice": false,
+"ours": "公摊面积也是面积，违规占道按天计罚，这"
+},
+{
+"other": 68,
+"len": 17,
+"notice": false,
+"ours": "公摊面积也是面积，违规占道按天计罚，他"
+}
+],
+"exact_total": 0,
+"self_total": 205
 },
 "175": {
 "exact": [],
 "sent": [],
 "self": [
+{
+"other": 130,
+"len": 32,
+"notice": false,
+"ours": "4栋外墙背阴面常年有一块干不透的人形水渍，下雨天颜色反而变浅泛白，这"
+},
 {
 "other": 14,
 "len": 31,
@@ -5774,26 +6865,20 @@
 "ours": "公摊面积也是面积，违规占道按天计罚。他"
 },
 {
-"other": 308,
+"other": 164,
 "len": 17,
 "notice": false,
 "ours": "公摊面积也是面积，违规占道按天计罚。他"
 },
 {
-"other": 189,
-"len": 17,
-"notice": false,
-"ours": "公摊面积也是面积，违规占道按天计罚。他"
-},
-{
-"other": 68,
+"other": 172,
 "len": 17,
 "notice": false,
 "ours": "公摊面积也是面积，违规占道按天计罚。他"
 }
 ],
 "exact_total": 0,
-"self_total": 250
+"self_total": 265
 },
 "176": {
 "exact": [],
@@ -5830,6 +6915,12 @@
 "ours": "从那个拉链咬合不齐的旧黑皮包里翻出"
 },
 {
+"other": 172,
+"len": 17,
+"notice": false,
+"ours": "公摊面积也是面积，违规占道按天计罚。”  这"
+},
+{
 "other": 63,
 "len": 17,
 "notice": false,
@@ -5864,16 +6955,10 @@
 "len": 17,
 "notice": false,
 "ours": "公摊面积也是面积，违规占道按天计罚。”  这"
-},
-{
-"other": 264,
-"len": 16,
-"notice": false,
-"ours": "公摊面积也是面积，违规占道按天计罚"
 }
 ],
 "exact_total": 0,
-"self_total": 223
+"self_total": 224
 },
 "177": {
 "exact": [],
@@ -5886,13 +6971,13 @@
 "ours": "从皮包里翻出那本翻烂了边角的人造革记账册"
 },
 {
-"other": 73,
+"other": 132,
 "len": 19,
 "notice": false,
 "ours": "皮包里翻出那本翻烂了边角的人造革记账册"
 },
 {
-"other": 132,
+"other": 73,
 "len": 19,
 "notice": false,
 "ours": "皮包里翻出那本翻烂了边角的人造革记账册"
@@ -5911,6 +6996,12 @@
 },
 {
 "other": 266,
+"len": 16,
+"notice": false,
+"ours": "那本翻烂了边角的人造革记账册，指尖"
+},
+{
+"other": 180,
 "len": 16,
 "notice": false,
 "ours": "那本翻烂了边角的人造革记账册，指尖"
@@ -5944,16 +7035,10 @@
 "len": 15,
 "notice": false,
 "ours": "出那本翻烂了边角的人造革记账册"
-},
-{
-"other": 147,
-"len": 15,
-"notice": false,
-"ours": "出那本翻烂了边角的人造革记账册"
 }
 ],
 "exact_total": 0,
-"self_total": 197
+"self_total": 198
 },
 "179": {
 "exact": [],
@@ -5978,6 +7063,12 @@
 "ours": "感觉到公章底部的朱砂红印泥在"
 },
 {
+"other": 110,
+"len": 14,
+"notice": false,
+"ours": "跪在地上，大口地喘着粗气。每一次"
+},
+{
 "other": 57,
 "len": 13,
 "notice": false,
@@ -5994,6 +7085,12 @@
 "len": 13,
 "notice": false,
 "ours": "沈一从那个拉链咬合不齐的旧"
+},
+{
+"other": 122,
+"len": 13,
+"notice": false,
+"ours": "笔尖在纸上划出刺耳的沙沙声"
 },
 {
 "other": 6,
@@ -6015,7 +7112,87 @@
 }
 ],
 "exact_total": 0,
-"self_total": 96
+"self_total": 123
+},
+"180": {
+"exact": [],
+"sent": [],
+"self": [
+{
+"other": 266,
+"len": 20,
+"notice": false,
+"ours": "翻开那本翻烂了边角的人造革记账册，指尖划过"
+},
+{
+"other": 166,
+"len": 18,
+"notice": false,
+"ours": "那本翻烂了边角的人造革记账册，指尖划过"
+},
+{
+"other": 17,
+"len": 17,
+"notice": false,
+"ours": "他翻开那本翻烂了边角的人造革记账册"
+},
+{
+"other": 37,
+"len": 17,
+"notice": false,
+"ours": "他翻开那本翻烂了边角的人造革记账册"
+},
+{
+"other": 40,
+"len": 17,
+"notice": false,
+"ours": "他翻开那本翻烂了边角的人造革记账册"
+},
+{
+"other": 168,
+"len": 17,
+"notice": false,
+"ours": "他翻开那本翻烂了边角的人造革记账册"
+},
+{
+"other": 188,
+"len": 17,
+"notice": false,
+"ours": "他翻开那本翻烂了边角的人造革记账册"
+},
+{
+"other": 255,
+"len": 17,
+"notice": false,
+"ours": "他翻开那本翻烂了边角的人造革记账册"
+},
+{
+"other": 143,
+"len": 16,
+"notice": false,
+"ours": "翻开那本翻烂了边角的人造革记账册"
+},
+{
+"other": 184,
+"len": 16,
+"notice": false,
+"ours": "翻开那本翻烂了边角的人造革记账册"
+},
+{
+"other": 177,
+"len": 16,
+"notice": false,
+"ours": "那本翻烂了边角的人造革记账册，指尖"
+},
+{
+"other": 128,
+"len": 15,
+"notice": false,
+"ours": "那本翻烂了边角的人造革记账册，指"
+}
+],
+"exact_total": 0,
+"self_total": 203
 },
 "181": {
 "exact": [],
@@ -6182,6 +7359,12 @@
 "sent": [],
 "self": [
 {
+"other": 120,
+"len": 22,
+"notice": false,
+"ours": "他下意识地扯了扯身上那件深蓝色物业制服，肩膀处"
+},
+{
 "other": 255,
 "len": 18,
 "notice": false,
@@ -6206,6 +7389,12 @@
 "ours": "这账算不平，这事儿没法干。”他低声嘟囔"
 },
 {
+"other": 110,
+"len": 16,
+"notice": false,
+"ours": "这账算不平，这事儿没法干。”他低声嘟囔"
+},
+{
 "other": 316,
 "len": 16,
 "notice": false,
@@ -6224,38 +7413,26 @@
 "ours": "他从那个拉链咬齿不齐的旧黑皮包里"
 },
 {
+"other": 31,
+"len": 16,
+"notice": false,
+"ours": "他从那个拉链咬齿不齐的旧黑皮包里"
+},
+{
 "other": 67,
 "len": 15,
 "notice": false,
 "ours": "月。  “这账算不平，这事儿没法干。”他低声"
 },
 {
-"other": 241,
+"other": 40,
 "len": 15,
 "notice": false,
-"ours": "从那个拉链咬齿不齐的旧黑皮包里"
-},
-{
-"other": 152,
-"len": 15,
-"notice": false,
-"ours": "从那个拉链咬齿不齐的旧黑皮包里"
-},
-{
-"other": 197,
-"len": 15,
-"notice": false,
-"ours": "黄铜公章，底部刻着“物业管理专用章"
-},
-{
-"other": 80,
-"len": 15,
-"notice": false,
-"ours": "黄铜公章，底部刻着“物业管理专用章"
+"ours": "那件深蓝色物业制服，肩膀处磨起的"
 }
 ],
 "exact_total": 0,
-"self_total": 191
+"self_total": 200
 },
 "184": {
 "exact": [],
@@ -6298,6 +7475,18 @@
 "ours": "那件洗得发白的深蓝色物业制服，肩膀"
 },
 {
+"other": 122,
+"len": 16,
+"notice": false,
+"ours": "那件洗得发白的深蓝色物业制服，肩膀"
+},
+{
+"other": 40,
+"len": 16,
+"notice": false,
+"ours": "翻开那本翻烂了边角的人造革记账册"
+},
+{
 "other": 168,
 "len": 16,
 "notice": false,
@@ -6310,32 +7499,100 @@
 "ours": "翻开那本翻烂了边角的人造革记账册"
 },
 {
+"other": 180,
+"len": 16,
+"notice": false,
+"ours": "翻开那本翻烂了边角的人造革记账册"
+},
+{
 "other": 188,
 "len": 16,
 "notice": false,
 "ours": "翻开那本翻烂了边角的人造革记账册"
-},
-{
-"other": 255,
-"len": 16,
-"notice": false,
-"ours": "翻开那本翻烂了边角的人造革记账册"
-},
-{
-"other": 62,
-"len": 15,
-"notice": false,
-"ours": "那本翻烂了边角的人造革记账册，在"
-},
-{
-"other": 114,
-"len": 15,
-"notice": false,
-"ours": "那本翻烂了边角的人造革记账册，在"
 }
 ],
 "exact_total": 0,
-"self_total": 198
+"self_total": 200
+},
+"185": {
+"exact": [],
+"sent": [],
+"self": [
+{
+"other": 162,
+"len": 15,
+"notice": false,
+"ours": "物业管理专用章字样在灯光下泛着"
+},
+{
+"other": 56,
+"len": 14,
+"notice": false,
+"ours": "那枚沉重的黄铜公章。公章底部的"
+},
+{
+"other": 168,
+"len": 14,
+"notice": false,
+"ours": "的物业管理专用章字样在灯光下"
+},
+{
+"other": 132,
+"len": 14,
+"notice": false,
+"ours": "肩膀处磨起球的深蓝色物业制服"
+},
+{
+"other": 37,
+"len": 14,
+"notice": false,
+"ours": "肩膀处磨起球的深蓝色物业制服"
+},
+{
+"other": 172,
+"len": 14,
+"notice": false,
+"ours": "肩膀处磨起球的深蓝色物业制服"
+},
+{
+"other": 301,
+"len": 14,
+"notice": false,
+"ours": "肩膀处磨起球的深蓝色物业制服"
+},
+{
+"other": 80,
+"len": 14,
+"notice": false,
+"ours": "肩膀处磨起球的深蓝色物业制服"
+},
+{
+"other": 279,
+"len": 14,
+"notice": false,
+"ours": "肩膀处磨起球的深蓝色物业制服"
+},
+{
+"other": 315,
+"len": 14,
+"notice": false,
+"ours": "肩膀处磨起球的深蓝色物业制服"
+},
+{
+"other": 189,
+"len": 14,
+"notice": false,
+"ours": "肩膀处磨起球的深蓝色物业制服"
+},
+{
+"other": 103,
+"len": 14,
+"notice": false,
+"ours": "声音像是指甲在玻璃上疯狂刮擦"
+}
+],
+"exact_total": 0,
+"self_total": 169
 },
 "187": {
 "exact": [],
@@ -6392,6 +7649,12 @@
 "ours": "稳当点，等我把这账算平，给你换个能照透阴影的新灯。”他"
 },
 {
+"other": 40,
+"len": 17,
+"notice": false,
+"ours": "他翻开那本翻烂了边角的人造革记账册"
+},
+{
 "other": 37,
 "len": 17,
 "notice": false,
@@ -6405,6 +7668,12 @@
 },
 {
 "other": 17,
+"len": 17,
+"notice": false,
+"ours": "他翻开那本翻烂了边角的人造革记账册"
+},
+{
+"other": 180,
 "len": 17,
 "notice": false,
 "ours": "他翻开那本翻烂了边角的人造革记账册"
@@ -6444,22 +7713,10 @@
 "len": 14,
 "notice": false,
 "ours": "那本翻烂了边角的人造革记账册"
-},
-{
-"other": 94,
-"len": 14,
-"notice": false,
-"ours": "那本翻烂了边角的人造革记账册"
-},
-{
-"other": 114,
-"len": 14,
-"notice": false,
-"ours": "那本翻烂了边角的人造革记账册"
 }
 ],
 "exact_total": 0,
-"self_total": 195
+"self_total": 201
 },
 "189": {
 "exact": [],
@@ -6484,7 +7741,25 @@
 "ours": "出那枚沉重冰冷、底部刻着物业管理专用章字样的黄铜公章"
 },
 {
+"other": 130,
+"len": 25,
+"notice": false,
+"ours": "出那枚沉重冰冷、底部刻着物业管理专用章字样的黄铜公章"
+},
+{
 "other": 54,
+"len": 24,
+"notice": false,
+"ours": "那枚沉重冰冷、底部刻着物业管理专用章字样的黄铜公章"
+},
+{
+"other": 122,
+"len": 24,
+"notice": false,
+"ours": "那枚沉重冰冷、底部刻着物业管理专用章字样的黄铜公章"
+},
+{
+"other": 121,
 "len": 24,
 "notice": false,
 "ours": "那枚沉重冰冷、底部刻着物业管理专用章字样的黄铜公章"
@@ -6518,28 +7793,10 @@
 "len": 20,
 "notice": false,
 "ours": "那盒快要干涸、需要哈气才能蘸匀的朱砂红印泥"
-},
-{
-"other": 212,
-"len": 20,
-"notice": false,
-"ours": "那盒快要干涸、需要哈气才能蘸匀的朱砂红印泥"
-},
-{
-"other": 54,
-"len": 20,
-"notice": false,
-"ours": "那盒快要干涸、需要哈气才能蘸匀的朱砂红印泥"
-},
-{
-"other": 242,
-"len": 20,
-"notice": false,
-"ours": "的阳寿。“公摊面积也是面积，违规占道按天计罚。”他"
 }
 ],
 "exact_total": 0,
-"self_total": 240
+"self_total": 253
 },
 "195": {
 "exact": [],
@@ -6580,10 +7837,16 @@
 "len": 14,
 "notice": false,
 "ours": "拉链咬齿不齐的旧黑皮包里掏出"
+},
+{
+"other": 220,
+"len": 14,
+"notice": false,
+"ours": "拉链咬齿不齐的旧黑皮包里掏出"
 }
 ],
 "exact_total": 0,
-"self_total": 91
+"self_total": 105
 },
 "197": {
 "exact": [],
@@ -6738,6 +8001,12 @@
 "ours": "那个拉链咬齿不齐的旧黑皮包里"
 },
 {
+"other": 31,
+"len": 14,
+"notice": false,
+"ours": "那个拉链咬齿不齐的旧黑皮包里"
+},
+{
 "other": 38,
 "len": 14,
 "notice": false,
@@ -6763,12 +8032,6 @@
 },
 {
 "other": 241,
-"len": 14,
-"notice": false,
-"ours": "那个拉链咬齿不齐的旧黑皮包里"
-},
-{
-"other": 114,
 "len": 14,
 "notice": false,
 "ours": "那个拉链咬齿不齐的旧黑皮包里"
@@ -6863,6 +8126,12 @@
 "ours": "这账算不平，这事儿没法干。」沈一"
 },
 {
+"other": 162,
+"len": 13,
+"notice": true,
+"ours": "这账算不平，这事儿没法干。」沈一"
+},
+{
 "other": 37,
 "len": 13,
 "notice": true,
@@ -6881,6 +8150,12 @@
 "ours": "这账算不平，这事儿没法干。」沈一"
 },
 {
+"other": 172,
+"len": 13,
+"notice": true,
+"ours": "这账算不平，这事儿没法干。」沈一"
+},
+{
 "other": 176,
 "len": 13,
 "notice": true,
@@ -6894,18 +8169,6 @@
 },
 {
 "other": 62,
-"len": 13,
-"notice": true,
-"ours": "这账算不平，这事儿没法干。」沈一"
-},
-{
-"other": 63,
-"len": 13,
-"notice": true,
-"ours": "这账算不平，这事儿没法干。」沈一"
-},
-{
-"other": 76,
 "len": 13,
 "notice": true,
 "ours": "这账算不平，这事儿没法干。」沈一"
@@ -7067,6 +8330,12 @@
 "ours": "公摊面积也是面积，违规占道按天计罚"
 },
 {
+"other": 172,
+"len": 16,
+"notice": false,
+"ours": "公摊面积也是面积，违规占道按天计罚"
+},
+{
 "other": 175,
 "len": 16,
 "notice": false,
@@ -7080,12 +8349,6 @@
 },
 {
 "other": 303,
-"len": 16,
-"notice": false,
-"ours": "公摊面积也是面积，违规占道按天计罚"
-},
-{
-"other": 63,
 "len": 16,
 "notice": false,
 "ours": "公摊面积也是面积，违规占道按天计罚"
@@ -7165,7 +8428,7 @@
 "ours": "公摊面积也是面积，违规占道按天计罚"
 },
 {
-"other": 176,
+"other": 172,
 "len": 16,
 "notice": false,
 "ours": "公摊面积也是面积，违规占道按天计罚"
@@ -7179,6 +8442,12 @@
 "sent": [],
 "self": [
 {
+"other": 31,
+"len": 15,
+"notice": false,
+"ours": "三个月的阳寿。  他低头看了看自己的"
+},
+{
 "other": 201,
 "len": 13,
 "notice": false,
@@ -7186,7 +8455,7 @@
 }
 ],
 "exact_total": 0,
-"self_total": 13
+"self_total": 28
 },
 "207": {
 "exact": [],
@@ -7314,6 +8583,50 @@
 "exact_total": 0,
 "self_total": 13
 },
+"211": {
+"exact": [],
+"sent": [],
+"self": [
+{
+"other": 263,
+"len": 14,
+"notice": false,
+"ours": "沈一扯了扯洗得发白的制服领口"
+},
+{
+"other": 299,
+"len": 14,
+"notice": false,
+"ours": "沈一扯了扯洗得发白的制服领口"
+},
+{
+"other": 276,
+"len": 14,
+"notice": false,
+"ours": "沈一扯了扯洗得发白的制服领口"
+},
+{
+"other": 84,
+"len": 14,
+"notice": false,
+"ours": "沈一扯了扯洗得发白的制服领口"
+},
+{
+"other": 159,
+"len": 14,
+"notice": false,
+"ours": "沈一扯了扯洗得发白的制服领口"
+},
+{
+"other": 142,
+"len": 13,
+"notice": false,
+"ours": "苏曼的声音压得很低，带着一种"
+}
+],
+"exact_total": 0,
+"self_total": 83
+},
 "212": {
 "exact": [],
 "sent": [],
@@ -7355,6 +8668,12 @@
 "ours": "盒快要干涸、需要哈气才能蘸匀的朱砂红印泥"
 },
 {
+"other": 122,
+"len": 19,
+"notice": false,
+"ours": "盒快要干涸、需要哈气才能蘸匀的朱砂红印泥"
+},
+{
 "other": 171,
 "len": 18,
 "notice": false,
@@ -7383,16 +8702,10 @@
 "len": 13,
 "notice": false,
 "ours": "他下意识地在心里算了一笔账"
-},
-{
-"other": 232,
-"len": 13,
-"notice": false,
-"ours": "按规矩办，别跟我扯没用的。”沈一"
 }
 ],
 "exact_total": 0,
-"self_total": 209
+"self_total": 215
 },
 "213": {
 "exact": [],
@@ -7455,6 +8768,12 @@
 "ours": "这账算不平，这事儿没法干。”沈一"
 },
 {
+"other": 162,
+"len": 13,
+"notice": false,
+"ours": "这账算不平，这事儿没法干。”沈一"
+},
+{
 "other": 37,
 "len": 13,
 "notice": false,
@@ -7473,6 +8792,12 @@
 "ours": "这账算不平，这事儿没法干。”沈一"
 },
 {
+"other": 172,
+"len": 13,
+"notice": false,
+"ours": "这账算不平，这事儿没法干。”沈一"
+},
+{
 "other": 176,
 "len": 13,
 "notice": false,
@@ -7486,18 +8811,6 @@
 },
 {
 "other": 62,
-"len": 13,
-"notice": false,
-"ours": "这账算不平，这事儿没法干。”沈一"
-},
-{
-"other": 63,
-"len": 13,
-"notice": false,
-"ours": "这账算不平，这事儿没法干。”沈一"
-},
-{
-"other": 201,
 "len": 13,
 "notice": false,
 "ours": "这账算不平，这事儿没法干。”沈一"
@@ -7673,10 +8986,96 @@
 "exact_total": 0,
 "self_total": 182
 },
+"220": {
+"exact": [],
+"sent": [],
+"self": [
+{
+"other": 121,
+"len": 17,
+"notice": false,
+"ours": "沉重冰冷，底部刻着“物业管理专用章”字样"
+},
+{
+"other": 130,
+"len": 17,
+"notice": false,
+"ours": "沉重冰冷，底部刻着“物业管理专用章”字样"
+},
+{
+"other": 163,
+"len": 17,
+"notice": false,
+"ours": "沉重冰冷，底部刻着“物业管理专用章”字样"
+},
+{
+"other": 276,
+"len": 17,
+"notice": false,
+"ours": "沉重冰冷，底部刻着“物业管理专用章”字样"
+},
+{
+"other": 54,
+"len": 17,
+"notice": false,
+"ours": "沉重冰冷，底部刻着“物业管理专用章”字样"
+},
+{
+"other": 89,
+"len": 17,
+"notice": false,
+"ours": "沉重冰冷，底部刻着“物业管理专用章”字样"
+},
+{
+"other": 122,
+"len": 17,
+"notice": false,
+"ours": "沉重冰冷，底部刻着“物业管理专用章”字样"
+},
+{
+"other": 189,
+"len": 17,
+"notice": false,
+"ours": "沉重冰冷，底部刻着“物业管理专用章”字样"
+},
+{
+"other": 17,
+"len": 17,
+"notice": true,
+"ours": "归物业管理处所有。  锦华物业管理处（公章"
+},
+{
+"other": 84,
+"len": 15,
+"notice": false,
+"ours": "从拉链咬齿不齐的旧黑皮包里掏出"
+},
+{
+"other": 205,
+"len": 15,
+"notice": false,
+"ours": "从拉链咬齿不齐的旧黑皮包里掏出"
+},
+{
+"other": 103,
+"len": 15,
+"notice": false,
+"ours": "个月的生命力在短短几秒钟内被抽"
+}
+],
+"exact_total": 0,
+"self_total": 181
+},
 "221": {
 "exact": [],
 "sent": [],
 "self": [
+{
+"other": 130,
+"len": 20,
+"notice": false,
+"ours": "4栋外墙背阴面常年有一块干不透的人形水渍"
+},
 {
 "other": 168,
 "len": 20,
@@ -7721,7 +9120,7 @@
 }
 ],
 "exact_total": 0,
-"self_total": 111
+"self_total": 131
 },
 "223": {
 "exact": [],
@@ -7734,6 +9133,12 @@
 "ours": "那件洗得发白的深蓝色物业制服在肩膀处"
 },
 {
+"other": 162,
+"len": 15,
+"notice": false,
+"ours": "那件洗得发白的深蓝色物业制服在"
+},
+{
 "other": 149,
 "len": 15,
 "notice": false,
@@ -7741,6 +9146,12 @@
 },
 {
 "other": 54,
+"len": 15,
+"notice": false,
+"ours": "那件洗得发白的深蓝色物业制服在"
+},
+{
+"other": 122,
 "len": 15,
 "notice": false,
 "ours": "那件洗得发白的深蓝色物业制服在"
@@ -7786,22 +9197,10 @@
 "len": 14,
 "notice": false,
 "ours": "那件洗得发白的深蓝色物业制服"
-},
-{
-"other": 184,
-"len": 14,
-"notice": false,
-"ours": "那件洗得发白的深蓝色物业制服"
-},
-{
-"other": 252,
-"len": 14,
-"notice": false,
-"ours": "那件洗得发白的深蓝色物业制服"
 }
 ],
 "exact_total": 0,
-"self_total": 175
+"self_total": 177
 },
 "224": {
 "exact": [],
@@ -7812,6 +9211,18 @@
 "len": 15,
 "notice": false,
 "ours": "进那个拉链咬齿不齐的旧黑皮包里"
+},
+{
+"other": 162,
+"len": 15,
+"notice": false,
+"ours": "上那件洗得发白的深蓝色物业制服"
+},
+{
+"other": 122,
+"len": 15,
+"notice": false,
+"ours": "上那件洗得发白的深蓝色物业制服"
 },
 {
 "other": 38,
@@ -7827,6 +9238,12 @@
 },
 {
 "other": 152,
+"len": 14,
+"notice": false,
+"ours": "那个拉链咬齿不齐的旧黑皮包里"
+},
+{
+"other": 31,
 "len": 14,
 "notice": false,
 "ours": "那个拉链咬齿不齐的旧黑皮包里"
@@ -7860,28 +9277,10 @@
 "len": 14,
 "notice": false,
 "ours": "那个拉链咬齿不齐的旧黑皮包里"
-},
-{
-"other": 7,
-"len": 14,
-"notice": false,
-"ours": "那件洗得发白的深蓝色物业制服"
-},
-{
-"other": 135,
-"len": 14,
-"notice": false,
-"ours": "那件洗得发白的深蓝色物业制服"
-},
-{
-"other": 106,
-"len": 14,
-"notice": false,
-"ours": "那件洗得发白的深蓝色物业制服"
 }
 ],
 "exact_total": 0,
-"self_total": 169
+"self_total": 171
 },
 "225": {
 "exact": [],
@@ -7912,6 +9311,12 @@
 "ours": "这账算不平，这事儿没法干。”沈一"
 },
 {
+"other": 162,
+"len": 13,
+"notice": false,
+"ours": "这账算不平，这事儿没法干。”沈一"
+},
+{
 "other": 37,
 "len": 13,
 "notice": false,
@@ -7930,6 +9335,12 @@
 "ours": "这账算不平，这事儿没法干。”沈一"
 },
 {
+"other": 172,
+"len": 13,
+"notice": false,
+"ours": "这账算不平，这事儿没法干。”沈一"
+},
+{
 "other": 176,
 "len": 13,
 "notice": false,
@@ -7943,18 +9354,6 @@
 },
 {
 "other": 62,
-"len": 13,
-"notice": false,
-"ours": "这账算不平，这事儿没法干。”沈一"
-},
-{
-"other": 63,
-"len": 13,
-"notice": false,
-"ours": "这账算不平，这事儿没法干。”沈一"
-},
-{
-"other": 201,
 "len": 13,
 "notice": false,
 "ours": "这账算不平，这事儿没法干。”沈一"
@@ -8090,6 +9489,12 @@
 "ours": "公摊面积也是面积，违规占道按天计罚。”沈一"
 },
 {
+"other": 172,
+"len": 17,
+"notice": false,
+"ours": "公摊面积也是面积，违规占道按天计罚，这"
+},
+{
 "other": 176,
 "len": 17,
 "notice": false,
@@ -8109,12 +9514,6 @@
 },
 {
 "other": 96,
-"len": 17,
-"notice": false,
-"ours": "公摊面积也是面积，违规占道按天计罚，这"
-},
-{
-"other": 107,
 "len": 17,
 "notice": false,
 "ours": "公摊面积也是面积，违规占道按天计罚，这"
@@ -8138,6 +9537,12 @@
 "len": 25,
 "notice": false,
 "ours": "那枚沉重的黄铜公章。公章底部刻着“物业管理专用章”几个字"
+},
+{
+"other": 120,
+"len": 23,
+"notice": false,
+"ours": "了那枚沉重的黄铜公章。公章底部刻着“物业管理专用章"
 },
 {
 "other": 264,
@@ -8192,16 +9597,10 @@
 "len": 15,
 "notice": false,
 "ours": "从那个拉链咬合不齐的旧黑皮包里"
-},
-{
-"other": 271,
-"len": 15,
-"notice": false,
-"ours": "从那个拉链咬合不齐的旧黑皮包里"
 }
 ],
 "exact_total": 0,
-"self_total": 213
+"self_total": 221
 },
 "232": {
 "exact": [],
@@ -8312,6 +9711,12 @@
 "ours": "锦华物业管理处  （公章）」  沈一放下笔"
 },
 {
+"other": 40,
+"len": 14,
+"notice": false,
+"ours": "孙女下学期的民办学费还没凑齐"
+},
+{
 "other": 263,
 "len": 13,
 "notice": false,
@@ -8352,16 +9757,10 @@
 "len": 13,
 "notice": false,
 "ours": "按规矩办，别跟我扯没用的。”沈一"
-},
-{
-"other": 175,
-"len": 13,
-"notice": false,
-"ours": "按规矩办，别跟我扯没用的。”沈一"
 }
 ],
 "exact_total": 0,
-"self_total": 134
+"self_total": 135
 },
 "238": {
 "exact": [],
@@ -8378,6 +9777,12 @@
 "len": 25,
 "notice": false,
 "ours": "那枚沉重的黄铜公章，公章底部刻着“物业管理专用章”几个字"
+},
+{
+"other": 120,
+"len": 22,
+"notice": false,
+"ours": "那枚沉重的黄铜公章，公章底部刻着“物业管理专用章"
 },
 {
 "other": 135,
@@ -8432,16 +9837,10 @@
 "len": 14,
 "notice": false,
 "ours": "底部刻着“物业管理专用章”几个字"
-},
-{
-"other": 266,
-"len": 13,
-"notice": false,
-"ours": "手里攥着一把生锈的螺丝刀，正"
 }
 ],
 "exact_total": 0,
-"self_total": 203
+"self_total": 212
 },
 "240": {
 "exact": [],
@@ -8466,19 +9865,43 @@
 "ours": "底部刻着“物业管理专用章”字样"
 },
 {
+"other": 162,
+"len": 13,
+"notice": false,
+"ours": "在灯光下泛着冰冷的金属光泽"
+},
+{
+"other": 162,
+"len": 13,
+"notice": false,
+"ours": "底部刻着“物业管理专用章”字样"
+},
+{
 "other": 96,
 "len": 13,
 "notice": false,
 "ours": "底部刻着“物业管理专用章”字样"
 },
 {
-"other": 163,
+"other": 121,
+"len": 13,
+"notice": false,
+"ours": "底部刻着“物业管理专用章”字样"
+},
+{
+"other": 130,
 "len": 13,
 "notice": false,
 "ours": "底部刻着“物业管理专用章”字样"
 },
 {
 "other": 100,
+"len": 13,
+"notice": false,
+"ours": "底部刻着“物业管理专用章”字样"
+},
+{
+"other": 163,
 "len": 13,
 "notice": false,
 "ours": "底部刻着“物业管理专用章”字样"
@@ -8491,30 +9914,6 @@
 },
 {
 "other": 295,
-"len": 13,
-"notice": false,
-"ours": "底部刻着“物业管理专用章”字样"
-},
-{
-"other": 175,
-"len": 13,
-"notice": false,
-"ours": "底部刻着“物业管理专用章”字样"
-},
-{
-"other": 276,
-"len": 13,
-"notice": false,
-"ours": "底部刻着“物业管理专用章”字样"
-},
-{
-"other": 54,
-"len": 13,
-"notice": false,
-"ours": "底部刻着“物业管理专用章”字样"
-},
-{
-"other": 89,
 "len": 13,
 "notice": false,
 "ours": "底部刻着“物业管理专用章”字样"
@@ -8564,6 +9963,12 @@
 "ours": "从那个拉链咬齿不齐的旧黑皮包里"
 },
 {
+"other": 31,
+"len": 15,
+"notice": false,
+"ours": "从那个拉链咬齿不齐的旧黑皮包里"
+},
+{
 "other": 260,
 "len": 14,
 "notice": false,
@@ -8592,16 +9997,10 @@
 "len": 14,
 "notice": false,
 "ours": "拉链咬齿不齐的旧黑皮包里掏出"
-},
-{
-"other": 205,
-"len": 14,
-"notice": false,
-"ours": "拉链咬齿不齐的旧黑皮包里掏出"
 }
 ],
 "exact_total": 0,
-"self_total": 180
+"self_total": 181
 },
 "242": {
 "exact": [],
@@ -8627,6 +10026,12 @@
 },
 {
 "other": 264,
+"len": 17,
+"notice": false,
+"ours": "公摊面积也是面积，违规占道按天计罚。”他"
+},
+{
+"other": 172,
 "len": 17,
 "notice": false,
 "ours": "公摊面积也是面积，违规占道按天计罚。”他"
@@ -8662,19 +10067,13 @@
 "ours": "公摊面积也是面积，违规占道按天计罚。”他"
 },
 {
+"other": 164,
+"len": 17,
+"notice": false,
+"ours": "公摊面积也是面积，违规占道按天计罚。”他"
+},
+{
 "other": 308,
-"len": 17,
-"notice": false,
-"ours": "公摊面积也是面积，违规占道按天计罚。”他"
-},
-{
-"other": 68,
-"len": 17,
-"notice": false,
-"ours": "公摊面积也是面积，违规占道按天计罚。”他"
-},
-{
-"other": 253,
 "len": 17,
 "notice": false,
 "ours": "公摊面积也是面积，违规占道按天计罚。”他"
@@ -8730,6 +10129,12 @@
 "ours": "这账算不平，这事儿没法干。”沈一"
 },
 {
+"other": 162,
+"len": 13,
+"notice": false,
+"ours": "这账算不平，这事儿没法干。”沈一"
+},
+{
 "other": 37,
 "len": 13,
 "notice": false,
@@ -8752,12 +10157,6 @@
 "len": 13,
 "notice": false,
 "ours": "按规矩办，别跟我扯没用的。”沈一"
-},
-{
-"other": 171,
-"len": 13,
-"notice": false,
-"ours": "这账算不平，这事儿没法干。”沈一"
 }
 ],
 "exact_total": 0,
@@ -8768,7 +10167,19 @@
 "sent": [],
 "self": [
 {
+"other": 164,
+"len": 19,
+"notice": false,
+"ours": "公摊面积也是面积，违规占道按天计罚……”他低声"
+},
+{
 "other": 280,
+"len": 17,
+"notice": false,
+"ours": "公摊面积也是面积，违规占道按天计罚……”他"
+},
+{
+"other": 172,
 "len": 17,
 "notice": false,
 "ours": "公摊面积也是面积，违规占道按天计罚……”他"
@@ -8826,22 +10237,10 @@
 "len": 16,
 "notice": false,
 "ours": "公摊面积也是面积，违规占道按天计罚"
-},
-{
-"other": 176,
-"len": 16,
-"notice": false,
-"ours": "公摊面积也是面积，违规占道按天计罚"
-},
-{
-"other": 63,
-"len": 16,
-"notice": false,
-"ours": "公摊面积也是面积，违规占道按天计罚"
 }
 ],
 "exact_total": 0,
-"self_total": 201
+"self_total": 205
 },
 "253": {
 "exact": [],
@@ -8867,6 +10266,18 @@
 },
 {
 "other": 280,
+"len": 17,
+"notice": false,
+"ours": "公摊面积也是面积，违规占道按天计罚。”他"
+},
+{
+"other": 164,
+"len": 17,
+"notice": false,
+"ours": "公摊面积也是面积，违规占道按天计罚。”他"
+},
+{
+"other": 172,
 "len": 17,
 "notice": false,
 "ours": "公摊面积也是面积，违规占道按天计罚。”他"
@@ -8906,22 +10317,10 @@
 "len": 17,
 "notice": false,
 "ours": "公摊面积也是面积，违规占道按天计罚。”他"
-},
-{
-"other": 1,
-"len": 16,
-"notice": false,
-"ours": "公摊面积也是面积，违规占道按天计罚"
-},
-{
-"other": 257,
-"len": 16,
-"notice": false,
-"ours": "公摊面积也是面积，违规占道按天计罚"
 }
 ],
 "exact_total": 0,
-"self_total": 203
+"self_total": 205
 },
 "254": {
 "exact": [],
@@ -8954,6 +10353,12 @@
 "ours": "身上那件深蓝色物业制服，肩膀处磨起的球"
 },
 {
+"other": 40,
+"len": 17,
+"notice": false,
+"ours": "他翻开那本翻烂了边角的人造革记账册"
+},
+{
 "other": 168,
 "len": 17,
 "notice": false,
@@ -8984,6 +10389,12 @@
 "ours": "他翻开那本翻烂了边角的人造革记账册"
 },
 {
+"other": 180,
+"len": 17,
+"notice": false,
+"ours": "他翻开那本翻烂了边角的人造革记账册"
+},
+{
 "other": 188,
 "len": 17,
 "notice": false,
@@ -9000,22 +10411,10 @@
 "len": 16,
 "notice": false,
 "ours": "出那枚沉重冰冷的黄铜公章，底部刻着"
-},
-{
-"other": 14,
-"len": 16,
-"notice": false,
-"ours": "会按特定节奏急闪，持续十二秒后熄灭"
-},
-{
-"other": 22,
-"len": 16,
-"notice": false,
-"ours": "会按特定节奏急闪，持续十二秒后熄灭"
 }
 ],
 "exact_total": 0,
-"self_total": 209
+"self_total": 211
 },
 "257": {
 "exact": [],
@@ -9144,6 +10543,12 @@
 "ours": "我那孙女下学期的民办学费还"
 },
 {
+"other": 40,
+"len": 13,
+"notice": false,
+"ours": "孙女下学期的民办学费还没凑"
+},
+{
 "other": 237,
 "len": 13,
 "notice": false,
@@ -9151,7 +10556,7 @@
 }
 ],
 "exact_total": 0,
-"self_total": 171
+"self_total": 184
 },
 "260": {
 "exact": [],
@@ -9177,6 +10582,12 @@
 },
 {
 "other": 152,
+"len": 14,
+"notice": false,
+"ours": "那个拉链咬齿不齐的旧黑皮包里"
+},
+{
+"other": 31,
 "len": 14,
 "notice": false,
 "ours": "那个拉链咬齿不齐的旧黑皮包里"
@@ -9222,16 +10633,10 @@
 "len": 13,
 "notice": false,
 "ours": "那个拉链咬齿不齐的旧黑皮包"
-},
-{
-"other": 15,
-"len": 13,
-"notice": false,
-"ours": "那个拉链咬齿不齐的旧黑皮包"
 }
 ],
 "exact_total": 0,
-"self_total": 167
+"self_total": 168
 },
 "263": {
 "exact": [],
@@ -9257,6 +10662,12 @@
 },
 {
 "other": 276,
+"len": 16,
+"notice": false,
+"ours": "公摊面积也是面积，违规占道按天计罚"
+},
+{
+"other": 172,
 "len": 16,
 "notice": false,
 "ours": "公摊面积也是面积，违规占道按天计罚"
@@ -9302,12 +10713,6 @@
 "len": 16,
 "notice": false,
 "ours": "公摊面积也是面积，违规占道按天计罚"
-},
-{
-"other": 107,
-"len": 16,
-"notice": false,
-"ours": "公摊面积也是面积，违规占道按天计罚"
 }
 ],
 "exact_total": 0,
@@ -9348,6 +10753,12 @@
 "ours": "公摊面积也是面积。违规占道按天计罚。”他"
 },
 {
+"other": 172,
+"len": 17,
+"notice": false,
+"ours": "公摊面积也是面积。违规占道按天计罚。”他"
+},
+{
 "other": 252,
 "len": 17,
 "notice": false,
@@ -9355,6 +10766,12 @@
 },
 {
 "other": 280,
+"len": 17,
+"notice": false,
+"ours": "公摊面积也是面积。违规占道按天计罚。”他"
+},
+{
+"other": 164,
 "len": 17,
 "notice": false,
 "ours": "公摊面积也是面积。违规占道按天计罚。”他"
@@ -9376,27 +10793,21 @@
 "len": 17,
 "notice": false,
 "ours": "公摊面积也是面积。违规占道按天计罚。”他"
-},
-{
-"other": 253,
-"len": 17,
-"notice": false,
-"ours": "公摊面积也是面积。违规占道按天计罚。”他"
-},
-{
-"other": 176,
-"len": 16,
-"notice": false,
-"ours": "公摊面积也是面积。违规占道按天计罚"
 }
 ],
 "exact_total": 0,
-"self_total": 206
+"self_total": 207
 },
 "266": {
 "exact": [],
 "sent": [],
 "self": [
+{
+"other": 180,
+"len": 20,
+"notice": false,
+"ours": "翻开那本翻烂了边角的人造革记账册，指尖划过"
+},
 {
 "other": 184,
 "len": 18,
@@ -9423,6 +10834,12 @@
 },
 {
 "other": 37,
+"len": 16,
+"notice": false,
+"ours": "翻开那本翻烂了边角的人造革记账册"
+},
+{
+"other": 40,
 "len": 16,
 "notice": false,
 "ours": "翻开那本翻烂了边角的人造革记账册"
@@ -9456,22 +10873,10 @@
 "len": 16,
 "notice": false,
 "ours": "翻开那本翻烂了边角的人造革记账册"
-},
-{
-"other": 177,
-"len": 16,
-"notice": false,
-"ours": "那本翻烂了边角的人造革记账册，指尖"
-},
-{
-"other": 114,
-"len": 16,
-"notice": false,
-"ours": "他从那个拉链咬齿不齐的旧黑皮包里"
 }
 ],
 "exact_total": 0,
-"self_total": 198
+"self_total": 202
 },
 "270": {
 "exact": [],
@@ -9564,6 +10969,12 @@
 "ours": "底部刻着的“物业管理专用章”字样在"
 },
 {
+"other": 122,
+"len": 15,
+"notice": false,
+"ours": "底部刻着的“物业管理专用章”字样在"
+},
+{
 "other": 94,
 "len": 14,
 "notice": false,
@@ -9574,16 +10985,10 @@
 "len": 14,
 "notice": false,
 "ours": "物业设施严禁被非生物污染。”沈一"
-},
-{
-"other": 228,
-"len": 14,
-"notice": false,
-"ours": "那个拉链咬合不齐的旧黑皮包里"
 }
 ],
 "exact_total": 0,
-"self_total": 185
+"self_total": 186
 },
 "273": {
 "exact": [],
@@ -9788,6 +11193,12 @@
 "sent": [],
 "self": [
 {
+"other": 130,
+"len": 27,
+"notice": false,
+"ours": "里掏出那枚沉重冰冷、底部刻着物业管理专用章字样的黄铜公章"
+},
+{
 "other": 163,
 "len": 26,
 "notice": false,
@@ -9800,6 +11211,12 @@
 "ours": "出那枚沉重冰冷、底部刻着物业管理专用章字样的黄铜公章"
 },
 {
+"other": 121,
+"len": 24,
+"notice": false,
+"ours": "那枚沉重冰冷、底部刻着物业管理专用章字样的黄铜公章"
+},
+{
 "other": 54,
 "len": 24,
 "notice": false,
@@ -9807,6 +11224,12 @@
 },
 {
 "other": 89,
+"len": 24,
+"notice": false,
+"ours": "那枚沉重冰冷、底部刻着物业管理专用章字样的黄铜公章"
+},
+{
+"other": 122,
 "len": 24,
 "notice": false,
 "ours": "那枚沉重冰冷、底部刻着物业管理专用章字样的黄铜公章"
@@ -9840,28 +11263,10 @@
 "len": 18,
 "notice": false,
 "ours": "公摊面积也是面积，违规占道按天计罚。”沈一"
-},
-{
-"other": 257,
-"len": 18,
-"notice": false,
-"ours": "公摊面积也是面积，违规占道按天计罚。”沈一"
-},
-{
-"other": 149,
-"len": 18,
-"notice": false,
-"ours": "公摊面积也是面积，违规占道按天计罚。”沈一"
-},
-{
-"other": 171,
-"len": 17,
-"notice": false,
-"ours": "那枚沉重冰冷、底部刻着物业管理专用章"
 }
 ],
 "exact_total": 0,
-"self_total": 245
+"self_total": 267
 },
 "279": {
 "exact": [],
@@ -9972,6 +11377,12 @@
 "ours": "多出来的1.5，就是你计算错误的代价。”  沈一"
 },
 {
+"other": 172,
+"len": 17,
+"notice": false,
+"ours": "公摊面积也是面积，违规占道按天计罚。”他"
+},
+{
 "other": 308,
 "len": 17,
 "notice": false,
@@ -9996,6 +11407,12 @@
 "ours": "公摊面积也是面积，违规占道按天计罚。”他"
 },
 {
+"other": 164,
+"len": 17,
+"notice": false,
+"ours": "公摊面积也是面积，违规占道按天计罚。”他"
+},
+{
 "other": 175,
 "len": 17,
 "notice": false,
@@ -10003,18 +11420,6 @@
 },
 {
 "other": 189,
-"len": 17,
-"notice": false,
-"ours": "公摊面积也是面积，违规占道按天计罚。”他"
-},
-{
-"other": 68,
-"len": 17,
-"notice": false,
-"ours": "公摊面积也是面积，违规占道按天计罚。”他"
-},
-{
-"other": 242,
 "len": 17,
 "notice": false,
 "ours": "公摊面积也是面积，违规占道按天计罚。”他"
@@ -10075,6 +11480,12 @@
 "ours": "此时，走廊顶部的电表箱突然发出了"
 },
 {
+"other": 40,
+"len": 14,
+"notice": false,
+"ours": "那个拉链咬齿不齐的旧黑皮包。  沈"
+},
+{
 "other": 260,
 "len": 13,
 "notice": false,
@@ -10099,6 +11510,12 @@
 "ours": "那个拉链咬齿不齐的旧黑皮包"
 },
 {
+"other": 16,
+"len": 13,
+"notice": false,
+"ours": "那个拉链咬齿不齐的旧黑皮包"
+},
+{
 "other": 143,
 "len": 13,
 "notice": false,
@@ -10111,32 +11528,20 @@
 "ours": "那个拉链咬齿不齐的旧黑皮包"
 },
 {
-"other": 33,
+"other": 153,
 "len": 13,
 "notice": false,
 "ours": "那个拉链咬齿不齐的旧黑皮包"
 },
 {
-"other": 38,
-"len": 13,
-"notice": false,
-"ours": "那个拉链咬齿不齐的旧黑皮包"
-},
-{
-"other": 297,
-"len": 13,
-"notice": false,
-"ours": "那个拉链咬齿不齐的旧黑皮包"
-},
-{
-"other": 43,
+"other": 31,
 "len": 13,
 "notice": false,
 "ours": "那个拉链咬齿不齐的旧黑皮包"
 }
 ],
 "exact_total": 0,
-"self_total": 160
+"self_total": 161
 },
 "295": {
 "exact": [],
@@ -10235,6 +11640,12 @@
 "ours": "规则冲突：两条已生效的规则在同一件事上撞了，当场卡住"
 },
 {
+"other": 110,
+"len": 19,
+"notice": false,
+"ours": "这账算不平，这事儿没法干。”他低声嘟囔了一句"
+},
+{
 "other": 183,
 "len": 16,
 "notice": false,
@@ -10281,10 +11692,16 @@
 "len": 13,
 "notice": false,
 "ours": "沈一停下脚步，回头看了一眼那"
+},
+{
+"other": 130,
+"len": 13,
+"notice": false,
+"ours": "沈一停下脚步，回头看了一眼那"
 }
 ],
 "exact_total": 0,
-"self_total": 169
+"self_total": 201
 },
 "297": {
 "exact": [],
@@ -10391,13 +11808,13 @@
 "ours": "从皮包里翻出那本翻烂了边角的人造革记账册"
 },
 {
-"other": 73,
+"other": 132,
 "len": 19,
 "notice": false,
 "ours": "皮包里翻出那本翻烂了边角的人造革记账册"
 },
 {
-"other": 132,
+"other": 73,
 "len": 19,
 "notice": false,
 "ours": "皮包里翻出那本翻烂了边角的人造革记账册"
@@ -10501,6 +11918,12 @@
 "ours": "肩膀处磨起球的深蓝色物业制服"
 },
 {
+"other": 172,
+"len": 14,
+"notice": false,
+"ours": "肩膀处磨起球的深蓝色物业制服"
+},
+{
 "other": 80,
 "len": 14,
 "notice": false,
@@ -10508,6 +11931,12 @@
 },
 {
 "other": 279,
+"len": 14,
+"notice": false,
+"ours": "肩膀处磨起球的深蓝色物业制服"
+},
+{
+"other": 185,
 "len": 14,
 "notice": false,
 "ours": "肩膀处磨起球的深蓝色物业制服"
@@ -10523,22 +11952,10 @@
 "len": 14,
 "notice": false,
 "ours": "肩膀处磨起球的深蓝色物业制服"
-},
-{
-"other": 128,
-"len": 14,
-"notice": false,
-"ours": "皮包里掏出那枚沉重的黄铜公章"
-},
-{
-"other": 147,
-"len": 13,
-"notice": false,
-"ours": "出那枚沉重的黄铜公章，蘸了蘸"
 }
 ],
 "exact_total": 0,
-"self_total": 171
+"self_total": 172
 },
 "303": {
 "exact": [],
@@ -10558,6 +11975,12 @@
 },
 {
 "other": 276,
+"len": 16,
+"notice": false,
+"ours": "公摊面积也是面积，违规占道按天计罚"
+},
+{
+"other": 172,
 "len": 16,
 "notice": false,
 "ours": "公摊面积也是面积，违规占道按天计罚"
@@ -10606,12 +12029,6 @@
 },
 {
 "other": 242,
-"len": 16,
-"notice": false,
-"ours": "公摊面积也是面积，违规占道按天计罚"
-},
-{
-"other": 252,
 "len": 16,
 "notice": false,
 "ours": "公摊面积也是面积，违规占道按天计罚"
@@ -10669,6 +12086,18 @@
 "ours": "公摊面积也是面积。违规占道按天计罚。”他"
 },
 {
+"other": 172,
+"len": 17,
+"notice": false,
+"ours": "公摊面积也是面积。违规占道按天计罚。”他"
+},
+{
+"other": 172,
+"len": 17,
+"notice": false,
+"ours": "公摊面积也是面积。违规占道按天计罚。”他"
+},
+{
 "other": 84,
 "len": 17,
 "notice": false,
@@ -10699,19 +12128,7 @@
 "ours": "公摊面积也是面积。违规占道按天计罚。”他"
 },
 {
-"other": 253,
-"len": 17,
-"notice": false,
-"ours": "公摊面积也是面积。违规占道按天计罚。”他"
-},
-{
-"other": 217,
-"len": 17,
-"notice": false,
-"ours": "皮包里翻出一本翻烂了边角的记账册。他"
-},
-{
-"other": 264,
+"other": 164,
 "len": 17,
 "notice": false,
 "ours": "公摊面积也是面积。违规占道按天计罚。”他"
@@ -10732,6 +12149,12 @@
 },
 {
 "other": 296,
+"len": 14,
+"notice": false,
+"ours": "这账算不平，这事儿没法干。”他低声"
+},
+{
+"other": 110,
 "len": 14,
 "notice": false,
 "ours": "这账算不平，这事儿没法干。”他低声"
@@ -10762,7 +12185,7 @@
 }
 ],
 "exact_total": 0,
-"self_total": 83
+"self_total": 97
 },
 "313": {
 "exact": [],
@@ -10973,6 +12396,12 @@
 "ours": "这账算不平，这事儿没法干。”他低声嘟囔"
 },
 {
+"other": 110,
+"len": 16,
+"notice": false,
+"ours": "这账算不平，这事儿没法干。”他低声嘟囔"
+},
+{
 "other": 183,
 "len": 16,
 "notice": false,
@@ -11022,7 +12451,7 @@
 }
 ],
 "exact_total": 0,
-"self_total": 167
+"self_total": 183
 },
 "319": {
 "exact": [],
@@ -11136,6 +12565,7 @@
 10,
 11,
 12,
+31,
 34,
 43,
 49,
@@ -11152,6 +12582,7 @@
 108,
 113,
 115,
+121,
 123,
 128,
 129,
@@ -11171,6 +12602,7 @@
 201,
 205,
 206,
+211,
 225,
 238,
 266,
@@ -11185,6 +12617,7 @@
 "10": "所有出入人员必须经过物业登记，未经登记者将被视为‘非法入侵之物’，强制执行驱逐程序。",
 "11": "1. 电梯仅供登记业主及具备合法通行凭证人员使用。",
 "12": "他语速极快，像是在宣读一张催缴单，“房产过户需要产权人本人到场，并加盖不动产登记章。",
+"31": "1. 严禁一切非本小区登记之维外能量实体擅自进入。",
 "34": "1. 封锁期间，严禁任何住户或非登记人员进出本楼栋。",
 "43": "她掏出钢笔，在表格上点了点，笔尖在纸上划出轻微的刺啦声，\"这里，产权登记日期是2015年，明确标注公摊区域，不存在历史遗留的私人购买记录。",
 "49": "他写道：「关于佩戴身份铭牌的临时规定：近期有未登记实体试图通过非正常方式进入本楼栋公共区域，为保障全体住户安全，现规定如下：1. 凡进入本楼栋公共空间（含楼道、电梯、大堂）之个体，必须佩戴物业认证之身份铭牌。",
@@ -11201,12 +12634,13 @@
 "108": "黑色的墨迹顺着他的裤腿迅速蔓延，在布料上刻划着某种诡异的编号，像是某种资产登记的标签。",
 "113": "沈一拿起桌上的红笔，在记账册上重重地画了一道横线，“根据锦华小区的《居住管理条例》第三十二条，所有居住在小区内的个体，必须在入住之日起七个工作日内完成身份登记，并缴纳首期物业管理费。",
 "115": "经物业管理处核查，本区域内存在大量未经登记的非生物形态违建，严重破坏社区和谐。",
+"121": "片区流动人口临时暂住登记令，如果按照目前的片区面积折算，单次覆盖需要消耗整整二十四个月的阳寿。",
 "123": "近期有未登记车队违规占用路面资源，妨碍正常通行秩序。",
-"128": "而且因为对方身份是“非登记业主”，规则的强制力会打折扣，可能需要预支更多的阳寿来稳固空间。",
+"128": "而且因为对方身份是非登记业主，规则的强制力会打折扣，可能需要预支更多的阳寿来稳固空间。",
 "129": "，慢慢滑坐在地上，感觉肺里像是灌满了沙子，每一次呼吸都带着血腥味。\n\n“苏曼，去登记。把他们的阳寿、债务、信用记录都调出来。既然是资产，就得有资产的样子。”\n\n",
 "139": "沉闷的撞击声在空旷的烂尾楼大厅里回荡，一叠被红绸子包裹着的金条重重地拍在登记桌上，震得那台破旧的小木桌嘎吱作响。",
 "141": "一张镶金边的名片被掼在登记桌上，沉甸甸的三根金条压在名片上方，撞击出沉闷的钝响。",
-"142": "老板，如果那里是逻辑真空，那么我们之前所有的登记和资产保护规则，在进入B3层时都会瞬间失效。",
+"142": "老板，如果那里是逻辑真空，那么我们之前所有的登记和资产保护规则，在进入B3层时都会失效。",
 "143": "他看着一个长着三条手臂的诡异经过，那东西的两条手臂搬着一个巨大的、渗着黑水的旧冰箱，第三条手臂则高高地举着一张破烂的登记编号牌。",
 "152": "沈一盯着对方，语气像是催缴物业费的财务，\"在公共通道擅自设立解释权标志，且未办理备案登记，这属于典型的私占公摊面积。",
 "156": "长着多个头颅的影迹自觉排成一队，在路灯杆下面的登记点依次伸出躯体的一部分，接受老赵手电筒的光斑检验。",
@@ -11220,6 +12654,7 @@
 "201": "去找李姐登记管网维护工时，按规定算加班补贴。",
 "205": "沈一从皮包里掏出一本登记册，封面人造革裂开，他翻到空白页，准备记录身份信息。",
 "206": "【苍云市街区信息登记处·管理专用章】",
+"211": "他刚花了大半个钟头把吴伯被踢出群聊后的后续投诉归类登记。",
 "225": "关于广播大厦临时管理区域之准入登记通知：",
 "238": "所有未登记实体、非合规建筑、跨维度信号源，自动定义为违章住户或构筑物。",
 "266": "为保障疏散通道畅通，现开放十三区临时接应点：1. 所有登记幸存者须于三分钟内抵达指定坐标。",
@@ -11254,6 +12689,8 @@
 100,
 103,
 114,
+153,
+164,
 189,
 197,
 205,
@@ -11271,6 +12708,8 @@
 "100": "沈一翻开记账册，手指在某一页停住，那是R028关于身份核验的条款。",
 "103": "关于强制执行投票合规身份核验的通知：",
 "114": "R034，身份核验强化通知：所有住户必须出示物业认证铭牌，非生物体将触发规则清洗。",
+"153": "公章表面正在交替浮现两种完全相反的逻辑：一种是记录里的禁令条款，写着“未经核验者禁止入内”；",
+"164": "她听不出半点情绪起伏，“根据这个通知的逻辑推论，片区内所有租户都必须接受物业核验。",
 "189": "此时并没有印泥，他只是将章底在空气中虚晃了一下，口中轻声念道：“身份核验，启动。",
 "197": "2. 所有原住户（含非人类住户）须在48小时内完成身份核验，逾期未核验者将被视为‘非法占据’，按违章建筑处理。",
 "205": "身份铭牌核验强化：所有住户必须出示物业认证的实体或虚拟铭牌，违者视为‘非法个体’。",
@@ -11325,16 +12764,21 @@
 },
 "chapters": [
 24,
+31,
+40,
 54,
 55,
 63,
 89,
 106,
+110,
 115,
+121,
 132,
 142,
 150,
 157,
+180,
 187,
 214,
 252,
@@ -11349,16 +12793,21 @@
 "ctx": "。 - 爽点及其打断点：爽点：沈一与苏曼这种“高智商组合”的推演过程，将规则博弈变成了某种智力游戏；打断点：老赵提醒沈一，如",
 "chapter_ctx": {
 "24": "她就那么静静地看着他，眼里没半点怜悯，尽是些冰冷的逻辑推演。",
+"31": "沈经理，根据逻辑推演，对方在尝试寻找屏障的频率漏洞。",
+"40": "根据之前的逻辑推演，这属于空间跨越禁止的被动效应。",
 "54": "苏曼点了点头，指着屏幕上那个“锦华守望者”的头像，逻辑推演得极其冷冽。",
 "55": "苏曼看着沈一，眉头微微蹙起，语气里没有波动，但逻辑推演极其残酷。",
 "63": "沈经理，R021的逻辑推演出来了。",
 "89": "纸面上密密麻麻地划满了逻辑推演的公式，笔触凌乱。",
 "106": "那是她利用逻辑推演绘制的结构图。",
+"110": "发出吱呀的声音。苏曼看着沈一的背影。手指在键盘上轻轻敲了一下。屏幕上跳出一行新的推演结果。\n\n“抵押状态激活：沈一已成为‘物业资产’。当前折旧率：0.01%/小",
 "115": "沈一，根据逻辑推演，对方在利用你们的恐惧进行心理博弈。",
-"132": "他在心中快速推演，如果此时发布一个片区级的接管通知，他虽然能获得海量的阳寿回填，但也会瞬间被这些混乱的逻辑漏洞反噬，因为他的身体现在太虚弱了，胸口的印记还在渗血。",
+"121": "他重新审视着南北两侧的边界线，在心中迅速推演三种不同的封锁方案。",
+"132": "他在心中快速推演，如果此时发布一个片区级的接管通知，他虽然能获得海量的阳寿回填，但也会被这些混乱的逻辑漏洞反噬，因为他的身体现在太虚弱了，胸口的印记还在渗血。",
 "142": "根据我刚才对周边环境的逻辑推演，那不仅仅是地图上的空白。",
 "150": "那是沈一通过对传单背面逻辑的推演，预先在意识中构建的临时防火墙。",
 "157": "苏曼推门进来，她的脸色在火光下显得苍白，眼神中充满了逻辑推演后的担忧，“是总物业的人？",
+"180": "他想起之前的逻辑推演，如果物业管理者试图通过违规手段干预这些异象，代价将是毁灭性的。",
 "187": "苏曼从内屋走出来，手里拿着一份逻辑推演报告，语气平稳得没有任何起伏：“根据目前的延迟频率计算，公章的疲劳损伤在呈指数级增长。",
 "214": "苏曼已经退到了门口，眼神冷静得可怕，她正在快速推演下一步的应对方案，但她也没忘记提醒沈一：“这不仅仅是成本问题，沈一。",
 "252": "苏曼盯着那枚公章，眉头微微蹙起，逻辑推演地说道，“这章的能量波动异常。",
@@ -11478,114 +12927,26 @@
 "cover": 0.8
 }
 ],
-"structure_llm": [
-{
-"group": "开篇三章正文",
-"score": 0,
-"pairs": [],
-"dropped_pairs": 0,
-"advice": "我方作品属于原创怪谈物业题材，情节为主角作为物业经理通过记账和盖章规则处理违规住户，与竞品在具体剧情、对话及人物设置上均无雷同，保持当前独特的诡异日常与公章清算风格即可。",
-"model": "gemini#2/gemini-flash-lite-latest",
-"note": ""
-},
-{
-"group": "wuye/novel/outline/vol1.md",
-"score": 0,
-"pairs": [],
-"dropped_pairs": 0,
-"advice": "继续保持当前小说的原创度，强化独创的物业管理与阳寿交易规则体系，避免与竞品出现同质化桥段。",
-"model": "gemini#2/gemini-3.5-flash-lite",
-"note": ""
-},
-{
-"group": "wuye/novel/outline/vol2.md",
-"score": 2,
-"pairs": [],
-"dropped_pairs": 0,
-"advice": "目前属于同类题材（规则怪谈+社区管理）的正常竞争，核心设定（阳寿兑换规则）与竞品有明显区分。建议继续强化“物业管理”的职业细节，避免引入“识别伪人”或“国运直播”等高重合桥段。",
-"model": "gemini/gemma-4-31b-it",
-"note": ""
-},
-{
-"group": "wuye/novel/outline/vol3.md",
-"score": 3,
-"pairs": [
-{
-"ref": "baoan",
-"ours": "业主群内业委会换届选举的预投票后台，发现数据中夹杂着大量的非人类逻辑读数",
-"theirs": "业主群投票开始改写住户身份",
-"why": "均将业主群投票机制作为诡异身份操纵的手段"
-}
-],
-"dropped_pairs": 0,
-"advice": "将业主群投票改为通过物业物理账本或实体房产证核验，强化“管理权”对抗而非“投票”对抗。",
-"model": "gemini/gemma-4-31b-it",
-"note": ""
-},
-{
-"group": "wuye/novel/outline/vol4.md",
-"score": 2,
-"pairs": [],
-"dropped_pairs": 0,
-"advice": "目前‘物业管理+规则类怪谈’是热门题材，虽与【baoan】在‘流程武器化’上有逻辑相似，但我方侧重‘行政覆盖’而非‘岗位流程’，建议强化官僚主义讽刺感以进一步区分。",
-"model": "gemini/gemma-4-31b-it",
-"note": ""
-},
-{
-"group": "wuye/novel/outline/vol5.md",
-"score": 1,
-"pairs": [],
-"dropped_pairs": 0,
-"advice": "强化“资产管理”与“规则博弈”的独特性，通过深挖“阳寿/精气”的经济学核算逻辑，拉开与单纯“规则生存类”作品的距离。",
-"model": "gemini/gemma-4-26b-a4b-it",
-"note": ""
-},
-{
-"group": "wuye/novel/outline/vol6.md",
-"score": 0,
-"pairs": [],
-"dropped_pairs": 0,
-"advice": "我方内容为规则怪谈类网文，侧重物业管理与阳寿抵押的剧情。与竞品在具体情节和原句上无相似之处，保持现有原创度即可。",
-"model": "gemini#2/gemini-3.5-flash-lite",
-"note": ""
-},
-{
-"group": "wuye/novel/outline/vol7.md",
-"score": 0,
-"pairs": [],
-"dropped_pairs": 0,
-"advice": "作品属于原创的规则怪谈与末世物业管理题材，情节与竞品方向不同，保持独立创作即可。",
-"model": "gemini#2/gemini-3.5-flash-lite",
-"note": ""
-},
-{
-"group": "wuye/novel/outline/vol8.md",
-"score": 2,
-"pairs": [
-{
-"ref": "baoan",
-"ours": "深夜两点，办公室那部早已被切断外网的黑色老式座机突然发出刺耳的铃声。",
-"theirs": "702 的电话从门内门外同时响起",
-"why": "两部作品均使用了深夜诡异电话作为章节冲突引子"
-}
-],
-"dropped_pairs": 0,
-"advice": "建议将深夜座机来电改为通过物业智能广播或门禁对讲机传出异常声响，避免与竞品小区的电话桥段雷同。",
-"model": "gemini#2/gemini-3.5-flash-lite",
-"note": ""
-}
-],
+"structure_llm": null,
 "queue": {
+"1": {
+"why": [
+"与本书第130,14,175章重复255字（最长29字）"
+],
+"rewrite": [
+"外墙背阴面常年有一块干不透的人形水渍，下雨天颜色反而变浅泛白",
+"温热的咖啡顺着深蓝色制服的领口淌进胸膛，渗透了里层的衬衫",
+"的烟盒，烟盒背面用红圆珠笔写满了密密麻麻的数字"
+]
+},
 "14": {
 "why": [
-"与本书第22,175,1章重复260字（最长33字）"
+"与本书第22,175,130章重复275字（最长33字）"
 ],
 "rewrite": [
 "电表箱每到凌晨三点十七分，红色指示灯会按特定节奏急闪，持续十二秒后熄灭",
 "4栋外墙背阴面常年有一块干不透的人形水渍，下雨天颜色反而变浅泛白",
-"外墙背阴面常年有一块干不透的人形水渍，下雨天颜色反而变浅泛白",
-"别跟我扯没用的。公摊面积也是面积，违规占道按天计罚",
-"4栋外墙背阴面常年有一块干不透的人形水渍"
+"别跟我扯没用的。公摊面积也是面积，违规占道按天计罚"
 ]
 },
 "22": {
@@ -11598,12 +12959,11 @@
 },
 "54": {
 "why": [
-"与本书第163,276,89章重复253字（最长24字）"
+"与本书第122,121,130章重复271字（最长24字）"
 ],
 "rewrite": [
 "那枚沉重、冰冷，底部刻着物业管理专用章字样的黄铜公章",
-"盒快要干涸、需要哈气才能蘸匀的朱砂红印泥。他对着印泥",
-"那盒快要干涸、需要哈气才能蘸匀的朱砂红印泥"
+"盒快要干涸、需要哈气才能蘸匀的朱砂红印泥。他对着印泥"
 ]
 },
 "65": {
@@ -11624,13 +12984,10 @@
 },
 "107": {
 "why": [
-"与本书第258,148,295章重复267字（最长36字）"
+"与本书第258,148,295章重复268字（最长36字）"
 ],
 "rewrite": [
 "的承重柱上，贴着一张褪色的寻猫启事，照片里的猫脸被圆珠笔涂成了一只睁开的眼珠",
-"承重柱上，贴着一张褪色的寻猫启事，照片里的猫脸被圆珠笔涂成了一只",
-"上，贴着一张褪色的寻猫启事，照片里的猫脸被圆珠笔涂成了一只",
-"一张褪色的寻猫启事，照片里的猫脸被圆珠笔涂成了",
 "一盒快要干涸、需要哈气才能蘸匀的朱砂红印泥"
 ]
 },
@@ -11642,44 +12999,67 @@
 "他明白，如果现在不彻底结束，大厅里的所有东西，包括那些业主，都会变成这个诡异空间的养分，到时候他面对的就不是一个首领，而是一个由数千个碎片组成的噩梦。"
 ]
 },
+"122": {
+"why": [
+"与本书第54,163,189章重复263字（最长24字）"
+],
+"rewrite": [
+"那枚沉重冰冷、底部刻着物业管理专用章字样的黄铜公章"
+]
+},
+"129": {
+"why": [
+"与本书第130,38,171章重复789字（最长577字）"
+],
+"rewrite": [
+"周围的空气重新流动起来。那些被压缩的灰雾开始慢慢消散，裂缝边缘的地面裂痕也在愈合。原本混乱的空间重新变回了那个充满了霉味和尘土味的青岩街区。但这片区域里，多了一道看不见的红线，那是沈一刚刚画下的牢笼。  苏曼走过来，轻轻拍了拍沈一颤抖的肩膀。她的手很凉，但在沈一滚烫的皮肤上却带来了点慰藉。  “沈经理，你看。”苏曼指着",
+"我得回去给公章‘补个墨’，不然这命可真就剩一半了。”  说完，他头也不回地走进了夜色里。只有那件深蓝色的制服在昏暗的路灯下显得格外刺眼，简直像用血染成的一样"
+]
+},
+"130": {
+"why": [
+"与本书第129,175,14章重复911字（最长577字）"
+],
+"rewrite": [
+"周围的空气重新流动起来，那些被压缩的灰雾开始慢慢消散，裂缝边缘的地面裂痕也在愈合。原本混乱的空间重新变回了那个充满了霉味和尘土味的青岩街区。但这片区域里，多了一道看不见的红线，那是沈一刚刚画下的牢笼。  苏曼走过来，轻轻拍了拍沈一颤抖的肩膀。她的手很凉，但在沈一滚烫的皮肤上却带来了点慰藉。  “沈经理，你看。”苏曼指着",
+"我得回去给公章补个墨，不然这命可真就剩一半了。”  说完，他头也不回地走进了夜色里。只有那件深蓝色的制服在昏暗的路灯下显得格外刺眼，简直像用血染成的一样",
+"4栋外墙背阴面常年有一块干不透的人形水渍，下雨天颜色反而变浅泛白，这",
+"里掏出那枚沉重、冰冷，底部刻着物业管理专用章字样的黄铜公章"
+]
+},
 "148": {
 "why": [
-"与本书第295,258,107章重复274字（最长38字）"
+"与本书第295,258,107章重复278字（最长38字）"
 ],
 "rewrite": [
 "上，贴着一张褪色的寻猫启事，照片里的猫脸被圆珠笔涂成了一只巨大的、睁开的眼珠，正死死",
 "承重柱上，贴着一张褪色的寻猫启事，照片里的猫脸被圆珠笔涂成了一只",
 "盒快要干涸、需要哈气才能蘸匀的朱砂红印泥。他对着印泥",
-"一张褪色的寻猫启事，照片里的猫脸被圆珠笔涂成了",
 "一盒快要干涸、需要哈气才能蘸匀的朱砂红印泥"
 ]
 },
 "158": {
 "why": [
-"与本书第197,69,273章重复258字（最长25字）"
+"与本书第197,69,273章重复260字（最长25字）"
 ],
 "rewrite": [
 "那枚沉重冰冷的黄铜公章。底部刻着“物业管理专用章”几个字",
 "那件洗得发白、肩膀处已经磨起球的深蓝色物业制服",
-"那枚沉重冰冷的黄铜公章。底部刻着“物业管理专用章",
 "4栋外墙背阴面常年有一块干不透的人形水渍"
 ]
 },
 "163": {
 "why": [
-"与本书第15,276,189章重复253字（最长38字）"
+"与本书第15,130,276章重复289字（最长38字）"
 ],
 "rewrite": [
 "任何试图遮挡、涂改或破坏本通知的行为，将视为对管理权的挑衅，物业将依法进行‘物理抹除",
-"掏出那枚沉重冰冷、底部刻着物业管理专用章字样的黄铜公章",
-"出那枚沉重冰冷、底部刻着物业管理专用章字样的黄铜公章",
-"那枚沉重冰冷、底部刻着物业管理专用章字样的黄铜公章",
-"一盒快要干涸、需要哈气才能蘸匀的朱砂红印泥"
+"掏出那枚沉重冰冷、底部刻着物业管理专用章字样的黄铜公章"
 ]
 },
 "170": {
 "why": [
-"与本书第171,113,22章重复84字（最长30字）"
+"与本书第171,113,22章重复123字（最长30字）"
 ],
 "rewrite": [
 "再过七天，你就会因为‘管理权限透支’，彻底化为一片无法定义的规则废料"
@@ -11687,7 +13067,7 @@
 },
 "171": {
 "why": [
-"与本书第170,82,169章重复230字（最长30字）"
+"与本书第170,82,169章重复231字（最长30字）"
 ],
 "rewrite": [
 "再过七天，你就会因为‘管理权限透支’，彻底化为一片无法定义的规则废料",
@@ -11696,13 +13076,20 @@
 },
 "175": {
 "why": [
-"与本书第14,1,56章重复250字（最长31字）"
+"与本书第130,14,1章重复265字（最长32字）"
 ],
 "rewrite": [
-"4栋外墙背阴面常年有一块干不透的人形水渍，下雨天颜色反而变浅泛白",
-"外墙背阴面常年有一块干不透的人形水渍，下雨天颜色反而变浅泛白",
-"账算不平，这事儿没法干，公摊面积也是面积，违规占道按天计罚",
-"4栋外墙背阴面常年有一块干不透的人形水渍"
+"4栋外墙背阴面常年有一块干不透的人形水渍，下雨天颜色反而变浅泛白，这",
+"账算不平，这事儿没法干，公摊面积也是面积，违规占道按天计罚"
+]
+},
+"189": {
+"why": [
+"与本书第163,276,130章重复253字（最长25字）"
+],
+"rewrite": [
+"出那枚沉重冰冷、底部刻着物业管理专用章字样的黄铜公章",
+"穿着那件洗得发白、肩膀处磨起球的深蓝色物业制服"
 ]
 },
 "200": {
@@ -11717,13 +13104,19 @@
 },
 "258": {
 "why": [
-"与本书第107,148,295章重复171字（最长36字）"
+"与本书第107,148,295章重复184字（最长36字）"
 ],
 "rewrite": [
-"的承重柱上，贴着一张褪色的寻猫启事，照片里的猫脸被圆珠笔涂成了一只睁开的眼珠",
-"承重柱上，贴着一张褪色的寻猫启事，照片里的猫脸被圆珠笔涂成了一只",
-"上，贴着一张褪色的寻猫启事，照片里的猫脸被圆珠笔涂成了一只",
-"一张褪色的寻猫启事，照片里的猫脸被圆珠笔涂成了"
+"的承重柱上，贴着一张褪色的寻猫启事，照片里的猫脸被圆珠笔涂成了一只睁开的眼珠"
+]
+},
+"276": {
+"why": [
+"与本书第130,163,189章重复267字（最长27字）"
+],
+"rewrite": [
+"里掏出那枚沉重冰冷、底部刻着物业管理专用章字样的黄铜公章",
+"他抬手摸了摸额头的倒计时，数字跳到了03:33"
 ]
 },
 "279": {
@@ -11731,12 +13124,10 @@
 "与本书第80,280,295章重复259字（最长25字）"
 ],
 "rewrite": [
-"那枚沉重冰冷的黄铜公章，底部刻着“物业管理专用章”五个字",
 "的数字。  103.5。  在这个数字面前，他所有的物业管理经验",
+"那枚沉重冰冷的黄铜公章，底部刻着“物业管理专用章”五个字",
 "出那枚沉重冰冷的黄铜公章，底部刻着“物业管理专用章",
-"穿着那件洗得发白、肩膀处磨起球的深蓝色物业制服",
-"那枚沉重冰冷的黄铜公章，底部刻着“物业管理专用章",
-"那件洗得发白、肩膀处磨起球的深蓝色物业制服"
+"穿着那件洗得发白、肩膀处磨起球的深蓝色物业制服"
 ]
 },
 "295": {
@@ -11745,15 +13136,12 @@
 ],
 "rewrite": [
 "上贴着一张褪色的寻猫启事，照片里的猫脸被圆珠笔涂成了一只巨大的、睁开的眼珠，正死死",
-"上贴着一张褪色的寻猫启事，照片里的猫脸被圆珠笔涂成了一只",
-"出那枚沉重冰冷的黄铜公章，底部刻着“物业管理专用章",
-"一张褪色的寻猫启事，照片里的猫脸被圆珠笔涂成了",
-"那枚沉重冰冷的黄铜公章，底部刻着“物业管理专用章"
+"出那枚沉重冰冷的黄铜公章，底部刻着“物业管理专用章"
 ]
 },
 "296": {
 "why": [
-"与本书第65,205,183章重复169字（最长32字）"
+"与本书第65,205,110章重复201字（最长32字）"
 ],
 "rewrite": [
 "地下车库仅允许持有车位产权证明者停放，逾期未出示者，车辆将被规则压缩",
@@ -11779,6 +13167,8 @@
 142,
 149,
 163,
+164,
+172,
 175,
 176,
 181,
@@ -11809,10 +13199,12 @@
 96,
 97,
 100,
+120,
 123,
 135,
 149,
 158,
+162,
 183,
 197,
 230,
@@ -11845,6 +13237,82 @@
 ]
 },
 {
+"text": "那件洗得发白的深蓝色物业制服，肩膀",
+"chapters": [
+7,
+54,
+106,
+108,
+115,
+122,
+135,
+149,
+162,
+184,
+223,
+224,
+252
+]
+},
+{
+"text": "翻开那本翻烂了边角的人造革记账册，在",
+"chapters": [
+17,
+37,
+40,
+143,
+168,
+180,
+184,
+188,
+255,
+266
+]
+},
+{
+"text": "沉重冰冷，底部刻着“物业管理专用章”字样",
+"chapters": [
+54,
+89,
+121,
+122,
+130,
+163,
+171,
+189,
+220,
+276
+]
+},
+{
+"text": "那枚沉重、冰冷，底部刻着物业管理专用章字样的黄铜公章",
+"chapters": [
+54,
+89,
+121,
+122,
+130,
+163,
+171,
+189,
+276
+]
+},
+{
+"text": "快要干涸、需要哈气才能蘸匀的朱砂红印泥",
+"chapters": [
+54,
+107,
+122,
+148,
+163,
+169,
+171,
+189,
+212
+]
+},
+{
 "text": "那枚沉重冰冷的黄铜公章，底部刻着“物业管理专用章”几个字",
 "chapters": [
 69,
@@ -11871,36 +13339,11 @@
 ]
 },
 {
-"text": "翻开那本翻烂了边角的人造革记账册，在",
-"chapters": [
-17,
-37,
-143,
-168,
-184,
-188,
-255,
-266
-]
-},
-{
-"text": "快要干涸、需要哈气才能蘸匀的朱砂红印泥",
-"chapters": [
-54,
-107,
-148,
-163,
-169,
-171,
-189,
-212
-]
-},
-{
 "text": "盒快要干涸、需要哈气才能蘸匀的朱砂红印泥",
 "chapters": [
 54,
 107,
+122,
 148,
 163,
 169,
@@ -11909,10 +13352,58 @@
 ]
 },
 {
-"text": "外墙背阴面常年有一块干不透的人形水渍",
+"text": "外墙背阴面常年有一块干不透的人形水渍，下雨天颜色反而变浅泛白",
 "chapters": [
 1,
 14,
+130,
+158,
+168,
+175,
+221
+]
+},
+{
+"text": "他翻开那本翻烂了边角的人造革记账册",
+"chapters": [
+17,
+37,
+40,
+168,
+180,
+188,
+255
+]
+},
+{
+"text": "这账算不平，这事儿没法干。”  他低声嘟囔",
+"chapters": [
+14,
+67,
+110,
+183,
+296,
+311,
+316
+]
+},
+{
+"text": "从那个拉链咬齿不齐的旧黑皮包里掏出",
+"chapters": [
+31,
+38,
+114,
+152,
+183,
+241,
+266
+]
+},
+{
+"text": "4栋外墙背阴面常年有一块干不透的人形水渍，下雨天颜色反而变浅泛白",
+"chapters": [
+14,
+130,
 158,
 168,
 175,
@@ -11931,29 +13422,18 @@
 ]
 },
 {
-"text": "那枚沉重、冰冷，底部刻着物业管理专用章字样的黄铜公章",
+"text": "那枚沉重的黄铜公章。公章底部刻着“物业管理专用章”的字样",
 "chapters": [
-54,
-89,
-163,
-171,
-189,
-276
+56,
+120,
+149,
+185,
+230,
+238
 ]
 },
 {
-"text": "从那个拉链咬齿不齐的旧黑皮包里掏出",
-"chapters": [
-38,
-114,
-152,
-183,
-241,
-266
-]
-},
-{
-"text": "掏出那本翻烂了边角的人造革记账册，指",
+"text": "掏出那本翻烂了边角的人造革记账册，指尖",
 "chapters": [
 141,
 147,
@@ -11964,23 +13444,13 @@
 ]
 },
 {
-"text": "4栋外墙背阴面常年有一块干不透的人形水渍",
+"text": "皮包里翻出那本翻烂了边角的人造革记账册",
 "chapters": [
-14,
-158,
-168,
-175,
-221
-]
-},
-{
-"text": "他翻开那本翻烂了边角的人造革记账册",
-"chapters": [
-17,
-37,
-168,
-188,
-255
+31,
+73,
+132,
+177,
+299
 ]
 },
 {
@@ -12001,6 +13471,16 @@
 89,
 94,
 128
+]
+},
+{
+"text": "黄铜公章。公章底部刻着“物业管理专用章”字样",
+"chapters": [
+120,
+135,
+149,
+230,
+238
 ]
 },
 {
@@ -12033,6 +13513,15 @@
 ]
 },
 {
+"text": "他从那个拉链咬齿不齐的旧黑皮包里",
+"chapters": [
+31,
+114,
+183,
+266
+]
+},
+{
 "text": "那件洗得发白、肩膀处磨起球的深蓝色物业制服",
 "chapters": [
 37,
@@ -12060,15 +13549,6 @@
 ]
 },
 {
-"text": "皮包里翻出那本翻烂了边角的人造革记账册",
-"chapters": [
-73,
-132,
-177,
-299
-]
-},
-{
 "text": "上，贴着一张褪色的寻猫启事，照片里的猫脸被圆珠笔涂成了一只",
 "chapters": [
 107,
@@ -12078,12 +13558,12 @@
 ]
 },
 {
-"text": "黄铜公章。公章底部刻着“物业管理专用章”字样",
+"text": "出那枚沉重、冰冷，底部刻着物业管理专用章字样的黄铜公章",
 "chapters": [
-135,
-149,
-230,
-238
+130,
+163,
+189,
+276
 ]
 },
 {
