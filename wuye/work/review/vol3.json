@@ -278,5 +278,16 @@
   "chars_after": 3077,
   "index_after": 92,
   "gates_after": []
+ },
+ "98": {
+  "score": 10,
+  "chars_before": 3050,
+  "index_before": 96,
+  "gates_before": [],
+  "issues": [],
+  "fixed": false,
+  "tries": 1,
+  "light_rechecked": true,
+  "gates_after": []
  }
 }
