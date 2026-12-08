@@ -230,3 +230,11 @@
 [12-08 14:19:35] 模型 w261_p0_0_j0 → gemini/gemma-4-31b-it finish=STOP
 [12-08 14:22:36] 模型 w261_trk_j0 → zai/glm-4.7-flash finish=stop
 [12-08 14:22:36] 第261章 约束卡核对给了不合格但没写理由，视为误判：{'must': True, 'forbid_hit': True, 'time': True, 'ending': True, 'why': ''}
+[12-08 14:26:16] ===== 第262章 开写
+[12-08 14:27:02] 模型 w262_d0 → gemini#2/gemini-3.6-flash finish=STOP
+[12-08 14:32:53] 模型 w262_cmp0 → gemini/gemma-4-31b-it finish=STOP
+[12-08 14:32:53] 第262章 压缩 3830→3771字
+[12-08 14:32:53] 第262章 质检第1轮未过：['禁用/句式：禁用词「不容置疑」×1', '现代物/现代词：重力、惯性']
+[12-08 14:34:00] 模型 w262_p0_0_j0 → gemini#2/gemma-4-31b-it finish=STOP
+[12-08 14:35:26] 模型 w262_trk_j0 → gemini/gemma-4-31b-it finish=STOP
+[12-08 14:35:26] 第262章 约束卡核对给了不合格但没写理由，视为误判：{'must': True, 'forbid_hit': True, 'time': True, 'ending': True, 'why': ''}
