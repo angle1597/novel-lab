@@ -235,14 +235,31 @@
   "gates_after": []
  },
  "63": {
-  "score": 10,
-  "chars_before": 3317,
-  "index_before": 92,
+  "score": 8,
+  "chars_before": 3327,
+  "index_before": 95,
   "gates_before": [],
-  "issues": [],
-  "fixed": false,
-  "tries": 1,
+  "issues": [
+   {
+    "type": "连贯性·死人复活",
+    "desc": "王大爷已在第3章死去，第63章又以活人身份说话/行动",
+    "quote": "王大爷在对面嘟囔着，声音不大，但语气很倔。",
+    "how": "把王大爷的戏份换给在世人物，或改成回忆/转述；王大爷死于第3章"
+   },
+   {
+    "type": "4",
+    "desc": "文中多次出现“翻烂了边角的人造革记账册”这一描写（如“拿起那本翻烂了边角的记账册”、“那本翻烂了边角的记账册”），该短语已被明确列入【原创底线】中“已在多章逐字重复”的禁区名单，要求必须换新写法。",
+    "how": "将记账册的描写多样化，例如改为“那本封面磨损得发亮的皮册”、“指甲盖大小的折痕遍布在账本边缘”或“那本被翻得卷了边的旧账本”。"
+   }
+  ],
+  "fixed": true,
+  "tries": 2,
   "light_rechecked": true,
+  "chars_after": 2849,
+  "index_after": 96,
+  "cont_sig": "813795552a71",
+  "cont_tries": 1,
+  "cont_sig_done": "813795552a71",
   "gates_after": []
  },
  "65": {
