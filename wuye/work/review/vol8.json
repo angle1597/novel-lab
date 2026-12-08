@@ -180,5 +180,22 @@
   "tries": 1,
   "light_rechecked": true,
   "gates_after": []
+ },
+ "316": {
+  "score": 9,
+  "chars_before": 3167,
+  "index_before": 89,
+  "gates_before": [],
+  "issues": [
+   {
+    "type": "7",
+    "desc": "章尾钩子的衔接问题，结尾提到维度之主投影“露出无数张扭曲的人脸”，但该处的描写略显仓促，未完全凸显“00:01”那一瞬的恐怖感。",
+    "how": "建议微调最后一小段的节奏，加强投影与沈一感官的直接冲击，例如通过视觉的剧烈扭曲强化“00:01”倒计时结束的瞬间感。"
+   }
+  ],
+  "fixed": false,
+  "tries": 1,
+  "light_rechecked": true,
+  "gates_after": []
  }
 }
