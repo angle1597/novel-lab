@@ -266,3 +266,9 @@
 [12-08 06:38:22] 第150章 轻修：1→0项未过
 [12-08 06:38:32] llm ok rv150_track gemini#2/gemini-flash-lite-latest 9秒
 [12-08 06:38:32] 第150章 评分10 去味85 字数3586 通过；
+[12-08 06:41:17] llm ok rv152_fix_light gemini#2/gemini-3.1-flash-lite-preview 163秒
+[12-08 06:41:18] 第152章 轻修：2→1项未过
+[12-08 06:41:22] llm ok rv152_track gemini#2/gemini-flash-lite-latest 4秒
+[12-08 06:42:31] llm ok rv152_fix gemini#2/gemini-flash-lite-latest 68秒
+[12-08 06:42:31] 第152章修稿未过门槛：字数2301；字数不足：2301字，需补到3000以上（扩写关键场景，不灌水）
+[12-08 06:42:32] 第152章 评分9 去味95 字数3038→2301 修稿未过门槛，仍待修；有半角引号，对白改用全角“”

@@ -292,5 +292,28 @@
   "tries": 1,
   "light_rechecked": true,
   "gates_after": []
+ },
+ "152": {
+  "score": 9,
+  "chars_before": 3038,
+  "index_before": 95,
+  "gates_before": [
+   "有半角引号，对白改用全角“”"
+  ],
+  "issues": [
+   {
+    "type": "门槛",
+    "desc": "有半角引号，对白改用全角“”",
+    "how": ""
+   }
+  ],
+  "fixed": false,
+  "tries": 1,
+  "light_rechecked": true,
+  "chars_after": 2301,
+  "index_after": 86,
+  "gates_after": [
+   "有半角引号，对白改用全角“”"
+  ]
  }
 }
