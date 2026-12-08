@@ -23,7 +23,7 @@ sys.path.insert(0, os.path.join(ROOT, "datang", "work"))   # 共用免费模型�
 LOCK = threading.Lock()
 GAP = 3            # 相隔≥GAP章才算“又发生一次”（跨章收尾/接续不算）
 CONFIRM_MAX = 80   # 每本书每次最多发多少条确认请求，其余留到下一小时
-VERSION = 2        # 抽取提示词版本，改了提示词就 +1，旧缓存自动重抽
+VERSION = 3        # 抽取提示词版本，改了提示词就 +1，旧缓存自动重抽
 
 def now():
     return (datetime.datetime.utcnow() + datetime.timedelta(hours=8)).strftime("%Y-%m-%d %H:%M")
@@ -186,18 +186,30 @@ SCHEMA = """{"deaths":[{"name":"人物正式姓名","how":"怎么死的(≤15字
 "lifespan":[{"what":"阳寿变化或余额(≤20字)","quote":""}],
 "fluency":{"score":1到10,"issues":[{"kind":"病句|前后句不接|指代不清|重复啰嗦","quote":"有问题的原句，逐字照抄","why":"问题(≤30字)","fix":"改法(≤30字)"}]}}"""
 
-def samples(t, k=3, size=650):
-    """抽查段：按章指纹在前/中/后三处各取约 size 字的连续段落（同一稿每次抽到的位置相同）。"""
+def sample_ranges(t, k=3, size=650):
+    """抽查段：按章指纹在前/中/后三处各取约 size 字的连续段落，互不重叠（同一稿每次抽到的位置相同）。返回 [(起段, 止段)]。"""
     ps = [p for p in body(t).split("\n") if p.strip()]
     n = len(ps); out = []
     if not n: return out
     h = int(fp(t), 16)
     for j in range(k):
-        i = int(j * n / k) + (h >> (j * 5)) % max(1, n // (k * 2)); i = min(i, n - 1); chunk = []
-        while i < n and sum(len(x) for x in chunk) < size:
-            chunk.append(ps[i]); i += 1
-        out.append("\n".join(chunk))
+        lo = int(j * n / k); hi = int((j + 1) * n / k)
+        i = min(lo + (h >> (j * 5)) % max(1, (hi - lo) // 2), max(lo, hi - 1)); e = i
+        while e < hi and sum(len(x) for x in ps[i:e]) < size: e += 1
+        if e > i: out.append((i, e))
     return out
+
+def marked_body(t):
+    """正文里给抽查段加首尾标记（不重复贴正文，省 token）。"""
+    ps = [p for p in body(t).split("\n") if p.strip()]
+    rs = sample_ranges(t); out = []
+    for i, p in enumerate(ps):
+        for j, (a, b) in enumerate(rs):
+            if i == a: out.append(f"〔抽查段{chr(65+j)}开始〕")
+        out.append(p)
+        for j, (a, b) in enumerate(rs):
+            if i == b - 1: out.append(f"〔抽查段{chr(65+j)}结束〕")
+    return "\n".join(out)
 
 def extract_prompt(B, S, n, text):
     names = "、".join(S["names"][:60]) or "（无）"
@@ -206,8 +218,6 @@ def extract_prompt(B, S, n, text):
         extra = "【一次性事件标准名（events.key 尽量用这些名字）】" + "、".join(x["event"] for x in S["once"])
     else:
         extra = "【本书设定】规则怪谈：物业通知生效即成规则；沈一用阳寿付代价。规则编号形如 R001。鬼魂、残影、执念体说话不算“死人复活”，但要在 actors 的 name 里注明（如“吴伯残影”）。"
-    sm = samples(text)
-    blocks = "\n".join(f"【抽查段{chr(65+i)}】\n{x}" for i, x in enumerate(sm))
     return f"""你是长篇小说{B['title']}的连贯性审读。读第{n}章正文，只抽取本章正文里“当下发生”的事实，回忆、转述、梦境、计划、传闻不算发生。
 只输出一个 JSON，格式：
 {SCHEMA}
@@ -217,11 +227,10 @@ def extract_prompt(B, S, n, text):
 - actors 只列在本章当下场景里亲口说话或亲自动作的人（最多 15 人），尸体、牌位、被提起、回忆里的人不列。
 - deaths 只列本章当下真的死去的人；“传来死讯”“假死”“生死不明”不列。
 - events 只列重大事件（战役、攻城、城池易手、征服一国一地、帝王驾崩即位、婚约、规则生效作废、阳寿关键扣除），日常琐事不列；stage 写这是该事件第一次发生还是已经发生过又来一次。
-- fluency：只看下面的抽查段，给通顺度 1–10 分；issues 最多 5 条，只指出确实读不通的句子（病句、前后句接不上、代词指代不清），quote 必须逐字照抄抽查段里的原句。没有问题就给空数组。
+- fluency：只看正文里〔抽查段X开始〕到〔抽查段X结束〕之间的文字（标记是审读用的，不是正文），给通顺度 1–10 分；issues 最多 5 条，只指出确实读不通的句子（病句、前后句接不上、代词指代不清），quote 必须逐字照抄抽查段里的原句，不要带标记。没有问题就给空数组。
 {extra}
-{blocks}
 【第{n}章正文】
-{body(text)}"""
+{marked_body(text)}"""
 
 def clean_ext(o, text):
     """只留下原文校验通过的条目；统计被拒条数。"""
@@ -453,8 +462,11 @@ def run_book(book, rng, minutes, workers, full):
         if time.time() > deadline - 120: return n, "timeout"
         try:
             o = ask_json(extract_prompt(B, S, n, texts[n]), f"cont_ex_{book}_{n}", deadline)
+            if o is None and time.time() > deadline - 30: return n, "timeout"
         except Exception as e:
-            if type(e).__name__ == "LLMUnavailable": unavailable[0] = str(e); return n, "unavailable"
+            if type(e).__name__ == "LLMUnavailable":
+                if "deadline" in str(e) or time.time() > deadline - 30: return n, "timeout"   # 本次时间用完，留到下一小时，不算故障
+                unavailable[0] = str(e); return n, "unavailable"
             log(f"第{n}章 抽取异常：{type(e).__name__} {e}"); traceback.print_exc(); return n, "error"
         if o is None: return n, "json"
         ext = clean_ext(o, texts[n])
@@ -502,7 +514,8 @@ def write_queue(B, issues, pending):
 
 def write_report(B, st, issues, ok_now, failed, pending, unavail):
     L = [f"# 连贯性审查 · {B['title']}（{now()} 北京时间，脚本生成）", ""]
-    L.append(f"- 本次抽取：{len(ok_now)} 章" + (f"（{min(ok_now)}–{max(ok_now)}）" if ok_now else "") + (f"；失败/超时 {len(failed)} 章：{' '.join(f'{n}:{r}' for n, r in failed[:30])}" if failed else ""))
+    to = [n for n, r in failed if r == "timeout"]; bad = [f"{n}:{r}" for n, r in failed if r != "timeout"]
+    L.append(f"- 本次抽取：{len(ok_now)} 章" + (f"（{min(ok_now)}–{max(ok_now)}）" if ok_now else "") + (f"；时间用完未轮到 {len(to)} 章（下一小时继续）" if to else "") + (f"；**抽取失败 {len(bad)} 章：{' '.join(bad[:30])}**" if bad else ""))
     if unavail: L.append(f"- **模型不可用：{unavail}**（本次未做检查，下表沿用上次结果）")
     L.append(f"- 已建台账章数：{len(st['chapters'])}；累计未解决问题：{len(issues)} 条（严重 {sum(x['sev']==3 for x in issues)}，中 {sum(x['sev']==2 for x in issues)}，通顺 {sum(x['kind']=='通顺' for x in issues)}）；候选待模型确认：{pending} 条（下次继续）")
     rej = sum(int(v.get("ext", {}).get("rejected", 0)) for v in st["chapters"].values())

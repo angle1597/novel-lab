@@ -115,7 +115,7 @@ def _gemini(m, prompt, json_mode, gkey=None):
 
 def _oai(base, key, m, prompt, json_mode, extra=None):
     body = {"model": m, "messages": [{"role": "user", "content": prompt}], "temperature": 0.9,
-            "max_tokens": 32768 if ("gpt-oss" in m or "glm" in m or "qwen" in m) else 8192}
+            "max_tokens": (16384 if "qwen" in m else 32768) if ("gpt-oss" in m or "glm" in m or "qwen" in m) else 8192}   # 2026-12-08 Groq qwen3.8-27b 上限 16384，32768 每次都 400
     if json_mode: body["response_format"] = {"type": "json_object"}
     d = _post(base + "/chat/completions", body, {"Authorization": f"Bearer {key}", **(extra or {})})
     ch = d["choices"][0]
