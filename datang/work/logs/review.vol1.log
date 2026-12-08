@@ -29,3 +29,12 @@
 [12-08 14:32:06] 模型 rq6_qt0_24_j0 → gemini#2/gemini-3.5-flash-lite finish=STOP
 [12-08 14:32:17] 模型 rq6_qt0_36_j0 → gemini#2/gemini-3.5-flash-lite finish=STOP
 [12-08 14:32:17] 第6章 评分None 字数3562→3523 已修；
+[12-08 14:32:19] ===== 待修队列 第8章 第1次（轻修）：体检补规则漏网（2026-12-08）：禁用词「瞬间」×1；现代词：逻辑
+[12-08 14:32:33] 模型 rv8_edit0 → gemini#2/gemini-3.5-flash-lite finish=STOP
+[12-08 14:32:33] 第8章 质检第1轮未过：['禁用/句式：禁用词「瞬间」×1', '现代物/现代词：逻辑', '输出门：对白缺少全角引号“”（人物说出口的话必须用“”括起来）']
+[12-08 14:32:42] 模型 rq8_p0_0_j0 → gemini#2/gemini-3.5-flash-lite finish=STOP
+[12-08 14:32:51] 模型 rq8_qt0_0_j0 → gemini#2/gemini-3.5-flash-lite finish=STOP
+[12-08 14:33:00] 模型 rq8_qt0_12_j0 → gemini#2/gemini-3.5-flash-lite finish=STOP
+[12-08 14:35:29] 模型 rq8_qt0_24_j0 → gemini#2/gemma-4-31b-it finish=STOP
+[12-08 14:35:51] 模型 rq8_qt0_36_j0 → gemini#2/gemini-3.5-flash-lite finish=STOP
+[12-08 14:35:51] 第8章 评分None 字数3758→3593 已修；

@@ -71,5 +71,21 @@
   "qc_ok": true,
   "qc_left": "",
   "index": 92
+ },
+ "8": {
+  "score": null,
+  "chars_before": 3758,
+  "issues": [],
+  "fixed": true,
+  "at": "2026-12-08 14:32",
+  "chars_after": 3593,
+  "qc_fixed": [
+   "合并碎段/去重句",
+   "逐段修3段",
+   "补对白引号28段"
+  ],
+  "qc_ok": true,
+  "qc_left": "",
+  "index": 90
  }
 }
