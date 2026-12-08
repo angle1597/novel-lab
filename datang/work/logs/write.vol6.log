@@ -265,3 +265,12 @@
 [12-08 16:36:43] 模型 w226_p0_0_j0 → gemini/gemma-4-31b-it finish=STOP
 [12-08 16:38:14] 模型 w226_trk_j0 → gemini/gemma-4-31b-it finish=STOP
 [12-08 16:38:14] 第226章 约束卡核对给了不合格但没写理由，视为误判：{'must': True, 'forbid_hit': True, 'time': True, 'ending': True, 'why': ''}
+[12-08 16:38:16] 第226章 定稿：3162字 指数86 
+[12-08 16:38:16] ===== 第227章 开写
+[12-08 16:38:53] 模型 w227_d0 → gemini/gemini-3.6-flash finish=STOP
+[12-08 16:39:30] 模型 w227_ext0 → gemini/gemini-3.5-flash finish=STOP
+[12-08 16:39:30] 第227章 续写缺失场景 2825→3341字
+[12-08 16:39:31] 第227章 质检第1轮未过：['禁用/句式：禁用词「瞬间」×1', '禁用/句式：禁用词「仿佛」×1']
+[12-08 16:40:37] 模型 w227_p0_0_j0 → gemini/gemma-4-31b-it finish=STOP
+[12-08 16:43:09] 模型 w227_trk_j0 → gemini#2/gemma-4-31b-it finish=STOP
+[12-08 16:43:09] 第227章 约束卡核对给了不合格但没写理由，视为误判：{'must': True, 'forbid_hit': True, 'time': True, 'ending': True, 'why': ''}
