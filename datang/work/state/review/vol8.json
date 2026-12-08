@@ -480,5 +480,15 @@
   "qc_ok": true,
   "qc_left": "",
   "index": 93
+ },
+ "304": {
+  "score": 10,
+  "chars_before": 3118,
+  "issues": [],
+  "fixed": false,
+  "at": "2026-12-08 21:28",
+  "qc_ok": true,
+  "qc_left": "",
+  "index": 94
  }
 }
