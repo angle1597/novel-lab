@@ -25,7 +25,7 @@ jobs:
           git add ops/
           git diff --cached --quiet && exit 0
           git commit -q -m "watchdog 卡死探测 $(TZ=Asia/Shanghai date '+%m-%d %H:%M')"
-          for i in 1 2 3 4 5; do (git pull -q --rebase || { git rebase --abort; false; }) && git push -q && exit 0; sleep $((RANDOM%15+5)); done
+          bash tools/safe_push.sh -o ops/ && exit 0
           echo "推送 ops/ 失败 5 次"; exit 1
       - name: check books
         if: ${{ always() }}
@@ -64,7 +64,7 @@ jobs:
             printf "$alert\n" >> watchdog/alerts.md
             git config user.name angle1597; git config user.email angle1597@users.noreply.github.com
             git add watchdog/alerts.md ops/stall_log.md; git commit -q -m "watchdog 告警"
-            for i in 1 2 3; do git pull -q --rebase && git push -q && break; sleep 5; done
+            bash tools/safe_push.sh -o watchdog/alerts.md -o ops/stall_log.md
           fi
       - name: continuity
         # 2026-12-08：连贯性审查兜底（GitHub 定时常不触发）：整点后 20 分起、距上一轮启动≥50 分钟、且没有在跑/排队的，就触发 continuity.yml

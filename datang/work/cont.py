@@ -11,10 +11,21 @@ from core import rd, wr
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "continuity")); import hook as CH
 
 BOOK = "datang"
-STATE = f"{cfg.STATE}/continuity.json"
+STATE = f"{cfg.STATE}/continuity.json"          # 旧的整书单文件（只读兼容）
+SHARD = f"{cfg.STATE}/continuity"                  # 2026-12-08 起按章分片：continuity/NNN.json，各卷 job 只写自己章的分片，不再并行改同一个文件
+
+def state_path(n):
+    return f"{SHARD}/{int(n):03d}.json"
 
 def _st():
-    return json.loads(rd(STATE) or "{}")
+    st = json.loads(rd(STATE) or "{}")
+    d = core.N(SHARD)
+    if os.path.isdir(d):
+        for f in sorted(os.listdir(d)):
+            if f.endswith(".json"):
+                try: st[str(int(f[:-5]))] = json.loads(open(os.path.join(d, f), encoding="utf-8").read())
+                except Exception: pass
+    return st
 
 def note(n):
     return CH.note(BOOK, n)
@@ -26,10 +37,11 @@ def pending():
         if core.have(n) and r.get("sig_done") != s and not (r.get("sig") == s and int(r.get("tries", 0)) >= CH.MAX_TRIES): out.append(n)
     return out
 
-def sync():
+def sync(k=None):
     """把 pending() 的章写进待修队列。返回改动过的 repair 文件路径。"""
     changed = []
     for n in pending():
+        if k and core.vol_of(n) != k: continue   # 2026-12-08 各卷 job 只碰本卷的待修文件
         p = f"{cfg.STATE}/repair/{n:03d}.json"; s = CH.sig(BOOK, n)
         d = json.loads(rd(p) or "{}") or {"n": n, "reason": ""}
         if d.get("cont_sig") == s: continue
@@ -46,7 +58,8 @@ def mark(n, adopted):
     if r.get("sig") != s: r = {"sig": s, "tries": 0}
     r["tries"] = int(r.get("tries", 0)) + 1
     if adopted: r["sig_done"] = s
-    st[str(n)] = r; wr(STATE, json.dumps(st, ensure_ascii=False, indent=1) + "\n")
+    wr(state_path(n), json.dumps(r, ensure_ascii=False, indent=1) + "\n")
+    return state_path(n)
 
 if __name__ == "__main__":
     print("连贯性待修（未处理）：", pending())

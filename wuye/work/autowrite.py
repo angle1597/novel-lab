@@ -55,10 +55,21 @@ def strip_title(s):
 def seed():
     return rd("novel/种子简报.md").replace("{{书名}}", BOOK)
 
+def own_paths():
+    """本 job 自己的文件（冲突时用本 job 版本）。按卷跑的写作/复核 job：本卷章节、本卷修稿草稿、本卷日志/进度/报告；
+    不按卷的单路 job（骨架、细纲、账本、设定）：整个 wuye/。其余文件冲突时保持远端版本（见 tools/safe_push.py）。"""
+    if not VOL: return ["."]
+    lo, hi = VOLS[VOL - 1]
+    out = [f"novel/chapters/第{n:03d}章.md" for n in range(lo, hi + 1)] + [f"work/repair/第{n:03d}章.*" for n in range(lo, hi + 1)]
+    return out + [f"work/*vol{VOL}.*", f"work/review/vol{VOL}.*", f"work/review/*vol{VOL}.*", f"novel/outline/vol{VOL}.*", f"novel/tracking/vol{VOL}/"]
+
 def push(msg):
-    """只提交 wuye/ 目录；pull --rebase（不用 -X theirs），冲突就放弃本次 rebase 重试，6 次都失败则退出码4。"""
+    """只提交 wuye/ 目录。2026-12-08 改走共用 tools/safe_push.sh：fetch+rebase 最多5次，冲突时日志行合并、JSON 按键合并、
+    本卷文件用本 job 版本、别人的文件保持远端版本；5 次都失败则退出码4（显性失败）。"""
     msg = re.sub(r'["`$\\]', "", msg)
-    r = subprocess.run(["bash", "-c", f'git add -A . && (git diff --cached --quiet || git commit -qm "{SLUG} {msg}") ; for i in 1 2 3 4 5 6; do (git pull -q --rebase --autostash || {{ git rebase --abort; false; }}) && git push -q && exit 0; sleep $((RANDOM%20+5)); done; exit 1'], cwd=ROOT)
+    args = ["bash", os.path.join(os.path.dirname(ROOT), "tools", "safe_push.sh"), "-m", f"{SLUG} {msg}"]
+    for p in own_paths(): args += ["-o", p]
+    r = subprocess.run(args + ["--", "."], cwd=ROOT)
     if r.returncode != 0:
         log(f"push 失败：{msg}"); sys.exit(4)
 

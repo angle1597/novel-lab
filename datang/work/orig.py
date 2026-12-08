@@ -13,10 +13,21 @@ sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."
 
 BOOK = "datang"
 ORIG_MAX = 2
-STATE = f"{cfg.STATE}/originality.json"
+STATE = f"{cfg.STATE}/originality.json"          # 旧的整书单文件（只读兼容）
+SHARD = f"{cfg.STATE}/originality"                  # 2026-12-08 起按章分片：originality/NNN.json，各卷 job 只写自己章的分片，不再并行改同一个文件
+
+def state_path(n):
+    return f"{SHARD}/{int(n):03d}.json"
 
 def _st():
-    return json.loads(rd(STATE) or "{}")
+    st = json.loads(rd(STATE) or "{}")
+    d = core.N(SHARD)
+    if os.path.isdir(d):
+        for f in sorted(os.listdir(d)):
+            if f.endswith(".json"):
+                try: st[str(int(f[:-5]))] = json.loads(open(os.path.join(d, f), encoding="utf-8").read())
+                except Exception: pass
+    return st
 
 def note(n):
     return OH.chapter_note(BOOK, n)
@@ -29,10 +40,11 @@ def pending():
         if core.have(n) and int(r.get("tries", 0)) < ORIG_MAX and r.get("sig_done") != OH.sig(BOOK, n): out.append(n)
     return out
 
-def sync():
+def sync(k=None):
     """把 pending() 的章写进待修队列。返回改动过的 repair 文件路径。"""
     changed = []
     for n in pending():
+        if k and core.vol_of(n) != k: continue   # 2026-12-08 各卷 job 只碰本卷的待修文件
         p = f"{cfg.STATE}/repair/{n:03d}.json"; s = OH.sig(BOOK, n)
         d = json.loads(rd(p) or "{}") or {"n": n, "reason": ""}
         if d.get("orig_sig") == s: continue
@@ -48,7 +60,8 @@ def mark(n, adopted):
     st = _st(); r = st.get(str(n), {})
     r["tries"] = int(r.get("tries", 0)) + 1
     if adopted: r["sig_done"] = OH.sig(BOOK, n)
-    st[str(n)] = r; wr(STATE, json.dumps(st, ensure_ascii=False, indent=1) + "\n")
+    wr(state_path(n), json.dumps(r, ensure_ascii=False, indent=1) + "\n")
+    return state_path(n)
 
 if __name__ == "__main__":
     print("原创性待修（未处理）：", pending())

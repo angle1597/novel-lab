@@ -48,14 +48,13 @@ def commit(msg, paths):
     r = git("commit", "-qm", msg)
     if r.returncode: die("commit 失败：" + r.stderr[-300:], 4)
     if os.getenv("NO_PUSH") == "1": return True
-    err = ""
-    for i in range(8):
-        r = git("pull", "-q", "--rebase", "--autostash")
-        if r.returncode: err = r.stderr[-300:]; git("rebase", "--abort"); time.sleep(5 + 5 * i); continue
-        r = git("push", "-q")
-        if r.returncode == 0: return True
-        err = r.stderr[-300:]; time.sleep(5 + 5 * i)
-    die("push 八次失败：" + err, 4)
+    # 2026-12-08 改走共用 tools/safe_push.sh（冲突按文件归属自动解，5 次失败显性报错）
+    args = ["bash", os.path.join(REPO, "tools", "safe_push.sh")]
+    for p in paths: args += ["-o", p]
+    r = subprocess.run(args, cwd=REPO, capture_output=True, text=True)
+    if r.stderr: print(r.stderr.rstrip(), file=sys.stderr, flush=True)
+    if r.returncode: die("push 失败：" + r.stderr[-300:], 4)
+    return True
 
 # ---------------- 书配置 ----------------
 class Book: pass

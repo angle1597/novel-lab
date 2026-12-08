@@ -59,7 +59,7 @@ def main():
     sp, rp = f"{cfg.STATE}/review/vol{k}.json", f"{cfg.STATE}/review/vol{k}.md"
     st = json.loads(rd(sp) or "{}")
     lo, hi = cfg.VOLS[k - 1]
-    orig.sync(); cont.sync(); pend = set(orig.pending()) | set(cont.pending())   # 原创性/连贯性待修章进待修队列；本卷已复核过的也再修一次
+    orig.sync(k); cont.sync(k); pend = set(orig.pending()) | set(cont.pending())   # 原创性/连贯性待修章进待修队列；本卷已复核过的也再修一次
     for n in range(lo, hi + 1):
         if time.time() - t0 > a.minutes * 60 - 20 * 60 or core.stopped(): log("到时间或 STOP"); break
         if not core.have(n) or (str(n) in st and n not in pend): continue
@@ -95,6 +95,7 @@ def review_one(n, k, st, sp, rp, light=False, rq=0, reason=""):
                 if not nw: log(f"第{n}章 修稿未采用：{nwhy}")
                 if core.in_hard(c2) and len(li2) <= len(li) and nw:
                     wr(core.ch_path(n), t2); rec.update(fixed=True, chars_after=c2, deai=nwhy if dq else None)
+        osp = orig.state_path(n); csp = cont.state_path(n)
         if on: orig.mark(n, rec["fixed"]); rec["orig"] = "已换写法" if rec["fixed"] else "修稿未采用"
         if cn: cont.mark(n, rec["fixed"]); rec["continuity"] = "已按连贯性问题单修" if rec["fixed"] else "连贯性修稿未采用"
         cur = rd(core.ch_path(n))
@@ -107,11 +108,11 @@ def review_one(n, k, st, sp, rp, light=False, rq=0, reason=""):
         else:
             wr(rp_n, json.dumps({"n": n, "reason": "复核后质检仍未过：" + "；".join(probs3), "at": ops.now(), "rq": rq}, ensure_ascii=False) + "\n")
         rec.update(qc_ok=ok3, qc_left="；".join(probs3), index=idx3)
-        st[str(n)] = rec
+        cur_st = json.loads(rd(sp) or "{}"); cur_st[str(n)] = rec; st.clear(); st.update(cur_st)   # 2026-12-08 先读盘上最新（同卷复核与待修队列 job 可能并行），只改本章这一键
         wr(sp, json.dumps(st, ensure_ascii=False, indent=1) + "\n")
         line = f"第{n}章 评分{rec['score']} 字数{chars}{'→' + str(rec.get('chars_after')) if rec.get('fixed') else ''} {'已修' if rec['fixed'] else ('修稿未采用' if need else '通过')}；" + "；".join(str(i.get('desc', ''))[:40] for i in issues[:4])
         open(N(rp), "a", encoding="utf-8").write(line + "\n"); log(line)
-        core.commit(f"datang 复核第{n}章{'（定稿）' if ok3 else '（仍在待修）'}{'·待修队列第'+str(rq)+'次' if rq else ''}", [core.ch_path(n), sp, rp, rp_n, ops.ch_state_path(n), f"work/logs/review.vol{k}.log", orig.STATE, cont.STATE])
+        core.commit(f"datang 复核第{n}章{'（定稿）' if ok3 else '（仍在待修）'}{'·待修队列第'+str(rq)+'次' if rq else ''}", [core.ch_path(n), sp, rp, rp_n, ops.ch_state_path(n), f"work/logs/review.vol{k}.log", osp, csp])
         return True
 
 QMAX = 2   # 已复核卷的待修章，队列消化最多再修 2 次；仍不过的留给人工（写在 work/review/待重修.txt）
@@ -136,7 +137,7 @@ def queue_main(k, minutes):
     t0 = time.time(); os.environ["DATANG_DEADLINE"] = str(t0 + minutes * 60)
     sp, rp = f"{cfg.STATE}/review/vol{k}.json", f"{cfg.STATE}/review/vol{k}.md"
     st = json.loads(rd(sp) or "{}")
-    orig.sync(); cont.sync()   # 原创性待修章（originality/待修.datang.md）、连贯性问题章（continuity/）并入待修队列
+    orig.sync(k); cont.sync(k)   # 2026-12-08 只同步本卷（并行 job 不再互改别卷待修文件）；原创性待修章（originality/待修.datang.md）、连贯性问题章（continuity/）并入待修队列
     cap = int(os.getenv("DEAI_CAP", "2"))   # 2026-12-08 去味通顺体检：本卷每次最多新入队 cap 章（通顺问题优先），只入队不卡写作；DEAI_CAP=0 关掉
     if cap > 0:
         got, _ = DE.sync("datang", k, cap)

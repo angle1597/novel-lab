@@ -36,7 +36,7 @@ jobs:
       - if: always()
         run: |
           git add -A wuye; git diff --cached --quiet || git commit -qm "wuye 复核卷${{ matrix.vol }} 日志"
-          for i in 1 2 3 4 5 6; do (git pull -q --rebase || { git rebase --abort; false; }) && git push -q && exit 0; sleep $((RANDOM%20+5)); done; exit 1
+          bash tools/safe_push.sh -o "wuye/work/review/*vol${{ matrix.vol }}.*"
   next:
     # 2026-12-08 体检：复核自己续跑直到队列消化完；重置重写的章交回 wuye.yml；本轮没有任何提交就不续跑并标失败
     needs: review

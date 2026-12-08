@@ -104,4 +104,4 @@ jobs:
           find results -name 'stream.txt' -size +20M -exec truncate -s 20M {} \;
           git config user.name lab-bot; git config user.email lab-bot@users.noreply.github.com
           git add results; git commit -qm "lab: results run ${{ github.run_id }}" || true
-          git push -q origin HEAD:main
+          bash tools/safe_push.sh -o results/

@@ -70,7 +70,7 @@ def main():
     ap.add_argument("--before-chapters", type=int, default=-1); ap.add_argument("--before-outlines", type=int, default=-1); ap.add_argument("--before-fix", type=int, default=-1)
     ap.add_argument("--print-counts", action="store_true")
     a = ap.parse_args()
-    synced = orig.sync() + cont.sync() + [cont.STATE]   # 2026-12-08 原创性待修章并入待修队列（work/state/repair/NNN.json），prep 判 qvols 与 queue job 都看得到
+    synced = orig.sync() + cont.sync() + [cont.SHARD, orig.SHARD]   # 2026-12-08 状态按章分片   # 2026-12-08 原创性待修章并入待修队列（work/state/repair/NNN.json），prep 判 qvols 与 queue job 都看得到
     ch, ol, fx = counts()
     if a.print_counts:
         w, r = slots()

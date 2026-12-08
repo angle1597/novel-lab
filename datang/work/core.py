@@ -58,20 +58,19 @@ def commit(msg, paths):
     if git("diff", "--cached", "--quiet").returncode == 0: return
     r = git("commit", "-qm", msg)
     if r.returncode: raise PushFailed(f"commit 失败：{r.stderr[-400:]}")
-    push()
+    push(paths)
 
-def push():
+SAFE_PUSH = os.path.join(os.path.dirname(ROOT), "tools", "safe_push.sh")
+
+def push(own=()):
+    """2026-12-08：改走 tools/safe_push.sh（fetch+rebase 最多5次；冲突时日志行合并、JSON 按键合并、own 用本 job 版本、其他保持远端版本）。
+    原来的 pull --rebase 冲突就 abort 重试，同一冲突重试多少次都一样，卷2–5 待修队列因此全挂（run 48047445635）。"""
     if os.getenv("DATANG_NO_PUSH") == "1": return
-    err = ""
-    for i in range(8):
-        r = git("pull", "-q", "--rebase", "--autostash")
-        if r.returncode:
-            err = r.stderr[-400:]; git("rebase", "--abort")
-            time.sleep(5 + i * 5); continue
-        r = git("push", "-q")
-        if r.returncode == 0: return
-        err = r.stderr[-400:]; time.sleep(5 + i * 5)
-    raise PushFailed(f"push 失败（8 次）：{err}")
+    args = ["bash", SAFE_PUSH]
+    for p in own: args += ["-o", p]
+    r = subprocess.run(args, cwd=ROOT, capture_output=True, text=True)
+    if r.stderr: print(r.stderr.rstrip(), file=sys.stderr, flush=True)
+    if r.returncode: raise PushFailed(f"push 失败：{r.stderr[-600:]}")
 
 # ---------------- 细纲 ----------------
 def outline_text(k):

@@ -40,7 +40,7 @@ jobs:
         if: always()
         run: |
           git add -A wuye; git diff --cached --quiet || git commit -qm "wuye 账本回填日志"
-          for i in 1 2 3 4 5 6; do (git pull -q --rebase || { git rebase --abort; false; }) && git push -q && exit 0; sleep $((RANDOM%20+5)); done; exit 1
+          bash tools/safe_push.sh -o wuye/work/income.log -o wuye/work/income_state.json
   next:
     needs: ledger
     if: ${{ !cancelled() && needs.ledger.result == 'success' }}

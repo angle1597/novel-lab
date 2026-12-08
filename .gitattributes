@@ -1,0 +1,7 @@
+# 2026-12-08：并行 job 都会追加的日志/流水，rebase 时两边行合并（tools/safe_push.py 另有兜底）
+*.log merge=union
+*.jsonl merge=union
+datang/work/state/review/vol*.md merge=union
+wuye/work/review/vol*.md merge=union
+watchdog/alerts.md merge=union
+ops/stall_log.md merge=union
