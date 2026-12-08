@@ -351,5 +351,22 @@
   "tries": 1,
   "light_rechecked": true,
   "gates_after": []
+ },
+ "273": {
+  "score": 9,
+  "chars_before": 2816,
+  "index_before": 85,
+  "gates_before": [],
+  "issues": [
+   {
+    "type": "6",
+    "desc": "文中有一处使用了较为典型的AI腔描写“像是隔着滚烫的热浪看景物”，稍显书面化，不过整体在合理范围内，且红线内规避了系统提示音，处理较好。",
+    "how": "无需修改，保持目前紧凑的节奏和“算账”的心理叙事风格即可。"
+   }
+  ],
+  "fixed": false,
+  "tries": 1,
+  "light_rechecked": true,
+  "gates_after": []
  }
 }
