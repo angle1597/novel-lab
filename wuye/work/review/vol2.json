@@ -63,5 +63,28 @@
  },
  "79": {
   "draft_tries": 3
+ },
+ "43": {
+  "score": 10,
+  "chars_before": 3202,
+  "index_before": 85,
+  "gates_before": [
+   "有半角引号，对白改用全角“”"
+  ],
+  "issues": [
+   {
+    "type": "门槛",
+    "desc": "有半角引号，对白改用全角“”",
+    "how": ""
+   }
+  ],
+  "fixed": false,
+  "tries": 1,
+  "light_rechecked": true,
+  "chars_after": 3231,
+  "index_after": 84,
+  "gates_after": [
+   "有半角引号，对白改用全角“”"
+  ]
  }
 }
