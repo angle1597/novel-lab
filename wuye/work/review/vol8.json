@@ -33,7 +33,8 @@
   "resets": 1
  },
  "294": {
-  "draft_tries": 3
+  "draft_tries": 0,
+  "resets": 1
  },
  "300": {
   "draft_tries": 3
