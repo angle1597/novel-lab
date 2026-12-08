@@ -1,0 +1,74 @@
+#!/usr/bin/env python3
+"""wuye 队列状态（2026-12-08 体检加）：wuye.yml 的 prep/next 与 wuye-review.yml 共用，保证三处判断一致。
+在仓库根目录或 wuye/ 下运行均可：python3 wuye/work/queue_status.py [--github]
+输出：
+  write_vols   还有“缺章且不在待精修队列”的卷（交给 wuye.yml 写）
+  review_vols  还有活要复核的卷：待修草稿（修稿次数<3，或可重置重写）、未复核的定稿章、未复查的体检漏网章
+  drafts       待修草稿总数；stuck 修满 3 次且重置次数用完、只能等人工的草稿数
+规则：
+  * 待精修.volK.txt 里每出现一次“N 草稿未收”算一次进队；work/repair/第NNN章.reset 记重置次数 r。
+    进队次数 > r 才算“在队列里”（重置后 autowrite 会从头重写这一章，重写还不过会再进队一次）。
+"""
+import json, os, re, sys
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))   # wuye/
+N = lambda p: os.path.join(ROOT, p)
+CFG = json.load(open(N("book.json"), encoding="utf-8"))
+VOLS = CFG["vols"]
+DRAFT_MAX, RESET_MAX = 3, 2
+
+def have(n): return os.path.exists(N(f"novel/chapters/第{n:03d}章.md"))
+def draft(n): return os.path.exists(N(f"work/repair/第{n:03d}章.md"))
+
+def resets(n):
+    try: return int(open(N(f"work/repair/第{n:03d}章.reset"), encoding="utf-8").read().split()[0])
+    except Exception: return 0
+
+def enq_counts(k):
+    c = {}
+    try:
+        for m in re.finditer(r"^\s*(\d+)\s+草稿未收", open(N(f"work/待精修.vol{k}.txt"), encoding="utf-8").read(), re.M):
+            c[int(m.group(1))] = c.get(int(m.group(1)), 0) + 1
+    except FileNotFoundError: pass
+    return c
+
+def queued(k):
+    c = enq_counts(k)
+    return {n for n, x in c.items() if x > resets(n)}
+
+def review_state(k):
+    try: return json.load(open(N(f"work/review/vol{k}.json"), encoding="utf-8"))
+    except Exception: return {}
+
+def leaks():
+    try: return {int(x) for x in json.load(open(N("work/review/体检漏网.json"), encoding="utf-8"))}
+    except Exception: return set()
+
+def status():
+    L = leaks(); out = {"write_vols": [], "review_vols": [], "drafts": 0, "stuck": 0, "accepted": 0, "unreviewed": 0, "leak_pending": 0}
+    for k, (a, b) in enumerate(VOLS, 1):
+        q = queued(k); st = review_state(k); need_w = need_r = False
+        for n in range(a, b + 1):
+            rec = st.get(str(n), {})
+            if have(n):
+                out["accepted"] += 1
+                if not rec: out["unreviewed"] += 1; need_r = True
+                elif n in L and not rec.get("light_rechecked"): out["leak_pending"] += 1; need_r = True
+                elif rec.get("gates_after") and rec.get("tries", 1) < 3: need_r = True
+            elif n in q and draft(n):
+                out["drafts"] += 1
+                if rec.get("draft_tries", 0) < DRAFT_MAX or resets(n) < RESET_MAX: need_r = True
+                else: out["stuck"] += 1
+            elif n not in q:
+                need_w = True
+        if need_w: out["write_vols"].append(k)
+        if need_r: out["review_vols"].append(k)
+    return out
+
+if __name__ == "__main__":
+    s = status()
+    if "--github" in sys.argv:
+        print("vols=" + json.dumps(s["write_vols"])); print("rvols=" + json.dumps(s["review_vols"]))
+        print(f"drafts={s['drafts']}\nstuck={s['stuck']}\naccepted={s['accepted']}")
+    else:
+        print(json.dumps(s, ensure_ascii=False))

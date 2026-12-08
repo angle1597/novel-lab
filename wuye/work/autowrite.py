@@ -597,11 +597,9 @@ def write_chapter(n):
 
 def queued():
     """待精修队列里“草稿未收”的章号（这些章跳过，后续补；要重写就从队列文件删掉那一行）。"""
-    q = set()
-    for l in rd(f"work/待精修.vol{VOL}.txt").splitlines():
-        m = re.match(r"\s*(\d+)\s+草稿未收", l)
-        if m: q.add(int(m.group(1)))
-    return q
+    # 2026-12-08：进队次数 > 重置次数（work/repair/第NNN章.reset）才算在队列里；复核脚本重置后这里会从头重写
+    import queue_status as QS
+    return QS.queued(VOL)
 
 def _s(x):
     return x if isinstance(x, str) else json.dumps(x, ensure_ascii=False)

@@ -24,14 +24,22 @@ jobs:
           for pair in "datang:datang-main.yml" "wuye:wuye.yml"; do
             book=${pair%%:*}; wf=${pair##*:}
             [ -f "$book/STOP" ] && { echo "$book STOP，跳过"; continue; }
-            last=$(git log -1 --format=%ct --grep="第[0-9]*章" -- "$book" || echo 0)
+            last=$(git log -1 --format=%ct -E --grep="第[0-9]+章|复核第" -- "$book" || echo 0)
             [ -z "$last" ] && last=0
             age=$(( (now-last)/60 ))
             running=$(gh run list -w "$wf" --json status -q '[.[]|select(.status=="in_progress" or .status=="queued")]|length')
+            # 2026-12-08 体检：wuye 的待修队列由 wuye-review 消化，它在跑也算在干活
+            [ "$book" = "wuye" ] && running=$(( running + $(gh run list -w wuye-review.yml --json status -q '[.[]|select(.status=="in_progress" or .status=="queued")]|length') ))
             echo "$book: 距上一章 ${age} 分钟，在跑作业 ${running}"
             if [ "$age" -ge 10 ] && [ "$running" = "0" ]; then
-              echo "$book 无作业且超时，重启 $wf"
-              gh workflow run "$wf"
+              if [ "$book" = "wuye" ] && [ "$(python3 wuye/work/queue_status.py --github | sed -n 's/^vols=//p')" = "[]" ]; then
+                wf=wuye-review.yml; rv=$(python3 wuye/work/queue_status.py --github | sed -n 's/^rvols=//p')
+                [ "$rv" = "[]" ] && { echo "wuye 无可写章、无待复核，跳过"; continue; }
+                echo "$book 无可写章，改为重启 $wf $rv"; gh workflow run "$wf" -f vols="$rv"
+              else
+                echo "$book 无作业且超时，重启 $wf"
+                gh workflow run "$wf"
+              fi
               alert="$alert\n- $(date -u -d @$now '+%F %H:%M') UTC $book 距上一章 ${age} 分钟且无作业，已自动重启"
             elif [ "$age" -ge 40 ]; then
               alert="$alert\n- $(date -u -d @$now '+%F %H:%M') UTC $book 距上一章 ${age} 分钟，作业在跑但无产出，需人工排查"

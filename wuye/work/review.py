@@ -56,6 +56,66 @@ def parse_json(s):
         try: return json.loads(re.sub(r",\s*([}\]])", r"\1", m.group(0)))
         except Exception: return None
 
+LIGHT = ("禁用词", "出现禁用词", "章末套路钩子")   # 2026-12-08 体检：只差这些的稿，先做逐句轻修（一次模型调用），不整章重写
+
+def _banned():
+    import ast
+    src = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "custom_scan.py"), encoding="utf-8").read()
+    return ast.literal_eval(re.search(r"banned = (\[.*?\])", src, re.S).group(1))
+
+def light_only(g):
+    return bool(g) and all(x.startswith(LIGHT) for x in g)
+
+def light_fix(n, path, g):
+    """逐句轻修：含禁用词的句子逐条改写（意思不变、去掉禁用词），章末套路钩子只改最后一段。新稿过的门槛项变少且不新增才替换。"""
+    text = open(path, encoding="utf-8").read(); head, body_ = (text.split("\n", 1) + [""])[:2]
+    words = [w for w in _banned() if w in body_]
+    sents = []
+    for m in re.finditer(r"[^。！？\n]+[。！？]+[”’]?", body_):
+        x = m.group(0).strip()
+        if any(w in x for w in words) and x not in sents: sents.append(x)
+    ps = [x for x in body_.split("\n") if x.strip()]
+    end = any(x.startswith("章末套路钩子") for x in g) and ps
+    if not sents and not end: return False
+    items = {str(i + 1): x for i, x in enumerate(sents[:40])}
+    if end: items["END"] = ps[-1].strip()
+    p = f"""下面是本书第{n}章里有问题的句子，逐条改写，只输出一个 JSON 对象（键与原来一致，值是改好的句子）。
+规则：意思、信息、人物口吻、对白内容都不变，长度相近；不得出现这些词：{'、'.join(_banned())}；也不写猛地、仿佛、不禁、一丝、一抹、嘴角勾起、眼中闪过、深吸一口气、这一刻、不是A而是B。
+“瞬间”换成具体的快慢动作或干脆删掉（如“灯瞬间灭了”→“灯灭了”）。
+END 是章末最后一段：去掉套路悬念句（这只是开始、一场风暴、即将到来、迫在眉睫、命运之类），改成落在具体规则/事件的未完成动作或刚出现的新信息上，不总结不升华，字数相近。
+【前文结尾供参考】{body_[-600:]}
+【待改句子】
+{json.dumps(items, ensure_ascii=False, indent=1)}"""
+    out = A.llm(p, f"rv{n}_fix_light")
+    o = parse_json(out or "")
+    if not isinstance(o, dict): A.log(f"第{n}章 轻修 JSON 解析失败"); return False
+    new = body_
+    for k_, old in items.items():
+        v = str(o.get(k_) or "").strip()
+        if not v or any(w in v for w in _banned()): continue
+        if k_ == "END":
+            i = new.rfind(old)
+            if i >= 0: new = new[:i] + v + new[i + len(old):]
+        else: new = new.replace(old, v, 1)
+    if new == body_: return False
+    tmp = A.N(f"work/drafts/lf第{n:03d}章.md"); os.makedirs(os.path.dirname(tmp), exist_ok=True)
+    open(tmp, "w", encoding="utf-8").write(head + "\n" + new)
+    g2, idx, c2 = gates(tmp)
+    if len(g2) < len(g) and all(x.startswith(LIGHT) or x in g for x in g2):
+        os.replace(tmp, path); A.log(f"第{n}章 轻修：{len(g)}→{len(g2)}项未过"); return True
+    A.log(f"第{n}章 轻修未采用：{'；'.join(g2)[:150]}"); return False
+
+def reset_draft(n, k, st, rec):
+    """修满3轮仍不过的草稿：草稿挪到 work/repair/failed/，记重置次数，让 wuye.yml 的写作路从头重写这一章（最多重置2次，之后等人工）。"""
+    import queue_status as QS
+    r = QS.resets(n)
+    if r >= QS.RESET_MAX: return False
+    os.makedirs(A.N("work/repair/failed"), exist_ok=True)
+    os.replace(A.N(f"work/repair/第{n:03d}章.md"), A.N(f"work/repair/failed/第{n:03d}章.r{r + 1}.md"))
+    open(A.N(f"work/repair/第{n:03d}章.reset"), "w", encoding="utf-8").write(f"{r + 1}\n")
+    st[str(n)] = {"draft_tries": 0, "resets": r + 1}
+    return True
+
 def audit(n, path):
     text = open(path, encoding="utf-8").read()
     prev = A.rd(f"novel/chapters/第{n-1:03d}章.md")[-1200:] or "（无）"
@@ -106,16 +166,29 @@ def main():
     sp = A.N(f"work/review/vol{a.vol}.json")
     st = json.load(open(sp)) if os.path.exists(sp) else {}
     lo, hi = A.VOLS[a.vol - 1]; t0 = time.time()
-    for n in range(lo, hi + 1):
+    try: leak = {int(x) for x in json.load(open(A.N("work/review/体检漏网.json"), encoding="utf-8"))}
+    except Exception: leak = set()
+    # 2026-12-08：先修待修草稿（决定能不能完本），再复核已定稿章
+    order = [n for n in range(lo, hi + 1) if not os.path.exists(A.N(f"novel/chapters/第{n:03d}章.md"))] + \
+            [n for n in range(lo, hi + 1) if os.path.exists(A.N(f"novel/chapters/第{n:03d}章.md"))]
+    for n in order:
         if time.time() - t0 > a.minutes * 60: A.log("到时间"); break
         if os.path.exists(A.N("STOP")): break
         path = A.N(f"novel/chapters/第{n:03d}章.md"); draft = A.N(f"work/repair/第{n:03d}章.md")
         A.unstick()
         if not os.path.exists(path):
             # 待修队列里的草稿：最多修3轮，过门槛才转正
-            if not os.path.exists(draft) or st.get(str(n), {}).get("draft_tries", 0) >= 3: continue
-            g, idx, c = gates(draft); rec = st.get(str(n), {"draft_tries": 0})
-            for _ in range(3 - rec["draft_tries"]):
+            if not os.path.exists(draft): continue
+            if st.get(str(n), {}).get("draft_tries", 0) >= 3:
+                if reset_draft(n, a.vol, st, st.get(str(n), {})):
+                    json.dump(st, open(sp, "w"), ensure_ascii=False, indent=1)
+                    line = f"第{n}章 待修草稿修满3轮仍不过，重置（第{st[str(n)]['resets']}次），交写作路从头重写"
+                    open(A.N(f"work/review/vol{a.vol}.md"), "a", encoding="utf-8").write(line + "\n"); A.log(line); A.push(f"复核第{n}章 重置重写")
+                continue
+            g, idx, c = gates(draft); rec = st.get(str(n), {"draft_tries": 0}); rec.setdefault("draft_tries", 0); fixed = False
+            if light_only(g) and light_fix(n, draft, g):
+                g, idx, c = gates(draft); fixed = not g
+            for _ in range(0 if fixed else 3 - rec["draft_tries"]):
                 rec["draft_tries"] += 1
                 fixed, c, idx = repair(n, draft, [{"type": "门槛", "desc": x, "how": ""} for x in g], c)
                 if fixed: break
@@ -128,12 +201,20 @@ def main():
             json.dump(st, open(sp, "w"), ensure_ascii=False, indent=1)
             open(A.N(f"work/review/vol{a.vol}.md"), "a", encoding="utf-8").write(line + "\n"); A.log(line); A.push(f"复核第{n}章"); continue
         old = st.get(str(n))
+        if old and n in leak and not old.get("light_rechecked"):
+            # 2026-12-08 体检：复核过但按新规则（瞬间硬禁、章末套路补词）漏网的章，只做逐句轻修，不重新审稿
+            g, idx0, chars = gates(path); done = light_fix(n, path, g) if light_only(g) else False
+            old["light_rechecked"] = True; old["gates_after"] = gates(path)[0] if done else g
+            json.dump(st, open(sp, "w"), ensure_ascii=False, indent=1)
+            line = f"第{n}章 体检漏网复查：{'轻修通过' if done and not old['gates_after'] else ('轻修后仍有：' + '；'.join(old['gates_after'])[:100] if old['gates_after'] else '已无问题')}"
+            open(A.N(f"work/review/vol{a.vol}.md"), "a", encoding="utf-8").write(line + "\n"); A.log(line); A.push(f"复核第{n}章 轻修"); continue
         if old and (not old.get("gates_after") or old.get("tries", 1) >= 3): continue   # 过门槛或已修3次的不再修
         g, idx0, chars = gates(path)
+        if light_only(g) and light_fix(n, path, g): g, idx0, chars = gates(path)
         rv = audit(n, path)
         issues = [{"type": "门槛", "desc": x, "how": ""} for x in g] + list(rv.get("issues") or [])
         need = bool(g) or rv.get("verdict") != "ok" or int(rv.get("score") or 0) < 8
-        rec = {"score": rv.get("score"), "chars_before": chars, "index_before": idx0, "gates_before": g, "issues": issues, "fixed": False, "tries": (old or {}).get("tries", 0) + 1}
+        rec = {"score": rv.get("score"), "chars_before": chars, "index_before": idx0, "gates_before": g, "issues": issues, "fixed": False, "tries": (old or {}).get("tries", 0) + 1, "light_rechecked": True}
         if need:
             fixed, c2, idx = repair(n, path, issues, chars)
             rec.update(fixed=fixed, chars_after=c2, index_after=idx)

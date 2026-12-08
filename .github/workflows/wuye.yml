@@ -34,17 +34,13 @@ jobs:
       - id: p
         run: |
           echo "stop=$([ -f wuye/STOP ] && echo 1 || echo 0)" >> "$GITHUB_OUTPUT"
+          # 2026-12-08 体检：待写卷/待复核卷统一由 queue_status.py 算（重置重写的章重新算进待写）
+          python3 wuye/work/queue_status.py --github >> "$GITHUB_OUTPUT"
           python3 - <<'P' >> "$GITHUB_OUTPUT"
-          import json, os, re, sys
+          import json, os, sys
           sys.path.insert(0, 'wuye/work'); import ledger as LG
           c = json.load(open('wuye/book.json', encoding='utf-8')); d = 'wuye/novel/chapters'
-          have = lambda i: os.path.exists(f'{d}/第{i:03d}章.md')
-          def queued(k):
-              try: return {int(m.group(1)) for m in re.finditer(r'^\s*(\d+)\s+草稿未收', open(f'wuye/work/待精修.vol{k}.txt', encoding='utf-8').read(), re.M)}
-              except FileNotFoundError: return set()
-          todo = [k for k, (a, b) in enumerate(c['vols'], 1) if any(not have(i) and i not in queued(k) for i in range(a, b + 1))]
-          print('vols=' + json.dumps(todo))
-          print('before=' + str(sum(have(i) for i in range(1, c['last'] + 1))))
+          print('before=' + str(sum(os.path.exists(f'{d}/第{i:03d}章.md') for i in range(1, c['last'] + 1))))
           print('upto=' + str(LG.load('wuye/novel/facts.md')['upto']))
           P
           cat "$GITHUB_OUTPUT" | tee -a "$GITHUB_STEP_SUMMARY"
@@ -125,6 +121,12 @@ jobs:
           echo "本轮前 $before 章、骨架到 ${{ needs.prep.outputs.upto }}；现在 $after / $last 章、骨架到 $upto；skeleton=${{ needs.skeleton.result }} write=${{ needs.write.result }}" | tee -a "$GITHUB_STEP_SUMMARY"
           [ -f wuye/STOP ] && { echo "STOP"; exit 0; }
           [ "$after" -ge "$last" ] && exit 0
+          # 2026-12-08 体检：待修草稿/未复核章交 wuye-review 消化（没在跑就触发）；没有可写的章时不算失败
+          QS=$(python3 wuye/work/queue_status.py --github); RV=$(echo "$QS" | sed -n 's/^rvols=//p'); WV=$(echo "$QS" | sed -n 's/^vols=//p')
+          echo "待写卷 $WV；待复核卷 $RV；$(echo "$QS" | grep -E '^(drafts|stuck)=' | tr '\n' ' ')" | tee -a "$GITHUB_STEP_SUMMARY"
+          RR=$(gh run list -w wuye-review.yml --json status -q '[.[]|select(.status=="in_progress" or .status=="queued")]|length')
+          if [ "$RV" != "[]" ] && [ "$RR" = "0" ]; then gh workflow run wuye-review.yml -f vols="$RV" -f rounds_left=20; echo "- 已触发 wuye-review：$RV" >> "$GITHUB_STEP_SUMMARY"; fi
+          if [ "$WV" = "[]" ]; then echo "- 没有可写的章（剩下的都在待修队列，由 wuye-review 消化；重置重写后它会再触发本流水线）" >> "$GITHUB_STEP_SUMMARY"; exit 0; fi
           if [ "$after" -le "$before" ] && [ "$upto" -le "${{ needs.prep.outputs.upto }}" ]; then echo "### 本轮无产出（没有新章、没有新骨架），不续跑，标记失败" >> "$GITHUB_STEP_SUMMARY"; exit 1; fi
           [ "${{ inputs.rounds_left }}" = "0" ] && exit 0
           gh workflow run wuye.yml -f chapters=${{ inputs.chapters }} -f rounds_left=$(( ${{ inputs.rounds_left }} - 1 ))

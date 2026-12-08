@@ -6,8 +6,10 @@ on:
     inputs:
       vols: {description: "复核哪些卷，JSON 数组", default: "[1,2]"}
       minutes: {description: "每卷最多跑几分钟", default: "300"}
+      rounds_left: {description: "本轮结束后最多再续跑几轮", default: "20"}
 permissions:
   contents: write
+  actions: write
 concurrency: {group: wuye-review, cancel-in-progress: false}
 env:
   GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
@@ -22,7 +24,7 @@ jobs:
     timeout-minutes: 340
     strategy:
       fail-fast: false
-      max-parallel: 2
+      max-parallel: 6
       matrix: {vol: "${{ fromJSON(inputs.vols) }}"}
     steps:
       - uses: actions/checkout@v4
@@ -35,3 +37,23 @@ jobs:
         run: |
           git add -A wuye; git diff --cached --quiet || git commit -qm "wuye 复核卷${{ matrix.vol }} 日志"
           for i in 1 2 3 4 5 6; do (git pull -q --rebase || { git rebase --abort; false; }) && git push -q && exit 0; sleep $((RANDOM%20+5)); done; exit 1
+  next:
+    # 2026-12-08 体检：复核自己续跑直到队列消化完；重置重写的章交回 wuye.yml；本轮没有任何提交就不续跑并标失败
+    needs: review
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with: {fetch-depth: 0}
+      - env: {GH_TOKEN: "${{ github.token }}"}
+        run: |
+          git pull -q
+          [ -f wuye/STOP ] && { echo "STOP"; exit 0; }
+          QS=$(python3 wuye/work/queue_status.py --github); RV=$(echo "$QS" | sed -n 's/^rvols=//p'); WV=$(echo "$QS" | sed -n 's/^vols=//p')
+          echo "待写卷 $WV；待复核卷 $RV；$(echo "$QS" | grep -E '^(drafts|stuck|accepted)=' | tr '\n' ' ')" | tee -a "$GITHUB_STEP_SUMMARY"
+          WR=$(gh run list -w wuye.yml --json status -q '[.[]|select(.status=="in_progress" or .status=="queued")]|length')
+          if [ "$WV" != "[]" ] && [ "$WR" = "0" ]; then gh workflow run wuye.yml -f chapters=40 -f rounds_left=5; echo "- 已触发 wuye.yml 写重置章：$WV" >> "$GITHUB_STEP_SUMMARY"; fi
+          if git diff --quiet ${{ github.sha }} HEAD -- wuye/novel/chapters wuye/work/review wuye/work/repair; then echo "### 本轮复核无任何提交，不续跑，标记失败" >> "$GITHUB_STEP_SUMMARY"; exit 1; fi
+          [ "$RV" = "[]" ] && { echo "- 复核队列已清空" >> "$GITHUB_STEP_SUMMARY"; exit 0; }
+          [ "${{ inputs.rounds_left }}" = "0" ] && exit 0
+          gh workflow run wuye-review.yml -f vols="$RV" -f minutes=${{ inputs.minutes }} -f rounds_left=$(( ${{ inputs.rounds_left }} - 1 ))
