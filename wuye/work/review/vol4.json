@@ -64,7 +64,8 @@
   "draft_tries": 0
  },
  "160": {
-  "draft_tries": 3
+  "draft_tries": 0,
+  "resets": 1
  },
  "126": {
   "score": 9,
