@@ -143,3 +143,12 @@
 [12-08 08:27:09] 模型 w95_p0_12_j0 → gemini/gemma-4-26b-a4b-it finish=STOP
 [12-08 08:28:04] 模型 w95_trk_j0 → gemini/gemma-4-31b-it finish=STOP
 [12-08 08:28:04] 第95章 约束卡核对给了不合格但没写理由，视为误判：{'must': True, 'forbid_hit': True, 'time': True, 'ending': True, 'why': ''}
+[12-08 08:28:07] 第95章 定稿：3352字 指数88 
+[12-08 08:28:07] ===== 第96章 开写
+[12-08 08:42:57] 模型 w96_d0 → gemini/gemma-4-26b-a4b-it finish=STOP
+[12-08 08:44:33] 模型 w96_ext0 → gemini/gemma-4-31b-it finish=STOP
+[12-08 08:44:33] 第96章 续写缺失场景 2348→3678字
+[12-08 08:44:33] 第96章 质检第1轮未过：['禁用/句式：禁用词「仿佛」×1', '禁用/句式：禁用词「一丝」×2', '禁用/句式：禁用词「倒吸一口凉气」×1', '禁用/句式：不是A而是B ×2', '去味指数78<85']
+[12-08 08:46:20] 模型 w96_p0_0_j0 → gemini/gemma-4-31b-it finish=STOP
+[12-08 08:49:01] 模型 w96_p0_12_j0 → gemini/gemma-4-31b-it finish=STOP
+[12-08 08:52:15] 模型 w96_trk_j0 → gemini/gemma-4-31b-it finish=STOP
