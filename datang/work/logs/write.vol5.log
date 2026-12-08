@@ -537,3 +537,12 @@
 [12-08 16:22:31] 模型 w199_p0_0_j0 → gemini/gemini-3.5-flash-lite finish=STOP
 [12-08 16:22:34] 模型 w199_trk_j0 → gemini/gemini-3.5-flash-lite finish=STOP
 [12-08 16:22:34] 第199章 约束卡核对给了不合格但没写理由，视为误判：{'must': True, 'forbid_hit': True, 'time': True, 'ending': True, 'why': ''}
+[12-08 16:22:36] 第199章 定稿：3082字 指数90 
+[12-08 16:22:36] ===== 第200章 开写
+[12-08 16:22:46] 模型 w200_d0 → gemini/gemini-3.5-flash-lite finish=STOP
+[12-08 16:22:51] 模型 w200_ext0 → gemini/gemini-3.5-flash-lite finish=STOP
+[12-08 16:22:51] 第200章 续写缺失场景 2162→3180字
+[12-08 16:22:51] 第200章 质检第1轮未过：['禁用/句式：禁用词「瞬间」×2', '禁用/句式：禁用词「仿佛」×4', '禁用/句式：禁用词「难以言喻」×1', '禁用/句式：禁用词「不容置疑」×1', '去味指数71<85']
+[12-08 16:22:53] 模型 w200_p0_0_j0 → gemini/gemini-3.5-flash-lite finish=STOP
+[12-08 16:22:55] 模型 w200_p0_12_j0 → gemini/gemini-3.5-flash-lite finish=STOP
+[12-08 16:22:58] 模型 w200_trk_j0 → gemini/gemini-3.5-flash-lite finish=STOP
