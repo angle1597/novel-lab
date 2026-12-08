@@ -299,3 +299,14 @@
 [12-08 15:06:17] 模型 w182_e2_edit0 → gemini#2/gemini-3.1-flash-lite finish=STOP
 [12-08 15:07:09] 模型 w182_trk_j0 → gemini#2/gemini-3.1-flash-lite finish=STOP
 [12-08 15:07:09] 第182章 约束卡核对给了不合格但没写理由，视为误判：{'must': True, 'forbid_hit': True, 'time': True, 'ending': True, 'why': ''}
+[12-08 15:07:11] 第182章 定稿：3086字 指数95 
+[12-08 15:07:11] ===== 第183章 开写
+[12-08 15:07:18] 模型 w183_d0 → gemini#2/gemini-3.1-flash-lite finish=STOP
+[12-08 15:07:18] 第183章 初稿被输出门拦下（第1次）：出现禁用词：算盘
+[12-08 15:07:27] 模型 w183_d1 → gemini#2/gemini-3.1-flash-lite finish=STOP
+[12-08 15:07:33] 模型 w183_ext0 → gemini#2/gemini-3.1-flash-lite finish=STOP
+[12-08 15:07:33] 第183章 续写缺失场景 2225→3579字
+[12-08 15:07:33] 第183章 质检第1轮未过：['禁用/句式：禁用词「仿佛」×1', '禁用/句式：禁用词「一丝」×2', '禁用/句式：禁用词「眼中闪过」×1', '禁用/句式：禁用词「不易察觉」×1', '现代物/现代词：数据', '重复：整句重复 “长史，刚才码头来人报，水师的船队已经在江口集结', '去味指数82<85']
+[12-08 15:07:54] 模型 w183_p0_0_j0 → gemini#2/gemini-3.1-flash-lite finish=STOP
+[12-08 15:10:52] 模型 w183_e0_edit0 → gemini#2/gemma-4-31b-it finish=STOP
+[12-08 15:13:35] 模型 w183_trk_j0 → gemini/gemma-4-31b-it finish=STOP
