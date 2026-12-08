@@ -205,9 +205,12 @@ def main():
             # 2026-12-08 体检：复核过但按新规则（瞬间硬禁、章末套路补词）漏网的章，只做逐句轻修，不重新审稿
             g, idx0, chars = gates(path); done = light_fix(n, path, g) if light_only(g) else False
             old["light_rechecked"] = True; old["gates_after"] = gates(path)[0] if done else g
+            if old["gates_after"] and not light_only(old["gates_after"]):
+                old["tries"] = min(int(old.get("tries", 1)), 2)   # 不只是轻问题（如混入元信息/英文）：放回正常复核流程再修一次
             json.dump(st, open(sp, "w"), ensure_ascii=False, indent=1)
             line = f"第{n}章 体检漏网复查：{'轻修通过' if done and not old['gates_after'] else ('轻修后仍有：' + '；'.join(old['gates_after'])[:100] if old['gates_after'] else '已无问题')}"
-            open(A.N(f"work/review/vol{a.vol}.md"), "a", encoding="utf-8").write(line + "\n"); A.log(line); A.push(f"复核第{n}章 轻修"); continue
+            open(A.N(f"work/review/vol{a.vol}.md"), "a", encoding="utf-8").write(line + "\n"); A.log(line); A.push(f"复核第{n}章 轻修")
+            if not (old["gates_after"] and not light_only(old["gates_after"])): continue
         if old and (not old.get("gates_after") or old.get("tries", 1) >= 3): continue   # 过门槛或已修3次的不再修
         g, idx0, chars = gates(path)
         if light_only(g) and light_fix(n, path, g): g, idx0, chars = gates(path)

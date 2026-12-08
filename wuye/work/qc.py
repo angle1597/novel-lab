@@ -105,8 +105,18 @@ def neg_issues(text):
     hits = NEG_LIFE.findall(text.split("\n", 1)[-1])
     return [f"阳寿余额写成负数：{'、'.join(hits[:3])}（删掉余额数字，只写他感到的代价，不写账面余额）"] if hits else []
 
+def junk_issues(text):
+    """2026-12-08 体检补：Markdown 星号、提纲/元信息（第33章“【事实账本（第33章更新）】”）、小写英文单词（Month、merged 之类；Logo/LOGO 这种都市常见写法不算）混入正文。"""
+    b = text.split("\n", 1)[-1]; out = []
+    if "*" in b: out.append("正文混入 Markdown 星号（删掉星号，强调用措辞表达）")
+    mm = re.findall(r"事实账本|插入点|细纲|提纲|本章(?:要点|目标|节拍|摘要)|字数[:：]|【[^】\n]{0,12}(?:更新|插入|第\d+章)[^】\n]{0,6}】|^\s*#{1,6}\s|^\s*-\s", b, re.M)
+    if mm: out.append("正文混入提纲/元信息：" + "、".join(sorted(set(x.strip() for x in mm))[:3]) + "（删掉，只留小说正文）")
+    en = sorted(set(re.findall(r"\b(?:[a-z]{3,}|Month|Day|Chapter)\b", b)))
+    if en: out.append("正文混入英文单词：" + "、".join(en[:4]) + "（换成中文）")
+    return out
+
 def issues(text, n, L=None):
-    return dup_issues(text) + frag_issues(text) + ledger_issues(text, n, L) + hook_issues(text) + neg_issues(text)
+    return dup_issues(text) + frag_issues(text) + ledger_issues(text, n, L) + hook_issues(text) + neg_issues(text) + junk_issues(text)
 
 if __name__ == "__main__":
     p = sys.argv[1]; n = int(sys.argv[2]) if len(sys.argv) > 2 else int(re.search(r"(\d+)", os.path.basename(p)).group(1))

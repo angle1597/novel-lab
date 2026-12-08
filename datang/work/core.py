@@ -197,6 +197,13 @@ def qc(text, n):
     mh = modern_hits(text)
     if mh: probs.append("现代物/现代词：" + "、".join(mh))
     if first_person(text) > 10: probs.append("叙述第一人称")
+    # 2026-12-08 体检补：英文、Markdown 星号、提纲/元信息混入正文（第50章“【插入点之前】”、第84章“*路面状况…*”、第124章“merged”）
+    b_ = body_of(text); junk = []
+    if re.search(r"[A-Za-z]{2,}", b_): junk.append("英文" + "、".join(sorted(set(re.findall(r"[A-Za-z]{2,}", b_)))[:3]))
+    if "*" in b_: junk.append("Markdown 星号")
+    mm = re.findall(r"插入点|事实账本|细纲|提纲|本章(?:要点|目标|节拍|摘要)|字数[:：]|【[^】\n]{0,12}(?:更新|插入|章节|第\d+章)[^】\n]{0,6}】|^\s*#{1,6}\s", b_, re.M)
+    if mm: junk.append("元信息" + "、".join(sorted(set(mm))[:3]))
+    if junk: probs.append("输出门：正文混入" + "；".join(junk) + "（删掉，只留小说正文）")
     if body_of(text).count("“") < 6: probs.append("输出门：对白缺少全角引号“”（人物说出口的话必须用“”括起来）")
     try:   # 2026-12-08 结构检查：段落过碎/超长、整句重复、非主角视角收尾、套路悬念钩子
         import shape
