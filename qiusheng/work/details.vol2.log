@@ -61,3 +61,4 @@
 [12-08 17:36:46] llm ok detail_61_0 zai/glm-4.5-flash 406秒
 [12-08 17:39:44] llm ok detail_71_0 gemini/gemma-4-26b-a4b-it 175秒（被截断，重试）
 [12-08 17:43:20] llm ok detail_71_0 gemini/gemma-4-31b-it 215秒
+[12-08 17:43:23] 卷2细纲齐了
