@@ -403,5 +403,24 @@
   "chars_after": 3399,
   "index_after": 85,
   "gates_after": []
+ },
+ "107": {
+  "score": 7,
+  "chars_before": 3220,
+  "index_before": 99,
+  "gates_before": [],
+  "issues": [
+   {
+    "type": "2",
+    "desc": "上下文卡矛盾：时间（上下文卡说'第50天'，但细纲和事实账本是'第46天'）；阳寿（上下文卡沈一剩余约275.4个月，但事实账本剩余374.4个月）；苏曼在场（上下文卡'苏曼（未在场）'，但正文中苏曼有行动和对话）",
+    "how": "统一时间到第46天；统一阳寿余额到事实账本的374.4个月；修正上下文卡或正文，确保苏曼在场的设置一致（如正文合理，则改上下文卡）"
+   }
+  ],
+  "fixed": true,
+  "tries": 1,
+  "light_rechecked": true,
+  "chars_after": 3220,
+  "index_after": 99,
+  "gates_after": []
  }
 }
