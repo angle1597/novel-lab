@@ -52,3 +52,31 @@
 [12-08 20:42:24] 模型 rq245_qt2_48_j0 → gemini#2/gemma-4-31b-it finish=STOP
 [12-08 20:43:58] 模型 rq245_qt2_60_j0 → gemini#2/gemma-4-31b-it finish=STOP
 [12-08 20:43:59] 第245章 评分9 字数3158→3535 已修；引号外出现第一/二人称3句（如：他原以为苏我赤狛是一个典型的抵抗者，一个试图｜在；正文的“打断点”与细纲设定不一致。细纲设定打断点为“情报缺乏具体时间线”，正文实
+[12-08 21:33:27] 模型 rv246_j0 → gemini#2/gemini-flash-lite-latest finish=STOP
+[12-08 21:39:42] 模型 rv246_edit0 → gemini#2/gemma-4-31b-it finish=STOP
+[12-08 21:39:42] 第246章 质检第1轮未过：['禁用/句式：禁用词「瞬间」×1', '对白：引号外出现第一/二人称4句（如：他需要那些被苏我赤狛压在底层、渴望翻身的边缘｜苏我赤狛在利用经济手段在扶桑内部进行一次大清），多半是漏了引号的对白，补上全角“”', '段落：过碎（92段，单句段64%，平均段长37.9字；要求单句段≤40%、平均≥18字）']
+[12-08 21:41:41] 模型 rq246_p0_0_j0 → gemini/gemma-4-31b-it finish=STOP
+[12-08 21:44:21] 模型 rq246_qt0_0_j0 → gemini/gemma-4-31b-it finish=STOP
+[12-08 21:46:40] 模型 rq246_qt0_12_j0 → gemini#2/gemma-4-31b-it finish=STOP
+[12-08 21:49:32] 模型 rq246_qt0_24_j0 → gemini#2/gemma-4-31b-it finish=STOP
+[12-08 21:57:40] 模型 rq246_qt0_36_j0 → gemini/gemma-4-31b-it finish=STOP
+[12-08 22:05:00] 模型 rq246_qt0_48_j0 → gemini#2/gemma-4-26b-a4b-it finish=STOP
+[12-08 22:12:16] 模型 rq246_qt0_60_j0 → gemini#2/gemma-4-31b-it finish=STOP
+[12-08 22:12:16] 第246章 质检第2轮未过：['对白：引号外出现第一/二人称4句（如：他需要那些被苏我赤狛压在底层、渴望翻身的边缘｜苏我赤狛在利用经济手段在扶桑内部进行一次大清），多半是漏了引号的对白，补上全角“”']
+[12-08 22:14:58] 模型 rq246_p1_0_j0 → gemini#2/gemma-4-26b-a4b-it finish=STOP
+[12-08 22:21:51] 模型 rq246_qt1_0_j0 → gemini#2/gemma-4-31b-it finish=STOP
+[12-08 22:24:24] 模型 rq246_qt1_12_j0 → gemini/gemma-4-31b-it finish=STOP
+[12-08 22:35:03] 模型 rq246_qt1_24_j0 → gemini#2/gemma-4-31b-it finish=STOP
+[12-08 22:35:05] 模型 rq246_qt1_36_j0 → groq/qwen/qwen3.8-27b finish=stop
+[12-08 22:35:06] 模型 rq246_qt1_48_j0 → groq/qwen/qwen3.8-27b finish=stop
+[12-08 22:36:12] 模型 rq246_qt1_60_j0 → gemini/gemma-4-31b-it finish=STOP
+[12-08 22:36:12] 第246章 质检第3轮未过：['对白：引号外出现第一/二人称4句（如：他需要那些被苏我赤狛压在底层、渴望翻身的边缘｜苏我赤狛在利用经济手段在扶桑内部进行一次大清），多半是漏了引号的对白，补上全角“”']
+[12-08 22:38:53] 模型 rq246_p2_0_j0 → gemini/gemma-4-26b-a4b-it finish=STOP
+[12-08 22:42:25] 模型 rq246_qt2_0_j0 → gemini/gemma-4-26b-a4b-it finish=STOP
+[12-08 22:44:51] 模型 rq246_qt2_12_j0 → gemini/gemma-4-31b-it finish=STOP
+[12-08 22:47:55] 模型 rq246_qt2_24_j0 → gemini/gemma-4-31b-it finish=STOP
+[12-08 22:49:16] 模型 rq246_qt2_36_j0 → gemini#2/gemma-4-31b-it finish=STOP
+[12-08 22:51:21] 模型 rq246_qt2_48_j0 → gemini/gemma-4-31b-it finish=STOP
+[12-08 22:52:50] 模型 rq246_qt2_60_j0 → gemini#2/gemma-4-31b-it finish=STOP
+[12-08 22:55:42] 模型 rq246_e2_edit0 → gemini/gemma-4-31b-it finish=STOP
+[12-08 22:55:43] 第246章 评分10 字数3538→3487 已修；引号外出现第一/二人称4句（如：他不需要所有的倭国人都投降，他只需要那些被苏｜苏
