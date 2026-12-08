@@ -82,5 +82,28 @@
   "tries": 1,
   "light_rechecked": true,
   "gates_after": []
+ },
+ "84": {
+  "score": 9,
+  "chars_before": 4249,
+  "index_before": 85,
+  "gates_before": [
+   "禁用词1处"
+  ],
+  "issues": [
+   {
+    "type": "门槛",
+    "desc": "禁用词1处",
+    "how": ""
+   }
+  ],
+  "fixed": false,
+  "tries": 1,
+  "light_rechecked": true,
+  "chars_after": 1729,
+  "index_after": 94,
+  "gates_after": [
+   "禁用词1处"
+  ]
  }
 }
