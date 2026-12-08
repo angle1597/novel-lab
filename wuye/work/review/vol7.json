@@ -148,5 +148,22 @@
   "tries": 1,
   "light_rechecked": true,
   "gates_after": []
+ },
+ "254": {
+  "score": 9,
+  "chars_before": 3616,
+  "index_before": 95,
+  "gates_before": [],
+  "issues": [
+   {
+    "type": "2",
+    "desc": "章尾与细纲钩子衔接问题：细纲明确要求章尾钩子为‘苏曼发现沈一阳寿余额为负’，但在正文中此情节出现在章中段落，章尾焦点放在了苏曼准备接管秩序上。",
+    "how": "建议将‘苏曼发现沈一阳寿余额为负’的心理活动或动作调整至本章最后，使其作为本章钩子，强化苏曼对沈一信任的彻底崩塌。"
+   }
+  ],
+  "fixed": false,
+  "tries": 1,
+  "light_rechecked": true,
+  "gates_after": []
  }
 }
