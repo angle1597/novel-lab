@@ -310,3 +310,12 @@
 [12-08 15:07:54] 模型 w183_p0_0_j0 → gemini#2/gemini-3.1-flash-lite finish=STOP
 [12-08 15:10:52] 模型 w183_e0_edit0 → gemini#2/gemma-4-31b-it finish=STOP
 [12-08 15:13:35] 模型 w183_trk_j0 → gemini/gemma-4-31b-it finish=STOP
+[12-08 15:13:37] 第183章 未过质检，进待修队列：4074字 指数93 写后核对约束卡未过：结尾未执行约束卡的停笔点要求。约束卡要求最后一句是关于‘界碑青石’的台词，但正文实际结尾是关于‘泗沘港野心’的台词。
+[12-08 15:13:37] ===== 第184章 开写
+[12-08 15:14:13] 模型 w184_d0 → gemini/gemini-3-flash-preview finish=STOP
+[12-08 15:19:21] 模型 w184_cmp0 → zai/glm-4.7-flash finish=stop
+[12-08 15:19:21] 第184章 压缩 4397→3822字
+[12-08 15:23:44] 模型 w184_cmp1 → gemini#2/gemma-4-26b-a4b-it finish=STOP
+[12-08 15:23:44] 第184章 压缩 3822→3100字
+[12-08 15:26:30] 模型 w184_trk_j0 → gemini#2/gemma-4-31b-it finish=STOP
+[12-08 15:26:30] 第184章 约束卡核对给了不合格但没写理由，视为误判：{'must': True, 'forbid_hit': True, 'time': True, 'ending': True, 'why': ''}
