@@ -213,3 +213,8 @@
 [12-08 17:01:17] 第72章 质检第1轮未过：['现代物/现代词：逻辑、效率']
 [12-08 17:01:18] 模型 rq72_p0_0_j0 → gemini/gemini-3.5-flash-lite finish=STOP
 [12-08 17:01:18] 第72章 评分9 字数3060 通过；
+[12-08 17:01:27] 模型 rv73_j0 → gemini/gemini-3.5-flash-lite finish=STOP
+[12-08 17:01:27] 第73章 质检第1轮未过：['现代物/现代词：化学、概率、频率、科学', '输出门：正文混入英文le（删掉，只留小说正文）']
+[12-08 17:01:28] 模型 rq73_p0_0_j0 → gemini/gemini-3.5-flash-lite finish=STOP
+[12-08 17:01:34] 模型 rq73_e0_edit0 → gemini/gemini-3.5-flash-lite finish=STOP
+[12-08 17:01:34] 第73章 评分10 字数3115 通过；
