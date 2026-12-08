@@ -250,3 +250,7 @@
 [12-08 06:37:18] 第145章 轻修：1→0项未过
 [12-08 06:37:19] llm ok rv145_track gemini#2/gemini-3.5-flash-lite 0秒
 [12-08 06:37:19] 第145章 评分10 去味92 字数3336 通过；
+[12-08 06:37:36] llm ok rv147_fix_light gemini#2/gemini-3.5-flash-lite 6秒
+[12-08 06:37:36] 第147章 轻修：1→0项未过
+[12-08 06:37:38] llm ok rv147_track gemini#2/gemini-flash-lite-latest 1秒
+[12-08 06:37:38] 第147章 评分9 去味89 字数3849 通过；
