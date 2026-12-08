@@ -14,7 +14,21 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with: {fetch-depth: 300}
+      - name: stall-detector
+        # 2026-12-08：卡死探测（排队>30分钟/job超时/连续2次失败），处置写 ops/stall_log.md，状态写 ops/status.json。失败即本步红。
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -e
+          python3 ops/stall_detector.py
+          git config user.name angle1597; git config user.email angle1597@users.noreply.github.com
+          git add ops/
+          git diff --cached --quiet && exit 0
+          git commit -q -m "watchdog 卡死探测 $(TZ=Asia/Shanghai date '+%m-%d %H:%M')"
+          for i in 1 2 3 4 5; do (git pull -q --rebase || { git rebase --abort; false; }) && git push -q && exit 0; sleep $((RANDOM%15+5)); done
+          echo "推送 ops/ 失败 5 次"; exit 1
       - name: check books
+        if: ${{ always() }}
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
@@ -41,6 +55,7 @@ jobs:
                 gh workflow run "$wf"
               fi
               alert="$alert\n- $(date -u -d @$now '+%F %H:%M') UTC $book 距上一章 ${age} 分钟且无作业，已自动重启"
+              echo "| $(TZ=Asia/Shanghai date '+%F %H:%M') | $wf | - | $book 距上一章 ${age} 分钟且无作业在跑 | dispatch | 已触发 |" >> ops/stall_log.md
             elif [ "$age" -ge 40 ]; then
               alert="$alert\n- $(date -u -d @$now '+%F %H:%M') UTC $book 距上一章 ${age} 分钟，作业在跑但无产出，需人工排查"
             fi
@@ -48,7 +63,7 @@ jobs:
           if [ -n "$alert" ]; then
             printf "$alert\n" >> watchdog/alerts.md
             git config user.name angle1597; git config user.email angle1597@users.noreply.github.com
-            git add watchdog/alerts.md; git commit -q -m "watchdog 告警"
+            git add watchdog/alerts.md ops/stall_log.md; git commit -q -m "watchdog 告警"
             for i in 1 2 3; do git pull -q --rebase && git push -q && break; sleep 5; done
           fi
       - name: continuity
@@ -70,4 +85,5 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           sleep 480
-          gh workflow run watchdog.yml
+          for i in 1 2 3; do gh workflow run watchdog.yml && exit 0; sleep 20; done
+          echo "自续 dispatch 失败 3 次，链断（定时兜底）"; exit 1

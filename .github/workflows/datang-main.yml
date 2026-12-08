@@ -173,8 +173,10 @@ jobs:
     # 2026-12-08：已复核卷的待修队列消化（review.py --queue：每章最多再修2次；“体检补规则漏网”的只做逐段质检修整）
     needs: prep
     if: ${{ needs.prep.outputs.stop == '0' && needs.prep.outputs.qvols != '[]' && needs.prep.outputs.qvols != '' && (inputs.stage == 'auto' || inputs.stage == 'review') }}
+    # 2026-12-08 卡死修正：8 卷只并行 2 路、每路可跑 320 分钟，后面的卷要排队等好几个小时，run 一直显示 queued、datang 组被占住；
+    # 改为每卷最多 90 分钟，整批最多约 4 波×110 分钟，不再比复核 job 拖得更久，没修完的下一轮续链接着修。
     runs-on: ubuntu-latest
-    timeout-minutes: 340
+    timeout-minutes: 110
     strategy:
       fail-fast: false
       max-parallel: 2
@@ -195,7 +197,7 @@ jobs:
           GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
           MODELSCOPE_API_KEY: ${{ secrets.MODELSCOPE_API_KEY }}
           OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
-        run: LLM_LANE=${{ matrix.vol }} python3 work/review.py --vol ${{ matrix.vol }} --queue --minutes 320
+        run: LLM_LANE=${{ matrix.vol }} python3 work/review.py --vol ${{ matrix.vol }} --queue --minutes 90
       - if: ${{ failure() }}
         working-directory: datang
         run: |
