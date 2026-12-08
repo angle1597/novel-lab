@@ -125,3 +125,4 @@
 [12-08 18:20:31] 第121章骨架未就绪，等骨架流水线（60秒后拉取）
 [12-08 18:25:45] llm ok detail_121_0 gemini/gemma-4-26b-a4b-it 252秒（被截断，重试）
 [12-08 18:30:40] llm ok detail_121_0 zai/glm-4.5-flash 295秒
+[12-08 18:35:22] llm ok detail_131_0 zai/glm-4.5-flash 279秒
