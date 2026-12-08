@@ -104,24 +104,26 @@
   "gates_after": []
  },
  "249": {
-  "score": 10,
-  "chars_before": 3453,
+  "score": 9,
+  "chars_before": 3382,
   "index_before": 89,
-  "gates_before": [
-   "阳寿余额写成负数：阳寿余额：-359.732个月（删掉余额数字，只写他感到的代价，不写账面余额）"
-  ],
+  "gates_before": [],
   "issues": [
    {
-    "type": "门槛",
-    "desc": "阳寿余额写成负数：阳寿余额：-359.732个月（删掉余额数字，只写他感到的代价，不写账面余额）",
-    "how": ""
+    "type": "连贯性·死人复活",
+    "desc": "小赵已在第30章死去，第249章又以活人身份说话/行动",
+    "quote": "那个叫小赵的年轻人正疯狂地挥动着铁锹",
+    "how": "把小赵的戏份换给在世人物，或改成回忆/转述；小赵死于第30章"
    }
   ],
   "fixed": true,
-  "tries": 1,
+  "tries": 2,
   "light_rechecked": true,
-  "chars_after": 3315,
+  "chars_after": 3342,
   "index_after": 89,
+  "cont_sig": "a7958b8f31e2",
+  "cont_tries": 1,
+  "cont_sig_done": "a7958b8f31e2",
   "gates_after": []
  },
  "252": {
