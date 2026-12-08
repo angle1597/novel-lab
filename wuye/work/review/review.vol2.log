@@ -292,3 +292,7 @@
 [12-08 08:51:42] 第76章 轻修：1→0项未过
 [12-08 08:51:51] llm ok rv76_track gemini#2/gemini-flash-lite-latest 8秒
 [12-08 08:51:51] 第76章 评分10 去味88 字数2841 通过；
+[12-08 08:53:00] llm ok rv77_fix_light gemini/gemma-4-26b-a4b-it 66秒
+[12-08 08:53:00] 第77章 轻修：1→0项未过
+[12-08 08:53:06] llm ok rv77_track gemini#2/gemini-flash-lite-latest 5秒
+[12-08 08:53:06] 第77章 评分10 去味90 字数3110 通过；
