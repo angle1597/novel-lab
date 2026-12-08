@@ -208,3 +208,37 @@
 [12-09 02:36:39] 第252章 质检第1轮未过：['现代物/现代词：百分之']
 [12-09 02:37:45] 模型 rq252_p0_0_j0 → gemini/gemma-4-31b-it finish=STOP
 [12-09 02:37:45] 第252章 评分8 字数3164 通过；漏掉了细纲中要求的关键生活细节：‘老兵们熟练地从伤员身上拆下缠得太紧的绷带……发；打断点处理不足。细纲要求写一个被射中大腿的士兵‘抽搐了一下，却没能醒过来’，以抵；配角自主议题偏移。细纲要求由‘牛黑子’心疼被当做床板的军械并碎碎念，正文中变成了
+[12-09 02:38:33] 模型 rv253_j0 → gemini/gemma-4-31b-it finish=STOP
+[12-09 02:43:25] 模型 rv253_edit0 → gemini#2/gemma-4-31b-it finish=MAX_TOKENS
+[12-09 02:43:25] 第253章 修改稿被输出门拦下：finishReason=MAX_TOKENS（被截断）
+[12-09 02:47:35] 模型 rv253_edit1 → gemini#2/gemma-4-31b-it finish=MAX_TOKENS
+[12-09 02:47:35] 第253章 修改稿被输出门拦下：finishReason=MAX_TOKENS（被截断）
+[12-09 02:47:35] 第253章 质检第1轮未过：['禁用/句式：禁用词「瞬间」×1', '对白：引号外出现第一/二人称4句（如：苏我赤狛坐在营帐正中，面前是一盏温热的清酒。｜对他来说，大唐的军队是远方的阴影，但苏我赤狛），多半是漏了引号的对白，补上全角“”']
+[12-09 02:48:31] 模型 rq253_p0_0_j0 → gemini#2/gemma-4-31b-it finish=STOP
+[12-09 02:50:25] 模型 rq253_qt0_0_j0 → gemini/gemma-4-31b-it finish=STOP
+[12-09 02:53:18] 模型 rq253_qt0_12_j0 → gemini#2/gemma-4-26b-a4b-it finish=STOP
+[12-09 02:56:45] 模型 rq253_qt0_24_j0 → gemini/gemma-4-26b-a4b-it finish=MAX_TOKENS
+[12-09 02:56:45] rq253_qt0_24 JSON 解析失败（第1次）：'```json\n{"50": "“九郎，怎么了？”崔砚察觉到他的神色不对，低声问道。", "52": "“没什么。”", "54": "陆兴汉合上账本，把那块靛蓝粗布的封皮紧紧按在掌心。他站起身，拍了拍裤腿上的泥点，眼神在黑暗的丛林边缘停留'
+[12-09 02:57:38] 模型 rq253_qt0_24_j1 → gemini#2/gemma-4-31b-it finish=STOP
+[12-09 03:01:38] 模型 rq253_qt0_36_j0 → gemini#2/gemma-4-31b-it finish=STOP
+[12-09 03:03:38] 模型 rq253_qt0_48_j0 → gemini#2/gemma-4-31b-it finish=STOP
+[12-09 03:04:15] 模型 rq253_qt0_60_j0 → gemini#2/gemma-4-31b-it finish=STOP
+[12-09 03:04:15] 第253章 质检第2轮未过：['对白：引号外出现第一/二人称4句（如：苏我赤狛坐在营帐正中，面前是一盏温热的清酒。｜对他来说，大唐的军队是远方的阴影，但苏我赤狛），多半是漏了引号的对白，补上全角“”']
+[12-09 03:05:01] 模型 rq253_p1_0_j0 → gemini#2/gemma-4-31b-it finish=STOP
+[12-09 03:06:41] 模型 rq253_qt1_0_j0 → gemini/gemma-4-31b-it finish=STOP
+[12-09 03:09:45] 模型 rq253_qt1_12_j0 → zai/glm-4.7-flash finish=stop
+[12-09 03:11:26] 模型 rq253_qt1_24_j0 → zai/glm-4.7-flash finish=stop
+[12-09 03:14:06] 模型 rq253_qt1_36_j0 → gemini/gemma-4-31b-it finish=STOP
+[12-09 03:14:13] 模型 rq253_qt1_48_j0 → groq/openai/gpt-oss-120b finish=stop
+[12-09 03:14:13] 模型 rq253_qt1_60_j0 → groq/qwen/qwen3.8-27b finish=stop
+[12-09 03:18:36] 模型 rq253_e1_edit0 → gemini#2/gemma-4-31b-it finish=MAX_TOKENS
+[12-09 03:18:36] 第253章 修改稿被输出门拦下：finishReason=MAX_TOKENS（被截断）
+[12-09 03:18:36] 第253章 质检第3轮未过：['对白：引号外出现第一/二人称4句（如：苏我赤狛坐在营帐正中，面前是一盏温热的清酒。｜对他来说，大唐的军队是远方的阴影，但苏我赤狛），多半是漏了引号的对白，补上全角“”']
+[12-09 03:19:33] 模型 rq253_p2_0_j0 → gemini/gemma-4-31b-it finish=STOP
+[12-09 03:20:59] 模型 rq253_qt2_0_j0 → gemini/gemma-4-31b-it finish=STOP
+[12-09 03:22:32] 模型 rq253_qt2_12_j0 → gemini/gemma-4-31b-it finish=STOP
+[12-09 03:23:24] 模型 rq253_qt2_24_j0 → gemini#2/gemma-4-31b-it finish=STOP
+[12-09 03:27:09] 模型 rq253_qt2_36_j0 → gemini#2/gemma-4-31b-it finish=STOP
+[12-09 03:29:31] 模型 rq253_qt2_48_j0 → gemini#2/gemma-4-31b-it finish=STOP
+[12-09 03:30:29] 模型 rq253_qt2_60_j0 → gemini#2/gemma-4-31b-it finish=STOP
+[12-09 03:30:29] 第253章 评分9 字数3379 修稿未采用；引号外出现第一/二人称4句（如：苏我赤狛坐在营帐正中，面前是一盏温热的清酒。｜对；陆兴汉通过闻到士兵靴子上的火药味得出“路不好走”的逻辑跳跃较大。原句：“他注意到
