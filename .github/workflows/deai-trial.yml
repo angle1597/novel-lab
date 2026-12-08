@@ -1,0 +1,42 @@
+name: deai-trial
+# 2026-12-08 去味通顺修稿试跑：每本书挑 N 章，用新问题单+改稿总则走各书原有修稿函数，修后稿只写 results/deai-trial/<书>/，正文不动。
+# 前后对比人味分、AI腔命中、去味指数、通顺规则问题、免费模型病句抽查。手动触发。
+on:
+  workflow_dispatch:
+    inputs:
+      books: {description: "JSON 数组", default: '["datang","wuye"]'}
+      n: {description: "每本几章", default: "10"}
+      chapters: {description: "指定章号（逗号分隔，留空自动挑）", default: ""}
+      minutes: {description: "每本最多几分钟", default: "150"}
+permissions:
+  contents: write
+concurrency: {group: deai-trial, cancel-in-progress: false}
+env:
+  GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+  GEMINI_API_KEY_2: ${{ secrets.GEMINI_API_KEY_2 }}
+  ZAI_API_KEY: ${{ secrets.ZAI_API_KEY }}
+  GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+  MODELSCOPE_API_KEY: ${{ secrets.MODELSCOPE_API_KEY }}
+  OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+jobs:
+  trial:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    strategy:
+      fail-fast: false
+      matrix: {book: "${{ fromJSON(inputs.books) }}"}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: {node-version: 20}
+      - run: git config user.name hark-bot && git config user.email hark-bot@users.noreply.github.com
+      - name: trial
+        run: LLM_LANE=${{ matrix.book == 'datang' && 9 || 10 }} python3 tools/deai_trial.py --book ${{ matrix.book }} --n ${{ inputs.n }} --minutes ${{ inputs.minutes }} ${{ inputs.chapters != '' && format('--chapters {0}', inputs.chapters) || '' }}
+      - name: commit results only
+        if: always()
+        run: |
+          [ -d results/deai-trial/${{ matrix.book }} ] || { echo "没有任何试跑结果" >> "$GITHUB_STEP_SUMMARY"; exit 1; }
+          cat results/deai-trial/${{ matrix.book }}/report.md >> "$GITHUB_STEP_SUMMARY" || true
+          git add results/deai-trial/${{ matrix.book }}
+          git diff --cached --quiet || git commit -qm "deai-trial ${{ matrix.book }} 试跑结果"
+          for i in 1 2 3 4 5 6; do (git pull -q --rebase --autostash || { git rebase --abort; false; }) && git push -q && exit 0; sleep $((RANDOM%20+5)); done; exit 1

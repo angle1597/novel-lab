@@ -9,6 +9,7 @@ import argparse, json, os, re, sys, time
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import cfg, core, ops, orig, cont, facts as F
 from core import rd, wr, log, N
+sys.path.insert(0, os.path.join(os.path.dirname(core.ROOT), "tools")); import deai_enqueue as DE   # 2026-12-08 去味通顺修稿队列
 
 def dup_ratio(t):
     ps = [p.strip() for p in core.body_of(t).split("\n") if len(p.strip()) >= 12]
@@ -66,7 +67,7 @@ def main():
         if not review_one(n, k, st, sp, rp): continue
     finish_vol(k, st, lo, hi)
 
-def review_one(n, k, st, sp, rp, light=False, rq=0):
+def review_one(n, k, st, sp, rp, light=False, rq=0, reason=""):
     """复核一章。light=True：只做收稿质检修整（qc_repair，逐段小修），不调审稿模型。返回 False 表示审稿 JSON 失败、下轮再来。"""
     if True:
         text = rd(core.ch_path(n)); chars, li = local_issues(text)
@@ -80,7 +81,9 @@ def review_one(n, k, st, sp, rp, light=False, rq=0):
         if on: issues = [{"type": "原创性", "desc": orig.note(n)[:1500], "how": "这些句子整体换成新的写法和新的细节，剧情不变"}] + issues
         cn = n in cont.pending()   # 2026-12-08 连贯性审查（continuity/check.py）：死人复活、重复事件、顺序冲突、读不通的句子，带逐字原文
         if cn: issues = [x for x in cont.CH.issues(cont.BOOK, n)] + issues
-        need = on or cn or bool(li) or rv.get("verdict") != "ok" or int(rv.get("score") or 0) < 8
+        dq = DE.PREFIX in (reason or "")   # 2026-12-08 去味通顺修稿：问题单带逐条原句和改法，通顺第一
+        if dq: issues = [{"type": "去味通顺", "desc": reason[reason.find(DE.PREFIX):][:2600], "how": "通顺问题逐条改通；AI腔按清单里的改法改；剧情、人物、对白内容不变"}] + issues
+        need = dq or on or cn or bool(li) or rv.get("verdict") != "ok" or int(rv.get("score") or 0) < 8
         rec = {"score": rv.get("score"), "chars_before": chars, "issues": issues, "fixed": False, "at": ops.now()}
         if need:
             t2 = ops.edit_full(n, text, core.title_of(n), "按问题单修改：\n" + json.dumps(issues, ensure_ascii=False, indent=1)[:5000], f"rv{n}", core.outline_of(n) or "")
@@ -88,8 +91,10 @@ def review_one(n, k, st, sp, rp, light=False, rq=0):
                 if core.count_chars(t2) < cfg.TARGET[0]: t2 = ops.extend(n, t2, core.title_of(n), core.outline_of(n), f"rv{n}")
                 if core.count_chars(t2) > cfg.TARGET[1]: t2 = ops.compress(n, t2, core.title_of(n), f"rv{n}")
                 c2, li2 = local_issues(t2)
-                if core.in_hard(c2) and len(li2) <= len(li):
-                    wr(core.ch_path(n), t2); rec.update(fixed=True, chars_after=c2)
+                nw, nwhy = DE.no_worse(text, t2, n, "datang", score=dq)   # 2026-12-08 通顺不许变差（去味修稿另要人味分不掉）
+                if not nw: log(f"第{n}章 修稿未采用：{nwhy}")
+                if core.in_hard(c2) and len(li2) <= len(li) and nw:
+                    wr(core.ch_path(n), t2); rec.update(fixed=True, chars_after=c2, deai=nwhy if dq else None)
         if on: orig.mark(n, rec["fixed"]); rec["orig"] = "已换写法" if rec["fixed"] else "修稿未采用"
         if cn: cont.mark(n, rec["fixed"]); rec["continuity"] = "已按连贯性问题单修" if rec["fixed"] else "连贯性修稿未采用"
         cur = rd(core.ch_path(n))
@@ -132,6 +137,12 @@ def queue_main(k, minutes):
     sp, rp = f"{cfg.STATE}/review/vol{k}.json", f"{cfg.STATE}/review/vol{k}.md"
     st = json.loads(rd(sp) or "{}")
     orig.sync(); cont.sync()   # 原创性待修章（originality/待修.datang.md）、连贯性问题章（continuity/）并入待修队列
+    cap = int(os.getenv("DEAI_CAP", "2"))   # 2026-12-08 去味通顺体检：本卷每次最多新入队 cap 章（通顺问题优先），只入队不卡写作；DEAI_CAP=0 关掉
+    if cap > 0:
+        got, _ = DE.sync("datang", k, cap)
+        if got:
+            log(f"去味通顺体检入队：{got}")
+            core.commit(f"datang 卷{k}去味通顺体检入队{len(got)}章", [f"{cfg.STATE}/repair/{n:03d}.json" for n in got] + [os.path.relpath(DE.state_path("datang", k), core.ROOT)])
     for n, d in queue_todo(k):
         if time.time() - t0 > minutes * 60 - 20 * 60 or core.stopped(): log("到时间或 STOP"); break
         rq = int(d.get("rq", 0)) + 1
@@ -139,7 +150,7 @@ def queue_main(k, minutes):
         log(f"===== 待修队列 第{n}章 第{rq}次（{'轻修' if light else '完整复核'}）：{str(d.get('reason',''))[:80]}")
         # 先把次数记上，防止同一章失败后无限重来
         d["rq"] = rq; wr(f"{cfg.STATE}/repair/{n:03d}.json", json.dumps(d, ensure_ascii=False) + "\n")
-        if not review_one(n, k, st, sp, rp, light=light, rq=rq):
+        if not review_one(n, k, st, sp, rp, light=light, rq=rq, reason=str(d.get("reason", ""))):
             core.commit(f"datang 待修队列第{n}章第{rq}次审稿失败", [f"{cfg.STATE}/repair/{n:03d}.json", f"work/logs/review.vol{k}.log"])
 
 def finish_vol(k, st, lo, hi):

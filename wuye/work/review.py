@@ -10,6 +10,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import autowrite as A
 import qc
 import queue_status as QS
+sys.path.insert(0, os.path.join(os.path.dirname(A.ROOT), "tools")); import deai_enqueue as DE   # 2026-12-08 去味通顺：改稿总则 + 收稿前通顺不许变差
 
 BAD = A.CFG.get("bad_words", [])
 
@@ -147,6 +148,7 @@ def repair(n, path, issues, chars, adopt_better=False):
 【上一章结尾】\n{A.rd(f"novel/chapters/第{n-1:03d}章.md")[-1200:]}
 【卷上下文卡】\n{A.rd(A.T('context-card.md'))[:2500]}
 【反AI味要点】\n{A.rules()[:2000]}
+{DE.GUIDE}
 {A.ANTI_COPY}
 {A.OH.chapter_note("wuye", n)}
 【问题单】\n{json.dumps(issues, ensure_ascii=False, indent=1)}
@@ -156,6 +158,9 @@ def repair(n, path, issues, chars, adopt_better=False):
     tmp = A.N(f"work/drafts/rv第{n:03d}章.md"); os.makedirs(os.path.dirname(tmp), exist_ok=True)
     open(tmp, "w", encoding="utf-8").write(new)
     g2, idx, c2 = gates(tmp)
+    dq = any(DE.PREFIX in str(i.get("desc", "")) for i in issues)
+    nw, nwhy = DE.no_worse(text, new, n, "wuye", score=dq)   # 2026-12-08 通顺规则问题不许变多；去味通顺修稿另要人味分不掉
+    if not nw: g2 = g2 + ["通顺/人味变差：" + nwhy]
     # 只有新稿过全部收稿门槛才替换（门槛不降）
     if not g2:
         os.replace(tmp, path); return True, c2, idx
@@ -174,6 +179,10 @@ def main():
     sp = A.N(f"work/review/vol{a.vol}.json")
     st = json.load(open(sp)) if os.path.exists(sp) else {}
     lo, hi = A.VOLS[a.vol - 1]; t0 = time.time()
+    cap = int(os.getenv("DEAI_CAP", "2"))   # 2026-12-08 去味通顺体检：本卷每次最多新入队 cap 章进 fixq（通顺问题优先），只入队不卡写作；DEAI_CAP=0 关掉
+    if cap > 0:
+        got, _ = DE.sync("wuye", a.vol, cap)
+        if got: A.log(f"去味通顺体检入队：{got}"); A.push(f"卷{a.vol}去味通顺体检入队{len(got)}章")
     try: leak = {int(x) for x in json.load(open(A.N("work/review/体检漏网.json"), encoding="utf-8"))}
     except Exception: leak = set()
     # 2026-12-08：先修待修草稿（决定能不能完本），再复核已定稿章
@@ -223,7 +232,7 @@ def main():
             # 2026-12-08 修稿队列：定稿章按队列原因（新阳寿账本改数字、对白漏引号、段落风格）再修一次；新稿过全部门槛才替换
             fq = QS.fixq_load()[str(n)]; g, idx0, chars = gates(path)
             sys.path.insert(0, os.path.join(os.path.dirname(A.ROOT), "tools")); import chapfmt
-            issues = [{"type": "修稿队列", "desc": x[:1500], "how": "按这条改，剧情、人物、章末不变"} for x in fq.get("reasons", [])] + \
+            issues = [{"type": "修稿队列", "desc": x[:2600 if DE.PREFIX in x else 1500], "how": "按这条改，剧情、人物、章末不变"} for x in fq.get("reasons", [])] + \
                      [{"type": "门槛", "desc": x, "how": ""} for x in g] + [{"type": "段落", "desc": x, "how": ""} for x in chapfmt.para_issues(open(path, encoding="utf-8").read())]
             fixed, c2, idx = repair(n, path, issues, chars)
             QS.fixq_tick(n, fixed, "" if fixed else "；".join(gates(path)[0])[:200])

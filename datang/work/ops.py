@@ -179,12 +179,15 @@ def compress(n, text, title, tag, rounds=2):
             log(f"第{n}章 压缩稿字数{c2}不可用")
     return text
 
+DEAI_GUIDE = open(os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))), "tools", "deai_guide.md"), encoding="utf-8").read().strip()   # 2026-12-08 去味通顺改稿总则（两书共用）
+
 def edit_full(n, text, title, instructions, tag, ol="", min_ratio=0.85, tries=2):
     """整章按指令修改（只改相关段落）。输出过门且字数不缩水太多才收。返回新稿或 None。"""
     c = core.count_chars(text)
     p = f"""下面是{cfg.BOOK}第{n}章《{title}》。按【修改指令】改稿：只改指令涉及的句子和段落，其余原样保留，剧情走向、人物、章尾钩子不变。
 输出修改后的完整章节，第一行“# 第{n}章 {title}”，之后直接正文，不要任何说明、不要列出改了什么。
 {HARD_RULES}
+{DEAI_GUIDE}
 {orig_rules(n)}
 【修改指令】\n{instructions}
 {('【本章细纲】' + chr(10) + ol) if ol else ''}
