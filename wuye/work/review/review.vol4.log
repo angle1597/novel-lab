@@ -197,3 +197,7 @@
 [12-08 06:29:51] 第126章 轻修：1→0项未过
 [12-08 06:30:08] llm ok rv126_track gemini#2/gemini-flash-lite-latest 16秒
 [12-08 06:30:08] 第126章 评分9 去味85 字数3854 通过；
+[12-08 06:30:16] llm ok rv127_fix_light gemini#2/gemini-flash-lite-latest 5秒
+[12-08 06:30:16] 第127章 轻修：1→0项未过
+[12-08 06:30:30] llm ok rv127_track gemini#2/gemini-3.5-flash-lite 13秒
+[12-08 06:30:30] 第127章 评分10 去味93 字数2830 通过；
