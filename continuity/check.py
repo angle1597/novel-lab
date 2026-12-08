@@ -456,6 +456,7 @@ def run_book(book, rng, minutes, workers, full):
         a, b = rng; todo = [n for n in have if a <= n <= b]
     else:
         todo = [n for n in have if full or st["chapters"].get(str(n), {}).get("fp") != fp(texts[n]) or st["chapters"].get(str(n), {}).get("v") != VERSION]
+    todo.sort(key=lambda n: (n % 5, n))   # 交错顺序：时间不够时也先让全书各段都有台账，跨章矛盾（前死后活、前打后又打）能尽早配上对
     log(f"{book}：正文 {len(have)} 章，本次待抽取 {len(todo)} 章")
     done, failed, unavailable = [], [], [None]
     def one(n):
