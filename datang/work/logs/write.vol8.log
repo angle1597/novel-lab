@@ -208,3 +208,16 @@
 [12-08 14:59:59] 模型 w300_p0_0_j0 → gemini/gemma-4-31b-it finish=STOP
 [12-08 15:02:18] 模型 w300_p0_12_j0 → gemini/gemma-4-31b-it finish=STOP
 [12-08 15:03:55] 模型 w300_trk_j0 → gemini/gemma-4-31b-it finish=STOP
+[12-08 15:03:57] 第300章 定稿：3344字 指数91 
+[12-08 15:03:57] ===== 第301章 开写
+[12-08 15:04:51] 模型 w301_d0 → gemini#2/gemini-3.1-flash-lite-preview finish=STOP
+[12-08 15:06:12] 模型 w301_ext0 → gemini#2/gemini-3.1-flash-lite-preview finish=STOP
+[12-08 15:06:12] 第301章 续写缺失场景 1620→3756字
+[12-08 15:06:12] 第301章 质检第1轮未过：['禁用/句式：禁用词「瞬间」×5', '禁用/句式：禁用词「一丝」×2', '禁用/句式：禁用词「深邃」×1', '重复：整句重复 贞观二十三年七月，长安的天气闷得像要滴出水来。｜太极殿内，铜炉里的香灰积了厚厚一层，空气里弥漫着｜陆兴汉站在殿中，靴底踩在冰凉的青砖上。', '去味指数76<85']
+[12-08 15:11:32] 模型 w301_p0_0_j0 → gemini/gemma-4-26b-a4b-it finish=STOP
+[12-08 15:16:19] 模型 w301_p0_12_j0 → zai/glm-4.7-flash finish=stop
+[12-08 15:18:43] 模型 w301_e0_edit0 → gemini/gemma-4-31b-it finish=STOP
+[12-08 15:18:43] 第301章 质检第2轮未过：['禁用/句式：禁用词「瞬间」×1', '禁用/句式：禁用词「仿佛」×1']
+[12-08 15:22:51] 模型 w301_p1_0_j0 → gemini/gemma-4-26b-a4b-it finish=STOP
+[12-08 15:28:14] 模型 w301_trk_j0 → gemini/gemma-4-31b-it finish=STOP
+[12-08 15:28:14] 第301章 约束卡核对给了不合格但没写理由，视为误判：{'must': True, 'forbid_hit': True, 'time': True, 'ending': True, 'why': ''}
