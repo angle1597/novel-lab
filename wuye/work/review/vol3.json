@@ -544,10 +544,27 @@
   "chars_before": 3244,
   "index_before": 86,
   "gates_before": [],
-  "issues": [],
+  "issues": [
+   {
+    "type": "连贯性·通顺",
+    "desc": "病句：“质质问”用词重复，语意不通（本章通顺分8）",
+    "quote": "无数道充满敌意与质质问的目光，像钢针一样死死地聚焦在沈一身上。",
+    "how": "改为“质疑”或“质问”"
+   },
+   {
+    "type": "连贯性·通顺",
+    "desc": "病句：“一点点”与“极高”矛盾（本章通顺分8）",
+    "quote": "用一点点极高的风险，去换取一个能掌控全小区秩序的绝对权威",
+    "how": "删去“一点点”或改为“巨大”"
+   }
+  ],
   "fixed": false,
-  "tries": 1,
+  "tries": 2,
   "light_rechecked": true,
+  "chars_after": 3151,
+  "index_after": 84,
+  "cont_sig": "85924c8abb3f",
+  "cont_tries": 1,
   "gates_after": []
  },
  "117": {
