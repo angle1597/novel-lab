@@ -307,3 +307,16 @@
 [12-08 17:26:55] 第312章 质检第1轮未过：['禁用/句式：禁用词「不容置疑」×1']
 [12-08 17:29:22] 模型 w312_p0_0_j0 → gemini/gemma-4-31b-it finish=STOP
 [12-08 17:30:05] 模型 w312_trk_j0 → gemini/gemini-3.5-flash-lite finish=STOP
+[12-08 17:30:07] 第312章 定稿：3615字 指数92 
+[12-08 17:30:07] ===== 第313章 开写
+[12-08 17:30:18] 模型 w313_d0 → gemini/gemini-3.1-flash-lite finish=STOP
+[12-08 17:30:25] 模型 w313_ext0 → gemini/gemini-3.1-flash-lite finish=STOP
+[12-08 17:30:25] 第313章 续写缺失场景 1844→3544字
+[12-08 17:30:25] 第313章 质检第1轮未过：['禁用/句式：禁用词「瞬间」×1', '禁用/句式：禁用词「一丝」×4', '禁用/句式：禁用词「一抹」×1', '禁用/句式：不是A而是B ×1', '现代物/现代词：数据', '去味指数75<85']
+[12-08 17:30:27] 模型 w313_p0_0_j0 → gemini/gemini-3.1-flash-lite finish=STOP
+[12-08 17:30:29] 模型 w313_p0_12_j0 → gemini/gemini-3.1-flash-lite finish=STOP
+[12-08 17:30:29] 第313章 质检第2轮未过：['禁用/句式：不是A而是B ×1']
+[12-08 17:30:31] 模型 w313_p1_0_j0 → gemini/gemini-3.1-flash-lite finish=STOP
+[12-08 17:30:31] 第313章 质检第3轮未过：['禁用/句式：不是A而是B ×1']
+[12-08 17:30:32] 模型 w313_p2_0_j0 → gemini/gemini-3.1-flash-lite finish=STOP
+[12-08 17:30:36] 模型 w313_trk_j0 → gemini/gemini-3.1-flash-lite finish=STOP
