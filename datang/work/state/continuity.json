@@ -41,5 +41,10 @@
  "30": {
   "sig": "cb23f53e1781",
   "tries": 1
+ },
+ "39": {
+  "sig": "ea9f6b47e5b3",
+  "tries": 1,
+  "sig_done": "ea9f6b47e5b3"
  }
 }
