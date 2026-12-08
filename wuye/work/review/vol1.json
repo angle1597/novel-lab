@@ -301,12 +301,12 @@
   "light_rechecked": true
  },
  "10": {
-  "score": 9,
+  "score": 10,
   "chars_before": 3176,
   "index_before": 84,
   "gates_before": [
    "去味84<85",
-   "禁用词1处",
+   "禁用词2处",
    "段落过碎：叙述段里单句成段 70/88=80%（上限40%），把同一动作/同一场景的碎句并成40–120字的段"
   ],
   "issues": [
@@ -317,7 +317,7 @@
    },
    {
     "type": "门槛",
-    "desc": "禁用词1处",
+    "desc": "禁用词2处",
     "how": ""
    },
    {
@@ -327,15 +327,15 @@
    }
   ],
   "fixed": false,
-  "tries": 1,
-  "chars_after": 3027,
-  "index_after": 83,
+  "tries": 2,
+  "light_rechecked": true,
+  "chars_after": 3038,
+  "index_after": 89,
   "gates_after": [
    "去味84<85",
    "禁用词2处",
    "段落过碎：叙述段里单句成段 70/88=80%（上限40%），把同一动作/同一场景的碎句并成40–120字的段"
-  ],
-  "light_rechecked": true
+  ]
  },
  "11": {
   "score": 9,
