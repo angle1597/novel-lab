@@ -310,3 +310,18 @@
 [12-08 14:42:26] 模型 w151_p0_0_j1 → gemini#2/gemma-4-31b-it finish=STOP
 [12-08 14:43:24] 模型 w151_p0_12_j0 → gemini/gemma-4-31b-it finish=STOP
 [12-08 14:44:34] 模型 w151_trk_j0 → gemini/gemma-4-31b-it finish=STOP
+[12-08 14:44:35] 第151章 定稿：3501字 指数96 
+[12-08 14:44:35] ===== 第152章 开写
+[12-08 14:44:52] 模型 w152_d0 → gemini#2/gemini-3.5-flash-lite finish=STOP
+[12-08 14:45:35] 模型 w152_ext0 → gemini#2/gemini-3.1-flash-lite finish=STOP
+[12-08 14:45:35] 第152章 续写段2948字，补完会超上限，丢弃
+[12-08 14:45:52] 模型 w152_ext1 → gemini#2/gemini-3.1-flash-lite finish=STOP
+[12-08 14:45:52] 第152章 续写段3197字，补完会超上限，丢弃
+[12-08 14:45:52] 第152章 质检第1轮未过：['字数2663（要求2800–4300）', '现代物/现代词：坐标']
+[12-08 14:46:02] 模型 w152_p0_0_j0 → gemini#2/gemini-3.1-flash-lite finish=STOP
+[12-08 14:46:13] 模型 w152_x0_ext0 → gemini#2/gemini-3.1-flash-lite finish=STOP
+[12-08 14:46:13] 第152章 续写缺失场景 2655→3692字
+[12-08 14:46:13] 第152章 质检第2轮未过：['禁用/句式：禁用词「一抹」×1']
+[12-08 14:46:19] 模型 w152_p1_0_j0 → gemini#2/gemini-3.1-flash-lite finish=STOP
+[12-08 14:46:26] 模型 w152_trk_j0 → gemini#2/gemini-3.1-flash-lite-preview finish=STOP
+[12-08 14:46:26] 第152章 约束卡核对给了不合格但没写理由，视为误判：{'must': True, 'forbid_hit': True, 'time': True, 'ending': True, 'why': ''}
