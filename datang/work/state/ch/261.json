@@ -1,0 +1,254 @@
+{
+ "n": 261,
+ "title": "东行之途",
+ "chars": 3100,
+ "index": 95,
+ "check_ok": true,
+ "final": true,
+ "at": "2026-12-08 14:22",
+ "summary": "唐军向难波进发，新罗相金春秋试图以领土交换港口税收，却被陆兴汉以“东海贸易航线图”和“鬼门滩”航道风险反驳，指出此举将导致货物腐烂及三十万贯巨额经济损失，金春秋心理防线崩溃。陆兴汉在浓雾中旧疾复发，当众咳血并险些坠马，催促换炭条，暗示身体状况急剧恶化。",
+ "time": "贞观二十三年正月",
+ "place": "东海道行军途中",
+ "dead": [],
+ "facts": [
+  "“鬼门滩”只有大唐改良船队和罗盘才能安全通行，新罗商船无法通过。",
+  "若新罗阻断岛屿港口，唐军需绕行两百里水路并延误三天。",
+  "延误将导致大米发霉及丝绸瓷器错失互市机会。",
+  "新罗强行抢占岛屿将蒙受约三十万贯的经济损失。",
+  "陆兴汉旧疾复发，出现咳血症状且体力不支，甚至险些从马上摔下。"
+ ],
+ "hooks_new": [
+  {
+   "desc": "陆兴汉身体机能急剧下降，频繁咳血且体力不支。",
+   "plan": "后续章节（健康恶化或倒下）"
+  },
+  {
+   "desc": "陆兴汉提及“鬼门滩”是关键航道，未来可能作为军事或谈判筹码。",
+   "plan": "后续章节（航行或谈判）"
+  }
+ ],
+ "hooks_touch": [
+  "F247-1",
+  "F247-2"
+ ],
+ "hooks_close": [],
+ "people": [
+  {
+   "name": "陆兴汉",
+   "place": "队伍前头",
+   "post": "大唐都督",
+   "goal": "继续进军难波",
+   "state": "旧疾复发（咳血、虚弱）"
+  },
+  {
+   "name": "金春秋",
+   "place": "刚离开队伍/原位置",
+   "post": "新罗相国",
+   "goal": ": 未能达成利益诉求",
+   "state": "心理防线崩溃，焦虑"
+  },
+  {
+   "name": "崔砚",
+   "place": "侧后方",
+   "post": "属下",
+   "goal": "整理公文与物资记录",
+   "state": "担忧"
+  }
+ ],
+ "numbers": [
+  {
+   "item": "大米",
+   "delta": 0,
+   "init": null,
+   "unit": "石"
+  },
+  {
+   "item": "粗豆",
+   "delta": 0,
+   "init": null,
+   "unit": "石"
+  },
+  {
+   "item": "腌菜",
+   "delta": 0,
+   "init": null,
+   "unit": "缸"
+  },
+  {
+   "item": "马匹",
+   "delta": 0,
+   "init": null,
+   "unit": "匹"
+  },
+  {
+   "item": "皮袍",
+   "delta": 0,
+   "init": null,
+   "unit": "件"
+  },
+  {
+   "item": "弯刀",
+   "delta": 0,
+   "init": null,
+   "unit": "把"
+  },
+  {
+   "item": "大型艨艟",
+   "delta": 0,
+   "init": null,
+   "unit": "艘"
+  },
+  {
+   "item": "中型盖船",
+   "delta": 0,
+   "init": null,
+   "unit": "艘"
+  },
+  {
+   "item": "小型轻舟",
+   "delta": 0,
+   "init": null,
+   "unit": "艘"
+  },
+  {
+   "item": "粮草储备",
+   "delta": 0,
+   "init": null,
+   "unit": "百分比"
+  },
+  {
+   "item": "麦豆",
+   "delta": 0,
+   "init": null,
+   "unit": "石"
+  },
+  {
+   "item": "干豆",
+   "delta": 0,
+   "init": null,
+   "unit": "石"
+  },
+  {
+   "item": "白衣先锋队",
+   "delta": 0,
+   "init": null,
+   "unit": "人"
+  },
+  {
+   "item": "颗粒火药罐",
+   "delta": 0,
+   "init": null,
+   "unit": "个"
+  },
+  {
+   "item": "纯净硝石",
+   "delta": 0,
+   "init": null,
+   "unit": "斤"
+  },
+  {
+   "item": "粮食",
+   "delta": 0,
+   "init": null,
+   "unit": "石"
+  },
+  {
+   "item": "铜钱",
+   "delta": 0,
+   "init": null,
+   "unit": "贯"
+  },
+  {
+   "item": "熟铁",
+   "delta": 0,
+   "init": null,
+   "unit": "斤"
+  },
+  {
+   "item": "皮甲",
+   "delta": 0,
+   "init": null,
+   "unit": "顶"
+  },
+  {
+   "item": "粮草盈余",
+   "delta": 0,
+   "init": null,
+   "unit": "石"
+  },
+  {
+   "item": "铜钱盈余",
+   "delta": 0,
+   "init": null,
+   "unit": "贯"
+  },
+  {
+   "item": "霉变粮食",
+   "delta": 0,
+   "init": null,
+   "unit": "石"
+  },
+  {
+   "item": "生铁矿石",
+   "delta": 0,
+   "init": null,
+   "unit": "斤"
+  },
+  {
+   "item": "强弩",
+   "delta": 0,
+   "init": null,
+   "unit": "张"
+  },
+  {
+   "item": "精炼硫磺",
+   "delta": 0,
+   "init": null,
+   "unit": "桶"
+  },
+  {
+   "item": "绫罗",
+   "delta": 0,
+   "init": null,
+   "unit": "匹"
+  },
+  {
+   "item": "蜀锦",
+   "delta": 0,
+   "init": null,
+   "unit": "匹"
+  },
+  {
+   "item": "青瓷",
+   "delta": 0,
+   "init": null,
+   "unit": "箱"
+  },
+  {
+   "item": "越窑秘色瓷",
+   "delta": 0,
+   "init": null,
+   "unit": "箱"
+  },
+  {
+   "item": "波斯毛毯",
+   "delta": 0,
+   "init": null,
+   "unit": "卷"
+  },
+  {
+   "item": "伤员",
+   "delta": 0,
+   "init": null,
+   "unit": "人"
+  }
+ ],
+ "ending": "伤情或险情突发",
+ "check": {
+  "must": true,
+  "forbid_hit": true,
+  "time": true,
+  "ending": true,
+  "why": ""
+ }
+}
