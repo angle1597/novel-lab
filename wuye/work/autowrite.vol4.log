@@ -532,3 +532,12 @@
 [12-08 08:49:33] llm ok ch146_fix3 gemini#2/gemini-flash-lite-latest 4秒
 [12-08 08:49:34] 第146章 体检(修3轮后): ok=False 去味指数=88 字数=1940 qc:引号外出现第一/二人称4句（如：想在我的地盘搞消费诱导？｜先
 [12-08 08:49:34] 第146章修3轮仍不达收稿门槛（字数1940；引号外出现第一/二人称4句（如：想在我的地盘搞消），草稿存 work/repair/，进待精修队列，跳过
+[12-08 08:49:44] llm ok ch154_draft gemini#2/gemini-flash-lite-latest 8秒
+[12-08 08:49:44] 第154章 体检(修0轮后): ok=False 去味指数=91 字数=2240 禁用词2
+[12-08 08:49:49] llm ok ch154_fix1 gemini#2/gemini-flash-lite-latest 4秒
+[12-08 08:49:50] 第154章 体检(修1轮后): ok=False 去味指数=92 字数=2232
+[12-08 08:49:54] llm ok ch154_fix2 gemini#2/gemini-flash-lite-latest 4秒
+[12-08 08:49:55] 第154章 体检(修2轮后): ok=False 去味指数=92 字数=2394 禁用词1
+[12-08 08:50:00] llm ok ch154_fix3 gemini#2/gemini-flash-lite-latest 4秒
+[12-08 08:50:00] 第154章 体检(修3轮后): ok=False 去味指数=92 字数=2484 禁用词1
+[12-08 08:50:00] 第154章修3轮仍不达收稿门槛（禁用词1处；字数2484），草稿存 work/repair/，进待精修队列，跳过
