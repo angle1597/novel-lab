@@ -596,3 +596,12 @@
 [12-08 10:23:38] llm ok ch247_fix3 gemini/gemini-3.1-flash-lite-preview 6秒
 [12-08 10:23:38] 第247章 体检(修3轮后): ok=False 去味指数=89 字数=2596 禁用词1
 [12-08 10:23:38] 第247章修3轮仍不达收稿门槛（禁用词1处；字数2596），草稿存 work/repair/，进待精修队列，跳过
+[12-08 10:23:57] llm ok ch248_draft gemini/gemini-3.1-flash-lite-preview 5秒
+[12-08 10:23:57] 第248章 体检(修0轮后): ok=False 去味指数=77 字数=1294 禁用词1
+[12-08 10:24:02] llm ok ch248_fix1 gemini/gemini-3.1-flash-lite-preview 4秒
+[12-08 10:24:03] 第248章 体检(修1轮后): ok=False 去味指数=82 字数=1744 禁用词1
+[12-08 10:24:09] llm ok ch248_fix2 gemini/gemini-3.1-flash-lite-preview 5秒
+[12-08 10:24:09] 第248章 体检(修2轮后): ok=False 去味指数=82 字数=2157 禁用词2
+[12-08 10:24:15] llm ok ch248_fix3 gemini#2/gemini-3.1-flash-lite-preview 5秒
+[12-08 10:24:15] 第248章 体检(修3轮后): ok=False 去味指数=83 字数=2114
+[12-08 10:24:15] 第248章修3轮仍不达收稿门槛（去味83<85；字数2114），草稿存 work/repair/，进待精修队列，跳过
