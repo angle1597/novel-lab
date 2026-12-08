@@ -314,5 +314,16 @@
   "tries": 1,
   "light_rechecked": true,
   "gates_after": []
+ },
+ "216": {
+  "score": 10,
+  "chars_before": 2925,
+  "index_before": 90,
+  "gates_before": [],
+  "issues": [],
+  "fixed": false,
+  "tries": 1,
+  "light_rechecked": true,
+  "gates_after": []
  }
 }
