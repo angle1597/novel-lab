@@ -294,7 +294,9 @@ def queue_of(text_res, settings):
         if body_hits.get(n):
             why += [w for w, _ in body_hits[n]]; fix += [c for _, c in body_hits[n] if c]
         if why:
-            q[n] = {"why": why, "rewrite": list(dict.fromkeys(fix))[:12]}
+            fix = sorted(dict.fromkeys(x.strip() for x in fix if x.strip()), key=len, reverse=True)
+            fix = [x for i, x in enumerate(fix) if not any(FP.norm(x) in FP.norm(y) for y in fix[:i])]   # 去掉被更长片段包含的
+            q[n] = {"why": why, "rewrite": fix[:12]}
     return q
 
 def write_outputs(book, comp, refs, text_res, settings, lex, llmres, q, reuse):
