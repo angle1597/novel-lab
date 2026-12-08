@@ -859,5 +859,20 @@
   "qc_ok": true,
   "qc_left": "",
   "index": 91
+ },
+ "40": {
+  "score": null,
+  "chars_before": 3394,
+  "issues": [],
+  "fixed": true,
+  "at": "2026-12-09 00:27",
+  "chars_after": 3128,
+  "deai": null,
+  "qc_fixed": [
+   "合并碎段/去重句"
+  ],
+  "qc_ok": true,
+  "qc_left": "",
+  "index": 92
  }
 }
