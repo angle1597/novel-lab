@@ -427,3 +427,12 @@
 [12-08 18:18:43] 模型 w239_x2_ext1 → gemini#2/gemma-4-31b-it finish=STOP
 [12-08 18:18:43] 第239章 续写段2927字，补完会超上限，丢弃
 [12-08 18:19:52] 模型 w239_trk_j0 → gemini#2/gemma-4-31b-it finish=STOP
+[12-08 18:19:53] 第239章 未过质检，进待修队列：1700字 指数95 字数1700不在硬区间(2800, 4300)；字数1700（要求2800–4300）
+[12-08 18:19:53] ===== 第240章 开写
+[12-08 18:20:44] 模型 w240_d0 → gemini/gemini-3.1-flash-lite finish=STOP
+[12-08 18:23:48] 模型 w240_ext0 → gemini/gemma-4-31b-it finish=STOP
+[12-08 18:23:48] 第240章 续写缺失场景 2157→3860字
+[12-08 18:23:57] 模型 w240_cmp0 → gemini#2/gemini-3.1-flash-lite finish=STOP
+[12-08 18:23:57] 第240章 压缩 3860→3624字
+[12-08 18:24:00] 模型 w240_trk_j0 → gemini#2/gemini-3.1-flash-lite finish=STOP
+[12-08 18:24:00] 第240章 约束卡核对给了不合格但没写理由，视为误判：{'must': True, 'forbid_hit': True, 'time': True, 'ending': True, 'why': ''}
