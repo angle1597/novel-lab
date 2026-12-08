@@ -602,12 +602,12 @@
    }
   ],
   "fixed": false,
-  "tries": 2,
+  "tries": 3,
   "light_rechecked": true,
-  "chars_after": 3151,
-  "index_after": 84,
+  "cont_tries": 2,
   "cont_sig": "85924c8abb3f",
-  "cont_tries": 1,
+  "chars_after": 3101,
+  "index_after": 78,
   "gates_after": []
  },
  "117": {
