@@ -80,3 +80,19 @@
 [12-08 14:45:45] 模型 rq14_qt1_12_j0 → gemini#2/gemma-4-31b-it finish=STOP
 [12-08 14:45:58] 模型 rq14_qt1_24_j0 → gemini#2/gemini-3.1-flash-lite-preview finish=STOP
 [12-08 14:45:58] 第14章 评分None 字数3345→3261 已修；
+[12-08 19:13:20] ===== 待修队列 第1章 第1次（完整复核）：格式修稿（2026-12-08 用户反馈）：引号外出现第一/二人称6句（如：咱们蹲的是个洼地。｜敌军骑兵顺着坡顶压下来，咱们脚底打滑，连刀都），多半是漏了引号的
+[12-08 19:13:21] 模型 rv1_j0 → gemini#2/gemini-3.5-flash-lite finish=STOP
+[12-08 19:13:28] 模型 rv1_edit0 → gemini#2/gemini-3.5-flash-lite finish=STOP
+[12-08 19:13:28] 第1章 质检第1轮未过：['对白：引号外出现第一/二人称6句（如：咱们蹲的是个洼地。｜敌军骑兵顺着坡顶压下来，咱们脚底打滑，连刀都），多半是漏了引号的对白，补上全角“”']
+[12-08 19:13:30] 模型 rq1_qt0_0_j0 → gemini/gemini-3.1-flash-lite finish=STOP
+[12-08 19:13:42] 模型 rq1_qt0_12_j0 → groq/openai/gpt-oss-120b finish=stop
+[12-08 19:13:44] 模型 rq1_qt0_24_j0 → groq/qwen/qwen3.8-27b finish=stop
+[12-08 19:17:08] 模型 rq1_qt0_36_j0 → gemini/gemma-4-31b-it finish=STOP
+[12-08 19:19:28] 模型 rq1_qt0_48_j0 → gemini#2/gemma-4-31b-it finish=STOP
+[12-08 19:19:28] 第1章 质检第2轮未过：['对白：引号外出现第一/二人称6句（如：咱们蹲的是个洼地。｜敌军骑兵顺着坡顶压下来，咱们脚底打滑，连刀都），多半是漏了引号的对白，补上全角“”']
+[12-08 19:21:37] 模型 rq1_qt1_0_j0 → gemini#2/gemma-4-31b-it finish=STOP
+[12-08 19:26:37] 模型 rq1_qt1_12_j0 → gemini/gemma-4-31b-it finish=STOP
+[12-08 19:34:31] 模型 rq1_qt1_24_j0 → gemini/gemma-4-31b-it finish=STOP
+[12-08 19:36:40] 模型 rq1_qt1_36_j0 → gemini/gemma-4-31b-it finish=STOP
+[12-08 19:39:45] 模型 rq1_qt1_48_j0 → gemini#2/gemma-4-31b-it finish=STOP
+[12-08 19:39:45] 第1章 评分9 字数3205→3217 已修；引号外出现第一/二人称6句（如：咱们蹲的是个洼地。｜敌军骑兵顺着坡顶压下来，咱们；喊话没加引号1处（如：喂，别装死，起来干活。一只沾），补上全角“”并单独成段
