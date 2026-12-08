@@ -304,3 +304,12 @@
 [12-08 14:40:20] 第113章 质检第3轮未过：['禁用/句式：不是A而是B ×1']
 [12-08 14:40:43] 模型 w113_p2_0_j0 → gemini#2/gemini-3.5-flash-lite finish=STOP
 [12-08 14:42:18] 模型 w113_trk_j0 → gemini#2/gemma-4-31b-it finish=STOP
+[12-08 14:42:20] 第113章 未过质检，进待修队列：2981字 指数93 禁用/句式：不是A而是B ×1
+[12-08 14:42:20] ===== 第114章 开写
+[12-08 14:42:54] 模型 w114_d0 → gemini#2/gemini-3-flash-preview finish=STOP
+[12-08 14:46:18] 模型 w114_cmp0 → gemini#2/gemma-4-31b-it finish=STOP
+[12-08 14:46:18] 第114章 压缩 4199→4032字
+[12-08 14:46:42] 模型 w114_cmp1 → gemini#2/gemini-3-flash-preview finish=STOP
+[12-08 14:46:42] 第114章 压缩稿字数4078不可用
+[12-08 14:47:27] 模型 w114_trk_j0 → gemini#2/gemini-flash-lite-latest finish=STOP
+[12-08 14:47:27] 第114章 约束卡核对给了不合格但没写理由，视为误判：{'must': True, 'forbid_hit': True, 'time': True, 'ending': True, 'why': ''}
