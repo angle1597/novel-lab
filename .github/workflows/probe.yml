@@ -1,0 +1,22 @@
+name: probe
+# 免费源连通性探针（2026-12-08 体检加）：手动触发，各家一句话，结果写 Step Summary（不写密钥）。
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - working-directory: datang
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_API_KEY_2: ${{ secrets.GEMINI_API_KEY_2 }}
+          MODELSCOPE_API_KEY: ${{ secrets.MODELSCOPE_API_KEY }}
+          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+        run: |
+          for v in MODELSCOPE_API_KEY OPENROUTER_API_KEY GEMINI_API_KEY_2; do
+            x="${!v}"; echo "- $v：长度 ${#x}，$(printf '%s' "$x" | LC_ALL=C grep -q '[^ -~]' && echo 含非ASCII字符 || echo 纯ASCII)，首尾空白：$([ "$x" != "$(echo -n "$x" | xargs)" ] && echo 有 || echo 无)" | tee -a "$GITHUB_STEP_SUMMARY"
+          done
+          python3 work/probe.py 2>&1 | tee -a "$GITHUB_STEP_SUMMARY"
