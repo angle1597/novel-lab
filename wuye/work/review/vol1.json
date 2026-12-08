@@ -531,7 +531,8 @@
   "gates_after": []
  },
  "21": {
-  "draft_tries": 3
+  "draft_tries": 0,
+  "resets": 1
  },
  "22": {
   "score": 0,
