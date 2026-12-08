@@ -48,5 +48,8 @@
  },
  "64": {
   "draft_tries": 3
+ },
+ "70": {
+  "draft_tries": 3
  }
 }
