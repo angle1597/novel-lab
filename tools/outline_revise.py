@@ -258,7 +258,7 @@ def make_plan(b, k, todo, done_ch, docs, rules):
         note = "“郑景隆”“郑氏亏空账目”在本卷不该出现时填空数组；卷五卷六卷七“郑氏亏空账目”至少一条；“技术失败”“猜疑”若已写章里已有，也要在未写章再安排一次。"
     else:
         schema = '{"单元":[{"章":[起,止],"开局请求或投诉":"","两难":"","通知":"","对方钻的漏洞":"","反杀":"","打脸与收获":""}],"卷高潮":{"章":整数,"手段":""},"公章来历":整数,"涂改者":整数,"私心单元":{"李姐":整数,"林梦":整数,"陈建国":整数},"反派先赢":{"章":整数,"内容":""},"阳寿收入":[{"章":整数,"类型":"罚没或卷末结算","说明":""}],"要删改的旧安排":["一句"]}'
-        note = "单元可以跨过已写章，但单元里要改的环节必须落在未写章；“阳寿收入”没有就填空数组，卷末结算只能在本卷最后一章。"
+        note = "单元可以跨过已写章，但单元里要改的环节必须落在未写章；“阳寿收入”没有就填空数组，卷末结算只能在本卷最后一章" + ("（本卷最后一章已写，不要安排卷末结算）" if z not in todo else "") + "。“要删改的旧安排”可以点名要删的禁区内容，其余字段不得出现投票、选票、登记、核验、守则、清零、秩序值等词。"
     p = f"""你是番茄男频小说{b.title}的总编。本卷（第{a}–{z}章）已写正文的章不能改，只能改下面“未写章”的细纲。
 先给出本卷未写章的修订计划，满足【修订要求】里每一条。计划里所有“章”必须是未写章之一：{todo}。
 {note}
@@ -272,12 +272,12 @@ def make_plan(b, k, todo, done_ch, docs, rules):
 {locked}
 【未写章旧细纲摘要（待改）】
 {old}"""
-    for i in range(TRIES):
+    for i in range(BATCH_TRIES):
         o = parse_json(call(b, p, f"or_{b.name}_v{k}_plan_{i}", json_mode=True))
         errs = check_plan(b, k, o, todo)
         if not errs: return o
         log(f"卷{k}计划第{i+1}次不合格：{errs}"); p += f"\n【上次不合格原因，必须改掉】{errs}"
-    die(f"{b.cn}卷{k}修订计划三次校验不过：{errs}")
+    die(f"{b.cn}卷{k}修订计划{BATCH_TRIES}次校验不过：{errs}")
 
 def check_plan(b, k, o, todo):
     if not isinstance(o, dict): return ["不是 JSON 对象"]
@@ -311,13 +311,13 @@ def check_plan(b, k, o, todo):
             for u in o["单元"]:
                 r = u.get("章", [])
                 if not (isinstance(r, list) and len(r) == 2 and all(isinstance(x, int) for x in r) and a <= r[0] <= r[1] <= z): errs.append(f"单元章范围不对：{r}"); continue
-                if not (2 <= r[1] - r[0] + 1 <= 6): errs.append(f"单元 {r} 长度不在3–5章左右")
+                if not (2 <= r[1] - r[0] + 1 <= 8): errs.append(f"单元 {r} 太长或太短（应3–5章，跨已写章最多8章）")
                 if not any(x in T for x in range(r[0], r[1] + 1)): errs.append(f"单元 {r} 没有未写章")
             for x in o.get("阳寿收入", []):
                 ch(x.get("章"), "阳寿收入")
                 if "结算" in x.get("类型", "") and x.get("章") != z: errs.append("卷末结算只能在本卷最后一章")
                 if x.get("类型", "") not in ("罚没", "卷末结算"): errs.append(f"阳寿收入类型只能是罚没或卷末结算：{x.get('类型')}")
-            errs += bad_hits(b, k, json.dumps(o, ensure_ascii=False).replace("\\n", ""))
+            errs += bad_hits(b, k, json.dumps({x: y for x, y in o.items() if x != "要删改的旧安排"}, ensure_ascii=False).replace("\\n", ""))
             if k >= 4:
                 hc = o["卷高潮"].get("手段", "")
                 if re.search(r"会审|开会|大会|会议|宣读", hc) and k != 8: errs.append(f"卷高潮手段不得是开会/会审：{hc}")
