@@ -11,6 +11,7 @@ permissions:
 concurrency: {group: wuye-review, cancel-in-progress: false}
 env:
   GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+  GEMINI_API_KEY_2: ${{ secrets.GEMINI_API_KEY_2 }}
   ZAI_API_KEY: ${{ secrets.ZAI_API_KEY }}
   GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
   MODELSCOPE_API_KEY: ${{ secrets.MODELSCOPE_API_KEY }}

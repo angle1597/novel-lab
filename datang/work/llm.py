@@ -9,6 +9,10 @@
 import sys, os, re, json, time, datetime, urllib.request, urllib.error
 
 G, Q, O, Z = (os.getenv(k) for k in ("GEMINI_API_KEY", "GROQ_API_KEY", "OPENROUTER_API_KEY", "ZAI_API_KEY"))
+# 2026-12-08：第二个 Gemini key（GEMINI_API_KEY_2，可空）。两个 key 各自熔断（槽1 熔断名 "gemini/<模型>"，槽2 "gemini#2/<模型>"），
+# 按 LLM_LANE 错开首选 key；一个 key 429/日额度熔断后同一模型自动换另一个 key。KEY_2 为空时与单 key 行为完全一致。
+GSLOTS = [(i, k) for i, k in ((1, G), (2, os.getenv("GEMINI_API_KEY_2"))) if k]
+G = G or (GSLOTS[0][1] if GSLOTS else None)   # 只配了 KEY_2 时也能列模型、进链
 MS = os.getenv("MODELSCOPE_API_KEY")   # 魔搭 api-inference（Qwen 系每日免费额度）；没配 secret 就不进链
 # 2026-12-08：Hugging Face Inference Providers 实测要预付费额度（账号 billingMode=prepaid），不接入。
 # OpenRouter 只用 id 以 “:free” 结尾的模型，_call 里再硬校验一次，绝不走付费模型。
@@ -91,11 +95,11 @@ def _gemini_reset_secs():
     if nxt <= now: nxt += datetime.timedelta(days=1)
     return (nxt - now).total_seconds()
 
-def _gemini(m, prompt, json_mode):
+def _gemini(m, prompt, json_mode, gkey=None):
     gc = {"temperature": 1.0, "maxOutputTokens": 8192 if "gemma" in m else 32768}
     if json_mode and "gemma" not in m: gc["responseMimeType"] = "application/json"
     d = _post(f"https://generativelanguage.googleapis.com/v1beta/models/{m}:generateContent",
-              {"contents": [{"parts": [{"text": prompt}]}], "generationConfig": gc}, {"x-goog-api-key": G})
+              {"contents": [{"parts": [{"text": prompt}]}], "generationConfig": gc}, {"x-goog-api-key": gkey or G})
     c = (d.get("candidates") or [{}])[0]
     parts = (c.get("content") or {}).get("parts") or []
     text = "".join(p.get("text", "") for p in parts if not p.get("thought"))
@@ -111,8 +115,8 @@ def _oai(base, key, m, prompt, json_mode, extra=None):
     fr = ch.get("finish_reason", "")
     return text, ("MAX_TOKENS" if fr == "length" else fr)
 
-def _call(prov, m, prompt, json_mode):
-    if prov == "gemini": return _gemini(m, prompt, json_mode)
+def _call(prov, m, prompt, json_mode, gkey=None):
+    if prov == "gemini": return _gemini(m, prompt, json_mode, gkey)
     if prov == "modelscope": return _oai("https://api-inference.modelscope.cn/v1", MS, m, prompt, json_mode)
     if prov == "openrouter" and not m.endswith(":free"): raise ValueError(f"拒绝非免费 OpenRouter 模型 {m}")
     if prov == "zai": return _oai("https://api.z.ai/api/paas/v4", Z, m, prompt, json_mode)
@@ -139,19 +143,25 @@ def _classify(prov, key, code, body):
     if code >= 500: return _trip(key, 90, f"服务端 {code}")
     return None
 
+def _gorder():
+    """本路的 Gemini key 尝试顺序：[(熔断名前缀, key)]。按 LLM_LANE 轮转首选槽，让各路分摊到两个 key。"""
+    if len(GSLOTS) < 2: return [("gemini", k) for _, k in GSLOTS[:1]]
+    i = (int(os.getenv("LLM_LANE") or 0) + 0) % len(GSLOTS)
+    return [("gemini" if n == 1 else f"gemini#{n}", k) for n, k in GSLOTS[i:] + GSLOTS[:i]]
+
 def generate(prompt, role="draft", json_mode=False, deadline=None, tag=""):
     deadline = deadline or float(os.getenv("DATANG_DEADLINE") or (time.time() + 3600))
     chain = chains().get(role) or chains()["draft"]
     if not chain: raise LLMUnavailable("没有任何可用的 API key")
     while True:
         tried = 0
-        for prov, m in chain:
-            key = f"{prov}/{m}"
+        for prov, m, gname, gkey in [(p, m, g, k) for p, m in chain for g, k in (_gorder() if p == "gemini" else [(p, None)])]:
+            key = f"{gname}/{m}"
             if key in _load(): continue
             if time.time() > deadline: raise LLMUnavailable("到 deadline")
             tried += 1
             try:
-                text, finish = _call(prov, m, prompt, json_mode)
+                text, finish = _call(prov, m, prompt, json_mode, gkey)
                 if text and len(text.strip()) > 20:
                     _err(f"[llm] ok model={key} role={role} finish={finish} tag={tag}")
                     return {"text": text, "model": key, "finish": finish}

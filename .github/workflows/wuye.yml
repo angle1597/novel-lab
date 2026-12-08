@@ -16,6 +16,7 @@ permissions:
 concurrency: {group: wuye, cancel-in-progress: false}
 env:
   GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+  GEMINI_API_KEY_2: ${{ secrets.GEMINI_API_KEY_2 }}
   ZAI_API_KEY: ${{ secrets.ZAI_API_KEY }}
   GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
   MODELSCOPE_API_KEY: ${{ secrets.MODELSCOPE_API_KEY }}
@@ -47,7 +48,7 @@ jobs:
           print('upto=' + str(LG.load('wuye/novel/facts.md')['upto']))
           P
           cat "$GITHUB_OUTPUT" | tee -a "$GITHUB_STEP_SUMMARY"
-          echo "- 已配置的免费源：$(for v in GEMINI_API_KEY GROQ_API_KEY ZAI_API_KEY MODELSCOPE_API_KEY OPENROUTER_API_KEY; do [ -n "${!v}" ] && printf '%s ' $v; done)" >> "$GITHUB_STEP_SUMMARY"
+          echo "- 已配置的免费源：$(for v in GEMINI_API_KEY GEMINI_API_KEY_2 GROQ_API_KEY ZAI_API_KEY MODELSCOPE_API_KEY OPENROUTER_API_KEY; do [ -n "${!v}" ] && printf '%s ' $v; done)" >> "$GITHUB_STEP_SUMMARY"
   skeleton:
     needs: prep
     if: ${{ needs.prep.outputs.stop == '0' }}
