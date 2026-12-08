@@ -297,3 +297,61 @@
 [12-09 04:17:28] 模型 rq255_qt2_24_j0 → gemini/gemma-4-31b-it finish=STOP
 [12-09 04:19:31] 模型 rq255_qt2_36_j0 → gemini#2/gemma-4-31b-it finish=STOP
 [12-09 04:19:31] 第255章 评分7 字数3343 修稿未采用；【原创性审查：本章上一稿与本书第256,139章重复77字（最长32字）。重写时；引号外出现第一/二人称4句（如：陆大人，您的棋盘布得太快了。｜苏我赤狛的伏兵被分；情节重复且注水。文中两次使用了‘被驱赶的羊’这一比喻，且在金庾信完成章尾钩子评价；章尾钩子失效。细纲要求章尾钩子为金庾信的评价，但正文将其放在了中间，结尾变成了陆
+[12-09 04:20:49] 模型 rv257_j0 → gemini#2/gemma-4-31b-it finish=STOP
+[12-09 04:23:12] 模型 rv257_edit0 → gemini#2/gemma-4-31b-it finish=STOP
+[12-09 04:26:22] 模型 rv257_cmp0 → gemini#2/gemma-4-31b-it finish=STOP
+[12-09 04:26:22] 第257章 压缩 4173→4116字
+[12-09 04:28:51] 模型 rv257_cmp1 → gemini#2/gemma-4-31b-it finish=STOP
+[12-09 04:28:51] 第257章 压缩 4116→4076字
+[12-09 04:28:51] 第257章 质检第1轮未过：['禁用/句式：禁用词「瞬间」×2', '禁用/句式：禁用词「深邃」×1', '禁用/句式：心理总结句（他知道/意识到…是）×1', '禁用/句式：不是A而是B ×1', '现代物/现代词：坐标', '对白：引号外出现第一/二人称6句（如：在当地的等级制度里，他这种规模的豪族只能算作｜按照当地的地理环境和苏我赤狛的人数，对方的库），多半是漏了引号的对白，补上全角“”']
+[12-09 04:29:44] 模型 rq257_p0_0_j0 → gemini#2/gemma-4-31b-it finish=STOP
+[12-09 04:31:10] 模型 rq257_qt0_0_j0 → gemini#2/gemma-4-31b-it finish=STOP
+[12-09 04:33:45] 模型 rq257_qt0_12_j0 → gemini/gemma-4-31b-it finish=STOP
+[12-09 04:35:35] 模型 rq257_qt0_24_j0 → gemini/gemma-4-31b-it finish=STOP
+[12-09 04:37:24] 模型 rq257_qt0_36_j0 → gemini#2/gemma-4-31b-it finish=STOP
+[12-09 04:38:40] 模型 rq257_qt0_48_j0 → gemini#2/gemma-4-31b-it finish=STOP
+[12-09 04:40:16] 模型 rq257_qt0_60_j0 → gemini#2/gemma-4-31b-it finish=STOP
+[12-09 04:41:44] 模型 rq257_qt0_72_j0 → gemini#2/gemma-4-31b-it finish=STOP
+[12-09 04:43:33] 模型 rq257_qt0_84_j0 → gemini#2/gemma-4-31b-it finish=STOP
+[12-09 04:45:17] 模型 rq257_qt0_96_j0 → gemini/gemma-4-31b-it finish=STOP
+[12-09 04:47:31] 模型 rq257_qt0_108_j0 → gemini#2/gemma-4-26b-a4b-it finish=STOP
+[12-09 04:48:19] 模型 rq257_qt0_120_j0 → gemini#2/gemma-4-31b-it finish=STOP
+[12-09 04:50:13] 模型 rq257_qt0_132_j0 → gemini#2/gemma-4-31b-it finish=STOP
+[12-09 04:51:55] 模型 rq257_qt0_144_j0 → gemini#2/gemma-4-31b-it finish=STOP
+[12-09 04:53:44] 模型 rq257_qt0_156_j0 → gemini#2/gemma-4-31b-it finish=STOP
+[12-09 04:54:56] 模型 rq257_qt0_168_j0 → gemini#2/gemma-4-31b-it finish=STOP
+[12-09 04:54:56] 第257章 质检第2轮未过：['对白：引号外出现第一/二人称6句（如：在当地的等级制度里，他这种规模的豪族只能算作｜按照当地的地理环境和苏我赤狛的人数，对方的库），多半是漏了引号的对白，补上全角“”']
+[12-09 04:55:46] 模型 rq257_p1_0_j0 → gemini/gemma-4-31b-it finish=STOP
+[12-09 04:57:37] 模型 rq257_qt1_0_j0 → gemini/gemma-4-31b-it finish=STOP
+[12-09 05:00:22] 模型 rq257_qt1_12_j0 → gemini#2/gemma-4-31b-it finish=STOP
+[12-09 05:02:05] 模型 rq257_qt1_24_j0 → gemini/gemma-4-26b-a4b-it finish=STOP
+[12-09 05:03:46] 模型 rq257_qt1_36_j0 → gemini#2/gemma-4-31b-it finish=STOP
+[12-09 05:05:05] 模型 rq257_qt1_48_j0 → gemini/gemma-4-31b-it finish=STOP
+[12-09 05:07:00] 模型 rq257_qt1_60_j0 → gemini/gemma-4-31b-it finish=STOP
+[12-09 05:08:48] 模型 rq257_qt1_72_j0 → gemini#2/gemma-4-31b-it finish=STOP
+[12-09 05:10:40] 模型 rq257_qt1_84_j0 → gemini#2/gemma-4-31b-it finish=STOP
+[12-09 05:14:36] 模型 rq257_qt1_96_j0 → gemini#2/gemma-4-26b-a4b-it finish=STOP
+[12-09 05:16:01] 模型 rq257_qt1_108_j0 → gemini#2/gemma-4-31b-it finish=STOP
+[12-09 05:16:04] 模型 rq257_qt1_120_j0 → groq/openai/gpt-oss-120b finish=stop
+[12-09 05:16:07] 模型 rq257_qt1_132_j0 → groq/openai/gpt-oss-120b finish=stop
+[12-09 05:17:32] 模型 rq257_qt1_144_j0 → gemini#2/gemma-4-31b-it finish=STOP
+[12-09 05:19:43] 模型 rq257_qt1_156_j0 → gemini#2/gemma-4-31b-it finish=STOP
+[12-09 05:20:35] 模型 rq257_qt1_168_j0 → gemini#2/gemma-4-31b-it finish=STOP
+[12-09 05:20:35] 第257章 质检第3轮未过：['对白：引号外出现第一/二人称6句（如：在当地的等级制度里，他这种规模的豪族只能算作｜按照当地的地理环境和苏我赤狛的人数，对方的库），多半是漏了引号的对白，补上全角“”']
+[12-09 05:21:38] 模型 rq257_p2_0_j0 → gemini/gemma-4-31b-it finish=STOP
+[12-09 05:23:12] 模型 rq257_qt2_0_j0 → gemini/gemma-4-31b-it finish=STOP
+[12-09 05:26:31] 模型 rq257_qt2_12_j0 → gemini#2/gemma-4-31b-it finish=STOP
+[12-09 05:28:43] 模型 rq257_qt2_24_j0 → gemini#2/gemma-4-31b-it finish=STOP
+[12-09 05:30:06] 模型 rq257_qt2_36_j0 → gemini#2/gemma-4-31b-it finish=STOP
+[12-09 05:31:38] 模型 rq257_qt2_48_j0 → gemini#2/gemma-4-31b-it finish=STOP
+[12-09 05:33:16] 模型 rq257_qt2_60_j0 → gemini#2/gemma-4-31b-it finish=STOP
+[12-09 05:35:06] 模型 rq257_qt2_72_j0 → gemini#2/gemma-4-31b-it finish=STOP
+[12-09 05:35:07] 模型 rq257_qt2_84_j0 → groq/qwen/qwen3.8-27b finish=stop
+[12-09 05:36:46] 模型 rq257_qt2_96_j0 → gemini#2/gemma-4-31b-it finish=STOP
+[12-09 05:36:47] 模型 rq257_qt2_108_j0 → groq/qwen/qwen3.8-27b finish=stop
+[12-09 05:36:48] 模型 rq257_qt2_120_j0 → groq/qwen/qwen3.8-27b finish=stop
+[12-09 05:36:49] 模型 rq257_qt2_132_j0 → groq/qwen/qwen3.8-27b finish=stop
+[12-09 05:38:55] 模型 rq257_qt2_144_j0 → gemini/gemma-4-31b-it finish=STOP
+[12-09 05:40:11] 模型 rq257_qt2_156_j0 → gemini#2/gemma-4-31b-it finish=STOP
+[12-09 05:42:57] 模型 rq257_qt2_168_j0 → gemini/gemma-4-31b-it finish=STOP
+[12-09 05:42:57] 第257章 评分6 字数2917→4076 已修；字数不足：2917字，需补到3000以上（扩写细纲里写薄了的场景，不灌水）；引号外出现第一/二人称7句（如：在倭国的等级制度里，他这种规模的豪族只能算作｜按；出现现代英语单词，极其严重的AI腔/低级错误。原句：'以后怎么 possibly；严重缺失细纲中的【转折】情节。细纲明确要求：'倒戈的豪族在关键时刻打开了城门，但
