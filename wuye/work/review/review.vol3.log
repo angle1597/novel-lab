@@ -165,3 +165,18 @@
 [12-08 06:28:08] llm ok rv116_fix gemini#2/gemini-flash-lite-latest 4秒
 [12-08 06:28:08] 第116章修稿未过门槛：去味84<85；字数2700；字数不足：2700字，需补到3000以上（扩写关键场景，不灌水）；段落过碎：叙述段里单句成段 17/40=42%（上限40%），把同一动作/同一场景的碎句并成40–120字的段
 [12-08 06:28:09] 第116章 待修草稿修3轮仍未过门槛：去味73<85
+[12-08 06:28:11] llm ok rv118_fix_light gemini#2/gemini-flash-lite-latest 0秒
+[12-08 06:28:12] 第118章 轻修未采用：禁用词1处
+[12-08 06:28:17] llm ok rv118_fix gemini#2/gemini-flash-lite-latest 5秒
+[12-08 06:28:17] 第118章修稿未过门槛：禁用词2处
+[12-08 06:28:19] llm ok rv118_fix_light gemini#2/gemini-flash-lite-latest 0秒
+[12-08 06:28:19] 第118章 轻修未采用：禁用词1处
+[12-08 06:28:25] llm ok rv118_fix gemini#2/gemini-flash-lite-latest 5秒
+[12-08 06:28:25] 第118章修稿未过门槛：禁用词2处
+[12-08 06:28:27] llm ok rv118_fix_light gemini#2/gemini-3.1-flash-lite-preview 0秒
+[12-08 06:28:27] 第118章 轻修未采用：禁用词1处
+[12-08 06:28:35] llm ok rv118_fix gemini#2/gemini-3.1-flash-lite-preview 8秒
+[12-08 06:28:36] 第118章修稿未过门槛：去味70<85；禁用词6处；字数2443；字数不足：2443字，需补到3000以上（扩写关键场景，不灌水）
+[12-08 06:31:36] llm ok rv118_fix_light gemini#2/gemini-3.1-flash-lite-preview 179秒
+[12-08 06:31:37] 第118章 轻修未采用：禁用词1处
+[12-08 06:31:37] 第118章 待修草稿修3轮仍未过门槛：禁用词2处
