@@ -411,7 +411,8 @@
   "tries": 1,
   "chars_after": 3346,
   "index_after": 91,
-  "gates_after": []
+  "gates_after": [],
+  "light_rechecked": true
  },
  "15": {
   "score": 8,
