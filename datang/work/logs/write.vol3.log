@@ -328,3 +328,10 @@
 [12-08 14:54:04] 模型 w116_p0_0_j0 → gemini#2/gemini-3.1-flash-lite finish=STOP
 [12-08 14:54:21] 模型 w116_trk_j0 → gemini#2/gemini-3.1-flash-lite-preview finish=STOP
 [12-08 14:54:21] 第116章 约束卡核对给了不合格但没写理由，视为误判：{'must': True, 'forbid_hit': True, 'time': True, 'ending': True, 'why': ''}
+[12-08 14:54:23] 第116章 定稿：3205字 指数94 
+[12-08 14:54:23] ===== 第117章 开写
+[12-08 14:54:53] 模型 w117_d0 → gemini#2/gemini-3-flash-preview finish=STOP
+[12-08 14:54:53] 第117章 质检第1轮未过：['禁用/句式：禁用词「瞬间」×1', '禁用/句式：禁用词「一抹」×1', '禁用/句式：禁用词「不容置疑」×1']
+[12-08 14:57:14] 模型 w117_p0_0_j0 → gemini#2/gemma-4-31b-it finish=STOP
+[12-08 14:58:11] 模型 w117_trk_j0 → gemini#2/gemma-4-26b-a4b-it finish=STOP
+[12-08 14:58:11] 第117章 约束卡核对给了不合格但没写理由，视为误判：{'must': True, 'forbid_hit': True, 'time': True, 'ending': True, 'why': ''}
