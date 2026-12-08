@@ -270,3 +270,11 @@
 [12-08 16:50:55] 模型 w308_p0_0_j0 → gemini/gemma-4-31b-it finish=STOP
 [12-08 16:53:04] 模型 w308_trk_j0 → gemini#2/gemma-4-26b-a4b-it finish=STOP
 [12-08 16:53:04] 第308章 约束卡核对给了不合格但没写理由，视为误判：{'must': True, 'forbid_hit': True, 'time': True, 'ending': True, 'why': ''}
+[12-08 16:53:06] 第308章 定稿：3652字 指数95 
+[12-08 16:53:06] ===== 第309章 开写
+[12-08 16:53:42] 模型 w309_d0 → gemini/gemini-3-flash-preview finish=STOP
+[12-08 16:56:27] 模型 w309_cmp0 → gemini#2/gemma-4-31b-it finish=STOP
+[12-08 16:56:27] 第309章 压缩 4271→3766字
+[12-08 16:56:27] 第309章 质检第1轮未过：['禁用/句式：不是A而是B ×1']
+[12-08 16:57:57] 模型 w309_p0_0_j0 → gemini/gemma-4-31b-it finish=STOP
+[12-08 16:59:58] 模型 w309_trk_j0 → gemini/gemma-4-31b-it finish=STOP
