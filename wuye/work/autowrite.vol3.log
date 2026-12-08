@@ -453,3 +453,12 @@
 [12-08 08:14:01] llm ok ch87_fix3 gemini/gemini-3.1-flash-lite-preview 11秒
 [12-08 08:14:01] 第87章 体检(修3轮后): ok=False 去味指数=90 字数=2608
 [12-08 08:14:01] 第87章修3轮仍不达收稿门槛（字数2608），草稿存 work/repair/，进待精修队列，跳过
+[12-08 08:14:26] llm ok ch88_draft gemini/gemini-flash-lite-latest 6秒
+[12-08 08:14:26] 第88章 体检(修0轮后): ok=False 去味指数=91 字数=1247 禁用词1
+[12-08 08:14:29] llm ok ch88_fix1 gemini/gemini-flash-lite-latest 3秒
+[12-08 08:14:30] 第88章 体检(修1轮后): ok=False 去味指数=91 字数=1324
+[12-08 08:14:34] llm ok ch88_fix2 gemini/gemini-flash-lite-latest 4秒
+[12-08 08:14:34] 第88章 体检(修2轮后): ok=False 去味指数=81 字数=1671 禁用词1
+[12-08 08:14:38] llm ok ch88_fix3 gemini/gemini-flash-lite-latest 3秒
+[12-08 08:14:38] 第88章 体检(修3轮后): ok=False 去味指数=81 字数=1669
+[12-08 08:14:38] 第88章修3轮仍不达收稿门槛（去味81<85；字数1669），草稿存 work/repair/，进待精修队列，跳过
