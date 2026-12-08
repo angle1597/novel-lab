@@ -398,3 +398,23 @@
 [12-08 16:09:31] 模型 w189_e2_edit0 → gemini/gemini-3.5-flash-lite finish=STOP
 [12-08 16:09:31] 第189章 修改稿缩水 2850→1683，不收
 [12-08 16:09:34] 模型 w189_trk_j0 → gemini/gemini-3.5-flash-lite finish=STOP
+[12-08 16:09:36] 第189章 未过质检，进待修队列：2850字 指数93 重复：整句重复 “九郎，这笔账目，若是按百济豪族交上来的赋税核对｜崔砚站在一旁，手里捧着一份厚厚的卷宗，脸色有些发｜“九郎，还有一事，我不得不说。”
+[12-08 16:09:36] ===== 第190章 开写
+[12-08 16:09:47] 模型 w190_d0 → gemini/gemini-3.5-flash-lite finish=STOP
+[12-08 16:09:47] 第190章 初稿被输出门拦下（第1次）：出现禁用词：算盘
+[12-08 16:09:59] 模型 w190_d1 → gemini/gemini-3.5-flash-lite finish=STOP
+[12-08 16:10:10] 模型 w190_ext0 → gemini/gemini-3.5-flash-lite finish=STOP
+[12-08 16:10:10] 第190章 续写段2381字，补完会超上限，丢弃
+[12-08 16:10:20] 模型 w190_ext1 → gemini#2/gemini-3.1-flash-lite finish=STOP
+[12-08 16:10:20] 第190章 续写缺失场景 1953→3056字
+[12-08 16:10:20] 第190章 质检第1轮未过：['禁用/句式：禁用词「仿佛」×1', '禁用/句式：禁用词「一丝」×2', '禁用/句式：禁用词「不容置疑」×2', '禁用/句式：不是A而是B ×2', '输出门：正文混入元信息【插入点之前】、【插入点之后】（删掉，只留小说正文）', '去味指数84<85']
+[12-08 16:10:31] 模型 w190_p0_0_j0 → gemini#2/gemini-3.1-flash-lite finish=STOP
+[12-08 16:10:36] 模型 w190_p0_12_j0 → gemini#2/gemini-3.1-flash-lite finish=STOP
+[12-08 16:10:47] 模型 w190_e0_edit0 → gemini#2/gemini-3.1-flash-lite finish=STOP
+[12-08 16:10:47] 第190章 质检第2轮未过：['输出门：正文混入元信息【插入点之前】（删掉，只留小说正文）']
+[12-08 16:10:52] 模型 w190_p1_0_j0 → gemini#2/gemini-3.1-flash-lite finish=STOP
+[12-08 16:11:03] 模型 w190_e1_edit0 → gemini#2/gemini-3.1-flash-lite finish=STOP
+[12-08 16:11:03] 第190章 质检第3轮未过：['输出门：正文混入元信息【插入点之前】（删掉，只留小说正文）']
+[12-08 16:11:11] 模型 w190_p2_0_j0 → gemini#2/gemini-3.1-flash-lite finish=STOP
+[12-08 16:11:17] 模型 w190_e2_edit0 → gemini/gemini-3.5-flash-lite finish=STOP
+[12-08 16:11:19] 模型 w190_trk_j0 → gemini/gemini-3.5-flash-lite finish=STOP
