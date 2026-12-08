@@ -3,11 +3,14 @@
 1 normalize(text)：纯格式清理，不改任何文字——去 BOM、去标题前杂行、标题行只留“# 第N章 标题”、标题后恰好一个空行、
   删掉只有 ---/***/```/### 之类符号的行、去段首尾空白（含全角空格缩进）、段与段之间恰好一个空行、文件以单个换行结尾。
 2 quote_issues(text)：对白缺全角引号的检测（引号不配对、“说：”后没引号、引号外出现第一/二人称或喊话叹词）。
-3 para_issues(text)：段落风格（叙事段过长、几句对白/他人台词挤在一段）。
+3 para_issues(text)：段落风格。2026-12-08 晚改：按导出时的样子（先 tools/relayout.py 重排）判，只报 relayout 处理不了的——
+  长段超限（仍超120字的段≥3段或任一段>200字）。标准见 research/番茄排版规范.md。
 4 plain(text)：导出给人看的纯文本（标题去掉 #），发邮件/导出用。
 命令行：python3 tools/chapfmt.py scan  wuye|datang   → 列出格式问题
         python3 tools/chapfmt.py clean wuye|datang   → 就地清理（只动格式），打印改了哪些章"""
 import os, re, sys
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import relayout as RL
 
 TITLE = re.compile(r"^\s*#*\s*\**\s*(第\s*(\d+)\s*章)\s*[：:]?\s*(.*?)\s*\**\s*#*\s*$")
 JUNK_LINE = re.compile(r"^\s*(?:-{3,}|\*{3,}|_{3,}|`{3,}\w*|#{1,6}|\*\s*\*\s*\*|＊+|—{3,}|【正文】|正文[：:]?)\s*$")
@@ -66,19 +69,19 @@ def quote_issues(text):
     if call: out.append(f"喊话没加引号{len(call)}处（如：{call[0]}），补上全角“”并单独成段")
     return out
 
+def long_issues(text):
+    """2026-12-08 番茄排版：导出时 relayout 后仍超过120字的段≥3段，或任一段>200字 → 不过（切不开的长台词/逗号长句，要改写）。阈值在 relayout.QC_LONG/QC_MAX。"""
+    try: t = RL.relayout(text)
+    except ValueError: t = text
+    L = [p for p in paras(t) if RL.hz(p) > RL.QC_LONG]
+    if len(L) >= 3 or any(RL.hz(p) > RL.QC_MAX for p in L):
+        return [f"长段超限：重排后仍有{len(L)}段超过{RL.QC_LONG}字（最长{max(RL.hz(p) for p in L)}字，如：{L[0][:16]}…），多是一口气的长台词或逗号连成的长句，长台词拆成你来我往、长句断成两三句；叙事段一般≤50字"]
+    return []
+
 def para_issues(text):
-    ps = paras(text); out = []
-    long_ = [p for p in ps if not p.startswith(("“", "「")) and len(p) > 160]
-    if len(long_) >= 3: out.append(f"叙事段过长：{len(long_)}段超过160字（如：{long_[0][:16]}…），按动作/场景拆成40–120字的段")
-    mixed = []
-    for p in ps:
-        qs = list(re.finditer(r"“[^”]*”", p))
-        if len(qs) < 2: continue
-        for a, b in zip(qs, qs[1:]):
-            mid = p[a.end(): b.start()]
-            if len(SENT.findall(mid)) >= 1 and len(mid) >= 4: mixed.append(p[:18]); break
-    if len(mixed) >= 3: out.append(f"对话没有独段：{len(mixed)}段里两句台词中间夹着完整叙述句（如：{mixed[0]}…），一人一句台词单独成段，动作描写另起")
-    return out
+    """2026-12-08 晚：只报长段超限。原“对话没有独段”不再报——导出时 relayout 已把新台词另起一段；
+    重排后仍同段的两句台词多是同一人接着说（“……”他顿了顿，“……”），番茄允许“某某说”和台词同段。"""
+    return long_issues(text)
 
 def plain(text):
     tl, rest = split_title(normalize(text))

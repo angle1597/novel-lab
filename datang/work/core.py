@@ -208,7 +208,7 @@ def qc(text, n):
     if junk: probs.append("输出门：正文混入" + "；".join(junk) + "（删掉，只留小说正文）")
     if body_of(text).count("“") < 6: probs.append("输出门：对白缺少全角引号“”（人物说出口的话必须用“”括起来）")
     probs += ["对白：" + x for x in chapfmt.quote_issues(text)]   # 2026-12-08 漏引号检测（第1章开头喊话没加引号）
-    try:   # 2026-12-08 结构检查：段落过碎/超长、整句重复、非主角视角收尾、套路悬念钩子
+    try:   # 2026-12-08 结构检查：长段超限（晚间取消“过碎”）、整句重复、非主角视角收尾、套路悬念钩子
         import shape
         probs += shape.probs(text, shape.names_of(outline_of(n)))
     except Exception as e:

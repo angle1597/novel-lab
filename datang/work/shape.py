@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """章节结构检查与确定性修整（2026-12-08 按总编指导落地，不调模型、不降速）。
-- 段落过碎：单句段占比 > 40% 或平均段长 < 18 字 → 不过；reflow() 把相邻的短叙述段合并成 40–120 字的段，超长段按句切开。
+- 段落（2026-12-08 晚按 research/番茄排版规范.md 改）：取消“段落过碎”不过；改为长段超限（导出重排后仍超120字的段≥3段或任一段>200字）不过。
+  tidy() 不再合并短段（旧 reflow 把短段并成40–120字，和番茄手机短段相反）；分段交给导出时的 tools/relayout.py。
 - 句级重复：同章整句（≥15 字）重复 → 不过；dedupe() 删掉叙述里后出现的重复句（对白重复留给模型改）。
 - 收尾：末 3 段不出现主角、且末段以其他人物开头 → 非主角视角收尾，不过；套路钩子（他不知道的是／一场风暴正在酝酿／然而……／这只是开始）→ 不过。
 可命令行：python3 work/shape.py 章节文件  → 打印问题。"""
@@ -67,8 +68,7 @@ def ending_probs(text, names=()):
 def probs(text, names=()):
     out = []
     n, sr, avg = stats(text)
-    if n and (sr > 0.40 or avg < 18): out.append(f"段落：过碎（{n}段，单句段{sr:.0%}，平均段长{avg:.1f}字；要求单句段≤40%、平均≥18字）")
-    if n and max(len(p) for p in paras(text)) > 600: out.append("段落：有超长段（>600字），要分段")
+    if n: out += ["段落：" + x for x in core.chapfmt.long_issues(text)]   # 2026-12-08 晚：取消“过碎”，只判长段超限
     d = dup_sents(text)
     if d: out.append("重复：整句重复 " + "｜".join(x[:24] for x in d[:3]))
     out += ending_probs(text, names)
@@ -87,7 +87,7 @@ def _split_long(p, limit=160):
     return out
 
 def reflow(text):
-    """确定性合并碎段：叙述短段与相邻叙述段合并到 ≤120 字；短叙述后紧跟一句对白时并成“动作+台词”段；两段不同对白不合并。超长段按句切。"""
+    """（2026-12-08 晚起停用，tidy 不再调用）确定性合并碎段：叙述短段与相邻叙述段合并到 ≤120 字；短叙述后紧跟一句对白时并成“动作+台词”段；两段不同对白不合并。超长段按句切。"""
     lines = text.replace("\r", "").split("\n")
     head = lines[0] if lines and lines[0].startswith("#") else None
     ps = paras(text)
@@ -126,8 +126,8 @@ def dedupe(text):
     return re.sub(r"\n{3,}", "\n\n", "\n".join(out))
 
 def tidy(text):
-    """质检前的确定性修整：去重句 → 合并碎段。不改字词。"""
-    return reflow(dedupe(text))
+    """质检前的确定性修整：只去重句。2026-12-08 晚起不再 reflow 合并短段（番茄手机排版要短段，分段在导出时由 tools/relayout.py 做）。"""
+    return dedupe(text)
 
 def names_of(ol):
     m = re.search(r"出场人物[：:]\s*([^\n]+)", ol or "")
