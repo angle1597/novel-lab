@@ -133,7 +133,7 @@ score≥8且无1/2/3类问题时 verdict=ok。"""
     out = A.gemini(p, f"rv{n}_track")   # track 角色：Gemma 优先，额度最宽
     return parse_json(out) or {"score": 0, "verdict": "fix", "issues": [{"type": "解析失败", "desc": out[:200], "how": ""}]}
 
-def repair(n, path, issues, chars):
+def repair(n, path, issues, chars, adopt_better=False):
     text = open(path, encoding="utf-8").read()
     title = (re.match(r"#\s*第\d+章\s*(.*)", text) or [None, ""])[1].strip()
     p = f"""下面是本书第{n}章和编辑问题单。按问题单修改，输出修改后的完整章节，第一行“# 第{n}章 {title}”，之后直接正文，不要任何说明。
@@ -156,6 +156,10 @@ def repair(n, path, issues, chars):
     if not g2:
         os.replace(tmp, path); return True, c2, idx
     A.log(f"第{n}章修稿未过门槛：{'；'.join(g2)[:200]}")
+    if adopt_better:
+        # 2026-12-08 体检：待修草稿每轮都从同一份旧稿重来，修不动。新稿未过门槛项比旧稿少就收作新草稿，下一轮在它上面接着修（或逐句轻修）
+        g0 = gates(path)[0]
+        if len(g2) < len(g0): os.replace(tmp, path); A.log(f"第{n}章 草稿改用修稿（未过项 {len(g0)}→{len(g2)}）")
     return False, c2, idx
 
 def main():
@@ -179,6 +183,12 @@ def main():
         if not os.path.exists(path):
             # 待修队列里的草稿：最多修3轮，过门槛才转正
             if not os.path.exists(draft): continue
+            if st.get(str(n), {}).get("draft_tries", 0) >= 3 and not st[str(n)].get("light_tried"):
+                st[str(n)]["light_tried"] = True; g = gates(draft)[0]   # 重置前先试一次逐句轻修
+                if light_only(g) and light_fix(n, draft, g) and not gates(draft)[0]:
+                    os.replace(draft, path); json.dump(st, open(sp, "w"), ensure_ascii=False, indent=1)
+                    line = f"第{n}章 待修草稿逐句轻修后过门槛，转正"
+                    open(A.N(f"work/review/vol{a.vol}.md"), "a", encoding="utf-8").write(line + "\n"); A.log(line); A.push(f"复核第{n}章"); continue
             if st.get(str(n), {}).get("draft_tries", 0) >= 3:
                 if reset_draft(n, a.vol, st, st.get(str(n), {})):
                     json.dump(st, open(sp, "w"), ensure_ascii=False, indent=1)
@@ -186,11 +196,13 @@ def main():
                     open(A.N(f"work/review/vol{a.vol}.md"), "a", encoding="utf-8").write(line + "\n"); A.log(line); A.push(f"复核第{n}章 重置重写")
                 continue
             g, idx, c = gates(draft); rec = st.get(str(n), {"draft_tries": 0}); rec.setdefault("draft_tries", 0); fixed = False
-            if light_only(g) and light_fix(n, draft, g):
-                g, idx, c = gates(draft); fixed = not g
-            for _ in range(0 if fixed else 3 - rec["draft_tries"]):
+            while not fixed:
+                if light_only(g) and light_fix(n, draft, g):   # 只差禁用词/套路钩子：逐句轻修，不占修稿次数
+                    g, idx, c = gates(draft); fixed = not g
+                    if fixed: break
+                if rec["draft_tries"] >= 3: break
                 rec["draft_tries"] += 1
-                fixed, c, idx = repair(n, draft, [{"type": "门槛", "desc": x, "how": ""} for x in g], c)
+                fixed, c, idx = repair(n, draft, [{"type": "门槛", "desc": x, "how": ""} for x in g], c, adopt_better=True)
                 if fixed: break
                 g, idx, c = gates(draft)
             st[str(n)] = rec
