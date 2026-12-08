@@ -468,7 +468,8 @@
   "issues": [],
   "fixed": false,
   "tries": 1,
-  "gates_after": []
+  "gates_after": [],
+  "light_rechecked": true
  },
  "19": {
   "draft_tries": 1
