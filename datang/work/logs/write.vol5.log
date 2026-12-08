@@ -132,3 +132,29 @@
 [12-08 12:00:28] 模型 w172_p0_0_j0 → gemini/gemma-4-31b-it finish=STOP
 [12-08 12:02:50] 模型 w172_trk_j0 → zai/glm-4.7-flash finish=stop
 [12-08 12:02:50] 第172章 约束卡核对给了不合格但没写理由，视为误判：{'must': True, 'forbid_hit': True, 'time': True, 'ending': True, 'why': ''}
+[12-08 12:11:48] ===== 第173章 开写
+[12-08 12:13:42] 模型 w173_d0 → gemini/gemma-4-31b-it finish=STOP
+[12-08 12:13:42] 第173章 初稿被输出门拦下（第1次）：出现禁用词：算盘
+[12-08 12:13:57] 模型 w173_d1 → gemini/gemini-flash-lite-latest finish=STOP
+[12-08 12:18:25] 模型 w173_ext0 → gemini/gemma-4-31b-it finish=MAX_TOKENS
+[12-08 12:18:25] 第173章 续写第1轮不合格，丢弃
+[12-08 12:27:37] 模型 w173_ext1 → gemini/gemma-4-31b-it finish=MAX_TOKENS
+[12-08 12:27:37] 第173章 续写第2轮不合格，丢弃
+[12-08 12:27:37] 第173章 质检第1轮未过：['字数1845（要求2800–4300）', '禁用/句式：禁用词「一抹」×1', '去味指数84<85']
+[12-08 12:29:05] 模型 w173_p0_0_j0 → gemini/gemma-4-31b-it finish=STOP
+[12-08 12:44:11] 模型 w173_x0_ext0 → gemini/gemma-4-31b-it finish=MAX_TOKENS
+[12-08 12:44:11] 第173章 续写第1轮不合格，丢弃
+[12-08 12:58:24] 模型 w173_x0_ext1 → gemini/gemma-4-31b-it finish=MAX_TOKENS
+[12-08 12:58:24] 第173章 续写第2轮不合格，丢弃
+[12-08 12:58:25] 第173章 质检第2轮未过：['字数1808（要求2800–4300）']
+[12-08 13:01:21] 模型 w173_p1_0_j0 → gemini/gemma-4-26b-a4b-it finish=STOP
+[12-08 13:18:40] 模型 w173_x1_ext0 → gemini/gemma-4-31b-it finish=MAX_TOKENS
+[12-08 13:18:40] 第173章 续写第1轮不合格，丢弃
+[12-08 13:21:41] 模型 w173_x1_ext1 → groq/openai/gpt-oss-120b finish=stop
+[12-08 13:21:41] 第173章 续写缺失场景 1791→2854字
+[12-08 13:21:41] 第173章 质检第3轮未过：['禁用/句式：禁用词「仿佛」×1', '禁用/句式：禁用词「一丝」×2', '禁用/句式：禁用词「一抹」×1', '禁用/句式：禁用词「眼中闪过」×1', '去味指数77<85']
+[12-08 13:24:05] 模型 w173_p2_0_j0 → gemini/gemma-4-26b-a4b-it finish=STOP
+[12-08 13:30:31] 模型 w173_x2_ext0 → gemini/gemma-4-31b-it finish=STOP
+[12-08 13:30:31] 第173章 续写缺失场景 2751→3343字
+[12-08 13:32:39] 模型 w173_trk_j0 → gemini/gemma-4-31b-it finish=STOP
+[12-08 13:32:39] 第173章 约束卡核对给了不合格但没写理由，视为误判：{'must': True, 'forbid_hit': True, 'time': True, 'ending': True, 'why': ''}
