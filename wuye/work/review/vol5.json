@@ -332,5 +332,16 @@
   "tries": 1,
   "light_rechecked": true,
   "gates_after": []
+ },
+ "181": {
+  "score": 10,
+  "chars_before": 2971,
+  "index_before": 89,
+  "gates_before": [],
+  "issues": [],
+  "fixed": false,
+  "tries": 1,
+  "light_rechecked": true,
+  "gates_after": []
  }
 }
