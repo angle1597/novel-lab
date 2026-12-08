@@ -378,7 +378,8 @@
   "fixed": false,
   "chars_after": 2774,
   "index_after": 89,
-  "gates_after": []
+  "gates_after": [],
+  "light_rechecked": true
  },
  "13": {
   "draft_tries": 3,
