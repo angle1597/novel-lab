@@ -390,5 +390,27 @@
   "tries": 1,
   "light_rechecked": true,
   "gates_after": []
+ },
+ "275": {
+  "score": 9,
+  "chars_before": 3126,
+  "index_before": 90,
+  "gates_before": [],
+  "issues": [
+   {
+    "type": "2",
+    "desc": "第275章与上下文卡中的阳寿余额存在微小口径差异（正文及前文未完全统一剩余月份数，但在设定允许范围内）",
+    "how": "无需修改，作为日常更新的微小修正即可。"
+   },
+   {
+    "type": "6",
+    "desc": "部分描写略显冗余，如“拍大腿的声音越来越响”重复出现",
+    "how": "可精简部分重复性的动作描写，加快叙事节奏。"
+   }
+  ],
+  "fixed": false,
+  "tries": 1,
+  "light_rechecked": true,
+  "gates_after": []
  }
 }
