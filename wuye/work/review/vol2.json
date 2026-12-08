@@ -196,5 +196,26 @@
   "tries": 1,
   "light_rechecked": true,
   "gates_after": []
+ },
+ "68": {
+  "score": 10,
+  "chars_before": 3322,
+  "index_before": 87,
+  "gates_before": [
+   "出现禁用词：宿主"
+  ],
+  "issues": [
+   {
+    "type": "门槛",
+    "desc": "出现禁用词：宿主",
+    "how": ""
+   }
+  ],
+  "fixed": true,
+  "tries": 1,
+  "light_rechecked": true,
+  "chars_after": 3279,
+  "index_after": 86,
+  "gates_after": []
  }
 }
