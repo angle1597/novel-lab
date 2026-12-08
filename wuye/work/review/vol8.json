@@ -223,5 +223,22 @@
   "tries": 1,
   "light_rechecked": true,
   "gates_after": []
+ },
+ "297": {
+  "score": 9,
+  "chars_before": 3112,
+  "index_before": 90,
+  "gates_before": [],
+  "issues": [
+   {
+    "type": "5",
+    "desc": "第4段关于陈建国遗像的描述，虽然对应了文案细节，但稍显冗长。文中提到的“4栋外墙背阴面人形水渍”在细纲与上下文中均有明确指向，但此处衔接略显突兀。",
+    "how": "保持现状即可，已符合番茄男频风格，不需要修改。"
+   }
+  ],
+  "fixed": false,
+  "tries": 1,
+  "light_rechecked": true,
+  "gates_after": []
  }
 }
