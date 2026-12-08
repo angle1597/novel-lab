@@ -237,5 +237,16 @@
   "chars_after": 2991,
   "index_after": 89,
   "gates_after": []
+ },
+ "145": {
+  "score": 10,
+  "chars_before": 3336,
+  "index_before": 92,
+  "gates_before": [],
+  "issues": [],
+  "fixed": false,
+  "tries": 1,
+  "light_rechecked": true,
+  "gates_after": []
  }
 }

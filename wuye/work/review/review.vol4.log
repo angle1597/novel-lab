@@ -246,3 +246,7 @@
 [12-08 06:36:57] llm ok rv144_track gemini#2/gemini-3.5-flash-lite 3秒
 [12-08 06:37:06] llm ok rv144_fix gemini#2/gemini-3.5-flash-lite 9秒
 [12-08 06:37:07] 第144章 评分10 去味92 字数3101→2991 已修；破折号4处，旁白不用破折号
+[12-08 06:37:18] llm ok rv145_fix_light gemini#2/gemini-3.5-flash-lite 8秒
+[12-08 06:37:18] 第145章 轻修：1→0项未过
+[12-08 06:37:19] llm ok rv145_track gemini#2/gemini-3.5-flash-lite 0秒
+[12-08 06:37:19] 第145章 评分10 去味92 字数3336 通过；
