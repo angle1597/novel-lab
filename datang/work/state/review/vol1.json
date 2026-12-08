@@ -585,5 +585,19 @@
   "qc_ok": false,
   "qc_left": "段落：过碎（174段，单句段99%，平均段长20.2字；要求单句段≤40%、平均≥18字）",
   "index": 97
+ },
+ "25": {
+  "score": null,
+  "chars_before": 3524,
+  "issues": [],
+  "fixed": false,
+  "at": "2026-12-08 22:55",
+  "qc_fixed": [
+   "合并碎段/去重句",
+   "逐段修1段"
+  ],
+  "qc_ok": true,
+  "qc_left": "",
+  "index": 93
  }
 }
