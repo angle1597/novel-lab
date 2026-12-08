@@ -213,3 +213,7 @@
 [12-08 08:08:38] llm ok rv278_fix_light gemini#2/gemini-flash-lite-latest 0秒
 [12-08 08:08:39] 第278章 轻修未采用：禁用词1处；有半角引号，对白改用全角“”
 [12-08 08:08:39] 第278章 待修草稿修3轮仍未过门槛：禁用词4处；有半角引号，对白改用全角“”
+[12-08 08:08:41] llm ok rv241_fix_light gemini#2/gemini-flash-lite-latest 0秒
+[12-08 08:08:41] 第241章 轻修：1→0项未过
+[12-08 08:08:43] llm ok rv241_track gemini#2/gemini-flash-lite-latest 0秒
+[12-08 08:08:43] 第241章 评分10 去味89 字数3291 通过；
