@@ -112,6 +112,10 @@ def rules():
     if RULES is None: RULES = rd("novel/05-反AI味手册.md")
     return RULES
 
+def plot_rules():
+    """2026-12-08 设定与剧情手册的硬要求（work/prompts/plot_rules.md），进骨架、细纲、正文、复核提示词。"""
+    return rd("work/prompts/plot_rules.md").strip()
+
 def opening(n):
     return f"\n【开篇要求（第1–3章）】{CFG['opening_rule']}" if n <= 3 else ""
 
@@ -150,7 +154,8 @@ def parse_batch(out, start, end):
 def judge(start, end, text):
     """模型对照总纲复核：偏离总纲/卷节拍、与账本矛盾、规则体系自相矛盾。"""
     p = f"""你是番茄男频责任编辑。对照总纲和事实账本，审第{start}–{end}章细纲，只输出一个 JSON：{{"ok":true或false,"problems":["具体问题，指出章号"]}}
-只在以下情况判 false：1 明显偏离总纲本卷核心冲突或节拍（例如提前写了后面卷的内容、卷一就出了小区/片区）；2 与事实账本矛盾（阳寿数字、已失效规则又生效、已退场角色又出场、一次性事件重复）；3 规则机制与设定集规则体系矛盾；4 照搬已知网文。小瑕疵不算。
+只在以下情况判 false：1 明显偏离总纲本卷核心冲突或节拍（例如提前写了后面卷的内容、卷一就出了小区/片区）；2 与事实账本矛盾（阳寿数字、已失效规则又生效、已退场角色又出场、一次性事件重复）；3 规则机制与设定集规则体系矛盾；4 照搬已知网文；5 违反下面【剧情与设定硬要求】（阳寿无来由回填或清零、投票/登记当武器、通知越出管辖范围生效、打脸无收获、对手降智）。小瑕疵不算。
+{plot_rules()}
 【设定集·规则体系与代价机制】\n{section('三、规则体系', '五、人物卡')}
 【总纲本段】\n{segment_for(start)}\n{segment_for(end)}
 【事实账本（本批之前）】\n{LG.summary(LG.load(FACTS), CFG)}
@@ -322,6 +327,7 @@ def make_skeleton(start, end):
 【总纲·本卷（必须严格按本卷核心冲突、主要通知、卷末高潮推进，不得提前写后面卷的地盘、对手和事件）】\n{segment_for(start)}
 {('【卷一节拍】' + chr(10) + beat) if beat else ''}
 【节奏规则】\n{pace}
+{plot_rules()}
 【事实账本（截至第{start-1}章，唯一事实来源）】\n{LG.summary(L, CFG, start - 1)}
 【本卷阳寿预算】卷{k}净扣上限{CFG['ledger']['vol_net_budget_months'][k-1]}个月，本卷到第{start-1}章已净扣{sum(LG.net(e) for kk, e in L['chapters'].items() if a <= int(kk) < start):g}个月；本段规则花费+反噬−回填必须控制在剩余预算内（多用单人/单户/楼层级通知，少用楼栋级以上）。
 【紧接其前】\n{prev}
@@ -391,7 +397,7 @@ def make_details(s, e):
     prev = "\n\n".join(filter(None, (outline_of(i) for i in range(max(1, s - 2), s)))) or "\n".join(r for i, r in sorted({**rows, **(skel_rows(k - 1) if k > 1 else {})}.items()) if s - 3 <= i < s)
     base = f"""你是番茄男频网文的主笔（{GENRE}）。按已定稿的卷{k}骨架和逐章账目，为第{s}–{e}章写细纲。骨架里的章名、第几天、地点、人物、通知、事件、钩子必须照着展开，不得改动、不得提前写后面的事。
 {ANTI_COPY}
-{OH.chapter_note("wuye", n)}
+{plot_rules()}
 【设定集】\n{rd('novel/01-设定集.md')}
 【总纲·本卷】\n{segment_for(s)}
 【事实账本（截至第{s-1}章）】\n{LG.summary(L, CFG, s - 1)}
@@ -549,6 +555,7 @@ def write_chapter(n):
 【上一章结尾】\n{prev}
 {('【文风样本（第1章开头，照这个味道写）】' + chr(10) + voice) if voice else ''}
 【反AI味手册（必须遵守）】\n{rules()}{opening(n)}
+{plot_rules()}
 硬性要求：
 - 正文{CHARS}，第一行写“# 第{n}章 {title}”，之后直接正文。不要任何说明、小标题、分割线、思考过程，不写书名，不出现“细纲”二字，不用英文。
 - 对话用中文全角引号“”，不要用半角引号；旁白不用破折号；不用冒号引出解释。通知原文用「」括起，单独成段。
