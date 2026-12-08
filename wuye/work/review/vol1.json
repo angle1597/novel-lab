@@ -297,7 +297,8 @@
   "tries": 1,
   "chars_after": 2976,
   "index_after": 91,
-  "gates_after": []
+  "gates_after": [],
+  "light_rechecked": true
  },
  "10": {
   "score": 9,
