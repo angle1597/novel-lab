@@ -849,3 +849,12 @@
 [12-08 10:16:32] llm ok ch74_fix3 gemini#2/gemini-3.1-flash-lite-preview 6秒
 [12-08 10:16:32] 第74章 体检(修3轮后): ok=False 去味指数=84 字数=2777
 [12-08 10:16:32] 第74章修3轮仍不达收稿门槛（去味84<85；字数2777），草稿存 work/repair/，进待精修队列，跳过
+[12-08 10:16:42] llm ok ch46_draft gemini#2/gemini-3.1-flash-lite-preview 7秒
+[12-08 10:16:42] 第46章 体检(修0轮后): ok=False 去味指数=66 字数=1393 禁用词7
+[12-08 10:17:07] llm ok ch46_fix1 gemini#2/gemini-3.1-flash-lite-preview 25秒
+[12-08 10:17:08] 第46章 体检(修1轮后): ok=False 去味指数=78 字数=1774 禁用词1
+[12-08 10:17:13] llm ok ch46_fix2 gemini#2/gemini-3.1-flash-lite-preview 5秒
+[12-08 10:17:14] 第46章 体检(修2轮后): ok=False 去味指数=74 字数=1875 禁用词4
+[12-08 10:17:20] llm ok ch46_fix3 gemini#2/gemini-3.1-flash-lite-preview 5秒
+[12-08 10:17:20] 第46章 体检(修3轮后): ok=False 去味指数=82 字数=2277 禁用词1
+[12-08 10:17:20] 第46章修3轮仍不达收稿门槛（去味82<85；禁用词1处；字数2277），草稿存 work/repair/，进待精修队列，跳过
