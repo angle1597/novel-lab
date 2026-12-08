@@ -72,5 +72,25 @@
   "tries": 1,
   "light_rechecked": true,
   "gates_after": []
+ },
+ "295": {
+  "score": 10,
+  "chars_before": 3302,
+  "index_before": 91,
+  "gates_before": [],
+  "issues": [
+   {
+    "type": "原创性",
+    "desc": "【原创性审查：本章上一稿与本书第148,258,107章重复276字（最长38字）。重写时下列句子/段落必须整体换成新的写法和新的细节，不得保留原句】\n- 上贴着一张褪色的寻猫启事，照片里的猫脸被圆珠笔涂成了一只巨大的、睁开的眼珠，正死死\n- 出那枚沉重冰冷的黄铜公章，底部刻着“物业管理专用章",
+    "how": "这些句子/设定整体换成新的写法和新的细节，剧情不变"
+   }
+  ],
+  "fixed": false,
+  "tries": 1,
+  "light_rechecked": true,
+  "chars_after": 3359,
+  "index_after": 92,
+  "orig_tries": 1,
+  "gates_after": []
  }
 }
