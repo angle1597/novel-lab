@@ -22,8 +22,8 @@
   "resets": 1
  },
  "250": {
-  "draft_tries": 3,
-  "resets": 1
+  "draft_tries": 0,
+  "resets": 2
  },
  "251": {
   "draft_tries": 0,
