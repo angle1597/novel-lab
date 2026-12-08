@@ -48,3 +48,14 @@
 [12-08 14:29:58] 模型 rq46_qt0_24_j0 → gemini#2/gemini-3.5-flash-lite finish=STOP
 [12-08 14:30:09] 模型 rq46_qt0_36_j0 → gemini#2/gemini-3.5-flash-lite finish=STOP
 [12-08 14:30:09] 第46章 评分10 字数3165 通过；
+[12-08 14:30:18] 模型 rv47_j0 → gemini#2/gemini-3.5-flash-lite finish=STOP
+[12-08 14:30:29] 模型 rv47_edit0 → gemini#2/gemini-3.5-flash-lite finish=STOP
+[12-08 14:32:35] 模型 rv47_ext0 → gemini#2/gemini-3.6-flash finish=STOP
+[12-08 14:32:35] 第47章 续写缺失场景 2890→3459字
+[12-08 14:32:35] 第47章 质检第1轮未过：['现代物/现代词：惯性', '输出门：对白缺少全角引号“”（人物说出口的话必须用“”括起来）', '段落：有超长段（>600字），要分段']
+[12-08 14:34:27] 模型 rq47_p0_0_j0 → gemini/gemma-4-31b-it finish=STOP
+[12-08 14:36:41] 模型 rq47_qt0_0_j0 → gemini/gemma-4-31b-it finish=STOP
+[12-08 14:39:13] 模型 rq47_qt0_12_j0 → gemini#2/gemma-4-31b-it finish=STOP
+[12-08 14:40:28] 模型 rq47_qt0_24_j0 → gemini#2/gemini-3.1-flash-lite finish=STOP
+[12-08 14:40:37] 模型 rq47_qt0_36_j0 → gemini#2/gemini-flash-lite-latest finish=STOP
+[12-08 14:40:37] 第47章 评分10 字数2901→3459 已修；字数不足：2901字，需补到3000以上（扩写细纲里写薄了的场景，不灌水）
