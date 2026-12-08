@@ -276,3 +276,26 @@
 [12-08 14:53:59] 模型 w181_p0_0_j0 → gemini#2/gemini-3.1-flash-lite-preview finish=STOP
 [12-08 14:54:10] 模型 w181_trk_j0 → gemini#2/gemini-3.1-flash-lite-preview finish=STOP
 [12-08 14:54:10] 第181章 约束卡核对给了不合格但没写理由，视为误判：{'must': True, 'forbid_hit': True, 'time': True, 'ending': True, 'why': ''}
+[12-08 14:54:12] 第181章 定稿：3225字 指数90 
+[12-08 14:54:12] ===== 第182章 开写
+[12-08 14:54:26] 模型 w182_d0 → gemini#2/gemini-3.1-flash-lite-preview finish=STOP
+[12-08 14:54:43] 模型 w182_ext0 → gemini#2/gemini-3.1-flash-lite-preview finish=STOP
+[12-08 14:54:43] 第182章 续写段3166字，补完会超上限，丢弃
+[12-08 14:55:00] 模型 w182_ext1 → gemini#2/gemini-3.1-flash-lite-preview finish=STOP
+[12-08 14:55:00] 第182章 续写段2913字，补完会超上限，丢弃
+[12-08 14:55:00] 第182章 质检第1轮未过：['禁用/句式：禁用词「瞬间」×1', '去味指数79<85']
+[12-08 14:55:10] 模型 w182_p0_0_j0 → gemini#2/gemini-3.1-flash-lite finish=STOP
+[12-08 14:55:46] 模型 w182_e0_edit0 → gemini#2/gemini-3.1-flash-lite finish=STOP
+[12-08 14:59:33] 模型 w182_x0_ext0 → gemini/gemma-4-31b-it finish=MAX_TOKENS
+[12-08 14:59:33] 第182章 续写第1轮不合格，丢弃
+[12-08 14:59:36] 模型 w182_x0_ext1 → gemini#2/gemini-3.1-flash-lite finish=STOP
+[12-08 14:59:36] 第182章 续写缺失场景 2734→3355字
+[12-08 14:59:36] 第182章 质检第2轮未过：['重复：整句重复 “长史，刚才俘虏那头交代，他们私藏的铁器大部分都｜陆兴汉脚步一顿，随后神情转为冷峻。', '去味指数81<85']
+[12-08 14:59:45] 模型 w182_p1_0_j0 → gemini#2/gemini-3.1-flash-lite-preview finish=STOP
+[12-08 15:03:48] 模型 w182_e1_edit0 → gemini#2/gemma-4-26b-a4b-it finish=STOP
+[12-08 15:03:48] 第182章 修改稿缩水 3234→2894，不收
+[12-08 15:03:48] 第182章 质检第3轮未过：['重复：整句重复 “长史，刚才俘虏那头交代，他们私藏的铁器大部分都', '去味指数84<85']
+[12-08 15:04:39] 模型 w182_p2_0_j0 → gemini#2/gemini-3.1-flash-lite finish=STOP
+[12-08 15:06:17] 模型 w182_e2_edit0 → gemini#2/gemini-3.1-flash-lite finish=STOP
+[12-08 15:07:09] 模型 w182_trk_j0 → gemini#2/gemini-3.1-flash-lite finish=STOP
+[12-08 15:07:09] 第182章 约束卡核对给了不合格但没写理由，视为误判：{'must': True, 'forbid_hit': True, 'time': True, 'ending': True, 'why': ''}
