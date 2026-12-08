@@ -250,5 +250,22 @@
   "tries": 1,
   "light_rechecked": true,
   "gates_after": []
+ },
+ "284": {
+  "score": 9,
+  "chars_before": 3184,
+  "index_before": 98,
+  "gates_before": [],
+  "issues": [
+   {
+    "type": "2",
+    "desc": "在上下文账本中，“R081”被归类为“小区”级通知，且根据设定，小区级通知成本为12.0个月。在正文中描写扣除12个月时逻辑自洽，但末尾段落提到李总和王大妈的请求，虽然符合两难转折，需注意后续章节需尽快处理李总的转账行为（触发账本入账逻辑）。",
+    "how": "无需修改，请在后续章节确保李总的转账被计入罚没/收益，并严格遵循单次扣除与入账的合规比例。"
+   }
+  ],
+  "fixed": false,
+  "tries": 1,
+  "light_rechecked": true,
+  "gates_after": []
  }
 }
