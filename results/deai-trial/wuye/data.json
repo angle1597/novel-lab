@@ -1,0 +1,320 @@
+{
+ "133": {
+  "why": [
+   "通顺",
+   "人味分85",
+   "模板句"
+  ],
+  "before": {
+   "score": 85,
+   "hits": 3,
+   "hit_kinds": [
+    "翻案腔"
+   ],
+   "hz": 85,
+   "flu_rules": 1,
+   "flu_llm": 1,
+   "chars": 2841,
+   "flu_llm_items": [
+    {
+     "kind": "模型抽查·前后句接不上",
+     "quote": "沈一把那颗钉子扔进垃圾桶，重新握紧了那个发烫的订书机，“不管怎么说，我们",
+     "why": "引语未结束，句子成分残缺",
+     "fix": "补全引语内容或结束对话，如：“……我们得小心。”"
+    }
+   ],
+   "flu_model": "groq/qwen/qwen3.8-27b"
+  },
+  "after": {
+   "score": 100,
+   "hits": 1,
+   "hit_kinds": [
+    "拟人喻体"
+   ],
+   "hz": 85,
+   "flu_rules": 0,
+   "flu_llm": 0,
+   "chars": 2199,
+   "flu_llm_items": [],
+   "flu_model": "gemini#2/gemma-4-31b-it"
+  },
+  "gates_after": [
+   "字数2505",
+   "字数不足：2505字，需补到3000以上（扩写关键场景，不灌水）"
+  ],
+  "no_worse": true,
+  "no_worse_why": "通顺规则问题1→0，人味分85→100",
+  "would_adopt": false
+ },
+ "167": {
+  "why": [
+   "通顺",
+   "模板句"
+  ],
+  "before": {
+   "score": 97,
+   "hits": 4,
+   "hit_kinds": [
+    "句长节拍",
+    "章末升华"
+   ],
+   "hz": 89,
+   "flu_rules": 1,
+   "flu_llm": 1,
+   "chars": 3779,
+   "flu_llm_items": [
+    {
+     "kind": "模型抽查·搭配不当",
+     "quote": "片区业主群秩序及严禁私自接受‘外部物资捐赠’的紧急提醒",
+     "why": "“秩序”不能与“提醒”搭配",
+     "fix": "关于片区业主群秩序及严禁私自接受‘外部物资捐赠’的紧急提醒"
+    }
+   ],
+   "flu_model": "gemini#2/gemma-4-31b-it"
+  },
+  "after": {
+   "score": 100,
+   "hits": 3,
+   "hit_kinds": [
+    "句长节拍"
+   ],
+   "hz": 88,
+   "flu_rules": 0,
+   "flu_llm": 2,
+   "chars": 3411,
+   "flu_llm_items": [
+    {
+     "kind": "模型抽查·搭配不当",
+     "quote": "通过‘生存配给’名义诱导住户签署非法资产移交协议。",
+     "why": "“通过”与“名义”搭配不当",
+     "fix": "将“通过”改为“以”"
+    },
+    {
+     "kind": "模型抽查·搭配不当",
+     "quote": "近期黑太阳势力通过‘生存配给’名义诱导住户签署非法资产移交",
+     "why": "“通过”与“名义”搭配不当",
+     "fix": "将“通过”改为“以”"
+    }
+   ],
+   "flu_model": "gemini/gemma-4-31b-it"
+  },
+  "gates_after": [],
+  "no_worse": true,
+  "no_worse_why": "通顺规则问题1→0，人味分97→100",
+  "would_adopt": true
+ },
+ "165": {
+  "why": [
+   "通顺"
+  ],
+  "before": {
+   "score": 100,
+   "hits": 0,
+   "hit_kinds": [],
+   "hz": 89,
+   "flu_rules": 1,
+   "flu_llm": 1,
+   "chars": 3507,
+   "flu_llm_items": [
+    {
+     "kind": "模型抽查·搭配不当",
+     "quote": "那人的声音像是两块生锈的铁片在摩擦，透着股不怀好意的寒暄。",
+     "why": "“透着”后应接气息、意味等，不能接“寒暄”这一动作。",
+     "fix": "将“寒暄”改为“意味”或“气息”。"
+    }
+   ],
+   "flu_model": "gemini/gemma-4-31b-it"
+  },
+  "after": {
+   "score": 96,
+   "hits": 6,
+   "hit_kinds": [
+    "句长节拍"
+   ],
+   "hz": 89,
+   "flu_rules": 0,
+   "flu_llm": 0,
+   "chars": 3409,
+   "flu_llm_items": [],
+   "flu_model": "gemini/gemma-4-26b-a4b-it"
+  },
+  "gates_after": [],
+  "no_worse": false,
+  "no_worse_why": "通顺规则问题1→0，人味分100→96",
+  "would_adopt": false
+ },
+ "316": {
+  "why": [
+   "通顺"
+  ],
+  "before": {
+   "score": 100,
+   "hits": 0,
+   "hit_kinds": [],
+   "hz": 89,
+   "flu_rules": 1,
+   "flu_llm": 0,
+   "chars": 2796,
+   "flu_llm_items": [],
+   "flu_model": "gemini/gemma-4-31b-it"
+  },
+  "after": {
+   "score": 89,
+   "hits": 8,
+   "hit_kinds": [
+    "句长节拍",
+    "对白汇报腔"
+   ],
+   "hz": 89,
+   "flu_rules": 0,
+   "flu_llm": 0,
+   "chars": 2493,
+   "flu_llm_items": [],
+   "flu_model": "gemini#2/gemma-4-31b-it"
+  },
+  "gates_after": [
+   "段落过碎：叙述段里单句成段 72/81=89%（上限40%），把同一动作/同一场景的碎句并成40–120字的段"
+  ],
+  "no_worse": false,
+  "no_worse_why": "通顺规则问题1→0，人味分100→89",
+  "would_adopt": false
+ },
+ "15": {
+  "why": [
+   "人味分83",
+   "模板句"
+  ],
+  "before": {
+   "score": 83,
+   "hits": 6,
+   "hit_kinds": [
+    "翻案腔",
+    "对白汇报腔"
+   ],
+   "hz": 85,
+   "flu_rules": 0,
+   "flu_llm": 0,
+   "chars": 2834,
+   "flu_llm_items": [],
+   "flu_model": "gemini/gemma-4-26b-a4b-it"
+  },
+  "after": {
+   "score": 98,
+   "hits": 1,
+   "hit_kinds": [
+    "翻案腔"
+   ],
+   "hz": 90,
+   "flu_rules": 0,
+   "flu_llm": 0,
+   "chars": 2588,
+   "flu_llm_items": [],
+   "flu_model": "gemini/gemma-4-26b-a4b-it"
+  },
+  "gates_after": [],
+  "no_worse": true,
+  "no_worse_why": "通顺规则问题0→0，人味分83→98",
+  "would_adopt": true
+ },
+ "113": {
+  "why": [
+   "人味分83",
+   "模板句"
+  ],
+  "before": {
+   "score": 83,
+   "hits": 9,
+   "hit_kinds": [
+    "翻案腔",
+    "句长节拍",
+    "相邻句同构"
+   ],
+   "hz": 92,
+   "flu_rules": 0,
+   "flu_llm": 0,
+   "chars": 3390,
+   "flu_llm_items": [],
+   "flu_model": "gemini#2/gemma-4-26b-a4b-it"
+  },
+  "after": {
+   "score": 90,
+   "hits": 6,
+   "hit_kinds": [
+    "翻案腔",
+    "句长节拍"
+   ],
+   "hz": 90,
+   "flu_rules": 0,
+   "flu_llm": 1,
+   "chars": 3547,
+   "flu_llm_items": [
+    {
+     "kind": "模型抽查·搭配不当",
+     "quote": "那是业委会的袖标，此刻却像一条死蛇一样垂在它那黑乎乎的躯干上",
+     "why": "“垂在躯干上”搭配不当，无法体现“挂”的状态",
+     "fix": "那是业委会的袖标，此刻却像一条死蛇一样挂在它的黑乎乎的躯干上"
+    }
+   ],
+   "flu_model": "groq/qwen/qwen3.8-27b"
+  },
+  "gates_after": [
+   "禁用词1处"
+  ],
+  "no_worse": true,
+  "no_worse_why": "通顺规则问题0→0，人味分83→90",
+  "would_adopt": false
+ },
+ "59": {
+  "why": [
+   "人味分85",
+   "模板句"
+  ],
+  "before": {
+   "score": 85,
+   "hits": 11,
+   "hit_kinds": [
+    "句长节拍",
+    "对白汇报腔",
+    "章末升华"
+   ],
+   "hz": 86,
+   "flu_rules": 0,
+   "flu_llm": 1,
+   "chars": 2589,
+   "flu_llm_items": [
+    {
+     "kind": "模型抽查·成分残缺",
+     "quote": "里攥着电筒，刚从门卫室拐出来，看见这一幕当场顿住脚步。",
+     "why": "缺少主语及“里”所指代的名词。",
+     "fix": "他手里攥着电筒，刚从门卫室拐出来，看见这一幕当场顿住脚步。"
+    }
+   ],
+   "flu_model": "gemini/gemma-4-26b-a4b-it"
+  },
+  "after": {
+   "score": 100,
+   "hits": 0,
+   "hit_kinds": [],
+   "hz": 86,
+   "flu_rules": 0,
+   "flu_llm": 1,
+   "chars": 2434,
+   "flu_llm_items": [
+    {
+     "kind": "模型抽查·搭配不当",
+     "quote": "沈一凑近看了一眼，对方领口处绣着一根极其刺眼的金色暗纹。",
+     "why": "量词“根”与“暗纹”搭配不当",
+     "fix": "将“一根”改为“一条”或“一道”"
+    }
+   ],
+   "flu_model": "gemini/gemma-4-31b-it"
+  },
+  "gates_after": [
+   "字数2711",
+   "字数不足：2711字，需补到3000以上（扩写关键场景，不灌水）"
+  ],
+  "no_worse": true,
+  "no_worse_why": "通顺规则问题0→0，人味分85→100",
+  "would_adopt": false
+ }
+}
