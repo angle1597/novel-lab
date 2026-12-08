@@ -17,6 +17,7 @@ JXDIR = "research/精修清单.d"
 JXFILE = "research/精修清单.md"
 BATCH = 5
 TRIES = 3
+BATCH_TRIES = 4
 
 def P(*a): return os.path.join(REPO, *a)
 def rd(p, d=""):
@@ -359,7 +360,12 @@ def rewrite_batch(b, k, nums, plan, docs, rules, revised):
         blk = revised.get(str(n)) or get_block(b, n)
         if blk: neigh.append(("（已写正文，锁定）" if written(b, n) else "（未写，修订后）" if str(n) in revised else "（未写，待后续批次修订）") + "\n" + blk)
     allb = "\n".join(brief(revised.get(str(n)) or get_block(b, n) or f"### 第{n}章：", n) for n in range(a, z + 1) if (revised.get(str(n)) or get_block(b, n)))
-    fmt = "\n".join(f"第{n}章字段（逐字照抄、顺序不变）：" + "｜".join(field_names(olds[n])) for n in nums)
+    def req(n):
+        if b.name != "wuye": return ""
+        r = sorted(set(re.findall(r"R\d+", olds[n])), key=lambda x: int(x[1:]))
+        m = sorted(set(re.findall(r"(\d+)\s*个?月", field_val(olds[n], "代价"))), key=int)
+        return ("；本章通知编号必须且只能是：" + "、".join(r) + "（措辞可改，编号不变，不得出现别的编号）" if r else "；本章不出现任何R编号") + ("；代价字段必须保留扣寿月数：" + "、".join(x + "个月" for x in m) if m else "")
+    fmt = "\n".join(f"第{n}章字段（逐字照抄、顺序不变，不多不少）：" + "｜".join(field_names(olds[n])) + req(n) for n in nums)
     p = f"""你是番茄男频小说{b.title}的主笔。按【卷修订计划】和【修订要求】重写下面这几章的细纲：{nums}。
 硬性：
 - 只输出这几章，每章以“### 第 N 章：章名”开头，下面逐行“- 字段：内容”；字段名和顺序必须与该章原细纲完全一致（见【字段表】），多行字段（如分场）照原样缩进。
@@ -380,7 +386,7 @@ def rewrite_batch(b, k, nums, plan, docs, rules, revised):
 【这几章的原细纲（待改）】
 {chr(10).join(olds[n] for n in nums)}"""
     errs = []
-    for i in range(TRIES):
+    for i in range(BATCH_TRIES):
         t = call(b, p, f"or_{b.name}_v{k}_{nums[0]}_{i}")
         if t is None: errs = ["输出被截断"]; p += "\n【上次输出被截断：每章写紧凑些】"; continue
         out, errs = {}, []
@@ -392,7 +398,7 @@ def rewrite_batch(b, k, nums, plan, docs, rules, revised):
         if not errs: return out
         log(f"{b.cn}第{nums[0]}–{nums[-1]}章第{i+1}次不合格：{errs[:8]}")
         p += f"\n【上次不合格原因，必须改掉】{errs[:12]}"
-    die(f"{b.cn}第{nums[0]}–{nums[-1]}章细纲三次校验不过：{errs[:8]}")
+    die(f"{b.cn}第{nums[0]}–{nums[-1]}章细纲{BATCH_TRIES}次校验不过：{errs[:8]}")
 
 def check_block(b, k, n, nb, ob):
     errs = []
@@ -403,6 +409,17 @@ def check_block(b, k, n, nb, ob):
     of, nf = field_names(ob), field_names(nb)
     if [norm(x) for x in of] == [norm(x) for x in nf] and of != nf:   # 只差星号/空白：按原字段名还原
         it = iter(of); nb = FIELD.sub(lambda m: f"- {next(it)}：", nb); nf = field_names(nb)
+    if of != nf and len(nf) > len(of):
+        it = iter([norm(x) for x in nf]); 
+        if all(norm(x) in it for x in of):   # 原字段按序都在，只多了字段：删掉多出来的字段行
+            parts = re.split(r"(?=^- [^：:\n]+?[：:])", nb, flags=re.M)
+            keep = [parts[0]]; want = [norm(x) for x in of]; j = 0
+            for seg in parts[1:]:
+                nm = norm(FIELD.match(seg).group(1)) if FIELD.match(seg) else ""
+                if j < len(want) and nm == want[j]: keep.append(seg); j += 1
+            nb = "".join(keep).rstrip(); nf = field_names(nb)
+            if [norm(x) for x in nf] == [norm(x) for x in of] and of != nf:
+                it2 = iter(of); nb = FIELD.sub(lambda m: f"- {next(it2)}：", nb); nf = field_names(nb)
     if of != nf: errs.append(f"第{n}章字段不一致：应为{'｜'.join(of)}；实为{'｜'.join(nf)}")
     for f in nf:
         if len(field_val(nb, norm(f).split("（")[0])) < 1: errs.append(f"第{n}章字段“{norm(f)}”为空")
@@ -444,8 +461,14 @@ def splice(b, nums, out):
 def backup_of(b, src):
     return f"{b.name}/work/state/outline_revise/backup/" + os.path.basename(src).replace(".md", ".before.md")
 
+SELF = open(os.path.abspath(__file__), encoding="utf-8").read()
+def reexec_if_changed():
+    if os.getenv("OR_REEXEC") != "1" and open(os.path.abspath(__file__), encoding="utf-8").read() != SELF:
+        log("拉到新版脚本，重启自身"); os.environ["OR_REEXEC"] = "1"
+        os.execv(sys.executable, [sys.executable, os.path.abspath(__file__)] + sys.argv[1:])
+
 def do_vol(b, k, fresh=False):
-    pull()
+    pull(); reexec_if_changed()
     if b.name == "wuye" and SET_MARK not in rd("wuye/novel/01-设定集.md"):
         die("设定集还没有“管辖范围、违规分级与对手反制”补节（wuye_setting 未成功），细纲不能先用这些规则")
     a, z = b.vols[k - 1]
@@ -464,10 +487,11 @@ def do_vol(b, k, fresh=False):
         commit(f"{b.name} 卷{k}细纲修订：修订计划＋精修清单", [sp, f"{JXDIR}/{b.name}-vol{k}.md"])
     plan = st["plan"]
     rest = [n for n in todo if str(n) not in st["revised"] and n not in st["raced"]]
-    for i in range(0, len(rest), BATCH):
+    bs = 3 if b.name == "wuye" else BATCH
+    for i in range(0, len(rest), bs):
         pull()
-        nums = [n for n in rest[i:i + BATCH] if not written(b, n)]
-        st["raced"] += [n for n in rest[i:i + BATCH] if written(b, n)]
+        nums = [n for n in rest[i:i + bs] if not written(b, n)]
+        st["raced"] += [n for n in rest[i:i + bs] if written(b, n)]
         if not nums: continue
         old_blocks = {n: get_block(b, n) for n in nums}
         out = rewrite_batch(b, k, nums, plan, docs, rules, st["revised"])
