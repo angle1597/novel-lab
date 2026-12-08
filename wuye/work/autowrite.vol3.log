@@ -426,3 +426,12 @@
 [12-08 08:12:12] llm ok ch81_fix3 gemini/gemini-flash-lite-latest 4秒
 [12-08 08:12:12] 第81章 体检(修3轮后): ok=False 去味指数=89 字数=2481 禁用词1 qc:引号外出现第一/二人称4句（如：陈建国在群里沉默了两分钟随后
 [12-08 08:12:12] 第81章修3轮仍不达收稿门槛（禁用词1处；字数2481；引号外出现第一/二人称4句（如：陈建国在群里沉默），草稿存 work/repair/，进待精修队列，跳过
+[12-08 08:12:34] llm ok ch83_draft gemini/gemini-flash-lite-latest 8秒
+[12-08 08:12:34] 第83章 体检(修0轮后): ok=False 去味指数=81 字数=1693
+[12-08 08:12:39] llm ok ch83_fix1 gemini/gemini-flash-lite-latest 4秒
+[12-08 08:12:39] 第83章 体检(修1轮后): ok=False 去味指数=83 字数=2120
+[12-08 08:12:45] llm ok ch83_fix2 gemini/gemini-flash-lite-latest 5秒
+[12-08 08:12:45] 第83章 体检(修2轮后): ok=False 去味指数=83 字数=2346
+[12-08 08:12:49] llm ok ch83_fix3 gemini/gemini-flash-lite-latest 4秒
+[12-08 08:12:50] 第83章 体检(修3轮后): ok=False 去味指数=83 字数=2326
+[12-08 08:12:50] 第83章修3轮仍不达收稿门槛（去味83<85；字数2326），草稿存 work/repair/，进待精修队列，跳过
