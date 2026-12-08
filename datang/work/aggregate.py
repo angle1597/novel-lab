@@ -5,7 +5,7 @@ python3 work/aggregate.py [--commit] [--before-chapters N --before-outlines M --
 --before-* 给出本轮开始时的计数，用来算“本轮新增”，结果写到 GITHUB_OUTPUT：progress=1 表示本轮有推进。"""
 import argparse, os, re, sys, json, glob, datetime
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-import cfg, core, ops, orig
+import cfg, core, ops, orig, cont
 from core import rd, wr, N
 
 def counts():
@@ -43,7 +43,7 @@ def queue_vols(qmax=2):
                 except Exception: rq = 0
                 if rq < qmax: out.append(k); break
     # 原创性待修章：卷还没写完/没复核也先修（只修这几章，见 review.queue_todo）
-    for n in orig.pending():
+    for n in sorted(set(orig.pending()) | set(cont.pending())):   # 连贯性问题章同原创性：卷没复核完也先修
         k = core.vol_of(n)
         if k not in out: out.append(k)
     return sorted(out)
@@ -70,7 +70,7 @@ def main():
     ap.add_argument("--before-chapters", type=int, default=-1); ap.add_argument("--before-outlines", type=int, default=-1); ap.add_argument("--before-fix", type=int, default=-1)
     ap.add_argument("--print-counts", action="store_true")
     a = ap.parse_args()
-    synced = orig.sync()   # 2026-12-08 原创性待修章并入待修队列（work/state/repair/NNN.json），prep 判 qvols 与 queue job 都看得到
+    synced = orig.sync() + cont.sync() + [cont.STATE]   # 2026-12-08 原创性待修章并入待修队列（work/state/repair/NNN.json），prep 判 qvols 与 queue job 都看得到
     ch, ol, fx = counts()
     if a.print_counts:
         w, r = slots()

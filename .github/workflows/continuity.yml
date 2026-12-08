@@ -1,0 +1,53 @@
+name: continuity
+# 两书连贯性审查（2026-12-08）：只读正文，只写 continuity/。每小时整点后 20 分跑一次（新写/被重写的章），可手动触发（指定范围/全量重扫）。
+# 抽取人物生死/伤残/官职/所在地与重大事件进台账 continuity/state_<书>.json；检查死人复活、重复事件、进度倒退、与细纲卷目标顺序冲突、通顺度。
+# 每条问题必须带逐字原文且脚本校验原文在章里才算；问题章写 continuity/state/queue_<书>.json，两书复核流程经 continuity/hook.py 接入待修队列。
+# 与两书写作/复核 run 完全独立（不同 concurrency 组，不碰 datang/ wuye/ 下任何文件）。
+on:
+  schedule:
+    - cron: "20 * * * *"
+  workflow_dispatch:
+    inputs:
+      books: {description: "哪几本，JSON 数组", default: '["datang","wuye"]'}
+      range: {description: "强制检查的章号范围，如 1-80；留空=上次检查后的新章", default: ""}
+      minutes: {description: "每本书最多跑几分钟", default: "45"}
+      full: {description: "true=忽略缓存全部重抽", default: "false"}
+permissions:
+  contents: write
+concurrency: {group: continuity, cancel-in-progress: false}
+env:
+  GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+  GEMINI_API_KEY_2: ${{ secrets.GEMINI_API_KEY_2 }}
+  ZAI_API_KEY: ${{ secrets.ZAI_API_KEY }}
+  GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+  MODELSCOPE_API_KEY: ${{ secrets.MODELSCOPE_API_KEY }}
+  OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 200
+    strategy:
+      fail-fast: false
+      matrix:
+        book: ${{ fromJSON(github.event.inputs.books || '["datang","wuye"]') }}
+    steps:
+      - uses: actions/checkout@v4
+      - run: git config user.name hark-bot && git config user.email hark-bot@users.noreply.github.com
+      - name: check
+        run: |
+          ARGS="--book ${{ matrix.book }} --minutes ${{ github.event.inputs.minutes || '45' }} --workers 3"
+          [ -n "${{ github.event.inputs.range }}" ] && ARGS="$ARGS --range ${{ github.event.inputs.range }}"
+          [ "${{ github.event.inputs.full }}" = "true" ] && ARGS="$ARGS --full"
+          LLM_LANE=${{ matrix.book == 'datang' && '3' || '6' }} python3 continuity/check.py $ARGS 2> >(tee /tmp/llm.err >&2)
+      - name: summary
+        if: always()
+        run: |
+          [ -f continuity/report_${{ matrix.book }}.md ] && sed -n '1,30p' continuity/report_${{ matrix.book }}.md >> "$GITHUB_STEP_SUMMARY"
+          echo '### 模型调用错误（末尾）' >> "$GITHUB_STEP_SUMMARY"; touch /tmp/llm.err; awk '/fail|熔断|不可用/' /tmp/llm.err | tail -n 12 | cut -c1-240 >> "$GITHUB_STEP_SUMMARY"
+      - name: save
+        if: always()
+        run: |
+          git add continuity/state_${{ matrix.book }}.json continuity/report_${{ matrix.book }}.md continuity/state/queue_${{ matrix.book }}.json
+          git diff --cached --quiet && exit 0
+          git commit -qm "连贯性审查 ${{ matrix.book }}"
+          for i in 1 2 3 4 5 6; do (git pull -q --rebase || { git rebase --abort; false; }) && git push -q && exit 0; sleep $((RANDOM%20+5)); done; exit 1

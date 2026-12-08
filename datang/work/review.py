@@ -7,7 +7,7 @@
 过了才算定稿（清掉 work/state/repair/NNN.json），不过留在待修队列。全卷每章都复核过即写 work/state/review/volK.done，腾出写作名额。"""
 import argparse, json, os, re, sys, time
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-import cfg, core, ops, orig, facts as F
+import cfg, core, ops, orig, cont, facts as F
 from core import rd, wr, log, N
 
 def dup_ratio(t):
@@ -58,7 +58,7 @@ def main():
     sp, rp = f"{cfg.STATE}/review/vol{k}.json", f"{cfg.STATE}/review/vol{k}.md"
     st = json.loads(rd(sp) or "{}")
     lo, hi = cfg.VOLS[k - 1]
-    orig.sync(); pend = set(orig.pending())   # 原创性待修章进待修队列；本卷已复核过的也再修一次
+    orig.sync(); cont.sync(); pend = set(orig.pending()) | set(cont.pending())   # 原创性/连贯性待修章进待修队列；本卷已复核过的也再修一次
     for n in range(lo, hi + 1):
         if time.time() - t0 > a.minutes * 60 - 20 * 60 or core.stopped(): log("到时间或 STOP"); break
         if not core.have(n) or (str(n) in st and n not in pend): continue
@@ -78,7 +78,9 @@ def review_one(n, k, st, sp, rp, light=False, rq=0):
         issues = [{"type": "硬检", "desc": x, "how": ""} for x in li] + [x for x in (rv.get("issues") or []) if isinstance(x, dict)]
         on = n in orig.pending()   # 原创性待修：必须整章改（修稿提示词经 ops.orig_rules 带上禁区和必须换写法的句子）
         if on: issues = [{"type": "原创性", "desc": orig.note(n)[:1500], "how": "这些句子整体换成新的写法和新的细节，剧情不变"}] + issues
-        need = on or bool(li) or rv.get("verdict") != "ok" or int(rv.get("score") or 0) < 8
+        cn = n in cont.pending()   # 2026-12-08 连贯性审查（continuity/check.py）：死人复活、重复事件、顺序冲突、读不通的句子，带逐字原文
+        if cn: issues = [x for x in cont.CH.issues(cont.BOOK, n)] + issues
+        need = on or cn or bool(li) or rv.get("verdict") != "ok" or int(rv.get("score") or 0) < 8
         rec = {"score": rv.get("score"), "chars_before": chars, "issues": issues, "fixed": False, "at": ops.now()}
         if need:
             t2 = ops.edit_full(n, text, core.title_of(n), "按问题单修改：\n" + json.dumps(issues, ensure_ascii=False, indent=1)[:5000], f"rv{n}", core.outline_of(n) or "")
@@ -89,6 +91,7 @@ def review_one(n, k, st, sp, rp, light=False, rq=0):
                 if core.in_hard(c2) and len(li2) <= len(li):
                     wr(core.ch_path(n), t2); rec.update(fixed=True, chars_after=c2)
         if on: orig.mark(n, rec["fixed"]); rec["orig"] = "已换写法" if rec["fixed"] else "修稿未采用"
+        if cn: cont.mark(n, rec["fixed"]); rec["continuity"] = "已按连贯性问题单修" if rec["fixed"] else "连贯性修稿未采用"
         cur = rd(core.ch_path(n))
         t3, ok3, probs3, idx3, did3 = ops.qc_repair(n, cur, core.title_of(n), f"rq{n}", core.outline_of(n) or "", rounds=3)
         if t3 != cur and (ok3 or len(probs3) < len(core.qc(cur, n)[1])): wr(core.ch_path(n), t3); rec["qc_fixed"] = did3
@@ -103,7 +106,7 @@ def review_one(n, k, st, sp, rp, light=False, rq=0):
         wr(sp, json.dumps(st, ensure_ascii=False, indent=1) + "\n")
         line = f"第{n}章 评分{rec['score']} 字数{chars}{'→' + str(rec.get('chars_after')) if rec.get('fixed') else ''} {'已修' if rec['fixed'] else ('修稿未采用' if need else '通过')}；" + "；".join(str(i.get('desc', ''))[:40] for i in issues[:4])
         open(N(rp), "a", encoding="utf-8").write(line + "\n"); log(line)
-        core.commit(f"datang 复核第{n}章{'（定稿）' if ok3 else '（仍在待修）'}{'·待修队列第'+str(rq)+'次' if rq else ''}", [core.ch_path(n), sp, rp, rp_n, ops.ch_state_path(n), f"work/logs/review.vol{k}.log", orig.STATE])
+        core.commit(f"datang 复核第{n}章{'（定稿）' if ok3 else '（仍在待修）'}{'·待修队列第'+str(rq)+'次' if rq else ''}", [core.ch_path(n), sp, rp, rp_n, ops.ch_state_path(n), f"work/logs/review.vol{k}.log", orig.STATE, cont.STATE])
         return True
 
 QMAX = 2   # 已复核卷的待修章，队列消化最多再修 2 次；仍不过的留给人工（写在 work/review/待重修.txt）
@@ -111,7 +114,7 @@ QMAX = 2   # 已复核卷的待修章，队列消化最多再修 2 次；仍不�
 def queue_todo(k):
     lo, hi = cfg.VOLS[k - 1]; out = []
     import aggregate
-    only = None if aggregate.vol_reviewed(k) else set(orig.pending())   # 未复核完的卷只修原创性待修章，其余留给滚动复核
+    only = None if aggregate.vol_reviewed(k) else set(orig.pending()) | set(cont.pending())   # 未复核完的卷只修原创性待修章，其余留给滚动复核
     for n in range(lo, hi + 1):
         if only is not None and n not in only: continue
         p = N(f"{cfg.STATE}/repair/{n:03d}.json")
@@ -128,7 +131,7 @@ def queue_main(k, minutes):
     t0 = time.time(); os.environ["DATANG_DEADLINE"] = str(t0 + minutes * 60)
     sp, rp = f"{cfg.STATE}/review/vol{k}.json", f"{cfg.STATE}/review/vol{k}.md"
     st = json.loads(rd(sp) or "{}")
-    orig.sync()   # 原创性待修章（originality/待修.datang.md）并入待修队列
+    orig.sync(); cont.sync()   # 原创性待修章（originality/待修.datang.md）、连贯性问题章（continuity/）并入待修队列
     for n, d in queue_todo(k):
         if time.time() - t0 > minutes * 60 - 20 * 60 or core.stopped(): log("到时间或 STOP"); break
         rq = int(d.get("rq", 0)) + 1

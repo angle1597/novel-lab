@@ -51,6 +51,15 @@ def fixq_pending(n):
     e = fixq_load().get(str(n))
     return bool(e) and not e.get("done") and int(e.get("tries", 0)) < FIXQ_MAX
 
+sys.path.insert(0, os.path.join(os.path.dirname(ROOT), "continuity")); import hook as CH
+
+def cont_pending(n, rec):
+    """2026-12-08：第 n 章在连贯性修稿队列（continuity/check.py 每小时生成，死人复活/重复事件/顺序冲突/读不通，带逐字原文），
+    这一版问题单还没修成功、同一版修稿次数没用完 → 要再复核修稿。"""
+    s = CH.sig("wuye", n)
+    if not s or rec.get("cont_sig_done") == s: return False
+    return not (rec.get("cont_sig") == s and int(rec.get("cont_tries", 0)) >= CH.MAX_TRIES)
+
 def have(n): return os.path.exists(N(f"novel/chapters/第{n:03d}章.md"))
 def draft(n): return os.path.exists(N(f"work/repair/第{n:03d}章.md"))
 
@@ -87,6 +96,7 @@ def status():
             if have(n):
                 out["accepted"] += 1
                 if orig_pending(n, rec): out["orig_pending"] += 1; need_r = True
+                if cont_pending(n, rec): out["cont_pending"] = out.get("cont_pending", 0) + 1; need_r = True
                 if fixq_pending(n): out["fixq_pending"] = out.get("fixq_pending", 0) + 1; need_r = True
                 if not rec: out["unreviewed"] += 1; need_r = True
                 elif n in L and not rec.get("light_rechecked"): out["leak_pending"] += 1; need_r = True
