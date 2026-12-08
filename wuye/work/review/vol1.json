@@ -529,7 +529,9 @@
   "resets": 1
  },
  "24": {
-  "draft_tries": 1
+  "draft_tries": 1,
+  "light_rechecked": true,
+  "gates_after": []
  },
  "25": {
   "score": 6,
