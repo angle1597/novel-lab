@@ -113,7 +113,8 @@
  },
  "154": {
   "draft_tries": 3,
-  "resets": 2
+  "resets": 2,
+  "light_tried": true
  },
  "155": {
   "draft_tries": 0,
@@ -123,8 +124,8 @@
   "draft_tries": 0
  },
  "160": {
-  "draft_tries": 3,
-  "resets": 1
+  "draft_tries": 0,
+  "resets": 2
  },
  "126": {
   "score": 9,
