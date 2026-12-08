@@ -389,3 +389,11 @@
 [12-08 16:17:07] 模型 w157_p0_0_j0 → gemini/gemma-4-31b-it finish=STOP
 [12-08 16:18:24] 模型 w157_trk_j0 → gemini/gemma-4-31b-it finish=STOP
 [12-08 16:18:24] 第157章 约束卡核对给了不合格但没写理由，视为误判：{'must': True, 'forbid_hit': True, 'time': True, 'ending': True, 'why': ''}
+[12-08 16:18:26] 第157章 定稿：3443字 指数91 
+[12-08 16:18:26] ===== 第158章 开写
+[12-08 16:18:33] 模型 w158_d0 → gemini/gemini-3.5-flash-lite finish=STOP
+[12-08 16:18:42] 模型 w158_ext0 → gemini/gemini-3.5-flash-lite finish=STOP
+[12-08 16:18:42] 第158章 续写缺失场景 1655→3649字
+[12-08 16:18:42] 第158章 质检第1轮未过：['禁用/句式：禁用词「瞬间」×1', '禁用/句式：禁用词「一丝」×1', '禁用/句式：禁用词「倒吸一口凉气」×1', '禁用/句式：心理总结句（他知道/意识到…是）×1', '禁用/句式：不是A而是B ×1']
+[12-08 16:20:56] 模型 w158_p0_0_j0 → gemini/gemma-4-31b-it finish=STOP
+[12-08 16:22:20] 模型 w158_trk_j0 → gemini#2/gemma-4-31b-it finish=STOP
