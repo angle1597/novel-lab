@@ -510,3 +510,19 @@
 [12-08 16:16:39] 第197章 质检第3轮未过：['禁用/句式：禁用词「瞬间」×1', '禁用/句式：禁用词「仿佛」×1', '禁用/句式：禁用词「一丝」×2', '禁用/句式：禁用词「不易察觉」×1', '现代物/现代词：惯性', '去味指数84<85']
 [12-08 16:16:41] 模型 w197_p2_0_j0 → gemini/gemini-3.5-flash-lite finish=STOP
 [12-08 16:16:44] 模型 w197_trk_j0 → gemini/gemini-3.5-flash-lite finish=STOP
+[12-08 16:16:46] 第197章 未过质检，进待修队列：3385字 指数96 现代物/现代词：惯性
+[12-08 16:16:46] ===== 第198章 开写
+[12-08 16:16:59] 模型 w198_d0 → gemini#2/gemini-3.1-flash-lite finish=STOP
+[12-08 16:17:06] 模型 w198_ext0 → gemini#2/gemini-3.1-flash-lite finish=STOP
+[12-08 16:17:06] 第198章 续写段2420字，补完会超上限，丢弃
+[12-08 16:17:14] 模型 w198_ext1 → gemini/gemini-3.1-flash-lite finish=STOP
+[12-08 16:17:14] 第198章 续写缺失场景 1764→3901字
+[12-08 16:17:23] 模型 w198_cmp0 → gemini/gemini-3.1-flash-lite finish=STOP
+[12-08 16:17:23] 第198章 压缩稿字数2200不可用
+[12-08 16:21:46] 模型 w198_cmp1 → gemini/gemini-3.5-flash finish=STOP
+[12-08 16:21:46] 第198章 压缩 3901→3817字
+[12-08 16:21:46] 第198章 质检第1轮未过：['禁用/句式：禁用词「瞬间」×1', '禁用/句式：禁用词「这意味着」×1', '去味指数84<85']
+[12-08 16:21:57] 模型 w198_p0_0_j0 → gemini/gemini-3.5-flash-lite finish=STOP
+[12-08 16:22:00] 模型 w198_p0_12_j0 → gemini/gemini-3.5-flash-lite finish=STOP
+[12-08 16:22:03] 模型 w198_trk_j0 → gemini/gemini-3.5-flash-lite finish=STOP
+[12-08 16:22:03] 第198章 约束卡核对给了不合格但没写理由，视为误判：{'must': True, 'forbid_hit': True, 'time': True, 'ending': True, 'why': ''}
