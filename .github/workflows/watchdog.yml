@@ -1,5 +1,5 @@
 name: watchdog
-# 每10分钟查一次：某本书超过10分钟没有新章节提交，且没有作业在跑，就自动重启；
+# 每10分钟查一次（2026-12-08 体检：GitHub 的 */10 定时实测 12 小时只触发 1 次，改为每轮结束前睡 8 分钟再自己触发下一轮，定时只当兜底）：某本书超过10分钟没有新章节提交，且没有作业在跑，就自动重启；
 # 有作业在跑但超过40分钟没新章，记到 watchdog/alerts.md 供每小时巡检处理。
 on:
   schedule: [{cron: "*/10 * * * *"}]
@@ -51,3 +51,11 @@ jobs:
             git add watchdog/alerts.md; git commit -q -m "watchdog 告警"
             for i in 1 2 3; do git pull -q --rebase && git push -q && break; sleep 5; done
           fi
+      - name: chain
+        # 自续：同一 concurrency 组最多一个在跑、一个排队，多余的自动作废，不会越链越多
+        if: ${{ always() }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          sleep 480
+          gh workflow run watchdog.yml
