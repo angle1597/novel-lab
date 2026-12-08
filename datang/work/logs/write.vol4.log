@@ -234,3 +234,11 @@
 [12-08 12:25:21] 模型 w143_p0_12_j0 → gemini/gemma-4-31b-it finish=STOP
 [12-08 12:26:18] 模型 w143_trk_j0 → gemini/gemma-4-31b-it finish=STOP
 [12-08 12:26:18] 第143章 约束卡核对给了不合格但没写理由，视为误判：{'must': True, 'forbid_hit': True, 'time': True, 'ending': True, 'why': ''}
+[12-08 12:26:20] 第143章 定稿：3346字 指数93 
+[12-08 12:26:20] ===== 第144章 开写
+[12-08 12:29:17] 模型 w144_d0 → zai/glm-4.7-flash finish=stop
+[12-08 12:29:17] 第144章 质检第1轮未过：['禁用/句式：心理总结句（他知道/意识到…是）×1']
+[12-08 12:32:47] 模型 w144_p0_0_j0 → zai/glm-4.7-flash finish=stop
+[12-08 12:32:48] 第144章 质检第2轮未过：['禁用/句式：心理总结句（他知道/意识到…是）×1']
+[12-08 12:35:37] 模型 w144_p1_0_j0 → zai/glm-4.7-flash finish=stop
+[12-08 12:38:58] 模型 w144_trk_j0 → gemini/gemma-4-31b-it finish=STOP
