@@ -373,3 +373,13 @@
 [12-08 17:39:42] 模型 w236_p0_0_j0 → gemini/gemini-3.1-flash-lite finish=STOP
 [12-08 17:43:29] 模型 w236_e0_edit0 → gemini/gemma-4-31b-it finish=STOP
 [12-08 17:44:27] 模型 w236_trk_j0 → gemini/gemma-4-31b-it finish=STOP
+[12-08 17:44:29] 第236章 定稿：3020字 指数94 
+[12-08 17:44:29] ===== 第237章 开写
+[12-08 17:44:49] 模型 w237_d0 → gemini/gemini-3.1-flash-lite finish=STOP
+[12-08 17:44:54] 模型 w237_ext0 → gemini/gemini-3.1-flash-lite finish=STOP
+[12-08 17:44:54] 第237章 续写缺失场景 1856→3047字
+[12-08 17:44:54] 第237章 质检第1轮未过：['禁用/句式：禁用词「瞬间」×2', '禁用/句式：禁用词「仿佛」×2', '禁用/句式：禁用词「一丝」×1', '禁用/句式：心理总结句（他知道/意识到…是）×1', '现代物/现代词：效率', '去味指数78<85']
+[12-08 17:45:09] 模型 w237_p0_0_j0 → gemini/gemini-3.1-flash-lite finish=STOP
+[12-08 17:45:11] 模型 w237_p0_12_j0 → gemini/gemini-3.1-flash-lite finish=STOP
+[12-08 17:45:23] 模型 w237_trk_j0 → gemini/gemini-3.1-flash-lite finish=STOP
+[12-08 17:45:23] 第237章 约束卡核对给了不合格但没写理由，视为误判：{'must': True, 'forbid_hit': True, 'time': True, 'ending': True, 'why': ''}
