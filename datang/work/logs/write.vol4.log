@@ -285,3 +285,17 @@
 [12-08 14:27:26] 模型 w149_p0_0_j0 → gemini#2/gemini-3.5-flash-lite finish=STOP
 [12-08 14:27:31] 模型 w149_trk_j0 → gemini#2/gemini-3.1-flash-lite finish=STOP
 [12-08 14:27:31] 第149章 约束卡核对给了不合格但没写理由，视为误判：{'must': True, 'forbid_hit': True, 'time': True, 'ending': True, 'why': ''}
+[12-08 14:27:32] 第149章 定稿：3433字 指数89 
+[12-08 14:27:32] ===== 第150章 开写
+[12-08 14:27:41] 模型 w150_d0 → gemini#2/gemini-3.1-flash-lite finish=STOP
+[12-08 14:28:26] 模型 w150_ext0 → gemini/gemini-flash-lite-latest finish=STOP
+[12-08 14:28:26] 第150章 续写第1轮不合格，丢弃
+[12-08 14:30:45] 模型 w150_ext1 → gemini#2/gemini-3-flash-preview finish=STOP
+[12-08 14:30:45] 第150章 续写段4035字，补完会超上限，丢弃
+[12-08 14:30:45] 第150章 质检第1轮未过：['字数2072（要求2800–4300）', '禁用/句式：禁用词「瞬间」×1', '禁用/句式：禁用词「仿佛」×1', '禁用/句式：禁用词「一丝」×1', '禁用/句式：禁用词「空气仿佛凝固」×1', '禁用/句式：不是A而是B ×1', '现代物/现代词：频率', '去味指数68<85']
+[12-08 14:32:46] 模型 w150_p0_0_j0 → gemini#2/gemma-4-31b-it finish=STOP
+[12-08 14:33:01] 模型 w150_x0_ext0 → gemini#2/gemini-3.5-flash-lite finish=STOP
+[12-08 14:33:01] 第150章 续写缺失场景 2030→3651字
+[12-08 14:33:01] 第150章 质检第2轮未过：['禁用/句式：禁用词「一丝」×1', '禁用/句式：禁用词「不容置疑」×1']
+[12-08 14:34:51] 模型 w150_p1_0_j0 → gemini/gemma-4-31b-it finish=STOP
+[12-08 14:36:30] 模型 w150_trk_j0 → gemini#2/gemma-4-31b-it finish=STOP
