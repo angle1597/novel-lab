@@ -418,3 +418,18 @@
 [12-08 16:11:11] 模型 w190_p2_0_j0 → gemini#2/gemini-3.1-flash-lite finish=STOP
 [12-08 16:11:17] 模型 w190_e2_edit0 → gemini/gemini-3.5-flash-lite finish=STOP
 [12-08 16:11:19] 模型 w190_trk_j0 → gemini/gemini-3.5-flash-lite finish=STOP
+[12-08 16:11:21] 第190章 未过质检，进待修队列：2921字 指数92 输出门：正文混入元信息【插入点之前】（删掉，只留小说正文）
+[12-08 16:11:21] ===== 第191章 开写
+[12-08 16:11:33] 模型 w191_d0 → gemini/gemini-3.5-flash-lite finish=STOP
+[12-08 16:11:40] 模型 w191_ext0 → gemini/gemini-3.5-flash-lite finish=STOP
+[12-08 16:11:40] 第191章 续写段1586字，补完会超上限，丢弃
+[12-08 16:11:46] 模型 w191_ext1 → gemini/gemini-3.5-flash-lite finish=STOP
+[12-08 16:11:46] 第191章 续写第2轮不合格，丢弃
+[12-08 16:11:46] 第191章 质检第1轮未过：['字数2441（要求2800–4300）', '禁用/句式：禁用词「一丝」×1', '禁用/句式：禁用词「嘴角勾起」×1', '禁用/句式：禁用词「深邃」×1', '现代物/现代词：数据', '去味指数80<85']
+[12-08 16:11:48] 模型 w191_p0_0_j0 → gemini/gemini-3.5-flash-lite finish=STOP
+[12-08 16:11:53] 模型 w191_x0_ext0 → gemini#2/gemini-3.5-flash-lite finish=STOP
+[12-08 16:11:53] 第191章 续写缺失场景 2382→3444字
+[12-08 16:11:53] 第191章 质检第2轮未过：['禁用/句式：禁用词「一丝」×1', '现代物/现代词：数据', '去味指数81<85']
+[12-08 16:11:55] 模型 w191_p1_0_j0 → gemini#2/gemini-3.5-flash-lite finish=STOP
+[12-08 16:11:57] 模型 w191_trk_j0 → gemini#2/gemini-3.5-flash-lite finish=STOP
+[12-08 16:11:57] 第191章 约束卡核对给了不合格但没写理由，视为误判：{'must': True, 'forbid_hit': True, 'time': True, 'ending': True, 'why': ''}
