@@ -454,3 +454,18 @@
 [12-08 17:30:21] 模型 w278_x2_ext1 → gemini#2/gemini-3.1-flash-lite finish=STOP
 [12-08 17:30:21] 第278章 续写段2858字，补完会超上限，丢弃
 [12-08 17:31:54] 模型 w278_trk_j0 → gemini#2/gemma-4-31b-it finish=STOP
+[12-08 17:31:56] 第278章 未过质检，进待修队列：2454字 指数88 字数2454不在硬区间(2800, 4300)；字数2454（要求2800–4300）
+[12-08 17:31:56] ===== 第279章 开写
+[12-08 17:32:04] 模型 w279_d0 → gemini#2/gemini-3.1-flash-lite finish=STOP
+[12-08 17:32:11] 模型 w279_ext0 → gemini#2/gemini-3.1-flash-lite finish=STOP
+[12-08 17:32:11] 第279章 续写段2210字，补完会超上限，丢弃
+[12-08 17:32:48] 模型 w279_ext1 → gemini#2/gemini-3.1-flash-lite finish=STOP
+[12-08 17:32:48] 第279章 续写段2175字，补完会超上限，丢弃
+[12-08 17:32:48] 第279章 质检第1轮未过：['字数1918（要求2800–4300）', '现代物/现代词：重力', '去味指数80<85']
+[12-08 17:35:02] 模型 w279_p0_0_j0 → gemini/gemma-4-31b-it finish=STOP
+[12-08 17:35:06] 模型 w279_x0_ext0 → gemini#2/gemini-3.1-flash-lite finish=STOP
+[12-08 17:35:06] 第279章 续写缺失场景 1841→2983字
+[12-08 17:35:13] 模型 w279_x0_ext1 → gemini#2/gemini-3.1-flash-lite finish=STOP
+[12-08 17:35:13] 第279章 续写段2983字，补完会超上限，丢弃
+[12-08 17:36:54] 模型 w279_trk_j0 → gemini/gemma-4-31b-it finish=STOP
+[12-08 17:36:54] 第279章 约束卡核对给了不合格但没写理由，视为误判：{'must': True, 'forbid_hit': True, 'time': True, 'ending': True, 'why': ''}
