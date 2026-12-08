@@ -287,5 +287,22 @@
   "chars_after": 2740,
   "index_after": 89,
   "gates_after": []
+ },
+ "176": {
+  "score": 9,
+  "chars_before": 3095,
+  "index_before": 89,
+  "gates_before": [],
+  "issues": [
+   {
+    "type": "2",
+    "desc": "在文中结尾处沈一查看记账册时，没有延续上下文卡中明确提及的阳寿余额‘129.268个月’，而是忽略了具体的数值计算，且对于阳寿扣除的紧迫性描述略显模糊。",
+    "how": "在末尾检查记账册时，加入对阳寿余额‘129.268个月’的直接描写，并强化因为没有有效公章导致规则执行反噬，从而扣除阳寿的紧迫感。"
+   }
+  ],
+  "fixed": false,
+  "tries": 1,
+  "light_rechecked": true,
+  "gates_after": []
  }
 }
