@@ -732,5 +732,19 @@
   "qc_ok": true,
   "qc_left": "",
   "index": 89
+ },
+ "71": {
+  "score": 10,
+  "chars_before": 3489,
+  "issues": [],
+  "fixed": false,
+  "at": "2026-12-08 17:01",
+  "qc_fixed": [
+   "合并碎段/去重句",
+   "逐段修4段"
+  ],
+  "qc_ok": true,
+  "qc_left": "",
+  "index": 90
  }
 }
