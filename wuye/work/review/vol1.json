@@ -1,7 +1,7 @@
 {
  "1": {
   "score": 10,
-  "chars_before": 3190,
+  "chars_before": 3183,
   "index_before": 85,
   "gates_before": [
    "末尾重复：章末句子在前文出现过（“按规矩办别跟我扯没用的…”）",
@@ -19,15 +19,12 @@
     "how": ""
    }
   ],
-  "fixed": false,
-  "tries": 1,
-  "chars_after": 2496,
-  "index_after": 94,
-  "gates_after": [
-   "末尾重复：章末句子在前文出现过（“按规矩办别跟我扯没用的…”）",
-   "段落过碎：叙述段里单句成段 105/105=100%（上限40%），把同一动作/同一场景的碎句并成40–120字的段"
-  ],
-  "light_rechecked": true
+  "fixed": true,
+  "tries": 2,
+  "light_rechecked": true,
+  "chars_after": 3150,
+  "index_after": 87,
+  "gates_after": []
  },
  "2": {
   "score": 7,
