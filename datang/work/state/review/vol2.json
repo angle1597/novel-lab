@@ -795,5 +795,21 @@
   "qc_ok": true,
   "qc_left": "",
   "index": 95
+ },
+ "76": {
+  "score": 10,
+  "chars_before": 3872,
+  "issues": [
+   {
+    "type": "硬检",
+    "desc": "字数过多：3872字，删过场与重复，压到3800以内",
+    "how": ""
+   }
+  ],
+  "fixed": false,
+  "at": "2026-12-08 17:01",
+  "qc_ok": true,
+  "qc_left": "",
+  "index": 93
  }
 }
