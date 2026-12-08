@@ -310,9 +310,9 @@ def check_plan(b, k, o, todo):
             if not o["单元"]: errs.append("没有单元")
             for u in o["单元"]:
                 r = u.get("章", [])
-                if not (isinstance(r, list) and len(r) == 2 and all(isinstance(x, int) for x in r) and a <= r[0] <= r[1] <= z): errs.append(f"单元章范围不对：{r}"); continue
-                if not (2 <= r[1] - r[0] + 1 <= 8): errs.append(f"单元 {r} 太长或太短（应3–5章，跨已写章最多8章）")
-                if not any(x in T for x in range(r[0], r[1] + 1)): errs.append(f"单元 {r} 没有未写章")
+                if isinstance(r, list) and r and all(isinstance(x, int) for x in r): r = u["章"] = [min(r), max(r)]   # 模型常写成章号列表：取首尾
+                if not (isinstance(r, list) and len(r) == 2 and a <= r[0] <= r[1] <= z): errs.append(f"单元章范围不对：{r}"); continue
+                if not any(x in T for x in range(r[0], r[1] + 1)): errs.append(f"单元 {r} 没有未写章")   # 未写章零散分布，单元跨度不再卡
             for x in o.get("阳寿收入", []):
                 ch(x.get("章"), "阳寿收入")
                 if "结算" in x.get("类型", "") and x.get("章") != z: errs.append("卷末结算只能在本卷最后一章")
