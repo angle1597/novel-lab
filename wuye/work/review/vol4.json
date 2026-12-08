@@ -84,7 +84,8 @@
  },
  "136": {
   "draft_tries": 3,
-  "resets": 2
+  "resets": 2,
+  "light_tried": true
  },
  "137": {
   "draft_tries": 3,
@@ -92,11 +93,13 @@
  },
  "138": {
   "draft_tries": 3,
-  "resets": 2
+  "resets": 2,
+  "light_tried": true
  },
  "140": {
   "draft_tries": 3,
-  "resets": 2
+  "resets": 2,
+  "light_tried": true
  },
  "146": {
   "draft_tries": 2,
@@ -109,7 +112,7 @@
   "draft_tries": 0
  },
  "154": {
-  "draft_tries": 0,
+  "draft_tries": 3,
   "resets": 2
  },
  "155": {
