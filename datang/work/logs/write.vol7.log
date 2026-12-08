@@ -194,3 +194,11 @@
 [12-08 11:13:57] 模型 w257_p0_0_j0 → gemini/gemma-4-26b-a4b-it finish=STOP
 [12-08 11:14:58] 模型 w257_trk_j0 → gemini/gemma-4-31b-it finish=STOP
 [12-08 11:14:58] 第257章 约束卡核对给了不合格但没写理由，视为误判：{'must': True, 'forbid_hit': True, 'time': True, 'ending': True, 'why': ''}
+[12-08 11:14:59] 第257章 定稿：2917字 指数95 
+[12-08 11:14:59] ===== 第258章 开写
+[12-08 11:16:54] 模型 w258_d0 → gemini/gemma-4-26b-a4b-it finish=STOP
+[12-08 11:19:42] 模型 w258_ext0 → gemini/gemma-4-31b-it finish=STOP
+[12-08 11:19:42] 第258章 续写缺失场景 2676→3471字
+[12-08 11:19:42] 第258章 质检第1轮未过：['禁用/句式：禁用词「仿佛」×1', '禁用/句式：禁用词「一丝」×1', '禁用/句式：不是A而是B ×2', '去味指数79<85']
+[12-08 11:21:22] 模型 w258_p0_0_j0 → gemini/gemma-4-31b-it finish=STOP
+[12-08 11:22:21] 模型 w258_trk_j0 → gemini/gemma-4-26b-a4b-it finish=STOP
