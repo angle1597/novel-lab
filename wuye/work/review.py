@@ -185,7 +185,7 @@ def main():
             if not os.path.exists(draft): continue
             if st.get(str(n), {}).get("draft_tries", 0) >= 3 and not st[str(n)].get("light_tried"):
                 st[str(n)]["light_tried"] = True; g = gates(draft)[0]   # 重置前先试一次逐句轻修
-                if light_only(g) and light_fix(n, draft, g) and not gates(draft)[0]:
+                if any(x.startswith(LIGHT) for x in g) and light_fix(n, draft, g) and not gates(draft)[0]:
                     os.replace(draft, path); json.dump(st, open(sp, "w"), ensure_ascii=False, indent=1)
                     line = f"第{n}章 待修草稿逐句轻修后过门槛，转正"
                     open(A.N(f"work/review/vol{a.vol}.md"), "a", encoding="utf-8").write(line + "\n"); A.log(line); A.push(f"复核第{n}章"); continue
@@ -197,7 +197,7 @@ def main():
                 continue
             g, idx, c = gates(draft); rec = st.get(str(n), {"draft_tries": 0}); rec.setdefault("draft_tries", 0); fixed = False
             while not fixed:
-                if light_only(g) and light_fix(n, draft, g):   # 只差禁用词/套路钩子：逐句轻修，不占修稿次数
+                if any(x.startswith(LIGHT) for x in g) and light_fix(n, draft, g):   # 有禁用词/套路钩子：先逐句轻修（不占修稿次数，未过项变少才收）
                     g, idx, c = gates(draft); fixed = not g
                     if fixed: break
                 if rec["draft_tries"] >= 3: break
@@ -215,7 +215,7 @@ def main():
         old = st.get(str(n))
         if old and n in leak and not old.get("light_rechecked"):
             # 2026-12-08 体检：复核过但按新规则（瞬间硬禁、章末套路补词）漏网的章，只做逐句轻修，不重新审稿
-            g, idx0, chars = gates(path); done = light_fix(n, path, g) if light_only(g) else False
+            g, idx0, chars = gates(path); done = light_fix(n, path, g) if any(x.startswith(LIGHT) for x in g) else False
             old["light_rechecked"] = True; old["gates_after"] = gates(path)[0] if done else g
             if old["gates_after"] and not light_only(old["gates_after"]):
                 old["tries"] = min(int(old.get("tries", 1)), 2)   # 不只是轻问题（如混入元信息/英文）：放回正常复核流程再修一次
@@ -225,7 +225,7 @@ def main():
             if not (old["gates_after"] and not light_only(old["gates_after"])): continue
         if old and (not old.get("gates_after") or old.get("tries", 1) >= 3): continue   # 过门槛或已修3次的不再修
         g, idx0, chars = gates(path)
-        if light_only(g) and light_fix(n, path, g): g, idx0, chars = gates(path)
+        if any(x.startswith(LIGHT) for x in g) and light_fix(n, path, g): g, idx0, chars = gates(path)
         rv = audit(n, path)
         issues = [{"type": "门槛", "desc": x, "how": ""} for x in g] + list(rv.get("issues") or [])
         need = bool(g) or rv.get("verdict") != "ok" or int(rv.get("score") or 0) < 8
