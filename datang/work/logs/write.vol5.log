@@ -480,3 +480,12 @@
 [12-08 16:15:05] 模型 w195_p0_0_j0 → gemini#2/gemini-3.5-flash-lite finish=STOP
 [12-08 16:15:08] 模型 w195_trk_j0 → gemini#2/gemini-3.5-flash-lite finish=STOP
 [12-08 16:15:08] 第195章 约束卡核对给了不合格但没写理由，视为误判：{'must': True, 'forbid_hit': True, 'time': True, 'ending': True, 'why': ''}
+[12-08 16:15:10] 第195章 定稿：3255字 指数88 
+[12-08 16:15:10] ===== 第196章 开写
+[12-08 16:15:25] 模型 w196_d0 → gemini#2/gemini-3.5-flash-lite finish=STOP
+[12-08 16:15:31] 模型 w196_ext0 → gemini#2/gemini-3.5-flash-lite finish=STOP
+[12-08 16:15:31] 第196章 续写缺失场景 2105→3496字
+[12-08 16:15:31] 第196章 质检第1轮未过：['禁用/句式：禁用词「瞬间」×1', '禁用/句式：禁用词「一丝」×1', '禁用/句式：禁用词「眼中闪过」×1', '禁用/句式：禁用词「这一刻，」×1']
+[12-08 16:15:33] 模型 w196_p0_0_j0 → gemini#2/gemini-3.5-flash-lite finish=STOP
+[12-08 16:15:36] 模型 w196_trk_j0 → gemini#2/gemini-3.5-flash-lite finish=STOP
+[12-08 16:15:36] 第196章 约束卡核对给了不合格但没写理由，视为误判：{'must': True, 'forbid_hit': True, 'time': True, 'ending': True, 'why': ''}
