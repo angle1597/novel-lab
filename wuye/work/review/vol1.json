@@ -276,7 +276,8 @@
   "fixed": true,
   "chars_after": 3839,
   "index_after": 86,
-  "gates_after": []
+  "gates_after": [],
+  "light_rechecked": true
  },
  "9": {
   "score": 10,
