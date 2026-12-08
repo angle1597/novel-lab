@@ -9,15 +9,18 @@
  },
  "86": {
   "draft_tries": 3,
-  "resets": 2
+  "resets": 2,
+  "light_tried": true
  },
  "87": {
   "draft_tries": 3,
-  "resets": 2
+  "resets": 2,
+  "light_tried": true
  },
  "88": {
   "draft_tries": 3,
-  "resets": 2
+  "resets": 2,
+  "light_tried": true
  },
  "90": {
   "draft_tries": 0,
@@ -25,11 +28,13 @@
  },
  "92": {
   "draft_tries": 3,
-  "resets": 2
+  "resets": 2,
+  "light_tried": true
  },
  "93": {
   "draft_tries": 3,
-  "resets": 2
+  "resets": 2,
+  "light_tried": true
  },
  "95": {
   "draft_tries": 1,
@@ -37,11 +42,13 @@
  },
  "99": {
   "draft_tries": 3,
-  "resets": 2
+  "resets": 2,
+  "light_tried": true
  },
  "101": {
   "draft_tries": 3,
-  "resets": 2
+  "resets": 2,
+  "light_tried": true
  },
  "104": {
   "draft_tries": 3,
@@ -49,14 +56,15 @@
  },
  "105": {
   "draft_tries": 3,
-  "resets": 2
+  "resets": 2,
+  "light_tried": true
  },
  "110": {
   "draft_tries": 0
  },
  "111": {
-  "draft_tries": 3,
-  "resets": 1
+  "draft_tries": 0,
+  "resets": 2
  },
  "112": {
   "draft_tries": 0,
