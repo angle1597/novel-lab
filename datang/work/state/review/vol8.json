@@ -628,5 +628,27 @@
   "qc_ok": true,
   "qc_left": "",
   "index": 90
+ },
+ "311": {
+  "score": 10,
+  "chars_before": 3592,
+  "issues": [
+   {
+    "type": "硬检",
+    "desc": "对白引号不配对4段（如：“重了？你敢说没做过预言？”王御史从怀里…），人物说出口的话必须用全角“”完整括起",
+    "how": ""
+   }
+  ],
+  "fixed": true,
+  "at": "2026-12-08 22:17",
+  "chars_after": 3533,
+  "deai": null,
+  "qc_fixed": [
+   "合并碎段/去重句",
+   "逐段修1段"
+  ],
+  "qc_ok": true,
+  "qc_left": "",
+  "index": 88
  }
 }
