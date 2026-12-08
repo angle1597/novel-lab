@@ -221,3 +221,11 @@
 [12-08 15:22:51] 模型 w301_p1_0_j0 → gemini/gemma-4-26b-a4b-it finish=STOP
 [12-08 15:28:14] 模型 w301_trk_j0 → gemini/gemma-4-31b-it finish=STOP
 [12-08 15:28:14] 第301章 约束卡核对给了不合格但没写理由，视为误判：{'must': True, 'forbid_hit': True, 'time': True, 'ending': True, 'why': ''}
+[12-08 15:28:16] 第301章 定稿：3169字 指数87 
+[12-08 15:28:16] ===== 第302章 开写
+[12-08 16:11:32] 模型 w302_d0 → gemini/gemini-3.6-flash finish=STOP
+[12-08 16:11:32] 第302章 初稿被输出门拦下（第1次）：出现禁用词：算盘
+[12-08 16:13:56] 模型 w302_d1 → gemini/gemini-3-flash-preview finish=STOP
+[12-08 16:13:56] 第302章 质检第1轮未过：['禁用/句式：禁用词「仿佛」×1', '禁用/句式：禁用词「一丝」×2']
+[12-08 16:15:04] 模型 w302_p0_0_j0 → gemini/gemma-4-31b-it finish=STOP
+[12-08 16:17:47] 模型 w302_trk_j0 → gemini#2/gemma-4-31b-it finish=STOP
