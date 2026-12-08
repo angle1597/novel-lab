@@ -216,3 +216,7 @@
 [12-08 08:13:05] 第216章 轻修：1→0项未过
 [12-08 08:13:06] llm ok rv216_track gemini#2/gemini-flash-lite-latest 0秒
 [12-08 08:13:06] 第216章 评分10 去味90 字数2925 通过；
+[12-08 08:13:09] llm ok rv217_fix_light gemini#2/gemini-flash-lite-latest 0秒
+[12-08 08:13:09] 第217章 轻修：1→0项未过
+[12-08 08:13:10] llm ok rv217_track gemini#2/gemini-flash-lite-latest 0秒
+[12-08 08:13:10] 第217章 评分9 去味89 字数3130 通过；
