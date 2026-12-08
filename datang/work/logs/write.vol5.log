@@ -374,3 +374,27 @@
 [12-08 16:08:19] 模型 w188_e0_edit0 → gemini/gemini-3.1-flash-lite finish=STOP
 [12-08 16:08:25] 模型 w188_trk_j0 → gemini/gemini-3.1-flash-lite finish=STOP
 [12-08 16:08:25] 第188章 约束卡核对给了不合格但没写理由，视为误判：{'must': True, 'forbid_hit': True, 'time': True, 'ending': True, 'why': ''}
+[12-08 16:08:27] 第188章 定稿：3212字 指数95 
+[12-08 16:08:27] ===== 第189章 开写
+[12-08 16:08:37] 模型 w189_d0 → gemini/gemini-3.1-flash-lite finish=STOP
+[12-08 16:08:37] 第189章 初稿被输出门拦下（第1次）：出现禁用词：算盘
+[12-08 16:08:50] 模型 w189_d1 → gemini/gemini-3.1-flash-lite finish=STOP
+[12-08 16:08:57] 模型 w189_ext0 → gemini#2/gemini-3.5-flash-lite finish=STOP
+[12-08 16:08:57] 第189章 续写第1轮不合格，丢弃
+[12-08 16:09:07] 模型 w189_ext1 → gemini#2/gemini-3.5-flash-lite finish=STOP
+[12-08 16:09:07] 第189章 续写段2225字，补完会超上限，丢弃
+[12-08 16:09:07] 第189章 质检第1轮未过：['字数1902（要求2800–4300）']
+[12-08 16:09:08] 模型 w189_p0_0_j0 → gemini#2/gemini-3.5-flash-lite finish=STOP
+[12-08 16:09:14] 模型 w189_x0_ext0 → gemini#2/gemini-3.5-flash-lite finish=STOP
+[12-08 16:09:14] 第189章 续写段2404字，补完会超上限，丢弃
+[12-08 16:09:20] 模型 w189_x0_ext1 → gemini/gemini-3.5-flash-lite finish=STOP
+[12-08 16:09:20] 第189章 续写缺失场景 1840→3829字
+[12-08 16:09:20] 第189章 质检第2轮未过：['重复：整句重复 泗沘城内那座临时的长史府，只有后堂还亮着一豆油灯｜海风顺着窗缝灌进来，将灯芯吹得左右摇晃，发出噼啪｜陆兴汉坐在案后，手里捏着根炭条，在那本被磨得毛边']
+[12-08 16:09:21] 模型 w189_p1_0_j0 → gemini/gemini-3.5-flash-lite finish=STOP
+[12-08 16:09:25] 模型 w189_e1_edit0 → gemini/gemini-3.5-flash-lite finish=STOP
+[12-08 16:09:25] 第189章 修改稿缩水 2850→1541，不收
+[12-08 16:09:25] 第189章 质检第3轮未过：['重复：整句重复 “九郎，这笔账目，若是按百济豪族交上来的赋税核对｜崔砚站在一旁，手里捧着一份厚厚的卷宗，脸色有些发｜“九郎，还有一事，我不得不说。”']
+[12-08 16:09:26] 模型 w189_p2_0_j0 → gemini/gemini-3.5-flash-lite finish=STOP
+[12-08 16:09:31] 模型 w189_e2_edit0 → gemini/gemini-3.5-flash-lite finish=STOP
+[12-08 16:09:31] 第189章 修改稿缩水 2850→1683，不收
+[12-08 16:09:34] 模型 w189_trk_j0 → gemini/gemini-3.5-flash-lite finish=STOP
