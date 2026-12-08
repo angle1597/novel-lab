@@ -198,3 +198,7 @@
 [12-08 06:34:25] llm ok rv120_fix_light gemini#2/gemini-flash-lite-latest 10秒
 [12-08 06:34:25] 第120章 轻修：1→0项未过
 [12-08 06:34:25] 第120章 待修草稿修过门槛，转正（去味88，3234字）
+[12-08 06:34:28] llm ok rv82_fix_light gemini#2/gemini-flash-lite-latest 1秒
+[12-08 06:34:29] 第82章 轻修：1→0项未过
+[12-08 06:34:31] llm ok rv82_track gemini#2/gemini-flash-lite-latest 1秒
+[12-08 06:34:31] 第82章 评分10 去味87 字数3322 通过；
