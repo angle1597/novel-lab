@@ -197,3 +197,15 @@
 [12-08 14:31:47] 第221章 质检第1轮未过：['现代物/现代词：析出', '去味指数83<85']
 [12-08 14:32:46] 模型 w221_p0_0_j0 → gemini#2/gemini-flash-lite-latest finish=STOP
 [12-08 14:33:04] 模型 w221_trk_j0 → gemini#2/gemini-flash-lite-latest finish=STOP
+[12-08 14:33:06] 第221章 定稿：3305字 指数93 
+[12-08 14:33:06] ===== 第222章 开写
+[12-08 14:33:49] 模型 w222_d0 → gemini#2/gemini-3.6-flash finish=STOP
+[12-08 14:37:13] 模型 w222_ext0 → gemini/gemma-4-31b-it finish=STOP
+[12-08 14:37:13] 第222章 续写第1轮不合格，丢弃
+[12-08 14:44:13] 模型 w222_ext1 → gemini#2/gemma-4-31b-it finish=STOP
+[12-08 14:44:13] 第222章 续写缺失场景 2492→3529字
+[12-08 14:44:13] 第222章 质检第1轮未过：['禁用/句式：心理总结句（他知道/意识到…是）×1', '禁用/句式：不是A而是B ×1', '现代物/现代词：百分之', '去味指数81<85']
+[12-08 14:45:59] 模型 w222_p0_0_j0 → gemini/gemma-4-31b-it finish=STOP
+[12-08 14:47:24] 模型 w222_p0_12_j0 → gemini/gemma-4-31b-it finish=STOP
+[12-08 14:47:40] 模型 w222_trk_j0 → gemini#2/gemini-3.1-flash-lite-preview finish=STOP
+[12-08 14:47:40] 第222章 约束卡核对给了不合格但没写理由，视为误判：{'must': True, 'forbid_hit': True, 'time': True, 'ending': True, 'why': ''}
