@@ -1,0 +1,160 @@
+name: qiusheng
+# 第三本《全民求生：我的领地是座游乐园》流水线（配置见 qiusheng/book.json），与 datang、wuye 完全独立：只读写 qiusheng/。qiusheng/STOP 存在即停。
+# 模式：
+#   bible   ：校验设定四件套（00定位/01设定集/02总纲/05手册，开书时 Hark 手写定稿），缺/不合格才用免费模型补；补齐03/04/进度/上下文卡。
+#   outline ：bible 校验 → skeleton（单路串行，每20章骨架+逐章领地台账，唯一写 facts.md/state.md）∥ details（各卷按骨架补细纲 novel/outline/volK.md）
+#             → next：骨架或细纲没齐就续跑（rounds_left 轮），本轮无产出标记失败。
+#   write   ：正文写作。须 qiusheng/WRITE_ENABLED 存在（要等《诡异小区》写完、Hark 确认后再建），否则本 run 显性失败、不写任何章。
+# 模型：只用免费源，Z.ai glm flash 优先，其次 Gemma、Groq、魔搭、OpenRouter :free；不用 Gemini Flash/Flash-Lite（让给大唐和诡异小区）。
+on:
+  workflow_dispatch:
+    inputs:
+      mode: {description: "bible / outline / write", default: "outline"}
+      chapters: {description: "write 模式每卷本轮最多写几章", default: "20"}
+      rounds_left: {description: "本轮结束后最多再续跑几轮", default: "6"}
+permissions:
+  contents: write
+  actions: write
+concurrency: {group: qiusheng, cancel-in-progress: false}
+env:
+  GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+  ZAI_API_KEY: ${{ secrets.ZAI_API_KEY }}
+  GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+  MODELSCOPE_API_KEY: ${{ secrets.MODELSCOPE_API_KEY }}
+  OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+jobs:
+  prep:
+    runs-on: ubuntu-latest
+    outputs:
+      upto: ${{ steps.p.outputs.upto }}
+      ovols: ${{ steps.p.outputs.ovols }}
+      wvols: ${{ steps.p.outputs.wvols }}
+      chapters: ${{ steps.p.outputs.chapters }}
+      stop: ${{ steps.p.outputs.stop }}
+      write_enabled: ${{ steps.p.outputs.write_enabled }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: p
+        run: |
+          case "${{ inputs.mode }}" in bible|outline|write) ;; *) echo "### mode 只能是 bible/outline/write，收到 ${{ inputs.mode }}" >> "$GITHUB_STEP_SUMMARY"; exit 1;; esac
+          python3 qiusheng/work/status.py >> "$GITHUB_OUTPUT"
+          { echo "### qiusheng 状态（mode=${{ inputs.mode }}）"; python3 qiusheng/work/status.py; echo "- 已配置的免费源：$(for v in ZAI_API_KEY GEMINI_API_KEY GROQ_API_KEY MODELSCOPE_API_KEY OPENROUTER_API_KEY; do [ -n "${!v}" ] && printf '%s ' $v; done)"; } | tee -a "$GITHUB_STEP_SUMMARY"
+  bible:
+    needs: prep
+    if: ${{ needs.prep.outputs.stop == '0' && inputs.mode != 'write' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - run: git config user.name hark-bot && git config user.email hark-bot@users.noreply.github.com
+      - working-directory: qiusheng
+        run: python3 work/bible.py
+      - name: save
+        if: always()
+        run: |
+          git add -A qiusheng; git diff --cached --quiet || git commit -qm "qiusheng bible 日志"
+          bash tools/safe_push.sh -o qiusheng/work/bible.log
+  skeleton:
+    needs: [prep, bible]
+    if: ${{ needs.prep.outputs.stop == '0' && inputs.mode == 'outline' && needs.bible.result == 'success' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
+    steps:
+      - uses: actions/checkout@v4
+      - run: git config user.name hark-bot && git config user.email hark-bot@users.noreply.github.com
+      - working-directory: qiusheng
+        run: |
+          git pull -q --rebase
+          LLM_LANE=9 python3 work/autowrite.py --skeleton-all --minutes 320
+      - if: ${{ failure() }}
+        working-directory: qiusheng
+        run: |
+          { echo "### 骨架脚本失败，原因（日志末尾）："; echo '```'; tail -n 15 work/skeleton.log 2>/dev/null | cut -c1-300; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+      - name: save
+        if: always()
+        run: |
+          git add -A qiusheng; git diff --cached --quiet || git commit -qm "qiusheng 骨架日志"
+          bash tools/safe_push.sh -o qiusheng/work/skeleton.log
+  details:
+    needs: [prep, bible]
+    if: ${{ needs.prep.outputs.stop == '0' && inputs.mode == 'outline' && needs.bible.result == 'success' && needs.prep.outputs.ovols != '[]' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 345
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix:
+        vol: ${{ fromJSON(needs.prep.outputs.ovols) }}
+    steps:
+      - uses: actions/checkout@v4
+      - run: git config user.name hark-bot && git config user.email hark-bot@users.noreply.github.com
+      - run: sleep $(( ${{ matrix.vol }} * 20 ))
+      - working-directory: qiusheng
+        run: |
+          git pull -q --rebase
+          LLM_LANE=${{ matrix.vol }} python3 work/autowrite.py --details-all --vol ${{ matrix.vol }} --minutes 320
+      - if: ${{ failure() }}
+        working-directory: qiusheng
+        run: |
+          { echo "### 卷${{ matrix.vol }} 细纲脚本失败，原因（日志末尾）："; echo '```'; tail -n 15 work/details.vol${{ matrix.vol }}.log 2>/dev/null | cut -c1-300; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+      - name: save
+        if: always()
+        run: |
+          git add -A qiusheng; git diff --cached --quiet || git commit -qm "qiusheng 卷${{ matrix.vol }} 细纲日志"
+          bash tools/safe_push.sh -o "qiusheng/work/*vol${{ matrix.vol }}.*"
+  write:
+    needs: prep
+    if: ${{ needs.prep.outputs.stop == '0' && inputs.mode == 'write' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 345
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix:
+        vol: ${{ fromJSON(needs.prep.outputs.wvols) }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: 正文是否放开
+        run: |
+          if [ ! -f qiusheng/WRITE_ENABLED ]; then echo "### 正文写作未放开：qiusheng/WRITE_ENABLED 不存在（要等《诡异小区》写完、Hark 确认）。本 run 不写任何章。" >> "$GITHUB_STEP_SUMMARY"; exit 1; fi
+      - uses: actions/setup-node@v4
+        with: {node-version: 20}
+      - run: git config user.name hark-bot && git config user.email hark-bot@users.noreply.github.com
+      - run: sleep $(( ${{ matrix.vol }} * 15 ))
+      - working-directory: qiusheng
+        run: |
+          git pull -q --rebase
+          LLM_LANE=${{ matrix.vol }} python3 work/autowrite.py --vol ${{ matrix.vol }} --max ${{ inputs.chapters }} --minutes 320
+      - if: ${{ failure() }}
+        working-directory: qiusheng
+        run: |
+          { echo "### 卷${{ matrix.vol }} 写作脚本失败，原因（日志末尾）："; echo '```'; tail -n 15 work/autowrite.vol${{ matrix.vol }}.log 2>/dev/null | cut -c1-300; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+      - name: save
+        if: always()
+        run: |
+          git add -A qiusheng; git diff --cached --quiet || git commit -qm "qiusheng 卷${{ matrix.vol }} 日志"
+          bash tools/safe_push.sh -o "qiusheng/work/*vol${{ matrix.vol }}.*"
+  next:
+    needs: [prep, bible, skeleton, details, write]
+    if: ${{ !cancelled() && needs.prep.result == 'success' && inputs.mode != 'bible' }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: git config user.name hark-bot && git config user.email hark-bot@users.noreply.github.com
+      - env: {GH_TOKEN: "${{ github.token }}"}
+        run: |
+          git pull -q
+          S=$(python3 qiusheng/work/status.py); echo "$S"
+          upto=$(echo "$S" | sed -n 's/^upto=//p'); ov=$(echo "$S" | sed -n 's/^ovols=//p'); wv=$(echo "$S" | sed -n 's/^wvols=//p'); ch=$(echo "$S" | sed -n 's/^chapters=//p')
+          echo "本轮前：骨架到 ${{ needs.prep.outputs.upto }}，细纲未齐卷 ${{ needs.prep.outputs.ovols }}，正文 ${{ needs.prep.outputs.chapters }} 章；现在：骨架到 $upto，细纲未齐卷 $ov，正文 $ch 章。skeleton=${{ needs.skeleton.result }} details=${{ needs.details.result }} write=${{ needs.write.result }}" | tee -a "$GITHUB_STEP_SUMMARY"
+          [ -f qiusheng/STOP ] && { echo "STOP"; exit 0; }
+          if [ "${{ inputs.mode }}" = "outline" ]; then
+            last=$(python3 -c "import json;print(json.load(open('qiusheng/book.json'))['last'])")
+            if [ "$upto" -ge "$last" ] && [ "$ov" = "[]" ]; then echo "### 设定、骨架、细纲全部齐了（正文未放开）" >> "$GITHUB_STEP_SUMMARY"; exit 0; fi
+            if [ "$upto" -le "${{ needs.prep.outputs.upto }}" ] && [ "$ov" = "${{ needs.prep.outputs.ovols }}" ] && [ "${{ needs.details.result }}" != "success" ]; then echo "### 本轮无产出（骨架没前进、细纲卷数没变），不续跑，标记失败" >> "$GITHUB_STEP_SUMMARY"; exit 1; fi
+          else
+            [ "$wv" = "[]" ] && exit 0
+            if [ "$ch" -le "${{ needs.prep.outputs.chapters }}" ]; then echo "### 本轮没有新定稿章，不续跑，标记失败" >> "$GITHUB_STEP_SUMMARY"; exit 1; fi
+          fi
+          [ "${{ inputs.rounds_left }}" = "0" ] && exit 0
+          gh workflow run qiusheng.yml -f mode=${{ inputs.mode }} -f chapters=${{ inputs.chapters }} -f rounds_left=$(( ${{ inputs.rounds_left }} - 1 ))
