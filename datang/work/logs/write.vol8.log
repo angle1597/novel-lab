@@ -179,3 +179,9 @@
 [12-08 14:41:15] 模型 w297_p0_12_j0 → gemini#2/gemini-3.1-flash-lite finish=STOP
 [12-08 14:42:29] 模型 w297_trk_j0 → gemini/gemma-4-31b-it finish=STOP
 [12-08 14:42:29] 第297章 约束卡核对给了不合格但没写理由，视为误判：{'must': True, 'forbid_hit': True, 'time': True, 'ending': True, 'why': ''}
+[12-08 14:42:32] 第297章 定稿：3582字 指数96 
+[12-08 14:42:32] ===== 第298章 开写
+[12-08 14:43:52] 模型 w298_d0 → gemini#2/gemini-3-flash-preview finish=STOP
+[12-08 14:43:52] 第298章 质检第1轮未过：['禁用/句式：禁用词「瞬间」×1', '禁用/句式：禁用词「一丝」×1', '禁用/句式：不是A而是B ×1', '现代物/现代词：逻辑']
+[12-08 14:45:49] 模型 w298_p0_0_j0 → gemini/gemma-4-31b-it finish=STOP
+[12-08 14:47:23] 模型 w298_trk_j0 → gemini/gemma-4-31b-it finish=STOP
