@@ -75,8 +75,8 @@
   "resets": 1
  },
  "320": {
-  "draft_tries": 3,
-  "resets": 1
+  "draft_tries": 0,
+  "resets": 2
  },
  "293": {
   "score": 10,
