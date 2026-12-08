@@ -422,5 +422,24 @@
   "chars_after": 3220,
   "index_after": 99,
   "gates_after": []
+ },
+ "108": {
+  "score": 7,
+  "chars_before": 3309,
+  "index_before": 89,
+  "gates_before": [],
+  "issues": [
+   {
+    "type": "2",
+    "desc": "阳寿账本矛盾：上下文卡称沈一剩余约275.4个月，但事实账本第108章剩余约371.4个月，付出3个月后应约368.4个月。上下文卡时间错位（第50天 vs 第47天）。",
+    "how": "更新上下文卡或确保时间一致。基于事实账本，剩余阳寿应约368.4个月。正文需明确剩余数字（如368.4个月）以符合账本。"
+   }
+  ],
+  "fixed": false,
+  "tries": 1,
+  "light_rechecked": true,
+  "chars_after": 3729,
+  "index_after": 85,
+  "gates_after": []
  }
 }
