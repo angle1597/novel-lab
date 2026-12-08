@@ -86,5 +86,26 @@
   "tries": 1,
   "light_rechecked": true,
   "gates_after": []
+ },
+ "128": {
+  "score": 10,
+  "chars_before": 3746,
+  "index_before": 92,
+  "gates_before": [
+   "正文混入英文单词：sec（换成中文）"
+  ],
+  "issues": [
+   {
+    "type": "门槛",
+    "desc": "正文混入英文单词：sec（换成中文）",
+    "how": ""
+   }
+  ],
+  "fixed": true,
+  "tries": 1,
+  "light_rechecked": true,
+  "chars_after": 3620,
+  "index_after": 91,
+  "gates_after": []
  }
 }
