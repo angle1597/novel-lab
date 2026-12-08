@@ -1,7 +1,7 @@
 name: opening-rewrite
 # 2026-12-08 开篇改写评测（读者反馈 wuye 第1章开头太长太AI）：wuye 第1–3章各生成 K 个候选（免费模型，opening_rules.md），
 # 用 deai_metrics / fluency / 本书原质检 / final_review 编辑打分选最佳；datang 第1–3章只打分体检不改写。
-# 只写 results/opening-rewrite/<书>/，正文不动。手动触发。
+# 只写 results/opening-rewrite/<书>/，候选只作对比参考，正文绝不替换（用户 12-08）。手动触发。
 on:
   workflow_dispatch:
     inputs:
