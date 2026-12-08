@@ -451,5 +451,27 @@
   "qc_ok": true,
   "qc_left": "",
   "index": 93
+ },
+ "138": {
+  "score": 10,
+  "chars_before": 3077,
+  "issues": [
+   {
+    "type": "硬检",
+    "desc": "对白引号不配对2段（如：“我想好了。”陆兴汉的声音变得异常冷静，…），人物说出口的话必须用全角“”完整括起",
+    "how": ""
+   }
+  ],
+  "fixed": true,
+  "at": "2026-12-08 21:33",
+  "chars_after": 3383,
+  "deai": null,
+  "qc_fixed": [
+   "合并碎段/去重句",
+   "逐段修5段"
+  ],
+  "qc_ok": true,
+  "qc_left": "",
+  "index": 91
  }
 }
