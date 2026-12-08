@@ -354,5 +354,26 @@
   "qc_ok": true,
   "qc_left": "",
   "index": 95
+ },
+ "92": {
+  "score": 10,
+  "chars_before": 2991,
+  "issues": [
+   {
+    "type": "硬检",
+    "desc": "字数不足：2991字，需补到3000以上（扩写细纲里写薄了的场景，不灌水）",
+    "how": ""
+   }
+  ],
+  "fixed": true,
+  "at": "2026-12-08 21:12",
+  "chars_after": 3458,
+  "qc_fixed": [
+   "合并碎段/去重句",
+   "逐段修5段"
+  ],
+  "qc_ok": true,
+  "qc_left": "",
+  "index": 91
  }
 }
