@@ -219,3 +219,12 @@
 [12-08 08:18:02] llm ok rv75_fix gemini/gemini-flash-lite-latest 5秒
 [12-08 08:18:02] 第75章修稿未过门槛：去味75<85
 [12-08 08:18:03] 第75章 待修草稿修3轮仍未过门槛：去味69<85
+[12-08 08:18:06] llm ok rv79_fix_light gemini/gemini-flash-lite-latest 0秒
+[12-08 08:18:06] 第79章 轻修：2→1项未过
+[12-08 08:18:14] llm ok rv79_fix gemini/gemini-flash-lite-latest 7秒
+[12-08 08:18:14] 第79章修稿未过门槛：去味83<85
+[12-08 08:18:22] llm ok rv79_fix gemini/gemini-flash-lite-latest 6秒
+[12-08 08:18:22] 第79章修稿未过门槛：去味83<85
+[12-08 08:18:30] llm ok rv79_fix gemini/gemini-flash-lite-latest 7秒
+[12-08 08:18:31] 第79章修稿未过门槛：去味83<85
+[12-08 08:18:31] 第79章 待修草稿修3轮仍未过门槛：去味84<85
