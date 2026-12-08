@@ -141,3 +141,19 @@
 [12-08 08:10:27] llm ok rv306_fix_light gemini/gemini-flash-lite-latest 0秒
 [12-08 08:10:27] 第306章 轻修：2→0项未过
 [12-08 08:10:27] 第306章 待修草稿修过门槛，转正（去味92，2954字）
+[12-08 08:10:30] llm ok rv307_fix_light gemini/gemini-flash-lite-latest 0秒
+[12-08 08:10:31] 第307章 轻修未采用：字数2718；字数不足：2718字，需补到3000以上（扩写关键场景，不灌水）
+[12-08 08:10:36] llm ok rv307_fix gemini/gemini-flash-lite-latest 5秒
+[12-08 08:10:37] 第307章修稿未过门槛：禁用词1处
+[12-08 08:10:37] 第307章 草稿改用修稿（未过项 3→1）
+[12-08 08:10:39] llm ok rv307_fix_light gemini/gemini-flash-lite-latest 0秒
+[12-08 08:10:39] 第307章 轻修未采用：去味80<85
+[12-08 08:10:45] llm ok rv307_fix gemini/gemini-flash-lite-latest 5秒
+[12-08 08:10:45] 第307章修稿未过门槛：禁用词1处；分句复读：“登记入账十八个月的违规扣寿”出现2次（删或换写法，别靠重复凑字数）
+[12-08 08:10:56] llm ok rv307_fix_light gemini#2/gemini-3.1-flash-lite-preview 9秒
+[12-08 08:10:56] 第307章 轻修未采用：去味80<85
+[12-08 08:11:06] llm ok rv307_fix gemini/gemini-3.1-flash-lite-preview 10秒
+[12-08 08:11:07] 第307章修稿未过门槛：禁用词3处
+[12-08 08:11:12] llm ok rv307_fix_light gemini/gemini-3.1-flash-lite-preview 4秒
+[12-08 08:11:13] 第307章 轻修未采用：去味80<85
+[12-08 08:11:13] 第307章 待修草稿修3轮仍未过门槛：禁用词1处
