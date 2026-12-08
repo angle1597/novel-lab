@@ -545,3 +545,5 @@
 [12-08 10:35:28] llm ok ch178_fix1 gemini/gemma-4-31b-it 170秒
 [12-08 10:35:28] 第178章 体检(修1轮后): ok=True 去味指数=91 字数=3558
 [12-08 10:35:28] 第178章《伪装的真相》定稿 3558字 去味指数91 用时3分
+[12-08 10:35:39] llm ok ch178_track gemini/gemini-3.1-flash-lite-preview 8秒
+[12-08 10:35:39] 追踪 JSON 解析失败: Invalid control character at: line 1 column 415 (char 414)
