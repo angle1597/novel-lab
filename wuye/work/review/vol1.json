@@ -690,5 +690,24 @@
   "tries": 1,
   "light_rechecked": true,
   "gates_after": []
+ },
+ "37": {
+  "score": 9,
+  "chars_before": 3144,
+  "index_before": 89,
+  "gates_before": [],
+  "issues": [
+   {
+    "type": "2",
+    "desc": "上下文卡中阳寿581.0个月与事实账本539.2个月矛盾。上下文卡声称'截至第37章（第12天）'但内容基于第3天状态（'①第3天...'），导致数据不一致。",
+    "how": "更新上下文卡以反映第37章的正确阳寿539.2个月和当前生效通知（R013、R014等），移除第3天的过时数据。"
+   }
+  ],
+  "fixed": true,
+  "tries": 1,
+  "light_rechecked": true,
+  "chars_after": 3285,
+  "index_after": 89,
+  "gates_after": []
  }
 }
