@@ -133,3 +133,15 @@
 [12-08 09:47:27] 模型 w250_p0_0_j0 → gemini/gemma-4-26b-a4b-it finish=STOP
 [12-08 09:48:31] 模型 w250_trk_j0 → gemini/gemma-4-31b-it finish=STOP
 [12-08 09:48:31] 第250章 约束卡核对给了不合格但没写理由，视为误判：{'must': True, 'forbid_hit': True, 'time': True, 'ending': True, 'why': ''}
+[12-08 09:48:33] 第250章 定稿：3159字 指数93 
+[12-08 09:48:33] ===== 第251章 开写
+[12-08 09:51:29] 模型 w251_d0 → gemini/gemma-4-31b-it finish=STOP
+[12-08 09:55:00] 模型 w251_ext0 → zai/glm-4.7-flash finish=stop
+[12-08 09:55:00] 第251章 续写缺失场景 2720→3583字
+[12-08 09:55:00] 第251章 质检第1轮未过：['禁用/句式：禁用词「这意味着」×1', '现代物/现代词：分钟', '去味指数78<85']
+[12-08 09:57:30] 模型 w251_p0_0_j0 → zai/glm-4.7-flash finish=stop
+[12-08 09:58:49] 模型 w251_p0_12_j0 → gemini/gemma-4-31b-it finish=STOP
+[12-08 09:58:49] 第251章 质检第2轮未过：['现代物/现代词：分钟']
+[12-08 10:01:56] 模型 w251_p1_0_j0 → gemini/gemma-4-31b-it finish=STOP
+[12-08 10:03:59] 模型 w251_trk_j0 → gemini/gemma-4-26b-a4b-it finish=STOP
+[12-08 10:03:59] 第251章 约束卡核对给了不合格但没写理由，视为误判：{'must': True, 'forbid_hit': True, 'time': True, 'ending': True, 'why': ''}
