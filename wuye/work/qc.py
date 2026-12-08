@@ -98,8 +98,15 @@ def hook_issues(text):
     hits = sorted(set(m.group(0) for m in re.finditer(CLICHE, tail)))
     return [f"章末套路钩子句：{'、'.join(hits)}（改成落在具体规则/事件的未完成动作或新信息上）"] if hits else []
 
+NEG_LIFE = re.compile(r"(?:阳寿|余额|剩下|剩余|还剩)[^。！？\n]{0,12}(?:-|－|负)\s*[0-9０-９.一二三四五六七八九十百千]+\s*(?:个月|年|天)|(?:-|－)[0-9.]+个月阳寿")
+
+def neg_issues(text):
+    """2026-12-08 体检：账本第201章后余额算成负数，正文出现“剩下的-423.7个月阳寿”。负的阳寿余额一律不过。"""
+    hits = NEG_LIFE.findall(text.split("\n", 1)[-1])
+    return [f"阳寿余额写成负数：{'、'.join(hits[:3])}（删掉余额数字，只写他感到的代价，不写账面余额）"] if hits else []
+
 def issues(text, n, L=None):
-    return dup_issues(text) + frag_issues(text) + ledger_issues(text, n, L) + hook_issues(text)
+    return dup_issues(text) + frag_issues(text) + ledger_issues(text, n, L) + hook_issues(text) + neg_issues(text)
 
 if __name__ == "__main__":
     p = sys.argv[1]; n = int(sys.argv[2]) if len(sys.argv) > 2 else int(re.search(r"(\d+)", os.path.basename(p)).group(1))

@@ -522,6 +522,11 @@ def ledger_brief(n):
     start = CFG["ledger"]["start_lifespan_months"]
     fm = lambda m: f"{m:g}个月" + (f"（约{m*30:.0f}天）" if m < 1 else f"（{m/12:g}年）" if m >= 12 and m % 12 == 0 else "")
     rs = "；".join(f"{r.get('id')}「{r.get('text')}」覆盖{r.get('scope')}，花{fm(LG.num(r.get('cost_months')))}" for r in e.get("new_rules") or []) or "本章不发新通知"
+    if start - LG.totals(L, n) <= 0 or start - LG.totals(L, n - 1) <= 0:
+        # 2026-12-08 体检：骨架账本第201章后净扣超过起点600个月，余额成负数。账本修正前，正文一律不写余额数字。
+        return (f"本章新通知与花费：{rs}；本章反噬扣 {fm(LG.num(e.get('penalty_months')))}；本章回填 {fm(LG.num(e.get('earned_months')))}。"
+                f"账面余额暂不可用：正文不写{HERO}还剩多少阳寿（不写任何余额数字，更不能写负数），只写他身体上感到的代价。"
+                "正文里凡写沈一花/扣/预支/反噬/回填多少阳寿，只能用上面这些数字（可换算成天/年），不得自己另算；别人欠缴的阳寿不受此限。")
     return (f"本章新通知与花费：{rs}；本章反噬扣 {fm(LG.num(e.get('penalty_months')))}；本章回填 {fm(LG.num(e.get('earned_months')))}；"
             f"章前账面余额 {start - LG.totals(L, n - 1):g}个月，章后 {start - LG.totals(L, n):g}个月（{HERO}自己只知大概，正文若写余额只能写这个数）。"
             "正文里凡写沈一花/扣/预支/反噬/回填多少阳寿，只能用上面这些数字（可换算成天/年），不得自己另算；别人欠缴的阳寿不受此限。")
