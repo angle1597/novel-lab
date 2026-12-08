@@ -304,5 +304,22 @@
   "tries": 1,
   "light_rechecked": true,
   "gates_after": []
+ },
+ "177": {
+  "score": 9,
+  "chars_before": 2887,
+  "index_before": 89,
+  "gates_before": [],
+  "issues": [
+   {
+    "type": "2",
+    "desc": "在第177章正文中提到的阳寿余额为129个月，与上下文卡中给出的约99.3个月存在数值偏差。",
+    "how": "建议将正文中的余额调整为“约99.3个月”或“不足百个月”，以确保账本严谨性。"
+   }
+  ],
+  "fixed": false,
+  "tries": 1,
+  "light_rechecked": true,
+  "gates_after": []
  }
 }
