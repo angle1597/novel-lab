@@ -22,7 +22,7 @@ def fixes():
 
 HARD_RULES = f"""硬性要求（违反任何一条整章作废）：
 - 第一行写章头，之后直接正文。不要任何说明、小标题、分割线、列表符号、星号、英文、写作思路或自检文字。
-- 正文{cfg.TARGET[0]}–{cfg.TARGET[1]}字。对话用全角引号“”；旁白不用破折号。
+- 正文{cfg.TARGET[0]}–{cfg.TARGET[1]}字。对话用全角引号“”，人物说出口的每句话（包括开篇第一句喊话）都要用“”括起，一人一句台词单独成段；旁白不用破折号。
 - 叙事段以40–120字为主（两三句一段），单句成段全章不超过15处；对白可单独成段。不用markdown，不写元信息。
 - 不写：仿佛、不禁、一丝、一抹、嘴角勾起、眼中闪过、深吸一口气、瞬间、猛地、这一刻、命运、不是A而是B、才刚刚开始。
 - 陆兴汉是魂穿，没带任何现代物件。他的账本是自己用麻纸订的册子，封皮包一块靛蓝粗布（兵们叫“蓝皮账本”），写字用自己削的炭条，后来用毛笔。唐人算账用算筹，不用算盘。
@@ -298,7 +298,7 @@ def qc_repair(n, text, title, tag, ol="", rounds=3, min_chars=None):
             t, c = para_fix(n, t, idxs, FIX_RULE, f"{tag}_p{r}")
             if c: did.append(f"逐段修{c}段")
         # 1b 对白整章没引号：逐段只加“”，不改字
-        if any("缺少全角引号" in p for p in q_of(t)[1]):
+        if any(("缺少全角引号" in p or p.startswith("对白：")) for p in q_of(t)[1]):
             allp = [i for i, x in enumerate(t.split("\n")) if i > 0 and x.strip()]
             t, c = para_fix(n, t, allp, "这一章人物说出口的话都漏了引号。只做一件事：把每段里人物说出口的话用全角引号“”括起来（整段都是一句话的也要括）；叙述、动作、心理活动不加引号；一个字都不要改、不要增删。", f"{tag}_qt{r}")
             if c: did.append(f"补对白引号{c}段")
@@ -309,7 +309,7 @@ def qc_repair(n, text, title, tag, ol="", rounds=3, min_chars=None):
             hits = "、".join(sorted({b.get("snippet", "") for b in q[3].get("breakdown", []) if b.get("snippet")}))[:600]
             ins = "修掉下列质检问题，不动剧情：\n- " + "\n- ".join(q[1]) + (f"\n- 去味体检点名的 AI 腔片段：{hits}" if hits else "") + \
                   "\n- 叙述（引号外）一律第三人称，指陆兴汉的“我”改成“陆兴汉/他”。" + \
-                  ("\n- 本章人物说出口的话没有加引号：把每一句对白用全角“”括起来（独立成行的话也要加），叙述和心理不加引号，其余文字原样保留，不要改写剧情。" if any("缺少全角引号" in p for p in q[1]) else "") + "\n" + FIX_RULE
+                  ("\n- 本章人物说出口的话没有加引号：把每一句对白用全角“”括起来（独立成行的话也要加），叙述和心理不加引号，其余文字原样保留，不要改写剧情。" if any(("缺少全角引号" in p or p.startswith("对白：")) for p in q[1]) else "") + "\n" + FIX_RULE
             t2 = edit_full(n, t, title, ins, f"{tag}_e{r}", ol, min_ratio=0.9, tries=1)
             if t2 and _rank(q_of(t2)) > _rank(q): t = t2; did.append("整章按问题单改")
         # 3 字数

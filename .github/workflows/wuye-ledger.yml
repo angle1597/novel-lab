@@ -1,0 +1,66 @@
+name: wuye-ledger
+# 2026-12-08 阳寿账本回填（用户批准）：新设定“违规业主被规则扣掉的阳寿归物业”，由免费模型写设定集新节、逐章入账/对账、细纲入账行，
+# 脚本机械校验（来源规则、单笔/单章上限、同一违规者一次、对账追索、余额底线/上限），再把受影响的定稿章/草稿放进 wuye 修稿队列。
+# 只读写 wuye/。可续跑（work/income_state.json）；校验 4 次不过即显性失败。完成后触发 wuye-review 消化修稿队列。
+on:
+  workflow_dispatch:
+    inputs:
+      minutes: {description: "最多跑几分钟", default: "320"}
+      rounds_left: {description: "没跑完时最多再续跑几轮", default: "3"}
+permissions:
+  contents: write
+  actions: write
+concurrency: {group: wuye-ledger, cancel-in-progress: false}
+env:
+  GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+  GEMINI_API_KEY_2: ${{ secrets.GEMINI_API_KEY_2 }}
+  ZAI_API_KEY: ${{ secrets.ZAI_API_KEY }}
+  GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+  MODELSCOPE_API_KEY: ${{ secrets.MODELSCOPE_API_KEY }}
+  OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+jobs:
+  ledger:
+    runs-on: ubuntu-latest
+    timeout-minutes: 345
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: {node-version: 20}
+      - run: git config user.name hark-bot && git config user.email hark-bot@users.noreply.github.com
+      - working-directory: wuye
+        run: |
+          [ -f STOP ] && exit 0
+          git pull -q --rebase
+          LLM_LANE=3 python3 work/income.py --minutes ${{ inputs.minutes }}
+      - if: ${{ failure() }}
+        working-directory: wuye
+        run: |
+          { echo "### 账本回填失败，原因（日志末尾）："; echo '```'; tail -n 20 work/income.log 2>/dev/null | cut -c1-400; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+      - name: save
+        if: always()
+        run: |
+          git add -A wuye; git diff --cached --quiet || git commit -qm "wuye 账本回填日志"
+          for i in 1 2 3 4 5 6; do (git pull -q --rebase || { git rebase --abort; false; }) && git push -q && exit 0; sleep $((RANDOM%20+5)); done; exit 1
+  next:
+    needs: ledger
+    if: ${{ !cancelled() && needs.ledger.result == 'success' }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - env: {GH_TOKEN: "${{ github.token }}"}
+        run: |
+          git pull -q
+          python3 - <<'P' | tee -a "$GITHUB_STEP_SUMMARY"
+          import json
+          s = json.load(open('wuye/work/income_state.json', encoding='utf-8'))
+          print(f"- 账本回填：入账到第{s.get('ledger_upto')}章，细纲到第{s.get('outline_upto')}章，入队 {s.get('enqueued')}，完成={s.get('done', False)}")
+          print(f"- 余额曲线：{s.get('curve', '未完成')}")
+          P
+          if python3 -c "import json,sys;sys.exit(0 if json.load(open('wuye/work/income_state.json')).get('done') else 1)"; then
+            RV=$(python3 wuye/work/queue_status.py --github | sed -n 's/^rvols=//p')
+            RR=$(gh run list -w wuye-review.yml --json status -q '[.[]|select(.status=="in_progress" or .status=="queued")]|length')
+            if [ "$RV" != "[]" ] && [ "$RR" = "0" ]; then gh workflow run wuye-review.yml -f vols="$RV" -f rounds_left=20; echo "- 已触发 wuye-review：$RV" >> "$GITHUB_STEP_SUMMARY"; fi
+            exit 0
+          fi
+          [ "${{ inputs.rounds_left }}" = "0" ] && { echo "### 续跑次数用完仍未完成，标记失败" >> "$GITHUB_STEP_SUMMARY"; exit 1; }
+          gh workflow run wuye-ledger.yml -f minutes=${{ inputs.minutes }} -f rounds_left=$(( ${{ inputs.rounds_left }} - 1 ))

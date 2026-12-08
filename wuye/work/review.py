@@ -187,6 +187,9 @@ def main():
         if not os.path.exists(path):
             # 待修队列里的草稿：最多修3轮，过门槛才转正
             if not os.path.exists(draft): continue
+            if QS.fixq_pending(n):   # 2026-12-08 修稿队列（账本回填改数字/漏引号等）：草稿重新给 3 次修稿机会，门槛里已含新账本和引号检查
+                st.setdefault(str(n), {})["draft_tries"] = 0; st[str(n)].pop("light_tried", None)
+                QS.fixq_tick(n, True, "草稿重新给修稿次数"); json.dump(st, open(sp, "w"), ensure_ascii=False, indent=1)
             if st.get(str(n), {}).get("draft_tries", 0) >= 3 and not st[str(n)].get("light_tried"):
                 st[str(n)]["light_tried"] = True; g = gates(draft)[0]   # 重置前先试一次逐句轻修
                 if any(x.startswith(LIGHT) for x in g) and light_fix(n, draft, g) and not gates(draft)[0]:
@@ -216,6 +219,16 @@ def main():
                 line = f"第{n}章 待修草稿修{rec['draft_tries']}轮仍未过门槛：{'；'.join(g)[:120]}"
             json.dump(st, open(sp, "w"), ensure_ascii=False, indent=1)
             open(A.N(f"work/review/vol{a.vol}.md"), "a", encoding="utf-8").write(line + "\n"); A.log(line); A.push(f"复核第{n}章"); continue
+        if QS.fixq_pending(n):
+            # 2026-12-08 修稿队列：定稿章按队列原因（新阳寿账本改数字、对白漏引号、段落风格）再修一次；新稿过全部门槛才替换
+            fq = QS.fixq_load()[str(n)]; g, idx0, chars = gates(path)
+            sys.path.insert(0, os.path.join(os.path.dirname(A.ROOT), "tools")); import chapfmt
+            issues = [{"type": "修稿队列", "desc": x[:1500], "how": "按这条改，剧情、人物、章末不变"} for x in fq.get("reasons", [])] + \
+                     [{"type": "门槛", "desc": x, "how": ""} for x in g] + [{"type": "段落", "desc": x, "how": ""} for x in chapfmt.para_issues(open(path, encoding="utf-8").read())]
+            fixed, c2, idx = repair(n, path, issues, chars)
+            QS.fixq_tick(n, fixed, "" if fixed else "；".join(gates(path)[0])[:200])
+            line = f"第{n}章 修稿队列第{fq.get('tries', 0) + 1}次：{'已修' if fixed else '新稿未过门槛，原稿保留'}；" + "；".join(x[:30] for x in fq.get("reasons", []))
+            open(A.N(f"work/review/vol{a.vol}.md"), "a", encoding="utf-8").write(line + "\n"); A.log(line); A.push(f"复核第{n}章 修稿队列"); continue
         old = st.get(str(n))
         if old and n in leak and not old.get("light_rechecked"):
             # 2026-12-08 体检：复核过但按新规则（瞬间硬禁、章末套路补词）漏网的章，只做逐句轻修，不重新审稿

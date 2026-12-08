@@ -29,7 +29,7 @@ def cnum(s):
     return v
 
 AMT = r"([0-9]+(?:\.[0-9]+)?|[零〇一二两三四五六七八九十百半]+)\s*(?:个)?\s*(年|月|天|日)"
-VERB = r"扣|花|花掉|花了|抽走|抽掉|消耗|支付|付出|预支|透支|折损|折寿|反噬|回填|补回|抵扣|搭进|赔进|烧掉|代价|成本"
+VERB = r"入账|收进|收回|追回|扣回|扣|花|花掉|花了|抽走|抽掉|消耗|支付|付出|预支|透支|折损|折寿|反噬|回填|补回|抵扣|搭进|赔进|烧掉|代价|成本"
 SPEND = re.compile(rf"(?:{VERB})[^。！？\n“”]{{0,12}}?{AMT}[^。！？\n]{{0,4}}阳寿|{AMT}(?:的)?阳寿[^。！？\n]{{0,6}}(?:{VERB})|(?:{VERB})[^。！？\n]{{0,6}}阳寿[^。！？\n]{{0,6}}?{AMT}")
 
 def months(v, unit):
@@ -40,8 +40,9 @@ def allowed_months(n, L):
     for k, e in L["chapters"].items():
         if int(k) > n: continue
         for r in e.get("new_rules") or []: vals.add(LG.num(r.get("cost_months")))
-        for f in ("penalty_months", "earned_months"): vals.add(LG.num(e.get(f)))
-        if int(k) == n: vals.add(LG.chapter_cost(e)); vals.add(LG.net(e))
+        for f in ("penalty_months", "earned_months", "clawback_months"): vals.add(LG.num(e.get(f)))
+        for x in e.get("income") or []: vals.add(LG.num(x.get("months")))   # 2026-12-08 违规扣寿入账
+        if int(k) == n: vals.add(LG.chapter_cost(e)); vals.add(LG.net(e)); vals.add(LG.income(e))
     start = CFG["ledger"]["start_lifespan_months"]
     vals.add(start - LG.totals(L, n)); vals.add(start - LG.totals(L, n - 1))
     return {v for v in vals if v > 0}
@@ -124,8 +125,10 @@ def junk_issues(text):
     if en: out.append("正文混入英文单词：" + "、".join(en[:4]) + "（换成中文）")
     return out
 
+sys.path.insert(0, os.path.join(os.path.dirname(ROOT), "tools")); import chapfmt   # 2026-12-08 两书共用格式工具
+
 def issues(text, n, L=None):
-    return dup_issues(text) + frag_issues(text) + ledger_issues(text, n, L) + hook_issues(text) + neg_issues(text) + junk_issues(text) + clause_dup_issues(text)
+    return chapfmt.quote_issues(text) + dup_issues(text) + frag_issues(text) + ledger_issues(text, n, L) + hook_issues(text) + neg_issues(text) + junk_issues(text) + clause_dup_issues(text)
 
 if __name__ == "__main__":
     p = sys.argv[1]; n = int(sys.argv[2]) if len(sys.argv) > 2 else int(re.search(r"(\d+)", os.path.basename(p)).group(1))

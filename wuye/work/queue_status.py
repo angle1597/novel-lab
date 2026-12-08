@@ -24,6 +24,33 @@ def orig_pending(n, rec):
     s = OH.sig("wuye", n)
     return bool(s) and rec.get("orig_sig_done") != s and int(rec.get("orig_tries", 0)) < ORIG_MAX
 
+FIXQ = os.path.join(ROOT, "work/review/fixq.json")   # 2026-12-08 修稿队列：账本回填改数字、对白漏引号、段落风格等，定稿章也要再修
+FIXQ_MAX = 2
+
+def fixq_load():
+    try: return json.load(open(FIXQ, encoding="utf-8"))
+    except Exception: return {}
+
+def fixq_add(n, reason, draft=False):
+    """把第 n 章加进修稿队列；已在队列里的合并原因、次数清零。draft=True 表示待修草稿（复核脚本据此再给它修稿次数）。"""
+    q = fixq_load(); k = str(n); old = q.get(k) or {}
+    rs = [r for r in old.get("reasons", []) if r.split("：")[0] != reason.split("：")[0]] + [reason]
+    q[k] = {"reasons": rs, "tries": 0, "draft": bool(draft or old.get("draft"))}
+    os.makedirs(os.path.dirname(FIXQ), exist_ok=True)
+    json.dump(q, open(FIXQ, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+
+def fixq_tick(n, fixed, note=""):
+    q = fixq_load(); e = q.get(str(n))
+    if not e: return
+    e["tries"] = int(e.get("tries", 0)) + 1
+    if fixed: e["done"] = True
+    if note: e["note"] = note[:200]
+    json.dump(q, open(FIXQ, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+
+def fixq_pending(n):
+    e = fixq_load().get(str(n))
+    return bool(e) and not e.get("done") and int(e.get("tries", 0)) < FIXQ_MAX
+
 def have(n): return os.path.exists(N(f"novel/chapters/第{n:03d}章.md"))
 def draft(n): return os.path.exists(N(f"work/repair/第{n:03d}章.md"))
 
@@ -60,11 +87,13 @@ def status():
             if have(n):
                 out["accepted"] += 1
                 if orig_pending(n, rec): out["orig_pending"] += 1; need_r = True
+                if fixq_pending(n): out["fixq_pending"] = out.get("fixq_pending", 0) + 1; need_r = True
                 if not rec: out["unreviewed"] += 1; need_r = True
                 elif n in L and not rec.get("light_rechecked"): out["leak_pending"] += 1; need_r = True
                 elif rec.get("gates_after") and rec.get("tries", 1) < 3: need_r = True
             elif n in q and draft(n):
                 out["drafts"] += 1
+                if fixq_pending(n): need_r = True
                 if rec.get("draft_tries", 0) < DRAFT_MAX or resets(n) < RESET_MAX: need_r = True
                 else: out["stuck"] += 1
             elif n not in q:

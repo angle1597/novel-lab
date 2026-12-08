@@ -127,8 +127,9 @@ LEDGER_SPEC = """逐章账目 JSON（放在最后一个 ```json 代码块里，�
   "new_rules":[{"id":"R+数字，全书连续编号，不得与已有编号重复","text":"通知原文一句","scope":"单人/单户/楼层/楼栋/小区/片区/全市 之一","cost_months":按代价表的月数}],
   "ended_rules":["本章失效/被撕/过期的规则编号"],
   "penalty_months":本章反噬扣的阳寿月数(没有填0),"earned_months":本章回填的阳寿月数(没有填0),
+  "income":[{"from":"违规者","rule":"他违反的通知编号","months":入账月数,"how":"一句话"}](第INCOME_FROM章起才有，没有填[]),"audit":"对账/追索事件一句话(没有填空)","clawback_months":对账扣回月数(没有填0),
   "gone":["本章死亡或永久退场的角色名"],"once":["本章发生的一次性大事件，一句话，例如“诡异降临”“第一次业主大会”"]}]
-阳寿只按代价表记账，细纲正文里提到的阳寿数字必须和账目一致。"""
+阳寿只按代价表记账，细纲正文里提到的阳寿数字必须和账目一致。违规扣寿入账按设定集“违规扣寿归物业”一节。""".replace("INCOME_FROM", str(CFG["ledger"].get("income", {}).get("from_chapter", 9999)))
 
 def parse_batch(out, start, end):
     m = list(re.finditer(r"```json\s*(.*?)```", out, re.S))
@@ -493,7 +494,7 @@ def gate(raw, n, title):
     if not m: return None, "没有“# 第N章”标题行"
     body = raw[m.end():]
     body = re.split(r"\n\s*(?:---+|\*\*\*+|＊＊＊)\s*\n(?=[^\n]*(?:说明|修改|字数|注|Note))", body)[0]
-    text = qc.merge_fragments(f"# 第{n}章 {title}\n" + body.strip() + "\n")   # 排版归并碎段（不改字）
+    text = qc.chapfmt.normalize(qc.merge_fragments(f"# 第{n}章 {title}\n" + body.strip() + "\n"))   # 排版归并碎段+统一章首格式（不改字）
     hits = [w for w in META if w in body]
     latin = len(re.findall(r"[A-Za-z]{3,}", body))
     if re.search(r"^\s*(Task|Plan|Thinking|Okay|Let me|I will|I'll|Here is|Note)\b", body, re.M | re.I): hits.append("英文思考稿")
@@ -526,20 +527,19 @@ HOOKS = ["未完成动作：停在某人正在做、还没做完的具体动作�
 def hook_type(n): return HOOKS[(n * 5) % len(HOOKS)]   # 相邻三章必不同型
 
 def ledger_brief(n):
-    """脚本算好的本章阳寿增量与余额；模型只许用这些数。"""
+    """脚本算好的本章阳寿增量与余额；模型只许用这些数。2026-12-08 起含违规扣寿入账与对账追索。"""
     L = LG.load(FACTS); e = L["chapters"].get(str(n))
     if not e: return "（本章账目缺，正文不写具体阳寿数字）"
     start = CFG["ledger"]["start_lifespan_months"]
     fm = lambda m: f"{m:g}个月" + (f"（约{m*30:.0f}天）" if m < 1 else f"（{m/12:g}年）" if m >= 12 and m % 12 == 0 else "")
     rs = "；".join(f"{r.get('id')}「{r.get('text')}」覆盖{r.get('scope')}，花{fm(LG.num(r.get('cost_months')))}" for r in e.get("new_rules") or []) or "本章不发新通知"
+    inc = "；".join(f"{x.get('from')}违反{x.get('rule')}被扣，登记入账{fm(LG.num(x.get('months')))}（{x.get('how','')}）" for x in e.get("income") or [])
+    inc = (f"本章违规扣寿入账：{inc}；" if inc else "") + (f"本章对账/追索：{e.get('audit')}，扣回{fm(LG.num(e.get('clawback_months')))}；" if e.get("audit") else "")
+    head = f"本章新通知与花费：{rs}；本章反噬扣 {fm(LG.num(e.get('penalty_months')))}；本章回填 {fm(LG.num(e.get('earned_months')))}；{inc}"
+    rule = "正文里凡写沈一花/扣/预支/反噬/回填/入账/扣回多少阳寿，只能用上面这些数字（可换算成天/年），不得自己另算；别人欠缴的阳寿不受此限。"
     if start - LG.totals(L, n) <= 0 or start - LG.totals(L, n - 1) <= 0:
-        # 2026-12-08 体检：骨架账本第201章后净扣超过起点600个月，余额成负数。账本修正前，正文一律不写余额数字。
-        return (f"本章新通知与花费：{rs}；本章反噬扣 {fm(LG.num(e.get('penalty_months')))}；本章回填 {fm(LG.num(e.get('earned_months')))}。"
-                f"账面余额暂不可用：正文不写{HERO}还剩多少阳寿（不写任何余额数字，更不能写负数），只写他身体上感到的代价。"
-                "正文里凡写沈一花/扣/预支/反噬/回填多少阳寿，只能用上面这些数字（可换算成天/年），不得自己另算；别人欠缴的阳寿不受此限。")
-    return (f"本章新通知与花费：{rs}；本章反噬扣 {fm(LG.num(e.get('penalty_months')))}；本章回填 {fm(LG.num(e.get('earned_months')))}；"
-            f"章前账面余额 {start - LG.totals(L, n - 1):g}个月，章后 {start - LG.totals(L, n):g}个月（{HERO}自己只知大概，正文若写余额只能写这个数）。"
-            "正文里凡写沈一花/扣/预支/反噬/回填多少阳寿，只能用上面这些数字（可换算成天/年），不得自己另算；别人欠缴的阳寿不受此限。")
+        return (head + f"账面余额暂不可用：正文不写{HERO}还剩多少阳寿（不写任何余额数字，更不能写负数），只写他身体上感到的代价。" + rule)
+    return (head + f"章前账面余额 {start - LG.totals(L, n - 1):.1f}个月，章后 {start - LG.totals(L, n):.1f}个月（{HERO}自己只知大概，正文若写余额只能写这个数）。" + rule)
 
 def write_chapter(n):
     ol = ensure_outline(n)
@@ -558,7 +558,7 @@ def write_chapter(n):
 {plot_rules()}
 硬性要求：
 - 正文{CHARS}，第一行写“# 第{n}章 {title}”，之后直接正文。不要任何说明、小标题、分割线、思考过程，不写书名，不出现“细纲”二字，不用英文。
-- 对话用中文全角引号“”，不要用半角引号；旁白不用破折号；不用冒号引出解释。通知原文用「」括起，单独成段。
+- 对话用中文全角引号“”，人物说出口的每句话都要用“”括起（包括开篇第一句喊话），不要用半角引号；旁白不用破折号；不用冒号引出解释。通知原文用「」括起，单独成段。
 - 分段：叙事段以40–120字为主，同一动作、同一场景的句子写在一段里；单句成段每章不超过15处；对白一人一段。每百字5–8个句号。不用markdown。
 - 绝对不写：仿佛、不禁、一丝、一抹、嘴角勾起、眼中闪过、深吸一口气、瞬间、猛地、这一刻、命运、他知道/他意识到……是、不是A而是B、才刚刚开始。
 - 用具体动作、物件、对白推剧情；{HERO}嘴毒心软、爱算账、有小算计、会算错；业主各有各的口音和算盘；至少一处与主线无关的闲笔，一个配角在忙自己的事。

@@ -25,6 +25,7 @@ def local_issues(t):
     r = dup_ratio(t)
     if r > 0.05: out.append(f"重复段落占比{r:.0%}，删除重复内容")
     if '"' in b: out.append("有半角引号，对白改用全角“”")
+    out += core.chapfmt.quote_issues(t) + core.chapfmt.para_issues(t)   # 2026-12-08 漏引号、段落风格（叙事段40–120字、对话独段）
     dash = b.count("——")
     if dash > 3: out.append(f"破折号{dash}处，旁白不用破折号")
     tail = b.strip()[-260:]
