@@ -49,7 +49,9 @@ JSON：{{"score":1到10的整数,"verdict":"ok或fix","issues":[{{"type":"类别
 
 def main():
     ap = argparse.ArgumentParser(); ap.add_argument("--vol", type=int, required=True); ap.add_argument("--minutes", type=int, default=300)
+    ap.add_argument("--queue", action="store_true", help="2026-12-08：消化已复核卷的待修队列（每章最多再修 QMAX 次）")
     a = ap.parse_args(); k = a.vol
+    if a.queue: return queue_main(k, a.minutes)
     core.LOG[0] = N(f"work/logs/review.vol{k}.log")
     t0 = time.time(); os.environ["DATANG_DEADLINE"] = str(t0 + a.minutes * 60)
     sp, rp = f"{cfg.STATE}/review/vol{k}.json", f"{cfg.STATE}/review/vol{k}.md"
@@ -59,9 +61,18 @@ def main():
         if time.time() - t0 > a.minutes * 60 - 20 * 60 or core.stopped(): log("到时间或 STOP"); break
         if not core.have(n) or str(n) in st: continue
         if k == 1 and not os.path.exists(N(f"{cfg.STATE}/repair/{n:03d}.json")): continue   # 卷1只修待修队列里的章
+        if not review_one(n, k, st, sp, rp): continue
+    finish_vol(k, st, lo, hi)
+
+def review_one(n, k, st, sp, rp, light=False, rq=0):
+    """复核一章。light=True：只做收稿质检修整（qc_repair，逐段小修），不调审稿模型。返回 False 表示审稿 JSON 失败、下轮再来。"""
+    if True:
         text = rd(core.ch_path(n)); chars, li = local_issues(text)
-        rv = audit(n, text)
-        if rv is None: log(f"第{n}章 审稿 JSON 失败，下轮再审"); continue
+        if light:
+            rv = {"score": None, "verdict": "ok", "issues": []}; li = []
+        else:
+            rv = audit(n, text)
+            if rv is None: log(f"第{n}章 审稿 JSON 失败，下轮再审"); return False
         issues = [{"type": "硬检", "desc": x, "how": ""} for x in li] + [x for x in (rv.get("issues") or []) if isinstance(x, dict)]
         need = bool(li) or rv.get("verdict") != "ok" or int(rv.get("score") or 0) < 8
         rec = {"score": rv.get("score"), "chars_before": chars, "issues": issues, "fixed": False, "at": ops.now()}
@@ -81,13 +92,47 @@ def main():
         if ok3:
             if os.path.exists(N(rp_n)): os.remove(N(rp_n))
         else:
-            wr(rp_n, json.dumps({"n": n, "reason": "复核后质检仍未过：" + "；".join(probs3), "at": ops.now()}, ensure_ascii=False) + "\n")
+            wr(rp_n, json.dumps({"n": n, "reason": "复核后质检仍未过：" + "；".join(probs3), "at": ops.now(), "rq": rq}, ensure_ascii=False) + "\n")
         rec.update(qc_ok=ok3, qc_left="；".join(probs3), index=idx3)
         st[str(n)] = rec
         wr(sp, json.dumps(st, ensure_ascii=False, indent=1) + "\n")
         line = f"第{n}章 评分{rec['score']} 字数{chars}{'→' + str(rec.get('chars_after')) if rec.get('fixed') else ''} {'已修' if rec['fixed'] else ('修稿未采用' if need else '通过')}；" + "；".join(str(i.get('desc', ''))[:40] for i in issues[:4])
         open(N(rp), "a", encoding="utf-8").write(line + "\n"); log(line)
-        core.commit(f"datang 复核第{n}章{'（定稿）' if ok3 else '（仍在待修）'}", [core.ch_path(n), sp, rp, rp_n, ops.ch_state_path(n), f"work/logs/review.vol{k}.log"])
+        core.commit(f"datang 复核第{n}章{'（定稿）' if ok3 else '（仍在待修）'}{'·待修队列第'+str(rq)+'次' if rq else ''}", [core.ch_path(n), sp, rp, rp_n, ops.ch_state_path(n), f"work/logs/review.vol{k}.log"])
+        return True
+
+QMAX = 2   # 已复核卷的待修章，队列消化最多再修 2 次；仍不过的留给人工（写在 work/review/待重修.txt）
+
+def queue_todo(k):
+    lo, hi = cfg.VOLS[k - 1]; out = []
+    for n in range(lo, hi + 1):
+        p = N(f"{cfg.STATE}/repair/{n:03d}.json")
+        if not core.have(n) or not os.path.exists(p): continue
+        try: d = json.load(open(p, encoding="utf-8"))
+        except Exception: d = {}
+        if int(d.get("rq", 0)) < QMAX: out.append((n, d))
+    return out
+
+def queue_main(k, minutes):
+    """2026-12-08：卷复核完以后，待修队列（work/state/repair/NNN.json）里的章没人再管。这里逐章再修：
+    原因是“体检补规则漏网”（瞬间/现代词/套路章末）的只做逐段质检修整；其他原因走完整复核（审稿+整章改+质检修整）。"""
+    core.LOG[0] = N(f"work/logs/review.vol{k}.log")
+    t0 = time.time(); os.environ["DATANG_DEADLINE"] = str(t0 + minutes * 60)
+    sp, rp = f"{cfg.STATE}/review/vol{k}.json", f"{cfg.STATE}/review/vol{k}.md"
+    st = json.loads(rd(sp) or "{}")
+    for n, d in queue_todo(k):
+        if time.time() - t0 > minutes * 60 - 20 * 60 or core.stopped(): log("到时间或 STOP"); break
+        rq = int(d.get("rq", 0)) + 1
+        light = str(d.get("reason", "")).startswith("体检补规则漏网")
+        log(f"===== 待修队列 第{n}章 第{rq}次（{'轻修' if light else '完整复核'}）：{str(d.get('reason',''))[:80]}")
+        # 先把次数记上，防止同一章失败后无限重来
+        d["rq"] = rq; wr(f"{cfg.STATE}/repair/{n:03d}.json", json.dumps(d, ensure_ascii=False) + "\n")
+        if not review_one(n, k, st, sp, rp, light=light, rq=rq):
+            core.commit(f"datang 待修队列第{n}章第{rq}次审稿失败", [f"{cfg.STATE}/repair/{n:03d}.json", f"work/logs/review.vol{k}.log"])
+
+def finish_vol(k, st, lo, hi):
+    if True:
+        pass
     todo1 = [n for n in range(lo, hi + 1) if os.path.exists(N(f"{cfg.STATE}/repair/{n:03d}.json")) and str(n) not in st] if k == 1 else None
     if (k == 1 and not todo1) or (k > 1 and all(str(n) in st for n in range(lo, hi + 1)) and all(core.have(n) for n in range(lo, hi + 1))):
         dp = f"{cfg.STATE}/review/vol{k}.done"

@@ -25,6 +25,7 @@ jobs:
       outlines: ${{ steps.s.outputs.outlines }}
       fix: ${{ steps.s.outputs.fix }}
       rvols: ${{ steps.s.outputs.rvols }}
+      qvols: ${{ steps.s.outputs.qvols }}
       all_done: ${{ steps.s.outputs.all_done }}
     steps:
       - uses: actions/checkout@v4
@@ -165,8 +166,40 @@ jobs:
         run: |
           { echo "### 卷${{ matrix.vol }} 复核脚本失败，原因（日志末尾）："; echo '```'; tail -n 15 work/logs/*.log 2>/dev/null | cut -c1-300; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
 
+  queue:
+    # 2026-12-08：已复核卷的待修队列消化（review.py --queue：每章最多再修2次；“体检补规则漏网”的只做逐段质检修整）
+    needs: prep
+    if: ${{ needs.prep.outputs.stop == '0' && needs.prep.outputs.qvols != '[]' && needs.prep.outputs.qvols != '' && (inputs.stage == 'auto' || inputs.stage == 'review') }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
+    strategy:
+      fail-fast: false
+      max-parallel: 2
+      matrix:
+        vol: ${{ fromJSON(needs.prep.outputs.qvols) }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: {node-version: 20}
+      - run: git config user.name hark-bot && git config user.email hark-bot@users.noreply.github.com
+      - run: git pull -q --rebase
+      - id: run
+        working-directory: datang
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_API_KEY_2: ${{ secrets.GEMINI_API_KEY_2 }}
+          ZAI_API_KEY: ${{ secrets.ZAI_API_KEY }}
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+          MODELSCOPE_API_KEY: ${{ secrets.MODELSCOPE_API_KEY }}
+          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+        run: LLM_LANE=${{ matrix.vol }} python3 work/review.py --vol ${{ matrix.vol }} --queue --minutes 320
+      - if: ${{ failure() }}
+        working-directory: datang
+        run: |
+          { echo "### 卷${{ matrix.vol }} 待修队列脚本失败，原因（日志末尾）："; echo '```'; tail -n 15 work/logs/review.vol${{ matrix.vol }}.log 2>/dev/null | cut -c1-300; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+
   aggregate:
-    needs: [prep, fix1, plan, write, review]
+    needs: [prep, fix1, plan, write, review, queue]
     if: ${{ always() && needs.prep.result == 'success' }}
     runs-on: ubuntu-latest
     steps:
@@ -181,10 +214,10 @@ jobs:
         id: oc
         run: |
           # 本轮 datang/novel 有任何新提交（含部分细纲、设定、总纲）都算推进
-          if git diff --quiet ${{ needs.prep.outputs.sha }} HEAD -- datang/novel/outline datang/novel/chapters datang/novel/01-设定集.md datang/novel/02-总纲.md datang/work/state/review datang/work/state/fix1v2 datang/work/state/fix1.done; then
+          if git diff --quiet ${{ needs.prep.outputs.sha }} HEAD -- datang/novel/outline datang/novel/chapters datang/novel/01-设定集.md datang/novel/02-总纲.md datang/work/state/review datang/work/state/repair datang/work/state/fix1v2 datang/work/state/fix1.done; then
             echo "moved=0" >> "$GITHUB_OUTPUT"
           else echo "moved=1" >> "$GITHUB_OUTPUT"; fi
-          echo "- 各 job 结果：fix1=${{ needs.fix1.result }} plan=${{ needs.plan.result }} write=${{ needs.write.result }} review=${{ needs.review.result }}" >> "$GITHUB_STEP_SUMMARY"
+          echo "- 各 job 结果：fix1=${{ needs.fix1.result }} plan=${{ needs.plan.result }} write=${{ needs.write.result }} review=${{ needs.review.result }} queue=${{ needs.queue.result }}" >> "$GITHUB_STEP_SUMMARY"
       - name: next
         if: ${{ !cancelled() && inputs.rounds_left != '0' && inputs.stage == 'auto' }}
         env: {GH_TOKEN: "${{ github.token }}"}

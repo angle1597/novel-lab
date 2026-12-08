@@ -31,6 +31,19 @@ def slots():
     if not vol_reviewed(1) and os.path.exists(N(f"{cfg.STATE}/fix1.done")): r = [1] + r   # 卷1只复核待修队列里的章
     return w, r
 
+def queue_vols(qmax=2):
+    """2026-12-08：已复核完的卷里，待修队列（state/repair/NNN.json）还有可再修（rq<qmax）的章 → 交给 review.py --queue 消化。"""
+    out = []
+    for k, (lo, hi) in enumerate(cfg.VOLS, 1):
+        if not vol_reviewed(k): continue
+        for n in range(lo, hi + 1):
+            p = N(f"{cfg.STATE}/repair/{n:03d}.json")
+            if core.have(n) and os.path.exists(p):
+                try: rq = int(json.load(open(p, encoding="utf-8")).get("rq", 0))
+                except Exception: rq = 0
+                if rq < qmax: out.append(k); break
+    return out
+
 def repair_list():
     """待修队列：fix1v2 未过的章 + 写作/复核质检未过的章（work/state/repair/NNN.json）。"""
     out = {}
@@ -56,7 +69,8 @@ def main():
     ch, ol, fx = counts()
     if a.print_counts:
         w, r = slots()
-        print(f"chapters={ch}\noutlines={ol}\nfix={fx}\nvols={json.dumps(w)}\nrvols={json.dumps(r)}\nall_done={1 if ch == cfg.LAST and all(vol_reviewed(k) for k in range(1, 9)) else 0}"); return
+        q = queue_vols()
+        print(f"chapters={ch}\noutlines={ol}\nfix={fx}\nvols={json.dumps(w)}\nrvols={json.dumps(r)}\nqvols={json.dumps(q)}\nqueue={len(repair_list())}\nall_done={1 if ch == cfg.LAST and all(vol_reviewed(k) for k in range(1, 9)) and not q else 0}"); return
     now = ops.now()
     L = [f"# 《大唐》进度（汇总脚本生成，{now} 北京时间）", ""]
     fix_done = os.path.exists(N(f"{cfg.STATE}/fix1.done"))
