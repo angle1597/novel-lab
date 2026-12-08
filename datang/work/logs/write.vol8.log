@@ -185,3 +185,17 @@
 [12-08 14:43:52] 第298章 质检第1轮未过：['禁用/句式：禁用词「瞬间」×1', '禁用/句式：禁用词「一丝」×1', '禁用/句式：不是A而是B ×1', '现代物/现代词：逻辑']
 [12-08 14:45:49] 模型 w298_p0_0_j0 → gemini/gemma-4-31b-it finish=STOP
 [12-08 14:47:23] 模型 w298_trk_j0 → gemini/gemma-4-31b-it finish=STOP
+[12-08 14:47:25] 第298章 定稿：3515字 指数94 
+[12-08 14:47:25] ===== 第299章 开写
+[12-08 14:48:35] 模型 w299_d0 → gemini#2/gemini-3.5-flash finish=STOP
+[12-08 14:49:09] 模型 w299_ext0 → gemini#2/gemini-3-flash-preview finish=STOP
+[12-08 14:49:09] 第299章 续写缺失场景 2828→3801字
+[12-08 14:49:26] 模型 w299_cmp0 → gemini#2/gemini-3.1-flash-lite finish=STOP
+[12-08 14:49:26] 第299章 压缩稿字数1962不可用
+[12-08 14:50:00] 模型 w299_cmp1 → gemini#2/gemini-3-flash-preview finish=STOP
+[12-08 14:50:00] 第299章 压缩稿字数4160不可用
+[12-08 14:50:00] 第299章 质检第1轮未过：['禁用/句式：禁用词「瞬间」×1', '去味指数84<85']
+[12-08 14:50:11] 模型 w299_p0_0_j0 → gemini#2/gemini-3.1-flash-lite-preview finish=STOP
+[12-08 14:52:58] 模型 w299_p0_12_j0 → gemini/gemma-4-26b-a4b-it finish=STOP
+[12-08 14:54:00] 模型 w299_trk_j0 → gemini#2/gemma-4-31b-it finish=STOP
+[12-08 14:54:00] 第299章 约束卡核对给了不合格但没写理由，视为误判：{'must': True, 'forbid_hit': True, 'time': True, 'ending': True, 'why': ''}
