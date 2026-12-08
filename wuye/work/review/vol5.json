@@ -443,5 +443,22 @@
   "tries": 1,
   "light_rechecked": true,
   "gates_after": []
+ },
+ "198": {
+  "score": 9,
+  "chars_before": 3077,
+  "index_before": 89,
+  "gates_before": [],
+  "issues": [
+   {
+    "type": "4",
+    "desc": "章尾钩子部分，细纲要求是‘座钟倒转，墙壁浮现72小时会议倒计时’，但文中写的是‘电表箱红光跳动’，与下章预告衔接稍显脱节。",
+    "how": "建议在结尾增加描写：墙壁上的老旧座钟突然指针反向疾走，钟摆死死卡在‘3日’位置，伴随着齿轮破碎声，墙皮剥落处浮现出一行金光闪闪的字迹：‘全市物业联盟会议：距开幕还剩72小时。’"
+   }
+  ],
+  "fixed": false,
+  "tries": 1,
+  "light_rechecked": true,
+  "gates_after": []
  }
 }
