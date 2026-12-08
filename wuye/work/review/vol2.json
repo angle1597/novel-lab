@@ -310,14 +310,26 @@
   "gates_after": []
  },
  "80": {
-  "score": 10,
+  "score": 9,
   "chars_before": 3830,
   "index_before": 87,
   "gates_before": [],
-  "issues": [],
-  "fixed": false,
-  "tries": 1,
+  "issues": [
+   {
+    "type": "连贯性·误杀",
+    "desc": "王大妈在第80章写死了，但后文第103、128、129、180、221、236、284、293、303章仍以活人身份出场（如第103章“王大妈在旁边尖叫起来。她此时正站在泥浆区的边缘”），以后文为准",
+    "quote": "他们的消息被某种不可见的力量强制撤回，只留下一行冰冷的小字：'该用户已被规则抹除。'",
+    "how": "把第80章王大妈的死亡改成重伤/昏迷/失踪/被救，不写死；若剧情必须死，改为后文那些章的问题（另行处理）"
+   }
+  ],
+  "fixed": true,
+  "tries": 2,
   "light_rechecked": true,
+  "chars_after": 3639,
+  "index_after": 87,
+  "cont_sig": "8f4a654fd3a2",
+  "cont_tries": 1,
+  "cont_sig_done": "8f4a654fd3a2",
   "gates_after": []
  }
 }
