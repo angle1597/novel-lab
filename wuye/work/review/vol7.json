@@ -131,5 +131,22 @@
   "tries": 1,
   "light_rechecked": true,
   "gates_after": []
+ },
+ "253": {
+  "score": 9,
+  "chars_before": 2935,
+  "index_before": 85,
+  "gates_before": [],
+  "issues": [
+   {
+    "type": "2",
+    "desc": "文末苏曼指出的偏差数值与沈一写的数值存在逻辑冲突。文中沈一写的是“0.95”，若标准是“1.0”，则偏差应为0.05（5个百分点），而非文末所述的“0.5个百分点”。",
+    "how": "将文末“整整零点五个百分点的偏差”修改为“整整五个百分点的偏差”，以匹配沈一设定的0.95数值。"
+   }
+  ],
+  "fixed": false,
+  "tries": 1,
+  "light_rechecked": true,
+  "gates_after": []
  }
 }
