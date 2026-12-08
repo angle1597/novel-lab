@@ -171,3 +171,20 @@
 [12-08 14:26:52] 第175章 初稿被输出门拦下（第2次）：出现禁用词：算盘
 [12-08 14:27:10] 模型 w175_d2 → gemini#2/gemini-3.5-flash-lite finish=STOP
 [12-08 14:27:10] 第175章 初稿被输出门拦下（第3次）：出现禁用词：算盘
+[12-08 14:27:12] 第175章 进重写队列：初稿三次没过输出门：上一稿被拒：出现禁用词：算盘
+上一稿被拒：出现禁用词：算盘
+上一稿被拒：出现禁用词：算盘
+[12-08 14:27:12] ===== 第175章 开写（重写队列第2次）
+[12-08 14:27:35] 模型 w175_d0 → gemini#2/gemini-3.5-flash-lite finish=STOP
+[12-08 14:27:35] 第175章 初稿被输出门拦下（第1次）：出现禁用词：算盘
+[12-08 14:27:53] 模型 w175_d1 → gemini#2/gemini-3.5-flash-lite finish=STOP
+[12-08 14:28:03] 模型 w175_ext0 → gemini#2/gemini-3.5-flash-lite finish=STOP
+[12-08 14:28:03] 第175章 续写缺失场景 2553→3865字
+[12-08 14:28:17] 模型 w175_cmp0 → gemini#2/gemini-3.5-flash-lite finish=STOP
+[12-08 14:28:17] 第175章 压缩 3865→3713字
+[12-08 14:28:17] 第175章 质检第1轮未过：['禁用/句式：禁用词「仿佛」×1', '禁用/句式：禁用词「一丝」×1', '现代物/现代词：酒精', '输出门：对白缺少全角引号“”（人物说出口的话必须用“”括起来）']
+[12-08 14:28:27] 模型 w175_p0_0_j0 → gemini#2/gemini-3.5-flash-lite finish=STOP
+[12-08 14:28:40] 模型 w175_qt0_0_j0 → gemini#2/gemini-3.1-flash-lite finish=STOP
+[12-08 14:28:48] 模型 w175_qt0_12_j0 → gemini#2/gemini-3.1-flash-lite finish=STOP
+[12-08 14:28:57] 模型 w175_qt0_24_j0 → gemini#2/gemini-3.1-flash-lite-preview finish=STOP
+[12-08 14:29:09] 模型 w175_trk_j0 → gemini#2/gemini-flash-lite-latest finish=STOP
