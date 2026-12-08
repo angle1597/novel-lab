@@ -324,3 +324,11 @@
 [12-08 08:55:26] 模型 w70_p0_0_j0 → gemini/gemma-4-31b-it finish=STOP
 [12-08 08:56:31] 模型 w70_trk_j0 → gemini/gemma-4-31b-it finish=STOP
 [12-08 08:56:31] 第70章 约束卡核对给了不合格但没写理由，视为误判：{'must': True, 'forbid_hit': True, 'time': True, 'ending': True, 'why': ''}
+[12-08 08:56:34] 第70章 定稿：3288字 指数88 
+[12-08 08:56:34] ===== 第71章 开写
+[12-08 08:59:12] 模型 w71_d0 → gemini/gemma-4-31b-it finish=STOP
+[12-08 08:59:12] 第71章 质检第1轮未过：['禁用/句式：禁用词「不容置疑」×1', '禁用/句式：禁用词「微微一笑」×1', '禁用/句式：禁用词「这意味着」×2', '现代物/现代词：秒钟', '去味指数77<85']
+[12-08 09:01:37] 模型 w71_p0_0_j0 → gemini/gemma-4-31b-it finish=STOP
+[12-08 09:03:29] 模型 w71_p0_12_j0 → zai/glm-4.7-flash finish=stop
+[12-08 09:04:36] 模型 w71_trk_j0 → gemini/gemma-4-31b-it finish=STOP
+[12-08 09:04:36] 第71章 约束卡核对给了不合格但没写理由，视为误判：{'must': True, 'forbid_hit': True, 'time': True, 'ending': True, 'why': ''}
