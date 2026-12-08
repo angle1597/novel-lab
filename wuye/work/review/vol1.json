@@ -68,9 +68,9 @@
    }
   ],
   "fixed": false,
-  "tries": 2,
+  "tries": 3,
   "light_rechecked": true,
-  "chars_after": 3224,
+  "chars_after": 3671,
   "index_after": 89,
   "gates_after": [
    "段落过碎：叙述段里单句成段 68/87=78%（上限40%），把同一动作/同一场景的碎句并成40–120字的段",
