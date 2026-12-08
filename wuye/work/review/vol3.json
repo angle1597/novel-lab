@@ -105,5 +105,16 @@
   "gates_after": [
    "禁用词1处"
   ]
+ },
+ "85": {
+  "score": 9,
+  "chars_before": 3582,
+  "index_before": 88,
+  "gates_before": [],
+  "issues": [],
+  "fixed": false,
+  "tries": 1,
+  "light_rechecked": true,
+  "gates_after": []
  }
 }
