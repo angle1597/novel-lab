@@ -1,0 +1,43 @@
+name: originality
+# 原创性审查（防抄袭/防融梗），只读正文：文本层（13字片段+句级相似+跨章重复）、设定层（竞品人名/设定撞车）、结构层（细纲 vs 竞品简介/章名/桥段，免费模型判定须给逐字对照句）。
+# 输出 originality/report_<book>.md、originality/待修.<book>.md、originality/state/；写作提示词经 originality/prompt_hook.py 读取禁区与待修句子。
+# 竞品原文不进仓库，仓库只存 originality/refs/fp_*.json 哈希指纹；refetch=true 时重新抓竞品公开章节（只生成指纹）。
+on:
+  workflow_dispatch:
+    inputs:
+      llm: {description: "结构层跑免费模型判定", default: "true"}
+      refetch: {description: "重新抓竞品公开章节指纹", default: "false"}
+  schedule:
+    - cron: "30 20 * * *"   # 每天 04:30 北京时间
+permissions:
+  contents: write
+concurrency: {group: originality, cancel-in-progress: false}
+env:
+  GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+  GEMINI_API_KEY_2: ${{ secrets.GEMINI_API_KEY_2 }}
+  ZAI_API_KEY: ${{ secrets.ZAI_API_KEY }}
+  GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+  MODELSCOPE_API_KEY: ${{ secrets.MODELSCOPE_API_KEY }}
+  OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+jobs:
+  scan:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - run: git config user.name hark-bot && git config user.email hark-bot@users.noreply.github.com
+      - name: refetch
+        if: ${{ github.event.inputs.refetch == 'true' }}
+        run: python3 originality/fetch_refs.py --chapters 10
+      - name: scan
+        run: |
+          if [ "${{ github.event.inputs.llm }}" = "false" ]; then python3 originality/scan.py --book all; else python3 originality/scan.py --book all --llm --minutes 60; fi
+      - name: summary
+        run: |
+          for b in datang wuye; do sed -n '1,16p' originality/report_$b.md >> "$GITHUB_STEP_SUMMARY"; echo >> "$GITHUB_STEP_SUMMARY"; done
+      - name: save
+        run: |
+          git add originality/report_*.md originality/待修.*.md originality/state originality/refs
+          git diff --cached --quiet && exit 0
+          git commit -qm "原创性审查 报告与待修队列"
+          for i in 1 2 3 4 5 6; do (git pull -q --rebase || { git rebase --abort; false; }) && git push -q && exit 0; sleep $((RANDOM%20+5)); done; exit 1

@@ -23,6 +23,9 @@ def load_json(p):
 def paths(n):
     return [core.ch_path(n), ops.ch_state_path(n), redo_path(n), f"{cfg.STATE}/repair/{n:03d}.json", f"work/logs/write.vol{VOL}.log"]
 
+# 原创性审查（originality/）：竞品撞车禁区 + 本章待修句子进写作提示词
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "originality")); import prompt_hook as OH
+
 def voice():
     return core.body_of(rd(core.ch_path(1)))[:1500]
 
@@ -32,6 +35,8 @@ def draft_prompt(n, title, ol, note="", card=""):
     led = ledger.render(n, shape.names_of(ol))
     return f"""你是番茄男频历史网文{cfg.BOOK}的主笔。写第{n}章正文。
 【剧情与设定修正清单（最高优先级）】\n{ops.fixes()}
+{OH.block("datang")}
+{OH.chapter_note("datang", n)}
 【设定集】\n{rd('novel/01-设定集.md')[:9000]}
 【事实账本（截至本章之前，不得矛盾：已死的人不能活着出场，已发生的一次性事件不能再发生，时间只往前走）】\n{F.view(n)}
 【上一卷结尾状态卡（本卷开局的事实来源）】\n{rd(f'novel/outline/vol{k}.start.md')[:6000] or '（第一卷，无）'}

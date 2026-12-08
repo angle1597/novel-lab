@@ -1,0 +1,3643 @@
+{
+"book": "datang",
+"time": "2026-12-08 14:04 CST",
+"text": {
+"1": {
+"exact": [],
+"sent": [],
+"self": [],
+"exact_total": 0,
+"self_total": 0
+},
+"2": {
+"exact": [],
+"sent": [],
+"self": [],
+"exact_total": 0,
+"self_total": 0
+},
+"3": {
+"exact": [],
+"sent": [],
+"self": [],
+"exact_total": 0,
+"self_total": 0
+},
+"4": {
+"exact": [],
+"sent": [],
+"self": [],
+"exact_total": 0,
+"self_total": 0
+},
+"5": {
+"exact": [],
+"sent": [],
+"self": [],
+"exact_total": 0,
+"self_total": 0
+},
+"6": {
+"exact": [],
+"sent": [],
+"self": [],
+"exact_total": 0,
+"self_total": 0
+},
+"7": {
+"exact": [],
+"sent": [],
+"self": [],
+"exact_total": 0,
+"self_total": 0
+},
+"8": {
+"exact": [],
+"sent": [],
+"self": [
+{
+"other": 22,
+"len": 16,
+"notice": false,
+"ours": "陆兴汉顺着他手指的方向望去。 在土山"
+}
+],
+"exact_total": 0,
+"self_total": 16
+},
+"9": {
+"exact": [],
+"sent": [],
+"self": [
+{
+"other": 123,
+"len": 14,
+"notice": false,
+"ours": "从泥坑里爬出来，抹了一把脸上的"
+}
+],
+"exact_total": 0,
+"self_total": 14
+},
+"10": {
+"exact": [],
+"sent": [],
+"self": [
+{
+"other": 107,
+"len": 13,
+"notice": false,
+"ours": "陆兴汉低头看了看自己的手。 指"
+}
+],
+"exact_total": 0,
+"self_total": 13
+},
+"11": {
+"exact": [],
+"sent": [],
+"self": [
+{
+"other": 25,
+"len": 15,
+"notice": false,
+"ours": "那双鹰一样的眼睛死死盯着陆兴汉"
+},
+{
+"other": 109,
+"len": 13,
+"notice": false,
+"ours": "坐在下首，手里端着个粗瓷茶碗"
+},
+{
+"other": 12,
+"len": 13,
+"notice": false,
+"ours": "鹰一样的眼睛死死盯着陆兴汉"
+}
+],
+"exact_total": 0,
+"self_total": 41
+},
+"12": {
+"exact": [],
+"sent": [],
+"self": [
+{
+"other": 25,
+"len": 13,
+"notice": false,
+"ours": "鹰一样的眼睛死死盯着陆兴汉"
+},
+{
+"other": 11,
+"len": 13,
+"notice": false,
+"ours": "鹰一样的眼睛死死盯着陆兴汉"
+}
+],
+"exact_total": 0,
+"self_total": 26
+},
+"13": {
+"exact": [],
+"sent": [],
+"self": [],
+"exact_total": 0,
+"self_total": 0
+},
+"14": {
+"exact": [],
+"sent": [],
+"self": [],
+"exact_total": 0,
+"self_total": 0
+},
+"15": {
+"exact": [],
+"sent": [],
+"self": [],
+"exact_total": 0,
+"self_total": 0
+},
+"16": {
+"exact": [],
+"sent": [],
+"self": [
+{
+"other": 147,
+"len": 13,
+"notice": false,
+"ours": "陆兴汉的声音很轻，却透着一股"
+}
+],
+"exact_total": 0,
+"self_total": 13
+},
+"17": {
+"exact": [],
+"sent": [],
+"self": [],
+"exact_total": 0,
+"self_total": 0
+},
+"18": {
+"exact": [],
+"sent": [],
+"self": [],
+"exact_total": 0,
+"self_total": 0
+},
+"19": {
+"exact": [],
+"sent": [],
+"self": [],
+"exact_total": 0,
+"self_total": 0
+},
+"20": {
+"exact": [],
+"sent": [],
+"self": [
+{
+"other": 103,
+"len": 14,
+"notice": false,
+"ours": "指节因为过度用力而泛出青白色"
+}
+],
+"exact_total": 0,
+"self_total": 14
+},
+"21": {
+"exact": [],
+"sent": [],
+"self": [
+{
+"other": 22,
+"len": 13,
+"notice": false,
+"ours": "陆兴汉带着本部三十来个残兵"
+},
+{
+"other": 22,
+"len": 13,
+"notice": false,
+"ours": "陆兴汉带着本部三十来个残兵"
+}
+],
+"exact_total": 0,
+"self_total": 26
+},
+"22": {
+"exact": [],
+"sent": [],
+"self": [
+{
+"other": 31,
+"len": 18,
+"notice": false,
+"ours": "那是他用麻纸订的册子。  封皮包着一块靛蓝"
+},
+{
+"other": 123,
+"len": 17,
+"notice": false,
+"ours": "用麻纸订的册子。  封皮包着一块靛蓝粗布"
+},
+{
+"other": 23,
+"len": 17,
+"notice": false,
+"ours": "马鼻子喷出的白气在冰冷的空气里散开"
+},
+{
+"other": 8,
+"len": 16,
+"notice": false,
+"ours": "陆兴汉顺着他手指的方向望去。  在土山"
+},
+{
+"other": 59,
+"len": 13,
+"notice": false,
+"ours": "陆兴汉没抬头。  炭条在纸上划出"
+},
+{
+"other": 132,
+"len": 13,
+"notice": false,
+"ours": "陆兴汉没抬头。  炭条在纸上划出"
+},
+{
+"other": 21,
+"len": 13,
+"notice": false,
+"ours": "陆兴汉带着本部三十来个残兵"
+}
+],
+"exact_total": 0,
+"self_total": 107
+},
+"23": {
+"exact": [],
+"sent": [],
+"self": [
+{
+"other": 22,
+"len": 17,
+"notice": false,
+"ours": "马鼻子喷出的白气在冰冷的空气里散开"
+}
+],
+"exact_total": 0,
+"self_total": 17
+},
+"24": {
+"exact": [],
+"sent": [],
+"self": [],
+"exact_total": 0,
+"self_total": 0
+},
+"25": {
+"exact": [],
+"sent": [],
+"self": [
+{
+"other": 11,
+"len": 15,
+"notice": false,
+"ours": "那双鹰一样的眼睛死死盯着陆兴汉"
+},
+{
+"other": 12,
+"len": 13,
+"notice": false,
+"ours": "鹰一样的眼睛死死盯着陆兴汉"
+}
+],
+"exact_total": 0,
+"self_total": 28
+},
+"26": {
+"exact": [],
+"sent": [],
+"self": [],
+"exact_total": 0,
+"self_total": 0
+},
+"27": {
+"exact": [],
+"sent": [],
+"self": [],
+"exact_total": 0,
+"self_total": 0
+},
+"28": {
+"exact": [],
+"sent": [],
+"self": [],
+"exact_total": 0,
+"self_total": 0
+},
+"29": {
+"exact": [],
+"sent": [],
+"self": [],
+"exact_total": 0,
+"self_total": 0
+},
+"30": {
+"exact": [],
+"sent": [],
+"self": [],
+"exact_total": 0,
+"self_total": 0
+},
+"31": {
+"exact": [],
+"sent": [],
+"self": [
+{
+"other": 22,
+"len": 18,
+"notice": false,
+"ours": "那是他用麻纸订的册子。封皮包着一块靛蓝"
+},
+{
+"other": 123,
+"len": 15,
+"notice": false,
+"ours": "用麻纸订的册子。封皮包着一块靛蓝"
+}
+],
+"exact_total": 0,
+"self_total": 33
+},
+"32": {
+"exact": [],
+"sent": [],
+"self": [],
+"exact_total": 0,
+"self_total": 0
+},
+"33": {
+"exact": [],
+"sent": [],
+"self": [],
+"exact_total": 0,
+"self_total": 0
+},
+"34": {
+"exact": [],
+"sent": [],
+"self": [],
+"exact_total": 0,
+"self_total": 0
+},
+"35": {
+"exact": [],
+"sent": [],
+"self": [
+{
+"other": 248,
+"len": 13,
+"notice": false,
+"ours": "牛黑子嘿嘿一笑，从怀里掏出一"
+}
+],
+"exact_total": 0,
+"self_total": 13
+},
+"36": {
+"exact": [],
+"sent": [],
+"self": [],
+"exact_total": 0,
+"self_total": 0
+},
+"37": {
+"exact": [],
+"sent": [],
+"self": [],
+"exact_total": 0,
+"self_total": 0
+},
+"38": {
+"exact": [],
+"sent": [],
+"self": [],
+"exact_total": 0,
+"self_total": 0
+},
+"39": {
+"exact": [],
+"sent": [],
+"self": [],
+"exact_total": 0,
+"self_total": 0
+},
+"40": {
+"exact": [],
+"sent": [],
+"self": [],
+"exact_total": 0,
+"self_total": 0
+},
+"41": {
+"exact": [],
+"sent": [],
+"self": [
+{
+"other": 70,
+"len": 13,
+"notice": false,
+"ours": "那本靛蓝粗布封皮的蓝皮账本"
+},
+{
+"other": 201,
+"len": 13,
+"notice": false,
+"ours": "那本靛蓝粗布封皮的蓝皮账本"
+},
+{
+"other": 43,
+"len": 13,
+"notice": false,
+"ours": "那本靛蓝粗布封皮的蓝皮账本"
+},
+{
+"other": 79,
+"len": 13,
+"notice": false,
+"ours": "那本靛蓝粗布封皮的蓝皮账本"
+},
+{
+"other": 143,
+"len": 13,
+"notice": false,
+"ours": "那本靛蓝粗布封皮的蓝皮账本"
+},
+{
+"other": 89,
+"len": 13,
+"notice": false,
+"ours": "那本靛蓝粗布封皮的蓝皮账本"
+}
+],
+"exact_total": 0,
+"self_total": 78
+},
+"42": {
+"exact": [],
+"sent": [],
+"self": [],
+"exact_total": 0,
+"self_total": 0
+},
+"43": {
+"exact": [],
+"sent": [],
+"self": [
+{
+"other": 143,
+"len": 14,
+"notice": false,
+"ours": "那本靛蓝粗布封皮的蓝皮账本。  他"
+},
+{
+"other": 89,
+"len": 14,
+"notice": false,
+"ours": "那本靛蓝粗布封皮的蓝皮账本。  他"
+},
+{
+"other": 70,
+"len": 13,
+"notice": false,
+"ours": "那本靛蓝粗布封皮的蓝皮账本"
+},
+{
+"other": 41,
+"len": 13,
+"notice": false,
+"ours": "那本靛蓝粗布封皮的蓝皮账本"
+},
+{
+"other": 201,
+"len": 13,
+"notice": false,
+"ours": "那本靛蓝粗布封皮的蓝皮账本"
+},
+{
+"other": 79,
+"len": 13,
+"notice": false,
+"ours": "那本靛蓝粗布封皮的蓝皮账本"
+}
+],
+"exact_total": 0,
+"self_total": 80
+},
+"44": {
+"exact": [],
+"sent": [],
+"self": [
+{
+"other": 252,
+"len": 15,
+"notice": false,
+"ours": "陆兴汉把蓝皮账本塞回怀里，拍了拍"
+},
+{
+"other": 81,
+"len": 14,
+"notice": false,
+"ours": "陆兴汉从怀里掏出那本蓝皮账本"
+},
+{
+"other": 84,
+"len": 14,
+"notice": false,
+"ours": "陆兴汉从怀里掏出那本蓝皮账本"
+},
+{
+"other": 55,
+"len": 14,
+"notice": false,
+"ours": "陆兴汉从怀里掏出那本蓝皮账本"
+},
+{
+"other": 56,
+"len": 14,
+"notice": false,
+"ours": "陆兴汉从怀里掏出那本蓝皮账本"
+},
+{
+"other": 125,
+"len": 14,
+"notice": false,
+"ours": "陆兴汉从怀里掏出那本蓝皮账本"
+},
+{
+"other": 57,
+"len": 13,
+"notice": false,
+"ours": "从怀里掏出那本蓝皮账本，随手"
+}
+],
+"exact_total": 0,
+"self_total": 98
+},
+"45": {
+"exact": [],
+"sent": [],
+"self": [
+{
+"other": 84,
+"len": 14,
+"notice": false,
+"ours": "从怀里掏出那本蓝皮账本。炭条在"
+},
+{
+"other": 84,
+"len": 14,
+"notice": false,
+"ours": "那本蓝皮账本。炭条在纸面上划过"
+}
+],
+"exact_total": 0,
+"self_total": 28
+},
+"46": {
+"exact": [],
+"sent": [],
+"self": [
+{
+"other": 245,
+"len": 14,
+"notice": false,
+"ours": "陆兴汉的声音很平，没有任何起伏"
+}
+],
+"exact_total": 0,
+"self_total": 14
+},
+"47": {
+"exact": [],
+"sent": [],
+"self": [],
+"exact_total": 0,
+"self_total": 0
+},
+"48": {
+"exact": [],
+"sent": [],
+"self": [
+{
+"other": 51,
+"len": 13,
+"notice": false,
+"ours": "张了张嘴，却一个字也吐不出来"
+}
+],
+"exact_total": 0,
+"self_total": 13
+},
+"49": {
+"exact": [],
+"sent": [],
+"self": [
+{
+"other": 134,
+"len": 13,
+"notice": false,
+"ours": "着一截削尖的炭条，在蓝皮账本"
+},
+{
+"other": 75,
+"len": 13,
+"notice": false,
+"ours": "在蓝皮账本的最后一页重重地"
+}
+],
+"exact_total": 0,
+"self_total": 26
+},
+"50": {
+"exact": [],
+"sent": [],
+"self": [
+{
+"other": 51,
+"len": 26,
+"notice": false,
+"ours": "谁也不敢去赌这帮从辽东死人堆里爬出来的煞星是不是真敢"
+},
+{
+"other": 138,
+"len": 13,
+"notice": false,
+"ours": "从怀里掏出一个沉甸甸的布包"
+}
+],
+"exact_total": 0,
+"self_total": 39
+},
+"51": {
+"exact": [],
+"sent": [],
+"self": [
+{
+"other": 50,
+"len": 26,
+"notice": false,
+"ours": "谁也不敢去赌这帮从辽东死人堆里爬出来的煞星是不是真敢"
+},
+{
+"other": 48,
+"len": 13,
+"notice": false,
+"ours": "张了张嘴，却一个字也吐不出来"
+}
+],
+"exact_total": 0,
+"self_total": 39
+},
+"52": {
+"exact": [],
+"sent": [],
+"self": [],
+"exact_total": 0,
+"self_total": 0
+},
+"53": {
+"exact": [],
+"sent": [],
+"self": [],
+"exact_total": 0,
+"self_total": 0
+},
+"54": {
+"exact": [],
+"sent": [],
+"self": [],
+"exact_total": 0,
+"self_total": 0
+},
+"55": {
+"exact": [],
+"sent": [],
+"self": [
+{
+"other": 44,
+"len": 14,
+"notice": false,
+"ours": "陆兴汉从怀里掏出那本蓝皮账本"
+},
+{
+"other": 81,
+"len": 14,
+"notice": false,
+"ours": "陆兴汉从怀里掏出那本蓝皮账本"
+},
+{
+"other": 84,
+"len": 14,
+"notice": false,
+"ours": "陆兴汉从怀里掏出那本蓝皮账本"
+},
+{
+"other": 56,
+"len": 14,
+"notice": false,
+"ours": "陆兴汉从怀里掏出那本蓝皮账本"
+},
+{
+"other": 125,
+"len": 14,
+"notice": false,
+"ours": "陆兴汉从怀里掏出那本蓝皮账本"
+}
+],
+"exact_total": 0,
+"self_total": 70
+},
+"56": {
+"exact": [],
+"sent": [],
+"self": [
+{
+"other": 57,
+"len": 23,
+"notice": false,
+"ours": "等明年开春咱们打到平壤的时候，全军都得饿死在路边"
+},
+{
+"other": 44,
+"len": 14,
+"notice": false,
+"ours": "陆兴汉从怀里掏出那本蓝皮账本"
+},
+{
+"other": 81,
+"len": 14,
+"notice": false,
+"ours": "陆兴汉从怀里掏出那本蓝皮账本"
+},
+{
+"other": 84,
+"len": 14,
+"notice": false,
+"ours": "陆兴汉从怀里掏出那本蓝皮账本"
+},
+{
+"other": 55,
+"len": 14,
+"notice": false,
+"ours": "陆兴汉从怀里掏出那本蓝皮账本"
+},
+{
+"other": 125,
+"len": 14,
+"notice": false,
+"ours": "陆兴汉从怀里掏出那本蓝皮账本"
+},
+{
+"other": 57,
+"len": 13,
+"notice": false,
+"ours": "这不像是简单的贪污，这更像是"
+}
+],
+"exact_total": 0,
+"self_total": 106
+},
+"57": {
+"exact": [],
+"sent": [],
+"self": [
+{
+"other": 56,
+"len": 23,
+"notice": false,
+"ours": "等明年开春咱们打到平壤的时候，全军都得饿死在路边"
+},
+{
+"other": 256,
+"len": 15,
+"notice": false,
+"ours": "语气平淡得像是在谈论明天的天气"
+},
+{
+"other": 56,
+"len": 13,
+"notice": false,
+"ours": "这不像是简单的贪污，这更像是"
+},
+{
+"other": 44,
+"len": 13,
+"notice": false,
+"ours": "从怀里掏出那本蓝皮账本，随手"
+}
+],
+"exact_total": 0,
+"self_total": 64
+},
+"58": {
+"exact": [],
+"sent": [],
+"self": [
+{
+"other": 294,
+"len": 13,
+"notice": false,
+"ours": "额头上渗出了一层细密的冷汗"
+}
+],
+"exact_total": 0,
+"self_total": 13
+},
+"59": {
+"exact": [],
+"sent": [],
+"self": [
+{
+"other": 78,
+"len": 15,
+"notice": false,
+"ours": "的声音，在寂静的帐内显得格外刺耳"
+},
+{
+"other": 132,
+"len": 15,
+"notice": false,
+"ours": "陆兴汉没抬头，炭条在纸上划出一道"
+},
+{
+"other": 84,
+"len": 13,
+"notice": false,
+"ours": "蓝皮账本。  炭条在粗麻纸上划过"
+},
+{
+"other": 22,
+"len": 13,
+"notice": false,
+"ours": "陆兴汉没抬头，炭条在纸上划出"
+}
+],
+"exact_total": 0,
+"self_total": 56
+},
+"60": {
+"exact": [],
+"sent": [],
+"self": [],
+"exact_total": 0,
+"self_total": 0
+},
+"61": {
+"exact": [],
+"sent": [],
+"self": [],
+"exact_total": 0,
+"self_total": 0
+},
+"62": {
+"exact": [],
+"sent": [],
+"self": [
+{
+"other": 127,
+"len": 14,
+"notice": false,
+"ours": "看着蓝皮账本上密密麻麻的数字"
+},
+{
+"other": 208,
+"len": 13,
+"notice": false,
+"ours": "发出令人牙酸的摩擦声。  陆兴汉"
+},
+{
+"other": 68,
+"len": 13,
+"notice": false,
+"ours": "发出令人牙酸的摩擦声。  陆兴汉"
+},
+{
+"other": 206,
+"len": 13,
+"notice": false,
+"ours": "声音在安静的屋子里显得格外"
+}
+],
+"exact_total": 0,
+"self_total": 53
+},
+"63": {
+"exact": [],
+"sent": [],
+"self": [],
+"exact_total": 0,
+"self_total": 0
+},
+"64": {
+"exact": [],
+"sent": [],
+"self": [
+{
+"other": 65,
+"len": 23,
+"notice": false,
+"ours": "紧接着，一声尖锐的、像野兽般的嘶吼从洞口喷涌而出。  一"
+},
+{
+"other": 132,
+"len": 14,
+"notice": false,
+"ours": "炭条在纸上划出一道长长的黑线"
+}
+],
+"exact_total": 0,
+"self_total": 37
+},
+"65": {
+"exact": [],
+"sent": [],
+"self": [
+{
+"other": 64,
+"len": 23,
+"notice": false,
+"ours": "紧接着，一声尖锐的、像野兽般的嘶吼从洞口喷涌而出。  一"
+}
+],
+"exact_total": 0,
+"self_total": 23
+},
+"66": {
+"exact": [],
+"sent": [],
+"self": [],
+"exact_total": 0,
+"self_total": 0
+},
+"67": {
+"exact": [],
+"sent": [],
+"self": [
+{
+"other": 127,
+"len": 14,
+"notice": false,
+"ours": "陆兴汉在蓝皮账本上划掉了一个"
+},
+{
+"other": 257,
+"len": 13,
+"notice": false,
+"ours": "陆兴汉在蓝皮账本上划掉了一"
+}
+],
+"exact_total": 0,
+"self_total": 27
+},
+"68": {
+"exact": [],
+"sent": [],
+"self": [
+{
+"other": 257,
+"len": 16,
+"notice": false,
+"ours": "拿着一截削尖的炭条，在粗糙的麻纸上"
+},
+{
+"other": 260,
+"len": 15,
+"notice": false,
+"ours": "着一截削尖的炭条，在粗糙的麻纸上"
+},
+{
+"other": 208,
+"len": 14,
+"notice": false,
+"ours": "里，发出令人牙酸的摩擦声。陆兴汉"
+},
+{
+"other": 246,
+"len": 14,
+"notice": false,
+"ours": "跪在陆兴汉面前，额头重重地磕在"
+},
+{
+"other": 62,
+"len": 13,
+"notice": false,
+"ours": "发出令人牙酸的摩擦声。陆兴汉"
+}
+],
+"exact_total": 0,
+"self_total": 72
+},
+"69": {
+"exact": [],
+"sent": [],
+"self": [],
+"exact_total": 0,
+"self_total": 0
+},
+"70": {
+"exact": [],
+"sent": [],
+"self": [
+{
+"other": 89,
+"len": 14,
+"notice": false,
+"ours": "着那本靛蓝粗布封皮的蓝皮账本"
+},
+{
+"other": 143,
+"len": 14,
+"notice": false,
+"ours": "着那本靛蓝粗布封皮的蓝皮账本"
+},
+{
+"other": 41,
+"len": 13,
+"notice": false,
+"ours": "那本靛蓝粗布封皮的蓝皮账本"
+},
+{
+"other": 201,
+"len": 13,
+"notice": false,
+"ours": "那本靛蓝粗布封皮的蓝皮账本"
+},
+{
+"other": 43,
+"len": 13,
+"notice": false,
+"ours": "那本靛蓝粗布封皮的蓝皮账本"
+},
+{
+"other": 79,
+"len": 13,
+"notice": false,
+"ours": "那本靛蓝粗布封皮的蓝皮账本"
+}
+],
+"exact_total": 0,
+"self_total": 80
+},
+"71": {
+"exact": [],
+"sent": [],
+"self": [],
+"exact_total": 0,
+"self_total": 0
+},
+"72": {
+"exact": [],
+"sent": [],
+"self": [],
+"exact_total": 0,
+"self_total": 0
+},
+"73": {
+"exact": [],
+"sent": [],
+"self": [],
+"exact_total": 0,
+"self_total": 0
+},
+"74": {
+"exact": [],
+"sent": [],
+"self": [],
+"exact_total": 0,
+"self_total": 0
+},
+"75": {
+"exact": [],
+"sent": [],
+"self": [
+{
+"other": 49,
+"len": 13,
+"notice": false,
+"ours": "在蓝皮账本的最后一页，重重地"
+}
+],
+"exact_total": 0,
+"self_total": 13
+},
+"76": {
+"exact": [],
+"sent": [],
+"self": [
+{
+"other": 77,
+"len": 21,
+"notice": false,
+"ours": "暗了下来，远处的山峦像一群沉默的巨兽趴在黑暗"
+},
+{
+"other": 77,
+"len": 20,
+"notice": false,
+"ours": "人的命，记着几万人的粮，记着这一场即将到来的"
+}
+],
+"exact_total": 0,
+"self_total": 41
+},
+"77": {
+"exact": [],
+"sent": [],
+"self": [
+{
+"other": 76,
+"len": 21,
+"notice": false,
+"ours": "暗了下来，远处的山峦像一群沉默的巨兽，趴在黑暗"
+},
+{
+"other": 76,
+"len": 20,
+"notice": false,
+"ours": "人的命，记着几万人的粮，记着这一场即将到来的"
+}
+],
+"exact_total": 0,
+"self_total": 41
+},
+"78": {
+"exact": [],
+"sent": [],
+"self": [
+{
+"other": 59,
+"len": 15,
+"notice": false,
+"ours": "的声音在寂静的帐内显得格外刺耳"
+}
+],
+"exact_total": 0,
+"self_total": 15
+},
+"79": {
+"exact": [],
+"sent": [],
+"self": [
+{
+"other": 70,
+"len": 13,
+"notice": false,
+"ours": "那本靛蓝粗布封皮的“蓝皮账本"
+},
+{
+"other": 41,
+"len": 13,
+"notice": false,
+"ours": "那本靛蓝粗布封皮的“蓝皮账本"
+},
+{
+"other": 201,
+"len": 13,
+"notice": false,
+"ours": "那本靛蓝粗布封皮的“蓝皮账本"
+},
+{
+"other": 43,
+"len": 13,
+"notice": false,
+"ours": "那本靛蓝粗布封皮的“蓝皮账本"
+},
+{
+"other": 143,
+"len": 13,
+"notice": false,
+"ours": "那本靛蓝粗布封皮的“蓝皮账本"
+},
+{
+"other": 89,
+"len": 13,
+"notice": false,
+"ours": "那本靛蓝粗布封皮的“蓝皮账本"
+},
+{
+"other": 129,
+"len": 13,
+"notice": false,
+"ours": "眼神里没有恐惧，只有一种近乎"
+}
+],
+"exact_total": 0,
+"self_total": 91
+},
+"80": {
+"exact": [],
+"sent": [],
+"self": [],
+"exact_total": 0,
+"self_total": 0
+},
+"81": {
+"exact": [],
+"sent": [],
+"self": [
+{
+"other": 82,
+"len": 16,
+"notice": false,
+"ours": "那口气里带着几分文人不得志的酸楚"
+},
+{
+"other": 86,
+"len": 14,
+"notice": false,
+"ours": "他穿着一身洗得发白的青色官袍"
+},
+{
+"other": 44,
+"len": 14,
+"notice": false,
+"ours": "陆兴汉从怀里掏出那本蓝皮账本"
+},
+{
+"other": 84,
+"len": 14,
+"notice": false,
+"ours": "陆兴汉从怀里掏出那本蓝皮账本"
+},
+{
+"other": 55,
+"len": 14,
+"notice": false,
+"ours": "陆兴汉从怀里掏出那本蓝皮账本"
+},
+{
+"other": 56,
+"len": 14,
+"notice": false,
+"ours": "陆兴汉从怀里掏出那本蓝皮账本"
+},
+{
+"other": 125,
+"len": 14,
+"notice": false,
+"ours": "陆兴汉从怀里掏出那本蓝皮账本"
+},
+{
+"other": 247,
+"len": 13,
+"notice": false,
+"ours": "从怀里掏出那本蓝皮账本。  账本"
+}
+],
+"exact_total": 0,
+"self_total": 113
+},
+"82": {
+"exact": [],
+"sent": [],
+"self": [
+{
+"other": 81,
+"len": 16,
+"notice": false,
+"ours": "那口气里带着几分文人不得志的酸楚"
+},
+{
+"other": 244,
+"len": 14,
+"notice": false,
+"ours": "陆兴汉站起身拍了拍膝盖上的泥"
+},
+{
+"other": 252,
+"len": 14,
+"notice": false,
+"ours": "陆兴汉站起身拍了拍膝盖上的泥"
+},
+{
+"other": 218,
+"len": 13,
+"notice": false,
+"ours": "陆兴汉站起身拍了拍膝盖上的"
+}
+],
+"exact_total": 0,
+"self_total": 57
+},
+"83": {
+"exact": [],
+"sent": [],
+"self": [
+{
+"other": 84,
+"len": 25,
+"notice": false,
+"ours": "炭条在纸面上划过的声音在寂静的深夜里显得格外清晰。  他"
+},
+{
+"other": 201,
+"len": 13,
+"notice": false,
+"ours": "最后一页的空白处，一笔一划地"
+}
+],
+"exact_total": 0,
+"self_total": 38
+},
+"84": {
+"exact": [],
+"sent": [],
+"self": [
+{
+"other": 83,
+"len": 25,
+"notice": false,
+"ours": "炭条在纸面上划过的声音，在寂静的深夜里显得格外清晰。他"
+},
+{
+"other": 44,
+"len": 14,
+"notice": false,
+"ours": "陆兴汉从怀里掏出那本蓝皮账本"
+},
+{
+"other": 81,
+"len": 14,
+"notice": false,
+"ours": "陆兴汉从怀里掏出那本蓝皮账本"
+},
+{
+"other": 55,
+"len": 14,
+"notice": false,
+"ours": "陆兴汉从怀里掏出那本蓝皮账本"
+},
+{
+"other": 56,
+"len": 14,
+"notice": false,
+"ours": "陆兴汉从怀里掏出那本蓝皮账本"
+},
+{
+"other": 125,
+"len": 14,
+"notice": false,
+"ours": "陆兴汉从怀里掏出那本蓝皮账本"
+},
+{
+"other": 45,
+"len": 14,
+"notice": false,
+"ours": "从怀里掏出那本蓝皮账本。炭条在"
+},
+{
+"other": 45,
+"len": 14,
+"notice": false,
+"ours": "那本蓝皮账本。炭条在纸面上划过"
+},
+{
+"other": 59,
+"len": 13,
+"notice": false,
+"ours": "蓝皮账本。炭条在粗麻纸上划过"
+}
+],
+"exact_total": 0,
+"self_total": 136
+},
+"85": {
+"exact": [],
+"sent": [],
+"self": [],
+"exact_total": 0,
+"self_total": 0
+},
+"86": {
+"exact": [],
+"sent": [],
+"self": [
+{
+"other": 81,
+"len": 14,
+"notice": false,
+"ours": "他穿着一身洗得发白的青色官袍"
+}
+],
+"exact_total": 0,
+"self_total": 14
+},
+"87": {
+"exact": [],
+"sent": [],
+"self": [
+{
+"other": 241,
+"len": 13,
+"notice": false,
+"ours": "炭条在纸面上划过，发出沙沙的"
+}
+],
+"exact_total": 0,
+"self_total": 13
+},
+"88": {
+"exact": [],
+"sent": [],
+"self": [],
+"exact_total": 0,
+"self_total": 0
+},
+"89": {
+"exact": [],
+"sent": [],
+"self": [
+{
+"other": 143,
+"len": 16,
+"notice": false,
+"ours": "着那本靛蓝粗布封皮的蓝皮账本。他没"
+},
+{
+"other": 70,
+"len": 14,
+"notice": false,
+"ours": "着那本靛蓝粗布封皮的蓝皮账本"
+},
+{
+"other": 43,
+"len": 14,
+"notice": false,
+"ours": "那本靛蓝粗布封皮的蓝皮账本。他"
+},
+{
+"other": 41,
+"len": 13,
+"notice": false,
+"ours": "那本靛蓝粗布封皮的蓝皮账本"
+},
+{
+"other": 201,
+"len": 13,
+"notice": false,
+"ours": "那本靛蓝粗布封皮的蓝皮账本"
+},
+{
+"other": 79,
+"len": 13,
+"notice": false,
+"ours": "那本靛蓝粗布封皮的蓝皮账本"
+},
+{
+"other": 135,
+"len": 13,
+"notice": false,
+"ours": "被这突如其来的动静吓了一跳"
+},
+{
+"other": 138,
+"len": 13,
+"notice": false,
+"ours": "那根削尖的炭条，在蓝皮账本的"
+}
+],
+"exact_total": 0,
+"self_total": 109
+},
+"90": {
+"exact": [],
+"sent": [],
+"self": [],
+"exact_total": 0,
+"self_total": 0
+},
+"91": {
+"exact": [],
+"sent": [],
+"self": [],
+"exact_total": 0,
+"self_total": 0
+},
+"92": {
+"exact": [],
+"sent": [],
+"self": [],
+"exact_total": 0,
+"self_total": 0
+},
+"93": {
+"exact": [],
+"sent": [],
+"self": [],
+"exact_total": 0,
+"self_total": 0
+},
+"94": {
+"exact": [],
+"sent": [
+{
+"ref": "pomie",
+"ref_ch": 1,
+"ref_sent": 49,
+"dice": 0.67,
+"ours": "就在此时，大帐外突然传来急促的脚步声。"
+}
+],
+"self": [
+{
+"other": 95,
+"len": 16,
+"notice": false,
+"ours": "他不需要十天，也不需要三天，他只需要"
+}
+],
+"exact_total": 0,
+"self_total": 16
+},
+"95": {
+"exact": [],
+"sent": [],
+"self": [
+{
+"other": 94,
+"len": 16,
+"notice": false,
+"ours": "他不需要十天，也不需要三天，他只需要"
+}
+],
+"exact_total": 0,
+"self_total": 16
+},
+"96": {
+"exact": [],
+"sent": [],
+"self": [],
+"exact_total": 0,
+"self_total": 0
+},
+"97": {
+"exact": [],
+"sent": [],
+"self": [],
+"exact_total": 0,
+"self_total": 0
+},
+"98": {
+"exact": [],
+"sent": [],
+"self": [
+{
+"other": 140,
+"len": 14,
+"notice": false,
+"ours": "地喘着气，胸口起伏得像个破风箱"
+},
+{
+"other": 168,
+"len": 13,
+"notice": false,
+"ours": "薛仁贵咧嘴一笑，露出一口白牙"
+},
+{
+"other": 287,
+"len": 13,
+"notice": false,
+"ours": "薛仁贵咧嘴一笑，露出一口白牙"
+},
+{
+"other": 105,
+"len": 13,
+"notice": false,
+"ours": "舞得密不透风，每一次挥动都带"
+}
+],
+"exact_total": 0,
+"self_total": 53
+},
+"99": {
+"exact": [],
+"sent": [],
+"self": [
+{
+"other": 134,
+"len": 15,
+"notice": false,
+"ours": "削尖的炭条，在蓝皮账本上飞快地划"
+},
+{
+"other": 127,
+"len": 15,
+"notice": false,
+"ours": "削尖的炭条，在蓝皮账本上飞快地划"
+},
+{
+"other": 121,
+"len": 14,
+"notice": false,
+"ours": "削尖的炭条，在蓝皮账本上飞快地"
+}
+],
+"exact_total": 0,
+"self_total": 44
+},
+"100": {
+"exact": [],
+"sent": [],
+"self": [
+{
+"other": 101,
+"len": 20,
+"notice": false,
+"ours": "着一盏牛角灯，灯油已经快要见底，火苗一跳一跳"
+},
+{
+"other": 101,
+"len": 13,
+"notice": false,
+"ours": "将帐帘上的黑影拉得忽长忽短"
+}
+],
+"exact_total": 0,
+"self_total": 33
+},
+"101": {
+"exact": [],
+"sent": [],
+"self": [
+{
+"other": 100,
+"len": 20,
+"notice": false,
+"ours": "着一盏牛角灯，灯油已经快要见底，火苗一跳一跳"
+},
+{
+"other": 102,
+"len": 17,
+"notice": false,
+"ours": "从腰间取出那本蓝皮账本，在月光下快速"
+},
+{
+"other": 100,
+"len": 13,
+"notice": false,
+"ours": "将帐帘上的黑影拉得忽长忽短"
+}
+],
+"exact_total": 0,
+"self_total": 50
+},
+"102": {
+"exact": [],
+"sent": [],
+"self": [
+{
+"other": 101,
+"len": 17,
+"notice": false,
+"ours": "从腰间取出那本蓝皮账本，在月光下快速"
+},
+{
+"other": 103,
+"len": 17,
+"notice": false,
+"ours": "抽出蓝皮账本，手指在粗糙的纸页上快速"
+}
+],
+"exact_total": 0,
+"self_total": 34
+},
+"103": {
+"exact": [],
+"sent": [],
+"self": [
+{
+"other": 102,
+"len": 17,
+"notice": false,
+"ours": "抽出蓝皮账本，手指在粗糙的纸页上快速"
+},
+{
+"other": 20,
+"len": 14,
+"notice": false,
+"ours": "指节因为过度用力而泛出青白色"
+}
+],
+"exact_total": 0,
+"self_total": 31
+},
+"104": {
+"exact": [],
+"sent": [],
+"self": [],
+"exact_total": 0,
+"self_total": 0
+},
+"105": {
+"exact": [],
+"sent": [],
+"self": [
+{
+"other": 98,
+"len": 13,
+"notice": false,
+"ours": "舞得密不透风，每一次挥动都带"
+}
+],
+"exact_total": 0,
+"self_total": 13
+},
+"106": {
+"exact": [],
+"sent": [],
+"self": [
+{
+"other": 201,
+"len": 16,
+"notice": false,
+"ours": "那本蓝皮账本。他在最后一页的空白处"
+},
+{
+"other": 136,
+"len": 15,
+"notice": false,
+"ours": "那本封皮包着靛蓝粗布的蓝皮账本"
+},
+{
+"other": 245,
+"len": 15,
+"notice": false,
+"ours": "那本封皮包着靛蓝粗布的蓝皮账本"
+},
+{
+"other": 145,
+"len": 13,
+"notice": false,
+"ours": "封皮包着靛蓝粗布的蓝皮账本"
+}
+],
+"exact_total": 0,
+"self_total": 59
+},
+"107": {
+"exact": [],
+"sent": [],
+"self": [
+{
+"other": 108,
+"len": 21,
+"notice": false,
+"ours": "从腰间解下那册蓝皮账本，靛蓝色的粗布封皮上沾"
+},
+{
+"other": 256,
+"len": 14,
+"notice": false,
+"ours": "蓝皮账本，靛蓝色的粗布封皮上沾"
+},
+{
+"other": 10,
+"len": 13,
+"notice": false,
+"ours": "陆兴汉低头看了看自己的手，指"
+}
+],
+"exact_total": 0,
+"self_total": 48
+},
+"108": {
+"exact": [],
+"sent": [],
+"self": [
+{
+"other": 107,
+"len": 21,
+"notice": false,
+"ours": "从腰间解下那册蓝皮账本。靛蓝色的粗布封皮上沾"
+},
+{
+"other": 256,
+"len": 16,
+"notice": false,
+"ours": "蓝皮账本。靛蓝色的粗布封皮上沾着几"
+}
+],
+"exact_total": 0,
+"self_total": 37
+},
+"109": {
+"exact": [],
+"sent": [],
+"self": [
+{
+"other": 11,
+"len": 13,
+"notice": false,
+"ours": "坐在下首，手里端着个粗瓷茶碗"
+}
+],
+"exact_total": 0,
+"self_total": 13
+},
+"121": {
+"exact": [],
+"sent": [],
+"self": [
+{
+"other": 99,
+"len": 14,
+"notice": false,
+"ours": "削尖的炭条在蓝皮账本上飞快地"
+},
+{
+"other": 134,
+"len": 14,
+"notice": false,
+"ours": "削尖的炭条在蓝皮账本上飞快地"
+},
+{
+"other": 127,
+"len": 14,
+"notice": false,
+"ours": "削尖的炭条在蓝皮账本上飞快地"
+}
+],
+"exact_total": 0,
+"self_total": 42
+},
+"122": {
+"exact": [],
+"sent": [],
+"self": [],
+"exact_total": 0,
+"self_total": 0
+},
+"123": {
+"exact": [],
+"sent": [],
+"self": [
+{
+"other": 22,
+"len": 17,
+"notice": false,
+"ours": "用麻纸订的册子，封皮包着一块靛蓝粗布"
+},
+{
+"other": 31,
+"len": 15,
+"notice": false,
+"ours": "用麻纸订的册子，封皮包着一块靛蓝"
+},
+{
+"other": 9,
+"len": 14,
+"notice": false,
+"ours": "从泥坑里爬出来，抹了一把脸上的"
+}
+],
+"exact_total": 0,
+"self_total": 46
+},
+"124": {
+"exact": [],
+"sent": [],
+"self": [],
+"exact_total": 0,
+"self_total": 0
+},
+"125": {
+"exact": [],
+"sent": [],
+"self": [
+{
+"other": 215,
+"len": 15,
+"notice": false,
+"ours": "从怀里掏出那本蓝皮账本，用炭条在"
+},
+{
+"other": 44,
+"len": 14,
+"notice": false,
+"ours": "陆兴汉从怀里掏出那本蓝皮账本"
+},
+{
+"other": 81,
+"len": 14,
+"notice": false,
+"ours": "陆兴汉从怀里掏出那本蓝皮账本"
+},
+{
+"other": 84,
+"len": 14,
+"notice": false,
+"ours": "陆兴汉从怀里掏出那本蓝皮账本"
+},
+{
+"other": 55,
+"len": 14,
+"notice": false,
+"ours": "陆兴汉从怀里掏出那本蓝皮账本"
+},
+{
+"other": 56,
+"len": 14,
+"notice": false,
+"ours": "陆兴汉从怀里掏出那本蓝皮账本"
+}
+],
+"exact_total": 0,
+"self_total": 85
+},
+"126": {
+"exact": [],
+"sent": [],
+"self": [],
+"exact_total": 0,
+"self_total": 0
+},
+"127": {
+"exact": [],
+"sent": [],
+"self": [
+{
+"other": 134,
+"len": 18,
+"notice": false,
+"ours": "陆兴汉没抬头，炭条在纸上发出沙沙的声响"
+},
+{
+"other": 145,
+"len": 18,
+"notice": false,
+"ours": "陆兴汉没抬头，炭条在纸上发出沙沙的声响"
+},
+{
+"other": 99,
+"len": 15,
+"notice": false,
+"ours": "削尖的炭条，在蓝皮账本上飞快地划"
+},
+{
+"other": 134,
+"len": 15,
+"notice": false,
+"ours": "削尖的炭条，在蓝皮账本上飞快地划"
+},
+{
+"other": 121,
+"len": 14,
+"notice": false,
+"ours": "削尖的炭条，在蓝皮账本上飞快地"
+},
+{
+"other": 62,
+"len": 14,
+"notice": false,
+"ours": "看着蓝皮账本上密密麻麻的数字"
+},
+{
+"other": 67,
+"len": 14,
+"notice": false,
+"ours": "陆兴汉在蓝皮账本上划掉了一个"
+},
+{
+"other": 257,
+"len": 13,
+"notice": false,
+"ours": "陆兴汉在蓝皮账本上划掉了一"
+}
+],
+"exact_total": 0,
+"self_total": 121
+},
+"128": {
+"exact": [],
+"sent": [],
+"self": [],
+"exact_total": 0,
+"self_total": 0
+},
+"129": {
+"exact": [],
+"sent": [],
+"self": [
+{
+"other": 79,
+"len": 13,
+"notice": false,
+"ours": "眼神里没有恐惧，只有一种近乎"
+}
+],
+"exact_total": 0,
+"self_total": 13
+},
+"130": {
+"exact": [],
+"sent": [],
+"self": [
+{
+"other": 215,
+"len": 14,
+"notice": false,
+"ours": "蓝皮账本，用炭条在上面划了一道"
+},
+{
+"other": 131,
+"len": 14,
+"notice": false,
+"ours": "响，他双手高举着那方雕刻着鸱吻"
+},
+{
+"other": 170,
+"len": 13,
+"notice": false,
+"ours": "那本靛蓝粗布包着的蓝皮账本"
+}
+],
+"exact_total": 0,
+"self_total": 41
+},
+"131": {
+"exact": [],
+"sent": [],
+"self": [
+{
+"other": 130,
+"len": 14,
+"notice": false,
+"ours": "响。他双手高举着那方雕刻着鸱吻"
+}
+],
+"exact_total": 0,
+"self_total": 14
+},
+"132": {
+"exact": [],
+"sent": [],
+"self": [
+{
+"other": 59,
+"len": 15,
+"notice": false,
+"ours": "陆兴汉没抬头，炭条在纸上划出一道"
+},
+{
+"other": 64,
+"len": 14,
+"notice": false,
+"ours": "炭条在纸上划出一道长长的黑线"
+},
+{
+"other": 22,
+"len": 13,
+"notice": false,
+"ours": "陆兴汉没抬头，炭条在纸上划出"
+}
+],
+"exact_total": 0,
+"self_total": 42
+},
+"133": {
+"exact": [],
+"sent": [],
+"self": [
+{
+"other": 247,
+"len": 13,
+"notice": false,
+"ours": "起炭条，在账本上狠狠划了一道"
+}
+],
+"exact_total": 0,
+"self_total": 13
+},
+"134": {
+"exact": [],
+"sent": [],
+"self": [
+{
+"other": 127,
+"len": 18,
+"notice": false,
+"ours": "陆兴汉没抬头，炭条在纸上发出沙沙的声响"
+},
+{
+"other": 145,
+"len": 18,
+"notice": false,
+"ours": "陆兴汉没抬头，炭条在纸上发出沙沙的声响"
+},
+{
+"other": 99,
+"len": 15,
+"notice": false,
+"ours": "削尖的炭条，在蓝皮账本上飞快地划"
+},
+{
+"other": 127,
+"len": 15,
+"notice": false,
+"ours": "削尖的炭条，在蓝皮账本上飞快地划"
+},
+{
+"other": 121,
+"len": 14,
+"notice": false,
+"ours": "削尖的炭条，在蓝皮账本上飞快地"
+},
+{
+"other": 260,
+"len": 13,
+"notice": false,
+"ours": "他手里攥着一截削尖的炭条，在"
+},
+{
+"other": 49,
+"len": 13,
+"notice": false,
+"ours": "着一截削尖的炭条，在蓝皮账本"
+}
+],
+"exact_total": 0,
+"self_total": 106
+},
+"135": {
+"exact": [],
+"sent": [],
+"self": [
+{
+"other": 89,
+"len": 13,
+"notice": false,
+"ours": "被这突如其来的动静吓了一跳"
+}
+],
+"exact_total": 0,
+"self_total": 13
+},
+"136": {
+"exact": [],
+"sent": [],
+"self": [
+{
+"other": 106,
+"len": 15,
+"notice": false,
+"ours": "那本封皮包着靛蓝粗布的蓝皮账本"
+},
+{
+"other": 245,
+"len": 15,
+"notice": false,
+"ours": "那本封皮包着靛蓝粗布的蓝皮账本"
+},
+{
+"other": 145,
+"len": 13,
+"notice": false,
+"ours": "封皮包着靛蓝粗布的蓝皮账本"
+}
+],
+"exact_total": 0,
+"self_total": 43
+},
+"137": {
+"exact": [],
+"sent": [],
+"self": [
+{
+"other": 146,
+"len": 18,
+"notice": false,
+"ours": "炭条在粗糙的麻纸上划过，发出沙沙的声响"
+},
+{
+"other": 295,
+"len": 14,
+"notice": false,
+"ours": "起那本蓝皮账本。封皮上的靛蓝布"
+}
+],
+"exact_total": 0,
+"self_total": 32
+},
+"138": {
+"exact": [],
+"sent": [],
+"self": [
+{
+"other": 50,
+"len": 13,
+"notice": false,
+"ours": "从怀里掏出一个沉甸甸的布包"
+},
+{
+"other": 89,
+"len": 13,
+"notice": false,
+"ours": "那根削尖的炭条，在蓝皮账本的"
+}
+],
+"exact_total": 0,
+"self_total": 26
+},
+"139": {
+"exact": [],
+"sent": [],
+"self": [
+{
+"other": 255,
+"len": 15,
+"notice": false,
+"ours": "他下意识地摸了摸腰间的蓝皮账本"
+}
+],
+"exact_total": 0,
+"self_total": 15
+},
+"140": {
+"exact": [],
+"sent": [],
+"self": [
+{
+"other": 98,
+"len": 14,
+"notice": false,
+"ours": "地喘着气，胸口起伏得像个破风箱"
+}
+],
+"exact_total": 0,
+"self_total": 14
+},
+"141": {
+"exact": [],
+"sent": [],
+"self": [
+{
+"other": 256,
+"len": 13,
+"notice": false,
+"ours": "陆兴汉停下手里的动作，抬起头"
+},
+{
+"other": 214,
+"len": 13,
+"notice": false,
+"ours": "陆兴汉站起身，拍了拍手上的灰"
+}
+],
+"exact_total": 0,
+"self_total": 26
+},
+"142": {
+"exact": [],
+"sent": [],
+"self": [
+{
+"other": 210,
+"len": 14,
+"notice": false,
+"ours": "陆兴汉站起身，拍了拍屁股上的土"
+},
+{
+"other": 260,
+"len": 13,
+"notice": false,
+"ours": "陆兴汉站起身，拍了拍屁股上的"
+}
+],
+"exact_total": 0,
+"self_total": 27
+},
+"143": {
+"exact": [],
+"sent": [],
+"self": [
+{
+"other": 89,
+"len": 16,
+"notice": false,
+"ours": "着那本靛蓝粗布封皮的蓝皮账本。他没"
+},
+{
+"other": 70,
+"len": 14,
+"notice": false,
+"ours": "着那本靛蓝粗布封皮的蓝皮账本"
+},
+{
+"other": 43,
+"len": 14,
+"notice": false,
+"ours": "那本靛蓝粗布封皮的蓝皮账本。他"
+},
+{
+"other": 41,
+"len": 13,
+"notice": false,
+"ours": "那本靛蓝粗布封皮的蓝皮账本"
+},
+{
+"other": 201,
+"len": 13,
+"notice": false,
+"ours": "那本靛蓝粗布封皮的蓝皮账本"
+},
+{
+"other": 79,
+"len": 13,
+"notice": false,
+"ours": "那本靛蓝粗布封皮的蓝皮账本"
+}
+],
+"exact_total": 0,
+"self_total": 83
+},
+"144": {
+"exact": [],
+"sent": [],
+"self": [
+{
+"other": 174,
+"len": 16,
+"notice": false,
+"ours": "陆兴汉从怀里掏出那个蓝皮账本，翻开"
+},
+{
+"other": 247,
+"len": 13,
+"notice": false,
+"ours": "陆兴汉把炭条在手里转了个圈"
+}
+],
+"exact_total": 0,
+"self_total": 29
+},
+"145": {
+"exact": [],
+"sent": [],
+"self": [
+{
+"other": 134,
+"len": 18,
+"notice": false,
+"ours": "陆兴汉没抬头，炭条在纸上发出沙沙的声响"
+},
+{
+"other": 127,
+"len": 18,
+"notice": false,
+"ours": "陆兴汉没抬头，炭条在纸上发出沙沙的声响"
+},
+{
+"other": 136,
+"len": 13,
+"notice": false,
+"ours": "封皮包着靛蓝粗布的蓝皮账本"
+},
+{
+"other": 106,
+"len": 13,
+"notice": false,
+"ours": "封皮包着靛蓝粗布的蓝皮账本"
+},
+{
+"other": 245,
+"len": 13,
+"notice": false,
+"ours": "封皮包着靛蓝粗布的蓝皮账本"
+}
+],
+"exact_total": 0,
+"self_total": 75
+},
+"146": {
+"exact": [],
+"sent": [],
+"self": [
+{
+"other": 137,
+"len": 18,
+"notice": false,
+"ours": "炭条在粗糙的麻纸上划过，发出“沙沙”的声响"
+}
+],
+"exact_total": 0,
+"self_total": 18
+},
+"147": {
+"exact": [],
+"sent": [],
+"self": [
+{
+"other": 16,
+"len": 13,
+"notice": false,
+"ours": "陆兴汉的声音很轻，却透着一股"
+}
+],
+"exact_total": 0,
+"self_total": 13
+},
+"148": {
+"exact": [],
+"sent": [],
+"self": [],
+"exact_total": 0,
+"self_total": 0
+},
+"161": {
+"exact": [],
+"sent": [],
+"self": [],
+"exact_total": 0,
+"self_total": 0
+},
+"162": {
+"exact": [],
+"sent": [],
+"self": [],
+"exact_total": 0,
+"self_total": 0
+},
+"163": {
+"exact": [],
+"sent": [],
+"self": [
+{
+"other": 243,
+"len": 13,
+"notice": false,
+"ours": "阿史那莫贺抹了一把脸上的泥"
+}
+],
+"exact_total": 0,
+"self_total": 13
+},
+"164": {
+"exact": [],
+"sent": [],
+"self": [
+{
+"other": 165,
+"len": 331,
+"notice": false,
+"ours": "把门关严实了。”  “哎，对了。”牛黑子挠了挠头，“刚才那新罗人走的时候，好像在门口跟谁说了句什么。”  陆兴汉走到门口，正好看见金春秋站在台阶下，对着迎上来的几个随从低声耳语。虽然隔得远，但那语气里的焦躁怎么也藏不住。  “说啥了？”牛黑子凑过来。陆兴汉眯起眼睛辨认了一下，低声冷笑：“他说，这个算账的魔鬼，比渊盖苏文"
+},
+{
+"other": 165,
+"len": 270,
+"notice": false,
+"ours": "指远处的群山：“那边的火怕是已经烧起来了。我们要是不走，指不定被卷进去，变成那堆灰。”  “那金将军您这趟，算是白来了？”  “没白来。”金春秋低头看着手心里的汗珠，“我至少看清了一件事。这个大唐比我们想象的还要危险，那家伙不是在算粮，是在算命。”马车启动，朝着金城的方向绝尘而去。  陆兴汉站在大殿门口，看着马车消失在"
+},
+{
+"other": 165,
+"len": 247,
+"notice": false,
+"ours": "身，探那人的鼻息。对方气息微弱，陆兴汉一把掀开披风，露出里面的血衣。血衣上插着一支羽箭，箭杆上刻着一个扭曲的蛇头纹路。  这是高句丽北部残部的图腾。“莫贺呢？”陆兴汉起身，声音变得沙哑。  “我去叫人！”牛黑子拔腿就往里跑。  陆兴汉没有动。他看着躺在地上的人，手指轻轻抚摸那支箭。箭头已经深深嵌进了肉里，拔出来的话，这"
+},
+{
+"other": 165,
+"len": 77,
+"notice": false,
+"ours": "那是斥候？”牛黑子眯起眼睛，手里的刀握得更紧。  陆兴汉死死盯着那个黑影，直到对方冲进大殿前的广场，那匹马才支撑不住轰然倒地。受伤的骑兵滚落下来，仰面倒在陆兴汉的脚边。  陆兴汉蹲"
+},
+{
+"other": 165,
+"len": 57,
+"notice": false,
+"ours": "牛黑子才从柱子后面探出头，脸上带着得意的笑：“子安，我就说这帮新罗人没安好心。刚才那把刀差点就戳到我脑门上了。”  “别废话。”陆兴汉收起"
+},
+{
+"other": 165,
+"len": 13,
+"notice": false,
+"ours": "场。过一步，粮价翻倍。到时候别说"
+}
+],
+"exact_total": 0,
+"self_total": 995
+},
+"165": {
+"exact": [],
+"sent": [],
+"self": [
+{
+"other": 164,
+"len": 331,
+"notice": false,
+"ours": "把门关严实了。”  “哎，对了。”牛黑子挠了挠头，“刚才那新罗人走的时候，好像在门口跟谁说了句什么。”  陆兴汉走到门口，正好看见金春秋站在台阶下，对着迎上来的几个随从低声耳语。虽然隔得远，但那语气里的焦躁怎么也藏不住。  “说啥了？”牛黑子凑过来。  陆兴汉眯起眼睛辨认了一下，低声冷笑：“他说，这个算账的魔鬼，比渊盖"
+},
+{
+"other": 164,
+"len": 270,
+"notice": false,
+"ours": "指远处的群山。“那边的火怕是已经烧起来了。我们要是不走，指不定被卷进去，变成那堆灰。”  “那金将军您这趟，算是白来了？”  “没白来。”金春秋低头看着手心里的汗珠。“我至少看清了一件事。这个大唐比我们想象的还要危险，那家伙不是在算粮，是在算命。”马车启动，朝着金城的方向绝尘而去。  陆兴汉站在大殿门口，看着马车消失在"
+},
+{
+"other": 164,
+"len": 247,
+"notice": false,
+"ours": "身探那人的鼻息。对方气息微弱，陆兴汉一把掀开披风，露出里面的血衣。血衣上插着一支羽箭，箭杆上刻着一个扭曲的蛇头纹路。  这是高句丽北部残部的图腾。“莫贺呢？”陆兴汉起身，声音变得沙哑。  “我去叫人！”牛黑子拔腿就往里跑。  陆兴汉没有动。他看着躺在地上的人，手指轻轻抚摸那支箭。箭头已经深深嵌进了肉里，拔出来的话，这人"
+},
+{
+"other": 164,
+"len": 77,
+"notice": false,
+"ours": "那是斥候？”牛黑子眯起眼睛，手里的刀握得更紧。  陆兴汉死死盯着那个黑影，直到对方冲进大殿前的广场，那匹马才支撑不住轰然倒地。受伤的骑兵滚落下来，仰面倒在陆兴汉的脚边。  陆兴汉蹲"
+},
+{
+"other": 164,
+"len": 57,
+"notice": false,
+"ours": "牛黑子才从柱子后面探出头，脸上带着得意的笑。  “子安，我就说这帮新罗人没安好心。刚才那把刀差点就戳到我脑门上了。”  “别废话。”陆兴汉收起"
+},
+{
+"other": 164,
+"len": 13,
+"notice": false,
+"ours": "场。过一步，粮价翻倍。到时候，别说"
+}
+],
+"exact_total": 0,
+"self_total": 995
+},
+"166": {
+"exact": [],
+"sent": [],
+"self": [
+{
+"other": 201,
+"len": 15,
+"notice": false,
+"ours": "账本，手指在那些密密麻麻的数字上"
+}
+],
+"exact_total": 0,
+"self_total": 15
+},
+"167": {
+"exact": [],
+"sent": [],
+"self": [],
+"exact_total": 0,
+"self_total": 0
+},
+"168": {
+"exact": [],
+"sent": [],
+"self": [
+{
+"other": 98,
+"len": 13,
+"notice": false,
+"ours": "薛仁贵咧嘴一笑，露出一口白牙"
+},
+{
+"other": 287,
+"len": 13,
+"notice": false,
+"ours": "薛仁贵咧嘴一笑，露出一口白牙"
+}
+],
+"exact_total": 0,
+"self_total": 26
+},
+"169": {
+"exact": [],
+"sent": [],
+"self": [],
+"exact_total": 0,
+"self_total": 0
+},
+"170": {
+"exact": [],
+"sent": [],
+"self": [
+{
+"other": 130,
+"len": 13,
+"notice": false,
+"ours": "那本靛蓝粗布包着的蓝皮账本"
+}
+],
+"exact_total": 0,
+"self_total": 13
+},
+"171": {
+"exact": [],
+"sent": [],
+"self": [
+{
+"other": 287,
+"len": 13,
+"notice": false,
+"ours": "传令下去。”陆兴汉的声音不大，却"
+}
+],
+"exact_total": 0,
+"self_total": 13
+},
+"172": {
+"exact": [],
+"sent": [],
+"self": [],
+"exact_total": 0,
+"self_total": 0
+},
+"173": {
+"exact": [],
+"sent": [],
+"self": [],
+"exact_total": 0,
+"self_total": 0
+},
+"174": {
+"exact": [],
+"sent": [],
+"self": [
+{
+"other": 292,
+"len": 21,
+"notice": false,
+"ours": "张了张嘴，似乎想说什么，但最终什么也没说出来。他"
+},
+{
+"other": 144,
+"len": 16,
+"notice": false,
+"ours": "陆兴汉从怀里掏出那个蓝皮账本，翻开"
+}
+],
+"exact_total": 0,
+"self_total": 37
+},
+"201": {
+"exact": [],
+"sent": [],
+"self": [
+{
+"other": 106,
+"len": 16,
+"notice": false,
+"ours": "那本蓝皮账本。他在最后一页的空白处"
+},
+{
+"other": 166,
+"len": 15,
+"notice": false,
+"ours": "账本，手指在那些密密麻麻的数字上"
+},
+{
+"other": 70,
+"len": 13,
+"notice": false,
+"ours": "那本靛蓝粗布封皮的蓝皮账本"
+},
+{
+"other": 41,
+"len": 13,
+"notice": false,
+"ours": "那本靛蓝粗布封皮的蓝皮账本"
+},
+{
+"other": 43,
+"len": 13,
+"notice": false,
+"ours": "那本靛蓝粗布封皮的蓝皮账本"
+},
+{
+"other": 79,
+"len": 13,
+"notice": false,
+"ours": "那本靛蓝粗布封皮的蓝皮账本"
+},
+{
+"other": 143,
+"len": 13,
+"notice": false,
+"ours": "那本靛蓝粗布封皮的蓝皮账本"
+},
+{
+"other": 89,
+"len": 13,
+"notice": false,
+"ours": "那本靛蓝粗布封皮的蓝皮账本"
+},
+{
+"other": 83,
+"len": 13,
+"notice": false,
+"ours": "最后一页的空白处，一笔一划地"
+}
+],
+"exact_total": 0,
+"self_total": 122
+},
+"202": {
+"exact": [],
+"sent": [],
+"self": [
+{
+"other": 203,
+"len": 13,
+"notice": false,
+"ours": "炭条在粗糙的麻纸上划出沙沙"
+}
+],
+"exact_total": 0,
+"self_total": 13
+},
+"203": {
+"exact": [],
+"sent": [],
+"self": [
+{
+"other": 202,
+"len": 13,
+"notice": false,
+"ours": "炭条在粗糙的麻纸上划出沙沙"
+}
+],
+"exact_total": 0,
+"self_total": 13
+},
+"204": {
+"exact": [],
+"sent": [],
+"self": [],
+"exact_total": 0,
+"self_total": 0
+},
+"205": {
+"exact": [],
+"sent": [],
+"self": [],
+"exact_total": 0,
+"self_total": 0
+},
+"206": {
+"exact": [],
+"sent": [],
+"self": [
+{
+"other": 62,
+"len": 13,
+"notice": false,
+"ours": "声音在安静的屋子里显得格外"
+}
+],
+"exact_total": 0,
+"self_total": 13
+},
+"207": {
+"exact": [],
+"sent": [],
+"self": [],
+"exact_total": 0,
+"self_total": 0
+},
+"208": {
+"exact": [],
+"sent": [],
+"self": [
+{
+"other": 68,
+"len": 14,
+"notice": false,
+"ours": "里发出令人牙酸的摩擦声。陆兴汉"
+},
+{
+"other": 62,
+"len": 13,
+"notice": false,
+"ours": "发出令人牙酸的摩擦声。陆兴汉"
+},
+{
+"other": 209,
+"len": 13,
+"notice": false,
+"ours": "他低头看向蓝皮账本，用炭条在"
+}
+],
+"exact_total": 0,
+"self_total": 40
+},
+"209": {
+"exact": [],
+"sent": [],
+"self": [
+{
+"other": 208,
+"len": 13,
+"notice": false,
+"ours": "他低头看向蓝皮账本，用炭条在"
+}
+],
+"exact_total": 0,
+"self_total": 13
+},
+"210": {
+"exact": [],
+"sent": [],
+"self": [
+{
+"other": 142,
+"len": 14,
+"notice": false,
+"ours": "陆兴汉站起身，拍了拍屁股上的土"
+},
+{
+"other": 260,
+"len": 13,
+"notice": false,
+"ours": "陆兴汉站起身，拍了拍屁股上的"
+},
+{
+"other": 247,
+"len": 13,
+"notice": false,
+"ours": "陆兴汉咧嘴一笑，露出一口白牙"
+}
+],
+"exact_total": 0,
+"self_total": 40
+},
+"211": {
+"exact": [],
+"sent": [],
+"self": [],
+"exact_total": 0,
+"self_total": 0
+},
+"212": {
+"exact": [],
+"sent": [],
+"self": [],
+"exact_total": 0,
+"self_total": 0
+},
+"213": {
+"exact": [],
+"sent": [],
+"self": [],
+"exact_total": 0,
+"self_total": 0
+},
+"214": {
+"exact": [],
+"sent": [],
+"self": [
+{
+"other": 141,
+"len": 13,
+"notice": false,
+"ours": "陆兴汉站起身，拍了拍手上的灰"
+},
+{
+"other": 215,
+"len": 13,
+"notice": false,
+"ours": "只要账算得准，这仗他就赢定了"
+}
+],
+"exact_total": 0,
+"self_total": 26
+},
+"215": {
+"exact": [],
+"sent": [],
+"self": [
+{
+"other": 125,
+"len": 15,
+"notice": false,
+"ours": "从怀里掏出那本蓝皮账本，用炭条在"
+},
+{
+"other": 130,
+"len": 14,
+"notice": false,
+"ours": "蓝皮账本，用炭条在上面划了一道"
+},
+{
+"other": 214,
+"len": 13,
+"notice": false,
+"ours": "只要账算得准，这仗，他就赢定了"
+}
+],
+"exact_total": 0,
+"self_total": 42
+},
+"216": {
+"exact": [],
+"sent": [],
+"self": [
+{
+"other": 217,
+"len": 14,
+"notice": false,
+"ours": "阿史那莫贺的声音从侧翼传来，他"
+}
+],
+"exact_total": 0,
+"self_total": 14
+},
+"217": {
+"exact": [],
+"sent": [],
+"self": [
+{
+"other": 216,
+"len": 14,
+"notice": false,
+"ours": "阿史那莫贺的声音从侧翼传来，他"
+}
+],
+"exact_total": 0,
+"self_total": 14
+},
+"218": {
+"exact": [],
+"sent": [],
+"self": [
+{
+"other": 82,
+"len": 13,
+"notice": false,
+"ours": "陆兴汉站起身，拍了拍膝盖上的"
+},
+{
+"other": 244,
+"len": 13,
+"notice": false,
+"ours": "陆兴汉站起身，拍了拍膝盖上的"
+},
+{
+"other": 252,
+"len": 13,
+"notice": false,
+"ours": "陆兴汉站起身，拍了拍膝盖上的"
+}
+],
+"exact_total": 0,
+"self_total": 39
+},
+"241": {
+"exact": [],
+"sent": [],
+"self": [
+{
+"other": 252,
+"len": 13,
+"notice": false,
+"ours": "陆兴汉没抬头，手里的炭条在纸"
+},
+{
+"other": 87,
+"len": 13,
+"notice": false,
+"ours": "炭条在纸面上划过，发出沙沙的"
+}
+],
+"exact_total": 0,
+"self_total": 26
+},
+"242": {
+"exact": [],
+"sent": [],
+"self": [],
+"exact_total": 0,
+"self_total": 0
+},
+"243": {
+"exact": [],
+"sent": [],
+"self": [
+{
+"other": 246,
+"len": 14,
+"notice": false,
+"ours": "绫罗五百匹，蜀锦三百匹，青瓷五箱"
+},
+{
+"other": 163,
+"len": 13,
+"notice": false,
+"ours": "阿史那莫贺抹了一把脸上的泥"
+}
+],
+"exact_total": 0,
+"self_total": 27
+},
+"244": {
+"exact": [],
+"sent": [],
+"self": [
+{
+"other": 82,
+"len": 14,
+"notice": false,
+"ours": "陆兴汉站起身，拍了拍膝盖上的泥"
+},
+{
+"other": 252,
+"len": 14,
+"notice": false,
+"ours": "陆兴汉站起身，拍了拍膝盖上的泥"
+},
+{
+"other": 218,
+"len": 13,
+"notice": false,
+"ours": "陆兴汉站起身，拍了拍膝盖上的"
+}
+],
+"exact_total": 0,
+"self_total": 41
+},
+"245": {
+"exact": [],
+"sent": [],
+"self": [
+{
+"other": 136,
+"len": 15,
+"notice": false,
+"ours": "那本封皮包着靛蓝粗布的蓝皮账本"
+},
+{
+"other": 106,
+"len": 15,
+"notice": false,
+"ours": "那本封皮包着靛蓝粗布的蓝皮账本"
+},
+{
+"other": 46,
+"len": 14,
+"notice": false,
+"ours": "陆兴汉的声音很平，没有任何起伏"
+},
+{
+"other": 145,
+"len": 13,
+"notice": false,
+"ours": "封皮包着靛蓝粗布的蓝皮账本"
+}
+],
+"exact_total": 0,
+"self_total": 57
+},
+"246": {
+"exact": [],
+"sent": [],
+"self": [
+{
+"other": 243,
+"len": 14,
+"notice": false,
+"ours": "绫罗五百匹，蜀锦三百匹，青瓷五箱"
+},
+{
+"other": 68,
+"len": 14,
+"notice": false,
+"ours": "跪在陆兴汉面前，额头重重地磕在"
+}
+],
+"exact_total": 0,
+"self_total": 28
+},
+"247": {
+"exact": [],
+"sent": [],
+"self": [
+{
+"other": 144,
+"len": 13,
+"notice": false,
+"ours": "陆兴汉把炭条在手里转了个圈"
+},
+{
+"other": 81,
+"len": 13,
+"notice": false,
+"ours": "从怀里掏出那本蓝皮账本。账本"
+},
+{
+"other": 133,
+"len": 13,
+"notice": false,
+"ours": "起炭条，在账本上狠狠划了一道"
+},
+{
+"other": 210,
+"len": 13,
+"notice": false,
+"ours": "陆兴汉咧嘴一笑，露出一口白牙"
+}
+],
+"exact_total": 0,
+"self_total": 52
+},
+"248": {
+"exact": [],
+"sent": [],
+"self": [
+{
+"other": 35,
+"len": 13,
+"notice": false,
+"ours": "牛黑子嘿嘿一笑，从怀里掏出一"
+}
+],
+"exact_total": 0,
+"self_total": 13
+},
+"249": {
+"exact": [],
+"sent": [],
+"self": [],
+"exact_total": 0,
+"self_total": 0
+},
+"250": {
+"exact": [],
+"sent": [],
+"self": [],
+"exact_total": 0,
+"self_total": 0
+},
+"251": {
+"exact": [],
+"sent": [],
+"self": [],
+"exact_total": 0,
+"self_total": 0
+},
+"252": {
+"exact": [],
+"sent": [],
+"self": [
+{
+"other": 44,
+"len": 15,
+"notice": false,
+"ours": "陆兴汉把蓝皮账本塞回怀里，拍了拍"
+},
+{
+"other": 82,
+"len": 14,
+"notice": false,
+"ours": "陆兴汉站起身，拍了拍膝盖上的泥"
+},
+{
+"other": 244,
+"len": 14,
+"notice": false,
+"ours": "陆兴汉站起身，拍了拍膝盖上的泥"
+},
+{
+"other": 241,
+"len": 13,
+"notice": false,
+"ours": "陆兴汉没抬头，手里的炭条在纸"
+},
+{
+"other": 218,
+"len": 13,
+"notice": false,
+"ours": "陆兴汉站起身，拍了拍膝盖上的"
+}
+],
+"exact_total": 0,
+"self_total": 69
+},
+"253": {
+"exact": [],
+"sent": [],
+"self": [],
+"exact_total": 0,
+"self_total": 0
+},
+"254": {
+"exact": [],
+"sent": [],
+"self": [],
+"exact_total": 0,
+"self_total": 0
+},
+"255": {
+"exact": [],
+"sent": [],
+"self": [
+{
+"other": 256,
+"len": 32,
+"notice": false,
+"ours": "报！副总管！在清理俘虏时，抓到了苏我赤狛的一名亲信，对方在交代口供时提到"
+},
+{
+"other": 256,
+"len": 30,
+"notice": false,
+"ours": "而且……而且对方在信中提到，长安那边有关于您的急报已经发出了。”陆兴汉"
+},
+{
+"other": 139,
+"len": 15,
+"notice": false,
+"ours": "他下意识地摸了摸腰间的蓝皮账本"
+}
+],
+"exact_total": 0,
+"self_total": 77
+},
+"256": {
+"exact": [],
+"sent": [],
+"self": [
+{
+"other": 255,
+"len": 32,
+"notice": false,
+"ours": "报！副总管！在清理俘虏时，抓到了苏我赤狛的一名亲信！对方在交代口供时，提到"
+},
+{
+"other": 255,
+"len": 30,
+"notice": false,
+"ours": "而且……而且对方在信中提到，长安那边有关于您的急报已经发出了！”陆兴汉"
+},
+{
+"other": 108,
+"len": 16,
+"notice": false,
+"ours": "蓝皮账本。靛蓝色的粗布封皮上，沾着几"
+},
+{
+"other": 57,
+"len": 15,
+"notice": false,
+"ours": "语气平淡得像是在谈论明天的天气"
+},
+{
+"other": 107,
+"len": 14,
+"notice": false,
+"ours": "蓝皮账本。靛蓝色的粗布封皮上，沾"
+},
+{
+"other": 141,
+"len": 13,
+"notice": false,
+"ours": "陆兴汉停下手里的动作，抬起头"
+}
+],
+"exact_total": 0,
+"self_total": 120
+},
+"257": {
+"exact": [],
+"sent": [],
+"self": [
+{
+"other": 68,
+"len": 16,
+"notice": false,
+"ours": "拿着一截削尖的炭条，在粗糙的麻纸上"
+},
+{
+"other": 260,
+"len": 15,
+"notice": false,
+"ours": "着一截削尖的炭条，在粗糙的麻纸上"
+},
+{
+"other": 67,
+"len": 13,
+"notice": false,
+"ours": "陆兴汉在蓝皮账本上划掉了一"
+},
+{
+"other": 127,
+"len": 13,
+"notice": false,
+"ours": "陆兴汉在蓝皮账本上划掉了一"
+}
+],
+"exact_total": 0,
+"self_total": 57
+},
+"258": {
+"exact": [],
+"sent": [],
+"self": [],
+"exact_total": 0,
+"self_total": 0
+},
+"259": {
+"exact": [],
+"sent": [],
+"self": [],
+"exact_total": 0,
+"self_total": 0
+},
+"260": {
+"exact": [],
+"sent": [],
+"self": [
+{
+"other": 257,
+"len": 15,
+"notice": false,
+"ours": "着一截削尖的炭条，在粗糙的麻纸上"
+},
+{
+"other": 68,
+"len": 15,
+"notice": false,
+"ours": "着一截削尖的炭条，在粗糙的麻纸上"
+},
+{
+"other": 134,
+"len": 13,
+"notice": false,
+"ours": "他手里攥着一截削尖的炭条，在"
+},
+{
+"other": 210,
+"len": 13,
+"notice": false,
+"ours": "陆兴汉站起身，拍了拍屁股上的"
+},
+{
+"other": 142,
+"len": 13,
+"notice": false,
+"ours": "陆兴汉站起身，拍了拍屁股上的"
+}
+],
+"exact_total": 0,
+"self_total": 69
+},
+"286": {
+"exact": [],
+"sent": [],
+"self": [
+{
+"other": 287,
+"len": 29,
+"notice": false,
+"ours": "旗舰在前，直穿雷暴云墙！今日申时三刻之前，老子要看到登州港的灯火"
+}
+],
+"exact_total": 0,
+"self_total": 29
+},
+"287": {
+"exact": [],
+"sent": [],
+"self": [
+{
+"other": 286,
+"len": 29,
+"notice": false,
+"ours": "旗舰在前，直穿雷暴云墙！”  “今日申时三刻之前，老子要看到登州港的灯火"
+},
+{
+"other": 171,
+"len": 13,
+"notice": false,
+"ours": "传令下去。”陆兴汉的声音不大，却"
+},
+{
+"other": 288,
+"len": 13,
+"notice": false,
+"ours": "为了那个坐在龙椅上的人，为了"
+},
+{
+"other": 168,
+"len": 13,
+"notice": false,
+"ours": "薛仁贵咧嘴一笑，露出一口白牙"
+},
+{
+"other": 98,
+"len": 13,
+"notice": false,
+"ours": "薛仁贵咧嘴一笑，露出一口白牙"
+}
+],
+"exact_total": 0,
+"self_total": 81
+},
+"288": {
+"exact": [],
+"sent": [],
+"self": [
+{
+"other": 287,
+"len": 13,
+"notice": false,
+"ours": "为了那个坐在龙椅上的人。为了"
+}
+],
+"exact_total": 0,
+"self_total": 13
+},
+"289": {
+"exact": [],
+"sent": [],
+"self": [],
+"exact_total": 0,
+"self_total": 0
+},
+"290": {
+"exact": [],
+"sent": [],
+"self": [],
+"exact_total": 0,
+"self_total": 0
+},
+"291": {
+"exact": [],
+"sent": [],
+"self": [],
+"exact_total": 0,
+"self_total": 0
+},
+"292": {
+"exact": [],
+"sent": [],
+"self": [
+{
+"other": 174,
+"len": 21,
+"notice": false,
+"ours": "张了张嘴，似乎想说什么，但最终什么也没说出来。他"
+}
+],
+"exact_total": 0,
+"self_total": 21
+},
+"293": {
+"exact": [],
+"sent": [],
+"self": [],
+"exact_total": 0,
+"self_total": 0
+},
+"294": {
+"exact": [],
+"sent": [],
+"self": [
+{
+"other": 58,
+"len": 13,
+"notice": false,
+"ours": "额头上渗出了一层细密的冷汗"
+}
+],
+"exact_total": 0,
+"self_total": 13
+},
+"295": {
+"exact": [],
+"sent": [],
+"self": [
+{
+"other": 137,
+"len": 14,
+"notice": false,
+"ours": "起那本蓝皮账本。封皮上的靛蓝布"
+}
+],
+"exact_total": 0,
+"self_total": 14
+}
+},
+"settings": [
+{
+"ref": "hanzu",
+"ref_title": "《悍卒！从壮丁开始逐鹿中原》",
+"kind": "通用设定",
+"word": "青霉素",
+"sev": "提示",
+"files": {
+"datang/novel/outline/vol8.end.md": 1
+},
+"chapters": [],
+"ctx": "蠢蠢欲动，东海防务不可松懈。5. 裴蘅在长安研制的医疗器械与青霉素雏形，将在海东大地上救死扶伤，填补医疗空白，成为陆兴汉争霸海",
+"chapter_ctx": {}
+},
+{
+"ref": "pomie",
+"ref_title": "《大唐：从破灭高句丽开始！》",
+"kind": "通用设定",
+"word": "水泥",
+"sev": "提示",
+"files": {},
+"chapters": [
+41,
+97
+],
+"ctx": "的大陶缸。盖在缸口上的湿麻布早已冻成一块硬邦邦的板，像被浇了水泥一样。  牛黑子一脚踢开麻布，露出一缸堆得密密麻麻的咸菜疙瘩",
+"chapter_ctx": {
+"41": "盖在缸口上的湿麻布早已冻成一块硬邦邦的板，像被浇了水泥一样。",
+"97": "他将蓝皮账本翻到空白页，用炭条快速记录下需要调配的工程兵人数和所需的水泥沙袋数量。"
+}
+},
+{
+"ref": "pomie",
+"ref_title": "《大唐：从破灭高句丽开始！》",
+"kind": "通用设定",
+"word": "蒸汽机",
+"sev": "提示",
+"files": {
+"datang/novel/01-设定集.md": 1
+},
+"chapters": [],
+"ctx": "大炮）、硬帆与水密隔舱（卷三）。 - 不能有的：步枪、大炮、蒸汽机、电报、精确的未来日期、外语天赋。 - 知识的代价：他每说出",
+"chapter_ctx": {}
+},
+{
+"ref": "xuzhenguan",
+"ref_title": "《我在大唐续贞观》",
+"kind": "通用设定",
+"word": "绑腿",
+"sev": "提示",
+"files": {},
+"chapters": [
+201
+],
+"ctx": "这一季度的粮油石数、备用帆布、桐油桶数，甚至连水手脚上的麻布绑腿都按队统计。  “九郎，泗沘留的粮够吃四百天，可这船上带的淡",
+"chapter_ctx": {
+"201": "账本上密密麻麻写满了字，全是这一季度的粮油石数、备用帆布、桐油桶数，甚至连水手脚上的麻布绑腿都按队统计。"
+}
+}
+],
+"structure_lexical": [],
+"structure_llm": null,
+"queue": {
+"164": {
+"why": [
+"与本书第165章重复995字（最长331字）"
+],
+"rewrite": [
+"把门关严实了。”  “哎，对了。”牛黑子挠了挠头，“刚才那新罗人走的时候，好像在门口跟谁说了句什么。”  陆兴汉走到门口，正好看见金春秋站在台阶下，对着迎上来的几个随从低声耳语。虽然隔得远，但那语气里的焦躁怎么也藏不住。  “说啥了？”牛黑子凑过来。陆兴汉眯起眼睛辨认了一下，低声冷笑：“他说，这个算账的魔鬼，比渊盖苏文",
+"指远处的群山：“那边的火怕是已经烧起来了。我们要是不走，指不定被卷进去，变成那堆灰。”  “那金将军您这趟，算是白来了？”  “没白来。”金春秋低头看着手心里的汗珠，“我至少看清了一件事。这个大唐比我们想象的还要危险，那家伙不是在算粮，是在算命。”马车启动，朝着金城的方向绝尘而去。  陆兴汉站在大殿门口，看着马车消失在",
+"身，探那人的鼻息。对方气息微弱，陆兴汉一把掀开披风，露出里面的血衣。血衣上插着一支羽箭，箭杆上刻着一个扭曲的蛇头纹路。  这是高句丽北部残部的图腾。“莫贺呢？”陆兴汉起身，声音变得沙哑。  “我去叫人！”牛黑子拔腿就往里跑。  陆兴汉没有动。他看着躺在地上的人，手指轻轻抚摸那支箭。箭头已经深深嵌进了肉里，拔出来的话，这",
+"那是斥候？”牛黑子眯起眼睛，手里的刀握得更紧。  陆兴汉死死盯着那个黑影，直到对方冲进大殿前的广场，那匹马才支撑不住轰然倒地。受伤的骑兵滚落下来，仰面倒在陆兴汉的脚边。  陆兴汉蹲",
+"牛黑子才从柱子后面探出头，脸上带着得意的笑：“子安，我就说这帮新罗人没安好心。刚才那把刀差点就戳到我脑门上了。”  “别废话。”陆兴汉收起"
+]
+},
+"165": {
+"why": [
+"与本书第164章重复995字（最长331字）"
+],
+"rewrite": [
+"把门关严实了。”  “哎，对了。”牛黑子挠了挠头，“刚才那新罗人走的时候，好像在门口跟谁说了句什么。”  陆兴汉走到门口，正好看见金春秋站在台阶下，对着迎上来的几个随从低声耳语。虽然隔得远，但那语气里的焦躁怎么也藏不住。  “说啥了？”牛黑子凑过来。  陆兴汉眯起眼睛辨认了一下，低声冷笑：“他说，这个算账的魔鬼，比渊盖",
+"指远处的群山。“那边的火怕是已经烧起来了。我们要是不走，指不定被卷进去，变成那堆灰。”  “那金将军您这趟，算是白来了？”  “没白来。”金春秋低头看着手心里的汗珠。“我至少看清了一件事。这个大唐比我们想象的还要危险，那家伙不是在算粮，是在算命。”马车启动，朝着金城的方向绝尘而去。  陆兴汉站在大殿门口，看着马车消失在",
+"身探那人的鼻息。对方气息微弱，陆兴汉一把掀开披风，露出里面的血衣。血衣上插着一支羽箭，箭杆上刻着一个扭曲的蛇头纹路。  这是高句丽北部残部的图腾。“莫贺呢？”陆兴汉起身，声音变得沙哑。  “我去叫人！”牛黑子拔腿就往里跑。  陆兴汉没有动。他看着躺在地上的人，手指轻轻抚摸那支箭。箭头已经深深嵌进了肉里，拔出来的话，这人",
+"那是斥候？”牛黑子眯起眼睛，手里的刀握得更紧。  陆兴汉死死盯着那个黑影，直到对方冲进大殿前的广场，那匹马才支撑不住轰然倒地。受伤的骑兵滚落下来，仰面倒在陆兴汉的脚边。  陆兴汉蹲",
+"牛黑子才从柱子后面探出头，脸上带着得意的笑。  “子安，我就说这帮新罗人没安好心。刚才那把刀差点就戳到我脑门上了。”  “别废话。”陆兴汉收起"
+]
+},
+"255": {
+"why": [
+"与本书第256,139章重复77字（最长32字）"
+],
+"rewrite": [
+"报！副总管！在清理俘虏时，抓到了苏我赤狛的一名亲信，对方在交代口供时提到",
+"而且……而且对方在信中提到，长安那边有关于您的急报已经发出了。”陆兴汉"
+]
+},
+"256": {
+"why": [
+"与本书第255,108,57章重复120字（最长32字）"
+],
+"rewrite": [
+"报！副总管！在清理俘虏时，抓到了苏我赤狛的一名亲信！对方在交代口供时，提到",
+"而且……而且对方在信中提到，长安那边有关于您的急报已经发出了！”陆兴汉"
+]
+}
+},
+"reused": []
+}

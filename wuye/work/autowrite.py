@@ -27,6 +27,9 @@ ANTI_COPY = ("【原创底线（最高优先级）】本书必须完全原创。
              "特别是《恐怖游戏：开局皮嫁骨吓哭全球！》《骇夜》《规则怪谈：无所谓，系统会出手》等热门规则怪谈书，"
              "以及“红色字体规则”“员工守则”“动物园规则”这类网上流传的规则怪谈模板原文。本书的规则只来自主角写的物业通知，"
              "不用“守则第X条”格式，不出现系统。人名、地名、诡异名一律自己起，不借用任何已知作品。")
+# 原创性审查（originality/）：竞品撞车禁区 + 多章复用描写，进所有写作/修稿/复核提示词；本章若在待修队列，另加必须换写法的句子
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "originality")); import prompt_hook as OH
+ANTI_COPY = ANTI_COPY + "\n" + OH.block("wuye")
 
 def T(name):
     return f"novel/tracking/vol{VOL}/{name}" if VOL else f"novel/tracking/{name}"
@@ -388,6 +391,7 @@ def make_details(s, e):
     prev = "\n\n".join(filter(None, (outline_of(i) for i in range(max(1, s - 2), s)))) or "\n".join(r for i, r in sorted({**rows, **(skel_rows(k - 1) if k > 1 else {})}.items()) if s - 3 <= i < s)
     base = f"""你是番茄男频网文的主笔（{GENRE}）。按已定稿的卷{k}骨架和逐章账目，为第{s}–{e}章写细纲。骨架里的章名、第几天、地点、人物、通知、事件、钩子必须照着展开，不得改动、不得提前写后面的事。
 {ANTI_COPY}
+{OH.chapter_note("wuye", n)}
 【设定集】\n{rd('novel/01-设定集.md')}
 【总纲·本卷】\n{segment_for(s)}
 【事实账本（截至第{s-1}章）】\n{LG.summary(L, CFG, s - 1)}
@@ -578,6 +582,7 @@ def write_chapter(n):
         fix = f"""下面是本书第{n}章的稿子和自动体检报告。请逐条修掉报告里的问题，输出修改后的完整章节（第一行仍是“# 第{n}章 {title}”）。
 只改有问题的句子和段落，剧情、人物、结尾都不变；不要新增套话；不要输出说明、思考过程；不写书名；不用英文。
 {ANTI_COPY}
+{OH.chapter_note("wuye", n)}
 字数要求{CHARS}（当前约{chars}字）。{"字数不够：在关键交锋、对白往来、具体物件和动作处扩写成完整场景，不要灌水、不要重复、不要加总结。" if chars < CMIN else "超长了：删过场和重复的心理描写，压回%d字以内。" % CMAX if chars > CMAX else ""}
 {"查重报告指出和前面章节有大段重复：把重复的句子全部换成新的写法和新的细节。" if dup else ""}
 {"禁用词必须全部换掉（一个都不能留）：" + "；".join(banned) if banned else ""}

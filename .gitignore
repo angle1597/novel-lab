@@ -4,3 +4,6 @@ datang/work/tmp/
 datang/work/drafts/
 wuye/work/tmp/
 wuye/work/drafts/
+
+# 原创性审查：竞品原文只在本地，不进仓库
+originality/refs_raw/
