@@ -350,3 +350,12 @@
 [12-08 10:07:33] 模型 w73_p0_0_j0 → gemini/gemma-4-26b-a4b-it finish=STOP
 [12-08 10:11:13] 模型 w73_p0_12_j0 → zai/glm-4.7-flash finish=stop
 [12-08 10:13:50] 模型 w73_trk_j0 → gemini/gemma-4-26b-a4b-it finish=STOP
+[12-08 10:13:52] 第73章 定稿：3115字 指数94 
+[12-08 10:13:52] ===== 第74章 开写
+[12-08 10:16:54] 模型 w74_d0 → gemini/gemma-4-31b-it finish=STOP
+[12-08 10:16:54] 第74章 初稿被输出门拦下（第1次）：出现禁用词：算盘
+[12-08 10:19:41] 模型 w74_d1 → gemini/gemma-4-26b-a4b-it finish=STOP
+[12-08 10:19:41] 第74章 质检第1轮未过：['禁用/句式：禁用词「仿佛」×2', '禁用/句式：禁用词「不容置疑」×1', '禁用/句式：旁白破折号 ×2', '禁用/句式：不是A而是B ×1', '去味指数78<85']
+[12-08 10:22:06] 模型 w74_p0_0_j0 → gemini/gemma-4-31b-it finish=STOP
+[12-08 10:24:05] 模型 w74_p0_12_j0 → gemini/gemma-4-31b-it finish=STOP
+[12-08 10:27:52] 模型 w74_trk_j0 → gemini/gemma-4-26b-a4b-it finish=STOP
