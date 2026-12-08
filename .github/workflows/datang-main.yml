@@ -44,6 +44,9 @@ jobs:
           EOF
           cat "$GITHUB_OUTPUT" | tee -a "$GITHUB_STEP_SUMMARY"
           echo "- 已配置的免费源：$(for v in GEMINI_API_KEY GEMINI_API_KEY_2 GROQ_API_KEY ZAI_API_KEY MODELSCOPE_API_KEY OPENROUTER_API_KEY; do [ -n "${!v}" ] && printf '%s ' $v; done)" >> "$GITHUB_STEP_SUMMARY"
+          # 免费源探针：只报告不拦写作（结果显性写进 Summary，失败写明原因）
+          if ! timeout 150 python3 work/probe.py > /tmp/probe.txt 2>&1; then echo "- 探针脚本本身异常退出：$(tail -c 300 /tmp/probe.txt)" >> /tmp/probe.txt; fi
+          cat /tmp/probe.txt | tee -a "$GITHUB_STEP_SUMMARY"
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           GEMINI_API_KEY_2: ${{ secrets.GEMINI_API_KEY_2 }}
