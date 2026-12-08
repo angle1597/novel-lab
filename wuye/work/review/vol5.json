@@ -54,5 +54,40 @@
  },
  "196": {
   "draft_tries": 3
+ },
+ "163": {
+  "score": 0,
+  "chars_before": 2961,
+  "index_before": 91,
+  "gates_before": [
+   "有半角引号，对白改用全角“”",
+   "正文混入英文单词：disco（换成中文）"
+  ],
+  "issues": [
+   {
+    "type": "门槛",
+    "desc": "有半角引号，对白改用全角“”",
+    "how": ""
+   },
+   {
+    "type": "门槛",
+    "desc": "正文混入英文单词：disco（换成中文）",
+    "how": ""
+   },
+   {
+    "type": "解析失败",
+    "desc": "```json\n{\n  \"score\": 7,\n  \"verdict\": \"fix\",\n  \"issues\": [\n    {\n      \"type\": \"1\",\n      \"desc\": \"漏掉关键事件：细纲中明确要求“老赵试图用强光手电照亮影子，影子却绕过光圈”，但正文未描写此情节。在沈一驱离维修工后，老赵登场时只写了检查声控灯，未涉及影子互动。\",\n      \"how\": \"在老赵提工",
+    "how": ""
+   }
+  ],
+  "fixed": false,
+  "tries": 1,
+  "light_rechecked": true,
+  "chars_after": 3633,
+  "index_after": 87,
+  "gates_after": [
+   "有半角引号，对白改用全角“”",
+   "正文混入英文单词：disco（换成中文）"
+  ]
  }
 }
