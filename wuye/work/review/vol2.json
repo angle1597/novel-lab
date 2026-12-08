@@ -6,5 +6,8 @@
  "42": {
   "draft_tries": 0,
   "resets": 1
+ },
+ "44": {
+  "draft_tries": 3
  }
 }
