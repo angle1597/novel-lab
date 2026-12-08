@@ -1,0 +1,90 @@
+{
+ "updated_bj": "2026-12-08 21:46",
+ "pipelines": {
+  "datang-main": {
+   "last_success_bj": "2026-12-08 14:22",
+   "last_run_bj": "2026-12-08 21:31",
+   "state": "running",
+   "active_runs": [
+    48071142826
+   ],
+   "stuck": false,
+   "stuck_reason": null,
+   "consecutive_failures_2": false
+  },
+  "wuye": {
+   "last_success_bj": "2026-12-08 21:32",
+   "last_run_bj": "2026-12-08 21:31",
+   "state": "idle",
+   "active_runs": [],
+   "stuck": false,
+   "stuck_reason": null,
+   "consecutive_failures_2": false
+  },
+  "wuye-review": {
+   "last_success_bj": "2026-12-08 21:15",
+   "last_run_bj": "2026-12-08 21:15",
+   "state": "running",
+   "active_runs": [
+    48068184220
+   ],
+   "stuck": false,
+   "stuck_reason": null,
+   "consecutive_failures_2": false
+  },
+  "wuye-ledger": {
+   "last_success_bj": "2026-12-08 19:25",
+   "last_run_bj": "2026-12-08 18:54",
+   "state": "idle",
+   "active_runs": [],
+   "stuck": false,
+   "stuck_reason": null,
+   "consecutive_failures_2": false
+  },
+  "continuity": {
+   "last_success_bj": "2026-12-08 21:38",
+   "last_run_bj": "2026-12-08 20:48",
+   "state": "idle",
+   "active_runs": [],
+   "stuck": false,
+   "stuck_reason": null,
+   "consecutive_failures_2": false
+  },
+  "originality": {
+   "last_success_bj": "2026-12-08 14:47",
+   "last_run_bj": "2026-12-08 14:39",
+   "state": "idle",
+   "active_runs": [],
+   "stuck": false,
+   "stuck_reason": null,
+   "consecutive_failures_2": false
+  },
+  "outline-revise": {
+   "last_success_bj": "2026-12-08 16:54",
+   "last_run_bj": "2026-12-08 16:55",
+   "state": "idle",
+   "active_runs": [],
+   "stuck": false,
+   "stuck_reason": null,
+   "consecutive_failures_2": false
+  },
+  "final-review": {
+   "last_success_bj": "2026-12-08 18:47",
+   "last_run_bj": "2026-12-08 18:47",
+   "state": "idle",
+   "active_runs": [],
+   "stuck": false,
+   "stuck_reason": null,
+   "consecutive_failures_2": false
+  },
+  "watchdog": {
+   "last_success_bj": "2026-12-08 21:46",
+   "last_run_bj": "2026-12-08 21:46",
+   "state": "idle",
+   "active_runs": [],
+   "stuck": false,
+   "stuck_reason": null,
+   "consecutive_failures_2": false
+  }
+ }
+}
