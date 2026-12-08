@@ -442,5 +442,18 @@
   "qc_ok": true,
   "qc_left": "",
   "index": 88
+ },
+ "96": {
+  "score": 10,
+  "chars_before": 3534,
+  "issues": [],
+  "fixed": false,
+  "at": "2026-12-08 21:53",
+  "qc_fixed": [
+   "逐段修2段"
+  ],
+  "qc_ok": true,
+  "qc_left": "",
+  "index": 96
  }
 }
