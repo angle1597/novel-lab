@@ -315,3 +315,12 @@
 [12-08 08:28:18] 模型 w69_p0_12_j0 → gemini/gemma-4-31b-it finish=STOP
 [12-08 08:33:20] 模型 w69_trk_j0 → gemini/gemma-4-31b-it finish=STOP
 [12-08 08:33:20] 第69章 约束卡核对给了不合格但没写理由，视为误判：{'must': True, 'forbid_hit': True, 'time': True, 'ending': True, 'why': ''}
+[12-08 08:33:22] 第69章 定稿：3278字 指数93 
+[12-08 08:33:22] ===== 第70章 开写
+[12-08 08:50:11] 模型 w70_d0 → gemini/gemma-4-31b-it finish=STOP
+[12-08 08:53:54] 模型 w70_ext0 → gemini/gemma-4-31b-it finish=STOP
+[12-08 08:53:54] 第70章 续写缺失场景 2818→3406字
+[12-08 08:53:54] 第70章 质检第1轮未过：['禁用/句式：禁用词「这意味着」×1', '禁用/句式：不是A而是B ×1']
+[12-08 08:55:26] 模型 w70_p0_0_j0 → gemini/gemma-4-31b-it finish=STOP
+[12-08 08:56:31] 模型 w70_trk_j0 → gemini/gemma-4-31b-it finish=STOP
+[12-08 08:56:31] 第70章 约束卡核对给了不合格但没写理由，视为误判：{'must': True, 'forbid_hit': True, 'time': True, 'ending': True, 'why': ''}
