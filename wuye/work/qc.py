@@ -81,6 +81,15 @@ def dup_issues(text):
         if len(k) >= 10 and k in head: out.append(f"末尾重复：章末句子在前文出现过（“{k[:20]}…”）"); break
     return out[:4]
 
+def clause_dup_issues(text):
+    """分句级复读：同一个≥9字分句在全章出现≥2次（如“皮鞋踩在水洼里发出吧唧吧唧的声响”反复）。2026-12-08 巡检加。"""
+    body = "\n".join(paras(text)); cnt = {}
+    for c in re.split(r"[，。！？、；：…\n]", body):
+        k = re.sub(r"[“”「」\s]", "", c)
+        if len(k) >= 9: cnt[k] = cnt.get(k, 0) + 1
+    hits = [k for k, v in cnt.items() if v >= 2]
+    return [f"分句复读：“{k[:20]}”出现{cnt[k]}次（删或换写法，别靠重复凑字数）" for k in hits[:3]]
+
 def frag_issues(text):
     """单句段占比按叙述段算（以引号开头的对白段按网文惯例一句一段，不计入分子分母）；平均段长按全部段算。"""
     ps = paras(text)
@@ -116,7 +125,7 @@ def junk_issues(text):
     return out
 
 def issues(text, n, L=None):
-    return dup_issues(text) + frag_issues(text) + ledger_issues(text, n, L) + hook_issues(text) + neg_issues(text) + junk_issues(text)
+    return dup_issues(text) + frag_issues(text) + ledger_issues(text, n, L) + hook_issues(text) + neg_issues(text) + junk_issues(text) + clause_dup_issues(text)
 
 if __name__ == "__main__":
     p = sys.argv[1]; n = int(sys.argv[2]) if len(sys.argv) > 2 else int(re.search(r"(\d+)", os.path.basename(p)).group(1))
