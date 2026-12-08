@@ -69,7 +69,7 @@ jobs:
       - run: git config user.name hark-bot && git config user.email hark-bot@users.noreply.github.com
       - run: |
           FRESH=""; if [ "${{ inputs.fresh }}" = "1" ] || [ "${{ matrix.t.fresh }}" = "1" ]; then FRESH="--fresh"; fi
-          LLM_LANE=${{ matrix.t.lane || matrix.t.vol }} python3 tools/outline_revise.py --book ${{ matrix.t.book }} --vol ${{ matrix.t.vol }} --minutes 185 $FRESH
+          LLM_LANE=${{ matrix.t.lane || matrix.t.vol }} python3 tools/outline_revise.py --book ${{ matrix.t.book }} --vol ${{ matrix.t.vol }} --minutes 185 $FRESH --redo "${{ matrix.t.redo || '' }}"
   collect:
     needs: revise
     if: ${{ always() && needs.revise.result != 'skipped' }}

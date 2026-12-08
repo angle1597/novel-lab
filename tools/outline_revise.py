@@ -177,7 +177,7 @@ def bad_hits(b, k, text):
     for w in b.banned_words:
         if w and w in text: hits.append(f"禁用词“{w}”")
     if b.name == "datang":
-        pats = [r"美洲|新大陆|未知大陆|怪船", r"复式记账|【", r"木牌[^。\n]{0,20}(渗|树脂|发光|发热|清香)", r"算盘"]
+        pats = [r"美洲|新大陆|未知大陆|怪船", r"复式记账|【", r"现代|心理学|穿越前|前世", r"木牌[^。\n]{0,20}(渗|树脂|发光|发热|清香)", r"算盘"]
         if k >= 3: pats.append(r"炸(开|塌|毁|破|飞)?(了)?城门|炸门")
         if k <= 7: pats += [r"郑(氏|家|党)?余孽",r"郑景隆[^。；\n]{0,30}(罢官|下狱|入狱|革职|削职|倒台|伏法|问斩|抄家|流放|罢免|身败名裂|锒铛)",
                             r"(罢免|收押|下狱|革职|拿下|锁拿)[^。；\n]{0,6}郑景隆"]
@@ -467,7 +467,7 @@ def reexec_if_changed():
         log("拉到新版脚本，重启自身"); os.environ["OR_REEXEC"] = "1"
         os.execv(sys.executable, [sys.executable, os.path.abspath(__file__)] + sys.argv[1:])
 
-def do_vol(b, k, fresh=False):
+def do_vol(b, k, fresh=False, redo=()):
     pull(); reexec_if_changed()
     if b.name == "wuye" and SET_MARK not in rd("wuye/novel/01-设定集.md"):
         die("设定集还没有“管辖范围、违规分级与对手反制”补节（wuye_setting 未成功），细纲不能先用这些规则")
@@ -486,6 +486,7 @@ def do_vol(b, k, fresh=False):
         wr(sp, json.dumps(st, ensure_ascii=False, indent=1))
         commit(f"{b.name} 卷{k}细纲修订：修订计划＋精修清单", [sp, f"{JXDIR}/{b.name}-vol{k}.md"])
     plan = st["plan"]
+    for n in redo: st["revised"].pop(str(n), None)
     rest = [n for n in todo if str(n) not in st["revised"] and n not in st["raced"]]
     bs = 3 if b.name == "wuye" else BATCH
     for i in range(0, len(rest), bs):
@@ -535,7 +536,7 @@ def collect():
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
     ap.add_argument("--book"); ap.add_argument("--vol", type=int); ap.add_argument("--setting", action="store_true")
-    ap.add_argument("--collect", action="store_true"); ap.add_argument("--fresh", action="store_true")
+    ap.add_argument("--collect", action="store_true"); ap.add_argument("--fresh", action="store_true"); ap.add_argument("--redo", default="")
     ap.add_argument("--minutes", type=int, default=150)
     a = ap.parse_args()
     DEADLINE = time.time() + a.minutes * 60
@@ -543,5 +544,5 @@ if __name__ == "__main__":
     b = load_book(a.book)
     os.environ[b.deadline_env] = str(DEADLINE)
     if a.setting: do_setting(b)
-    elif a.vol: do_vol(b, a.vol, a.fresh)
+    elif a.vol: do_vol(b, a.vol, a.fresh, [int(x) for x in a.redo.split(",") if x.strip()])
     else: die("缺 --vol / --setting / --collect")
