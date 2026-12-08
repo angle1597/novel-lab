@@ -4,7 +4,8 @@
  },
  "244": {
   "draft_tries": 3,
-  "resets": 2
+  "resets": 2,
+  "light_tried": true
  },
  "245": {
   "draft_tries": 0,
@@ -18,7 +19,7 @@
   "resets": 2
  },
  "248": {
-  "draft_tries": 0,
+  "draft_tries": 2,
   "resets": 2
  },
  "250": {
