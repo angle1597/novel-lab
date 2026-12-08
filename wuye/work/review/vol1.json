@@ -559,7 +559,8 @@
   "tries": 1,
   "chars_after": 3030,
   "index_after": 85,
-  "gates_after": []
+  "gates_after": [],
+  "light_rechecked": true
  },
  "26": {
   "draft_tries": 0,
