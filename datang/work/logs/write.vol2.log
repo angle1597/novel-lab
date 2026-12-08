@@ -406,3 +406,14 @@
 [12-08 11:34:40] 模型 w79_p0_12_j0 → gemini/gemma-4-31b-it finish=STOP
 [12-08 11:35:54] 模型 w79_trk_j0 → gemini/gemma-4-31b-it finish=STOP
 [12-08 11:35:54] 第79章 约束卡核对给了不合格但没写理由，视为误判：{'must': True, 'forbid_hit': True, 'time': True, 'ending': True, 'why': ''}
+[12-08 11:35:56] 第79章 定稿：3153字 指数96 
+[12-08 11:35:56] ===== 第80章 开写
+[12-08 11:37:15] 模型 w80_d0 → gemini/gemma-4-26b-a4b-it finish=STOP
+[12-08 11:37:15] 第80章 初稿被输出门拦下（第1次）：出现禁用词：算盘
+[12-08 11:42:38] 模型 w80_d1 → gemini/gemma-4-26b-a4b-it finish=STOP
+[12-08 11:44:24] 模型 w80_ext0 → gemini/gemma-4-31b-it finish=STOP
+[12-08 11:44:24] 第80章 续写缺失场景 2606→3183字
+[12-08 11:44:24] 第80章 质检第1轮未过：['禁用/句式：禁用词「一丝」×2', '禁用/句式：禁用词「不容置疑」×1', '禁用/句式：禁用词「这意味着」×1', '禁用/句式：不是A而是B ×1', '现代物/现代词：酒精']
+[12-08 11:45:24] 模型 w80_p0_0_j0 → gemini/gemma-4-31b-it finish=STOP
+[12-08 11:46:38] 模型 w80_trk_j0 → gemini/gemma-4-31b-it finish=STOP
+[12-08 11:46:38] 第80章 约束卡核对给了不合格但没写理由，视为误判：{'must': True, 'forbid_hit': True, 'time': True, 'ending': True, 'why': ''}
