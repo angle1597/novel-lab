@@ -413,6 +413,13 @@ def rewrite_batch(b, k, nums, plan, docs, rules, revised):
         p += f"\n【上次不合格原因，必须改掉】{errs[:12]}"
     die(f"{b.cn}第{nums[0]}–{nums[-1]}章细纲{BATCH_TRIES}次校验不过：{errs[:8]}")
 
+def earlier_rule(b, n, rid):
+    for k2 in range(1, vol_of(b, n) + 1):
+        for src in {b.src(x) for x in range(b.vols[k2 - 1][0], b.vols[k2 - 1][1] + 1)}:
+            for m in re.finditer(r"^### 第 ?(\d+) ?章[：:].*?(?=^### 第 ?\d+ ?章|^## |\Z)", rd(src), re.S | re.M):
+                if int(m.group(1)) < n and re.search(rf"{rid}(?!\d)", m.group(0)): return True
+    return False
+
 def check_block(b, k, n, nb, ob):
     errs = []
     if not re.match(rf"### 第 ?{n} ?章[：:]\s*\S", nb): errs.append(f"第{n}章章头格式不对")
@@ -452,7 +459,8 @@ def check_block(b, k, n, nb, ob):
     if b.name == "datang" and re.search(r"卷[一二三四五六七八](?![轴宗帙])", nb): errs.append(f"第{n}章：细纲里不要写“卷几”这种元信息，用年份和仓名")
     if b.name == "wuye":
         orr, nrr = set(re.findall(r"R\d+", ob)), set(re.findall(r"R\d+", nb))
-        if orr != nrr: errs.append(f"第{n}章通知编号要与原细纲一致（账本按编号记账）：应为{sorted(orr) or '无'}，实为{sorted(nrr) or '无'}")
+        extra = {r for r in nrr - orr if not earlier_rule(b, n, r)}   # 提到前面章节已贴过的通知算引用，可以
+        if not orr <= nrr or extra: errs.append(f"第{n}章通知编号要与原细纲一致（账本按编号记账）：应为{sorted(orr) or '无'}，实为{sorted(nrr) or '无'}（只可额外引用前面章节已贴出的编号）")
         om = set(re.findall(r"(\d+)\s*个?月", field_val(ob, "代价"))); nm = set(re.findall(r"(\d+)\s*个?月", field_val(nb, "代价")))
         if not om <= nm: errs.append(f"第{n}章代价字段的扣寿月数要照原细纲保留：{sorted(om)}")
     return nb, errs
