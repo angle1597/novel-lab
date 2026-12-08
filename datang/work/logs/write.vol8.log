@@ -261,3 +261,12 @@
 [12-08 16:42:05] 第307章 质检第1轮未过：['现代物/现代词：数据', '去味指数80<85']
 [12-08 16:43:49] 模型 w307_p0_0_j0 → gemini/gemma-4-31b-it finish=STOP
 [12-08 16:45:32] 模型 w307_trk_j0 → gemini/gemma-4-31b-it finish=STOP
+[12-08 16:45:40] 第307章 定稿：3189字 指数96 
+[12-08 16:45:40] ===== 第308章 开写
+[12-08 16:46:42] 模型 w308_d0 → gemini#2/gemini-3.6-flash finish=STOP
+[12-08 16:49:25] 模型 w308_cmp0 → gemini/gemma-4-31b-it finish=STOP
+[12-08 16:49:25] 第308章 压缩 3879→3675字
+[12-08 16:49:25] 第308章 质检第1轮未过：['禁用/句式：心理总结句（他知道/意识到…是）×1']
+[12-08 16:50:55] 模型 w308_p0_0_j0 → gemini/gemma-4-31b-it finish=STOP
+[12-08 16:53:04] 模型 w308_trk_j0 → gemini#2/gemma-4-26b-a4b-it finish=STOP
+[12-08 16:53:04] 第308章 约束卡核对给了不合格但没写理由，视为误判：{'must': True, 'forbid_hit': True, 'time': True, 'ending': True, 'why': ''}
