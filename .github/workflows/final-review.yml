@@ -1,0 +1,75 @@
+name: final-review
+# 全书终审（2026-12-08）：申请番茄完本签约前最后一道关。只读正文，输出 <书>/work/final/report.md 与 status.json（全部通过才写 READY）。
+# 全书模式：先跑 continuity/check.py 补抽新/被改章，再跑 tools/final_review.py；enqueue=true 时不通过的章送进本书现有修稿队列
+# （终审每章最多送修 1 次，队列自身每章最多修 2 次），并触发本书复核流程消化；修完再手动跑一轮终审。
+# 试跑模式（range 非空，如 1-40）：不重扫连贯性、不送修，报告写到 <书>/work/final/trial/，永远不是 READY。
+on:
+  workflow_dispatch:
+    inputs:
+      book: {description: "哪本书", type: choice, options: [datang, wuye], default: datang}
+      range: {description: "试跑章号范围，如 1-40；留空=全书 1-320", default: ""}
+      llm: {description: "关键章免费模型打分（i 项）", default: "true"}
+      enqueue: {description: "不通过章送修稿队列并触发复核（仅全书模式）", default: "true"}
+permissions:
+  contents: write
+  actions: write
+concurrency: {group: "final-review-${{ inputs.book }}", cancel-in-progress: false}
+env:
+  GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+  GEMINI_API_KEY_2: ${{ secrets.GEMINI_API_KEY_2 }}
+  ZAI_API_KEY: ${{ secrets.ZAI_API_KEY }}
+  GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+  MODELSCOPE_API_KEY: ${{ secrets.MODELSCOPE_API_KEY }}
+  OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+jobs:
+  final:
+    runs-on: ubuntu-latest
+    timeout-minutes: 240
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: {node-version: 20}
+      - run: git config user.name hark-bot && git config user.email hark-bot@users.noreply.github.com
+      - name: continuity
+        # 全书模式先补抽连贯性台账（只抽新/被改章，写 continuity/ 下文件）；失败即失败，不吞错
+        if: ${{ inputs.range == '' }}
+        run: LLM_LANE=7 python3 continuity/check.py --book ${{ inputs.book }} --minutes 90 --workers 3
+      - name: final-review
+        id: fr
+        run: |
+          ARGS="--book ${{ inputs.book }} --minutes 40"
+          [ -n "${{ inputs.range }}" ] && ARGS="$ARGS --range ${{ inputs.range }}"
+          [ "${{ inputs.llm }}" = "true" ] && ARGS="$ARGS --llm"
+          [ -z "${{ inputs.range }}" ] && [ "${{ inputs.enqueue }}" = "true" ] && ARGS="$ARGS --enqueue"
+          LLM_LANE=8 python3 tools/final_review.py $ARGS
+      - name: save
+        if: ${{ always() }}
+        run: |
+          B=${{ inputs.book }}
+          git add $B/work/final
+          if [ -z "${{ inputs.range }}" ]; then
+            git add continuity/state_$B.json continuity/report_$B.md continuity/state/queue_$B.json
+            if [ "$B" = wuye ]; then git add wuye/work/review/fixq.json; else git add datang/work/state/repair; fi
+          fi
+          git diff --cached --quiet && { echo "没有可提交的产出" >> "$GITHUB_STEP_SUMMARY"; exit 1; }
+          git commit -qm "全书终审 $B ${{ inputs.range || '1-320' }}"
+          for i in 1 2 3 4 5 6; do (git pull -q --rebase || { git rebase --abort; false; }) && git push -q && exit 0; sleep $((RANDOM%20+5)); done; exit 1
+      - name: dispatch-repair
+        # 有章送修才触发本书复核流程（已有运行中的就不重复触发）
+        if: ${{ success() && inputs.range == '' && inputs.enqueue == 'true' }}
+        env: {GH_TOKEN: "${{ github.token }}"}
+        run: |
+          git pull -q
+          B=${{ inputs.book }}
+          N=$(python3 -c "import json;print(len((json.load(open('$B/work/final/status.json')).get('enqueue') or {}).get('送修', [])))")
+          echo "- 本轮送修 $N 章" >> "$GITHUB_STEP_SUMMARY"
+          [ "$N" = "0" ] && exit 0
+          if [ "$B" = wuye ]; then
+            RV=$(python3 wuye/work/queue_status.py --github | sed -n 's/^rvols=//p')
+            RR=$(gh run list -w wuye-review.yml --json status -q '[.[]|select(.status=="in_progress" or .status=="queued")]|length')
+            if [ "$RV" != "[]" ] && [ "$RR" = "0" ]; then gh workflow run wuye-review.yml -f vols="$RV" -f rounds_left=20; echo "- 已触发 wuye-review：$RV" >> "$GITHUB_STEP_SUMMARY"; fi
+          else
+            RR=$(gh run list -w datang-main.yml --json status -q '[.[]|select(.status=="in_progress" or .status=="queued")]|length')
+            if [ "$RR" = "0" ]; then gh workflow run datang-main.yml -f stage=review -f rounds_left=6; echo "- 已触发 datang-main（stage=review，消化待修队列）" >> "$GITHUB_STEP_SUMMARY"; fi
+          fi
+          echo "- 修稿跑完后请再手动跑一轮 final-review（book=$B）" >> "$GITHUB_STEP_SUMMARY"
