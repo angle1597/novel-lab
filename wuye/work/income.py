@@ -135,10 +135,11 @@ def batch_prompt(L, s, e, need, target):
 【新设定（必须遵守）】
 {bible_section()}
 【硬约束（脚本机械校验，不过就退回）】
-- 每笔入账：from=违规者（具体人名/户号/诡异名，全书不得重复，已入账过的见下）、rule=他违反的那条通知编号（必须是下面“本章生效的通知”里的编号）、months=入账月数（单笔≤{IC['per_entry_max']}）、how=一句话：他怎么违规、被扣、{A.HERO}怎么登记入账
+- 每笔入账：from=违规者（具体人名/户号/诡异名，全书不得重复，已入账过的见下）、rule=他违反的那条通知编号（必须是下面“本章生效的通知”里的编号）、months=你估的数（最终入账数由脚本按余额曲线定，单笔≤{IC['per_entry_max']}）、how=一句话：他怎么违规、被扣、{A.HERO}怎么登记入账（how 里不写任何数字）
+- 脚本建议入账多的章（尤其大额花费的前一两章）要安排足够的违规者（每笔最多{IC['per_entry_max']}个月，需要30个月以上的章至少2笔）；建议入账为0的章可以不入账
 - 违规者优先用本章细纲里本来就因违规被罚/被清理的人或诡异；细纲里没有的，可以安排一个与本章事件相容的小违规者（会补进细纲），但不改剧情走向
 - 一章可以0笔也可以多笔，合计≤{IC['per_chapter_max']}个月；{'本章（第%d章）是全书第一次入账，按新设定写清他第一次发现、第一次登记' % s if first else ''}
-- 对账/追索：截至第{s-1}章累计入账{cum:.1f}个月，下一条线是{nxt}个月；{('已经跨线、必须在第%d章（含）之前安排一次对账/追索' % (due[0] + IC['audit_within'])) if due else '本批一旦累计跨过这条线，跨线后' + str(IC['audit_within']) + '章内必须安排一次对账/追索'}：在那一章写 audit=一句话（谁来查账、要回多少、带出什么新麻烦），clawback_months=扣回月数（≥{IC['clawback_min']}）
+- 对账/追索：截至第{s-1}章累计入账{cum:.1f}个月，下一条线是{nxt}个月；{('已经跨线、必须在第%d章（含）之前安排一次对账/追索' % (due[0] + IC['audit_within'])) if due else '本批一旦累计跨过这条线，跨线后' + str(IC['audit_within']) + '章内必须安排一次对账/追索'}：在那一章写 audit=一句话（谁来查账、带出什么新麻烦，不写数字），clawback_months 填{IC['clawback_min']}（脚本定数）；对账不要放在大额花费的那一章或它前一章
 - 余额：第{s-1}章后余额{bal:.1f}个月。每章后余额 = 上章余额 − 不入账时净扣 − 扣回 + 入账，必须 ≥ 硬底线、≤ {IC['ceiling']}；尽量贴近目标（要紧张：长期紧巴巴，但不许跌到0以下）
 【已入账过的违规者（不得重复）】{'、'.join(used_sources(L, s)) or '无'}
 【本批生效的通知（只能用这些编号）】{'；'.join(active_rules(L, e))}
@@ -148,6 +149,28 @@ def batch_prompt(L, s, e, need, target):
 ```json
 [{{"n":{s},"income":[{{"from":"违规者","rule":"R0xx","months":12,"how":"一句话"}}],"audit":"","clawback_months":0}}]
 ```"""
+
+def fit(L, s, e, upd, need, target):
+    """2026-12-08 第一次跑在第271–280章卡死（模型算不对余额）：数额改由脚本定。模型只给违规者、来源规则、经过（how 不写数字）和对账事件；
+    脚本按紧张曲线 target 与硬底线 need 逐章定入账数（单笔/单章上限内，均分到本章各笔，取整月），有对账的章扣回取下限。"""
+    bal = START - LG.totals(L, s - 1)
+    for n in range(s, e + 1):
+        u = upd.get(n)
+        if not isinstance(u, dict): continue
+        inc = [x for x in (u.get("income") or []) if isinstance(x, dict) and str(x.get("from", "")).strip()]
+        for x in inc: x["how"] = re.sub(r"[，,、]?\s*(?:入账|回填|扣回|扣了|扣掉)?\s*\d+(?:\.\d+)?\s*个?(?:月|年|天)", "", str(x.get("how", ""))).strip("，, ")
+        claw = 0.0
+        if str(u.get("audit") or "").strip(): claw = float(min(36, max(IC["clawback_min"], round(LG.num(u.get("clawback_months"))))))
+        u["clawback_months"] = claw
+        base = net0(L["chapters"].get(str(n), {})) + claw
+        want = max(0.0, base - (bal - target[n]), base - (bal - need[n]))
+        got = min(want, IC["per_chapter_max"], IC["per_entry_max"] * len(inc), IC["ceiling"] - bal + base)
+        got = max(0, int(-(-got // 1)))   # 取整月（向上）
+        k = len(inc)
+        for i, x in enumerate(inc): x["months"] = got // k + (1 if i < got % k else 0) if k else 0
+        u["income"] = inc
+        bal = bal - base + got
+    return upd
 
 def ledger_step(stt, deadline):
     L = LG.load(A.FACTS)
@@ -167,6 +190,7 @@ def ledger_step(stt, deadline):
                 except Exception: pass
             P = [f"缺第{n}章" for n in range(s, e + 1) if n not in upd] if data else ["没有解析出 JSON 数组"]
             if not P:
+                upd = fit(L, s, e, upd, need, target)
                 P, L2 = LG.validate_income(L, A.CFG, s, e, upd)
                 for n in range(s, e + 1):
                     b = START - LG.totals(L2, n)
