@@ -299,3 +299,9 @@
 [12-08 08:04:39] 模型 w67_p0_12_j0 → gemini/gemma-4-26b-a4b-it finish=STOP
 [12-08 08:07:43] 模型 w67_trk_j0 → gemini/gemma-4-31b-it finish=STOP
 [12-08 08:07:43] 第67章 约束卡核对给了不合格但没写理由，视为误判：{'must': True, 'forbid_hit': True, 'time': True, 'ending': True, 'why': ''}
+[12-08 08:07:45] 第67章 定稿：3026字 指数89 
+[12-08 08:07:45] ===== 第68章 开写
+[12-08 08:09:44] 模型 w68_d0 → gemini/gemma-4-31b-it finish=STOP
+[12-08 08:09:44] 第68章 质检第1轮未过：['禁用/句式：禁用词「不容置疑」×1', '禁用/句式：不是A而是B ×3', '去味指数84<85']
+[12-08 08:11:28] 模型 w68_p0_0_j0 → gemini/gemma-4-31b-it finish=STOP
+[12-08 08:12:24] 模型 w68_trk_j0 → gemini/gemma-4-31b-it finish=STOP
