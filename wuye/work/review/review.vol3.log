@@ -130,3 +130,17 @@
 [12-08 06:22:10] llm ok rv110_fix_light gemini#2/gemini-flash-lite-latest 2秒
 [12-08 06:22:10] 第110章 轻修：1→0项未过
 [12-08 06:22:11] 第110章 待修草稿修过门槛，转正（去味87，3339字）
+[12-08 06:22:23] llm ok rv111_fix gemini#2/gemini-3.1-flash-lite-preview 10秒
+[12-08 06:22:24] 第111章修稿未过门槛：去味71<85；禁用词6处
+[12-08 06:22:24] 第111章 草稿改用修稿（未过项 3→2）
+[12-08 06:22:28] llm ok rv111_fix_light gemini#2/gemini-3.1-flash-lite-preview 3秒
+[12-08 06:22:29] 第111章 轻修未采用：去味81<85
+[12-08 06:24:55] llm ok rv111_fix gemini#2/gemini-3.1-flash-lite-preview 146秒
+[12-08 06:24:55] 第111章修稿未过门槛：去味73<85；禁用词4处
+[12-08 06:24:57] llm ok rv111_fix_light gemini#2/gemini-flash-lite-latest 0秒
+[12-08 06:24:57] 第111章 轻修未采用：去味80<85
+[12-08 06:25:14] llm ok rv111_fix gemini#2/gemini-flash-lite-latest 16秒
+[12-08 06:25:14] 第111章修稿未过门槛：去味74<85；禁用词4处
+[12-08 06:25:16] llm ok rv111_fix_light gemini#2/gemini-flash-lite-latest 0秒
+[12-08 06:25:16] 第111章 轻修未采用：去味81<85
+[12-08 06:25:16] 第111章 待修草稿修3轮仍未过门槛：去味71<85；禁用词6处
