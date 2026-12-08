@@ -15,6 +15,14 @@ G, Q, O, Z = (os.getenv(k) for k in ("GEMINI_API_KEY", "GROQ_API_KEY", "OPENROUT
 GSLOTS = [(i, k) for i, k in ((1, G), (2, os.getenv("GEMINI_API_KEY_2"))) if k]
 G = G or (GSLOTS[0][1] if GSLOTS else None)   # 只配了 KEY_2 时也能列模型、进链
 MS = os.getenv("MODELSCOPE_API_KEY")
+# 2026-12-08 体检：secret 里混了中文/空格（探针实测 OpenRouter 报 latin-1 编码错）就整家跳过，并显性报出来
+def _ascii_key(name, v):
+    if v and (not v.isascii() or any(c.isspace() for c in v.strip()) or v != v.strip()):
+        v2 = v.strip()
+        if v2.isascii() and not any(c.isspace() for c in v2): return v2
+        sys.stderr.write(f"[llm] {name} 里有非 ASCII 字符或空格，secret 填错了，这家不用（请重新粘贴纯 key）\n"); return None
+    return v
+O = _ascii_key("OPENROUTER_API_KEY", O); MS = _ascii_key("MODELSCOPE_API_KEY", MS)
 BREAKER = "/tmp/wuye_llm_breaker.json"; CACHE = "/tmp/wuye_gemini_models.json"
 UA = "Mozilla/5.0 (X11; Linux x86_64) hark-novel/1.0"
 GROQ_MAX = int(os.getenv("GROQ_MAX_CHARS", "9000"))   # Groq 免费档 TPM 小，长提示必 413，直接跳过
@@ -176,6 +184,7 @@ def generate(prompt, role="draft", json_mode=False, deadline=None, tag=""):
                 _classify(prov, key, e.code, body)
             except Exception as e:
                 _err(f"[llm] fail {key} {type(e).__name__} tag={tag}: {str(e)[:200]}")
+                if isinstance(e, UnicodeError): _trip(key, 86400, "请求头编码错（key 含非 ASCII）")
                 if "timed out" in str(e).lower(): _trip(key, 90, "超时")
         b = _load()
         wake = min(v["until"] for v in b.values()) if b else time.time() + 30
