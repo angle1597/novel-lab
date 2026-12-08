@@ -1,0 +1,81 @@
+name: outline-revise
+# 细纲修订（2026-12-08，依据 research/设定与剧情手册-2026-12-08.md 二C/二E、三C/三E）。手动触发。
+# 只改两书“尚未写成正文”的章的细纲；已写章的问题记入 research/精修清单.d/，collect 合并到 research/精修清单.md。
+# 顺序：诡异小区设定集补“管辖范围、违规分级与对手反制”一节 → 各卷并行（卷修订计划 → 精修清单 → 每 5 章一批改写 → 校验 → 逐批提交）→ 合并精修清单。
+# 内容全部由免费模型（各书 work/llm.py 的免费链）生成；tools/outline_revise.py 只写提示与校验（章号、字段名与顺序、禁区词、通知编号、扣寿月数）。
+# 改前备份在 <书>/work/state/outline_revise/backup/；断点在 <书>/work/state/outline_revise/volK.json，重跑从断点续。
+# 独立 concurrency 组：写作流水线照常跑，下一章读到的就是新细纲；修订期间被写成的章不改细纲，记进精修清单。
+# 失败显性：任何一批三次校验不过、模型全部不可用或 push 失败，该卷 job 失败（不吞错）。
+on:
+  workflow_dispatch:
+    inputs:
+      targets:
+        description: "要修订的卷，JSON 数组，元素形如 {\"book\":\"datang\",\"vol\":5}；留空=两书全部有未写章的卷"
+        default: ""
+      fresh: {description: "1=忽略断点重做计划", default: "0"}
+permissions:
+  contents: write
+concurrency: {group: outline-revise, cancel-in-progress: false}
+env:
+  GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+  GEMINI_API_KEY_2: ${{ secrets.GEMINI_API_KEY_2 }}
+  ZAI_API_KEY: ${{ secrets.ZAI_API_KEY }}
+  GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+  MODELSCOPE_API_KEY: ${{ secrets.MODELSCOPE_API_KEY }}
+  OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+jobs:
+  prep:
+    runs-on: ubuntu-latest
+    outputs:
+      targets: ${{ steps.t.outputs.targets }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: t
+        run: |
+          if [ -n '${{ inputs.targets }}' ]; then echo 'targets=${{ inputs.targets }}' >> "$GITHUB_OUTPUT"; else
+          python3 - >> "$GITHUB_OUTPUT" <<'EOF'
+          import json, os
+          out = []
+          D = [(1, 40), (41, 80), (81, 120), (121, 160), (161, 200), (201, 240), (241, 285), (286, 320)]
+          W = [tuple(v) for v in json.load(open("wuye/book.json", encoding="utf-8"))["vols"]]
+          for book, vols in (("datang", D), ("wuye", W)):
+              for k, (a, z) in enumerate(vols, 1):
+                  if any(not os.path.exists(f"{book}/novel/chapters/第{n:03d}章.md") for n in range(a, z + 1)):
+                      out.append({"book": book, "vol": k, "lane": len(out) + 1})
+          print("targets=" + json.dumps(out))
+          EOF
+          fi
+          cat "$GITHUB_OUTPUT" | tee -a "$GITHUB_STEP_SUMMARY"
+  wuye_setting:
+    needs: prep
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - run: git config user.name hark-bot && git config user.email hark-bot@users.noreply.github.com
+      - run: LLM_LANE=3 python3 tools/outline_revise.py --book wuye --setting --minutes 35
+  revise:
+    needs: [prep, wuye_setting]
+    if: ${{ always() && needs.prep.result == 'success' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 200
+    strategy:
+      fail-fast: false
+      max-parallel: 7
+      matrix:
+        t: ${{ fromJSON(needs.prep.outputs.targets) }}
+    steps:
+      - uses: actions/checkout@v4
+      - run: git config user.name hark-bot && git config user.email hark-bot@users.noreply.github.com
+      - run: |
+          FRESH=""; [ "${{ inputs.fresh }}" = "1" ] && FRESH="--fresh"
+          LLM_LANE=${{ matrix.t.lane || matrix.t.vol }} python3 tools/outline_revise.py --book ${{ matrix.t.book }} --vol ${{ matrix.t.vol }} --minutes 185 $FRESH
+  collect:
+    needs: revise
+    if: ${{ always() && needs.revise.result != 'skipped' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - run: git config user.name hark-bot && git config user.email hark-bot@users.noreply.github.com
+      - run: python3 tools/outline_revise.py --collect
