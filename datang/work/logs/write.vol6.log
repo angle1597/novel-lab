@@ -134,3 +134,9 @@
 [12-08 10:21:54] 模型 w214_p0_0_j0 → gemini/gemma-4-31b-it finish=STOP
 [12-08 10:23:15] 模型 w214_trk_j0 → gemini/gemma-4-31b-it finish=STOP
 [12-08 10:23:15] 第214章 约束卡核对给了不合格但没写理由，视为误判：{'must': True, 'forbid_hit': True, 'time': True, 'ending': True, 'why': ''}
+[12-08 10:23:17] 第214章 定稿：3875字 指数90 
+[12-08 10:23:17] ===== 第215章 开写
+[12-08 11:46:11] 模型 w215_d0 → zai/glm-4.7-flash finish=stop
+[12-08 11:46:11] 第215章 质检第1轮未过：['禁用/句式：禁用词「指节泛白」×1', '禁用/句式：禁用词「如潮水般」×1', '禁用/句式：旁白破折号 ×3', '禁用/句式：不是A而是B ×2']
+[12-08 11:47:26] 模型 w215_p0_0_j0 → gemini/gemma-4-31b-it finish=STOP
+[12-08 11:48:59] 模型 w215_trk_j0 → gemini/gemma-4-31b-it finish=STOP
