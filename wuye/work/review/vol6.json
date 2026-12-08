@@ -536,5 +536,28 @@
   "chars_after": 2555,
   "index_after": 77,
   "gates_after": []
+ },
+ "240": {
+  "score": 9,
+  "chars_before": 2899,
+  "index_before": 92,
+  "gates_before": [
+   "阳寿余额写成负数：阳寿回填误差：-1个月（删掉余额数字，只写他感到的代价，不写账面余额）"
+  ],
+  "issues": [
+   {
+    "type": "门槛",
+    "desc": "阳寿余额写成负数：阳寿回填误差：-1个月（删掉余额数字，只写他感到的代价，不写账面余额）",
+    "how": ""
+   }
+  ],
+  "fixed": false,
+  "tries": 1,
+  "light_rechecked": true,
+  "chars_after": 2965,
+  "index_after": 91,
+  "gates_after": [
+   "阳寿余额写成负数：阳寿回填误差：-1个月（删掉余额数字，只写他感到的代价，不写账面余额）"
+  ]
  }
 }
