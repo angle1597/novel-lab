@@ -206,7 +206,7 @@
   "light_rechecked": true
  },
  "7": {
-  "score": 10,
+  "score": 9,
   "chars_before": 3673,
   "index_before": 75,
   "gates_before": [
@@ -232,10 +232,10 @@
    }
   ],
   "fixed": false,
-  "tries": 2,
+  "tries": 3,
   "light_rechecked": true,
-  "chars_after": 3359,
-  "index_after": 67,
+  "chars_after": 2463,
+  "index_after": 71,
   "gates_after": [
    "去味75<85",
    "破折号6处，旁白不用破折号",
