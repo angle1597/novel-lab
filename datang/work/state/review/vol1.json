@@ -101,5 +101,21 @@
   "qc_ok": true,
   "qc_left": "",
   "index": 88
+ },
+ "12": {
+  "score": null,
+  "chars_before": 3464,
+  "issues": [],
+  "fixed": true,
+  "at": "2026-12-08 14:36",
+  "chars_after": 3382,
+  "qc_fixed": [
+   "合并碎段/去重句",
+   "逐段修1段",
+   "补对白引号25段"
+  ],
+  "qc_ok": true,
+  "qc_left": "",
+  "index": 91
  }
 }
