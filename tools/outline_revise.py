@@ -234,12 +234,25 @@ def do_setting(b):
 # ---------------- 卷修订 ----------------
 def state_path(b, k): return f"{b.name}/work/state/outline_revise/vol{k}.json"
 
+def dt_ledger():
+    out = []
+    for j in range(3, 8):
+        st = json.loads(rd(f"datang/work/state/outline_revise/vol{j}.json", "{}") or "{}")
+        for x in (st.get("plan") or {}).get("郑氏亏空账目", []) or []:
+            if x.get("仓名与石数"): out.append(f"第{x.get('章')}章记下：{x['仓名与石数']}")
+    return out
+
+def dt_cang():
+    return sorted({re.sub(r"^(并州|河南|登州|河北|关中|贞观二十一?年)", "", m) for x in dt_ledger() for m in re.findall(r"([\u4e00-\u9fa5]{1,6}仓)", x.split("：", 1)[-1]) if m not in ("粮仓", "私仓")})
+
 def context_docs(b, k):
     a, z = b.vols[k - 1]
     if b.name == "datang":
         zg = "\n".join(l for l in rd("datang/novel/02-总纲.md").split(f"### 卷{'一二三四五六七八'[k-1]}")[1].split("### 卷")[0].splitlines()[:12])
         extra = f"【上一卷结尾状态卡】\n{rd(f'datang/novel/outline/vol{k}.start.md')[:3500]}\n【本卷骨架（旧，仅供参考，和下面要求冲突时以要求为准）】\n{rd(f'datang/novel/outline/vol{k}.skeleton.md')[:7000]}"
         rules = DT_COMMON + "\n本卷要求：" + DT_VOL[k]
+        if k == 8:
+            rules += "\n已在前几卷细纲里埋下的郑氏亏空账目（卷八查账必须逐笔对上这些仓名、年份和石数，不得另编数字或仓名；正文里不说“卷几”）：\n" + "\n".join(f"- {x}" for x in dt_ledger())
         fx = rd("datang/work/prompts/fixes.md")
         fx = fx[fx.find("13. 剧情与设定硬要求"):][:2500] if "13. 剧情与设定硬要求" in fx else ""
         return f"【总纲本卷】{zg}\n{extra}\n【修正清单第13条】{fx}", rules
@@ -433,6 +446,10 @@ def check_block(b, k, n, nb, ob):
         if n == z and ("洛阳" not in nb or re.search(r"难波[^。\n]{0,6}(新宅|府邸)|远航|启程", nb)): errs.append(f"第{z}章必须落在洛阳新宅成婚，不在难波、不远航")
         if n < z - 2 and re.search(r"郑景隆[^。；\n]{0,30}(下狱|入狱|拿下|伏法|问斩|抄家|革职)|(拿下|收押|下狱|革职|锁拿)[^。；\n]{0,6}郑景隆", nb): errs.append(f"第{n}章：郑景隆当庭被拿下只能在第{z-2}或{z-1}章")
         if re.search(r"诡异|奇异", nb): errs.append(f"第{n}章：不写诡异、奇异的海流或岛屿")
+        if re.search(r"郑景隆[^。；\n]{0,30}(下狱|入狱|拿下|死狱|革职)|(拿下|收押|下狱|革职|锁拿)[^。；\n]{0,6}郑景隆", nb):
+            cs = dt_cang(); hit = [c for c in cs if c in nb]
+            if cs and len(hit) < min(3, len(cs)): errs.append(f"第{n}章：查账收网要逐笔对上前卷埋下的仓名（{'、'.join(cs)}），现在只对上{hit or '无'}")
+    if b.name == "datang" and re.search(r"卷[一二三四五六七八](?![轴宗帙])", nb): errs.append(f"第{n}章：细纲里不要写“卷几”这种元信息，用年份和仓名")
     if b.name == "wuye":
         orr, nrr = set(re.findall(r"R\d+", ob)), set(re.findall(r"R\d+", nb))
         if orr != nrr: errs.append(f"第{n}章通知编号要与原细纲一致（账本按编号记账）：应为{sorted(orr) or '无'}，实为{sorted(nrr) or '无'}")
