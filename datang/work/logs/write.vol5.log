@@ -237,3 +237,15 @@
 [12-08 14:39:50] 第178章 质检第3轮未过：['禁用/句式：不是A而是B ×1']
 [12-08 14:39:58] 模型 w178_p2_0_j0 → gemini#2/gemini-flash-lite-latest finish=STOP
 [12-08 14:41:26] 模型 w178_trk_j0 → gemini#2/gemma-4-31b-it finish=STOP
+[12-08 14:41:28] 第178章 未过质检，进待修队列：3679字 指数88 禁用/句式：不是A而是B ×1
+[12-08 14:41:28] ===== 第179章 开写
+[12-08 14:42:40] 模型 w179_d0 → gemini#2/gemini-3.6-flash finish=STOP
+[12-08 14:42:47] 模型 w179_cmp0 → gemini#2/gemini-flash-lite-latest finish=STOP
+[12-08 14:42:47] 第179章 压缩 4268→4224字
+[12-08 14:43:59] 模型 w179_cmp1 → gemini#2/gemini-3.6-flash finish=STOP
+[12-08 14:43:59] 第179章 压缩稿字数4336不可用
+[12-08 14:43:59] 第179章 质检第1轮未过：['禁用/句式：禁用词「仿佛」×1', '去味指数79<85']
+[12-08 14:45:50] 模型 w179_p0_0_j0 → gemini#2/gemini-3.1-flash-lite-preview finish=STOP
+[12-08 14:46:00] 模型 w179_p0_12_j0 → gemini#2/gemini-3.1-flash-lite-preview finish=STOP
+[12-08 14:46:37] 模型 w179_trk_j0 → gemini#2/gemini-3.1-flash-lite-preview finish=STOP
+[12-08 14:46:37] 第179章 约束卡核对给了不合格但没写理由，视为误判：{'must': True, 'forbid_hit': True, 'time': True, 'ending': True, 'why': ''}
