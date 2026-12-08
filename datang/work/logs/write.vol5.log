@@ -341,3 +341,22 @@
 [12-08 16:05:16] 模型 w186_p1_0_j0 → gemini#2/gemini-3.5-flash-lite finish=STOP
 [12-08 16:05:19] 模型 w186_trk_j0 → gemini#2/gemini-3.5-flash-lite finish=STOP
 [12-08 16:05:19] 第186章 约束卡核对给了不合格但没写理由，视为误判：{'must': True, 'forbid_hit': True, 'time': True, 'ending': True, 'why': ''}
+[12-08 16:05:21] 第186章 定稿：3107字 指数95 
+[12-08 16:05:21] ===== 第187章 开写
+[12-08 16:05:30] 模型 w187_d0 → gemini#2/gemini-3.5-flash-lite finish=STOP
+[12-08 16:05:38] 模型 w187_ext0 → gemini#2/gemini-3.5-flash-lite finish=STOP
+[12-08 16:05:38] 第187章 续写段2819字，补完会超上限，丢弃
+[12-08 16:06:17] 模型 w187_ext1 → gemini/gemini-3.5-flash-lite finish=STOP
+[12-08 16:06:17] 第187章 续写缺失场景 2023→3897字
+[12-08 16:06:24] 模型 w187_cmp0 → gemini/gemini-3.5-flash-lite finish=STOP
+[12-08 16:06:24] 第187章 压缩 3897→3800字
+[12-08 16:06:24] 第187章 质检第1轮未过：['禁用/句式：禁用词「一丝」×1', '禁用/句式：不是A而是B ×1', '叙述第一人称', '输出门：对白缺少全角引号“”（人物说出口的话必须用“”括起来）', '重复：整句重复 泗沘港内残破的木模旁边，雨水顺着焦黑的龙骨不断往｜老秦头咬着牙，指挥着几个年轻力壮的府兵重新架起杠']
+[12-08 16:06:28] 模型 w187_p0_0_j0 → gemini#2/gemini-3.1-flash-lite finish=STOP
+[12-08 16:06:33] 模型 w187_qt0_0_j0 → gemini#2/gemini-3.1-flash-lite finish=STOP
+[12-08 16:06:46] 模型 w187_qt0_12_j0 → gemini#2/gemini-3.1-flash-lite finish=STOP
+[12-08 16:06:57] 模型 w187_qt0_24_j0 → gemini#2/gemini-3.1-flash-lite finish=STOP
+[12-08 16:07:04] 模型 w187_qt0_36_j0 → gemini#2/gemini-3.1-flash-lite finish=STOP
+[12-08 16:07:04] 第187章 质检第2轮未过：['禁用/句式：不是A而是B ×1']
+[12-08 16:07:08] 模型 w187_p1_0_j0 → gemini#2/gemini-3.1-flash-lite finish=STOP
+[12-08 16:07:16] 模型 w187_trk_j0 → gemini#2/gemini-3.1-flash-lite finish=STOP
+[12-08 16:07:16] 第187章 约束卡核对给了不合格但没写理由，视为误判：{'must': True, 'forbid_hit': True, 'time': True, 'ending': True, 'why': ''}
