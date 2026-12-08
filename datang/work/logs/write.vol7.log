@@ -126,3 +126,10 @@
 [12-08 09:23:16] 模型 w249_p0_0_j0 → gemini/gemma-4-31b-it finish=STOP
 [12-08 09:25:16] 模型 w249_trk_j0 → gemini/gemma-4-31b-it finish=STOP
 [12-08 09:25:16] 第249章 约束卡核对给了不合格但没写理由，视为误判：{'must': True, 'forbid_hit': True, 'time': True, 'ending': True, 'why': ''}
+[12-08 09:25:18] 第249章 定稿：3463字 指数97 
+[12-08 09:25:18] ===== 第250章 开写
+[12-08 09:45:15] 模型 w250_d0 → gemini/gemma-4-31b-it finish=STOP
+[12-08 09:45:15] 第250章 质检第1轮未过：['禁用/句式：禁用词「一抹」×1', '禁用/句式：禁用词「这意味着」×1', '现代物/现代词：分钟']
+[12-08 09:47:27] 模型 w250_p0_0_j0 → gemini/gemma-4-26b-a4b-it finish=STOP
+[12-08 09:48:31] 模型 w250_trk_j0 → gemini/gemma-4-31b-it finish=STOP
+[12-08 09:48:31] 第250章 约束卡核对给了不合格但没写理由，视为误判：{'must': True, 'forbid_hit': True, 'time': True, 'ending': True, 'why': ''}
