@@ -599,5 +599,8 @@
  "26": {
   "draft_tries": 0,
   "resets": 1
+ },
+ "27": {
+  "draft_tries": 3
  }
 }
