@@ -331,5 +331,254 @@
   "no_worse": true,
   "no_worse_why": "通顺规则问题0→0，人味分84→97",
   "would_adopt": false
+ },
+ "98": {
+  "why": [
+   "通顺"
+  ],
+  "before": {
+   "score": 98,
+   "hits": 0,
+   "hit_kinds": [
+    "对白汇报腔"
+   ],
+   "hz": 92,
+   "flu_rules": 1,
+   "flu_llm": 0,
+   "chars": 3258,
+   "flu_llm_items": [],
+   "flu_model": "gemini/gemma-4-31b-it"
+  },
+  "after": {
+   "score": 98,
+   "hits": 0,
+   "hit_kinds": [
+    "对白汇报腔"
+   ],
+   "hz": 94,
+   "flu_rules": 0,
+   "flu_llm": 0,
+   "chars": 3217,
+   "flu_llm_items": [],
+   "flu_model": "gemini/gemma-4-31b-it"
+  },
+  "gates_after": [
+   "禁用/句式：禁用词「瞬间」×1",
+   "现代物/现代词：数据",
+   "段落：过碎（101段，单句段52%，平均段长36.4字；要求单句段≤40%、平均≥18字）"
+  ],
+  "no_worse": true,
+  "no_worse_why": "通顺规则问题1→0，人味分98→98",
+  "would_adopt": false
+ },
+ "215": {
+  "why": [
+   "人味分82",
+   "模板句"
+  ],
+  "before": {
+   "score": 82,
+   "hits": 4,
+   "hit_kinds": [
+    "翻案腔",
+    "章末升华"
+   ],
+   "hz": 91,
+   "flu_rules": 0,
+   "flu_llm": 1,
+   "chars": 2760,
+   "flu_llm_items": [
+    {
+     "kind": "模型抽查·用词错误",
+     "quote": "并州那边叫“太鼓”，但吹出来的调子不对，听着像是某种猛兽临死前的低吼，透着一股子疯劲儿。",
+     "why": "鼓是通过击敲发声，不能用“吹”。",
+     "fix": "将“吹出来”改为“敲出来”或“打出来”"
+    }
+   ],
+   "flu_model": "gemini#2/gemma-4-31b-it"
+  },
+  "after": {
+   "score": 100,
+   "hits": 0,
+   "hit_kinds": [],
+   "hz": 93,
+   "flu_rules": 0,
+   "flu_llm": 1,
+   "chars": 2797,
+   "flu_llm_items": [
+    {
+     "kind": "模型抽查·用词错误",
+     "quote": "并州那边叫“太鼓”，但吹出来的调子不对，听着像是某种猛兽临死前的低吼，透着一股子疯劲儿。",
+     "why": "鼓是通过敲击发声，不能用“吹”",
+     "fix": "将“吹出来的”改为“敲出来的”或“打出来的”"
+    }
+   ],
+   "flu_model": "gemini/gemma-4-31b-it"
+  },
+  "gates_after": [
+   "段落：过碎（103段，单句段63%，平均段长31.3字；要求单句段≤40%、平均≥18字）"
+  ],
+  "no_worse": true,
+  "no_worse_why": "通顺规则问题0→0，人味分82→100",
+  "would_adopt": false
+ },
+ "239": {
+  "why": [
+   "人味分85",
+   "模板句"
+  ],
+  "before": {
+   "score": 85,
+   "hits": 3,
+   "hit_kinds": [
+    "翻案腔"
+   ],
+   "hz": 95,
+   "flu_rules": 0,
+   "flu_llm": 2,
+   "chars": 1492,
+   "flu_llm_items": [
+    {
+     "kind": "模型抽查·用词错误",
+     "quote": "竹竿在木桌上清脆作响，每一声都像是敲在心头。",
+     "why": "算筹为计数小棒，不能称作“竹竿”",
+     "fix": "将“竹竿”改为“算筹”或“竹筹”"
+    },
+    {
+     "kind": "模型抽查·成分残缺",
+     "quote": "在这个大唐，只有真正不可替代的东西，才是",
+     "why": "句子未完结，缺失谓语或宾语",
+     "fix": "补全句子，如“...才是真正的筹码。”"
+    }
+   ],
+   "flu_model": "gemini#2/gemma-4-31b-it"
+  },
+  "after": {
+   "score": 100,
+   "hits": 0,
+   "hit_kinds": [],
+   "hz": 94,
+   "flu_rules": 0,
+   "flu_llm": 1,
+   "chars": 2955,
+   "flu_llm_items": [
+    {
+     "kind": "模型抽查·成分残缺",
+     "quote": "他太清楚大唐朝廷的规矩，在官僚体系面前，即便有军功，只要被扣上一个“延误”的帽子，也能被折",
+     "why": "句末被截断，谓语不完整",
+     "fix": "将“也能被折”改为“也能被折腾得体无完肤”。"
+    }
+   ],
+   "flu_model": "gemini#2/gemma-4-31b-it"
+  },
+  "gates_after": [
+   "禁用/句式：禁用词「这意味着」×1",
+   "段落：过碎（83段，单句段52%，平均段长40.3字；要求单句段≤40%、平均≥18字）"
+  ],
+  "no_worse": true,
+  "no_worse_why": "通顺规则问题0→0，人味分85→100",
+  "would_adopt": false
+ },
+ "242": {
+  "why": [
+   "人味分85",
+   "模板句"
+  ],
+  "before": {
+   "score": 85,
+   "hits": 4,
+   "hit_kinds": [
+    "翻案腔"
+   ],
+   "hz": 88,
+   "flu_rules": 0,
+   "flu_llm": 1,
+   "chars": 2930,
+   "flu_llm_items": [
+    {
+     "kind": "模型抽查·不合逻辑",
+     "quote": "“没有风帆的支撑，硬帆是撑不住的。”",
+     "why": "风帆与硬帆指代同一事物，不能互为支撑。",
+     "fix": "将“风帆”改为“风”或“帆桁”"
+    }
+   ],
+   "flu_model": "gemini#2/gemma-4-31b-it"
+  },
+  "after": {
+   "score": 98,
+   "hits": 5,
+   "hit_kinds": [
+    "句长节拍"
+   ],
+   "hz": 90,
+   "flu_rules": 0,
+   "flu_llm": 2,
+   "chars": 2841,
+   "flu_llm_items": [
+    {
+     "kind": "模型抽查·用词错误",
+     "quote": "“没有风帆的支撑，硬帆撑不住。”",
+     "why": "语境是指缺乏压舱石的稳定，而非风帆支撑",
+     "fix": "将“风帆的支撑”改为“压舱石的稳定”"
+    },
+    {
+     "kind": "模型抽查·不合逻辑（自相矛盾）",
+     "quote": "“牛黑子大吼一声，把几个陶碗砸在地上，发出串串脆响。”",
+     "why": "碗砸碎后无法盛汤给士兵饮用",
+     "fix": "将“砸在地上”改为“重重放在桌上”"
+    }
+   ],
+   "flu_model": "gemini/gemma-4-31b-it"
+  },
+  "gates_after": [
+   "段落：过碎（119段，单句段64%，平均段长28.0字；要求单句段≤40%、平均≥18字）"
+  ],
+  "no_worse": true,
+  "no_worse_why": "通顺规则问题0→0，人味分85→98",
+  "would_adopt": false
+ },
+ "104": {
+  "why": [
+   "人味分86",
+   "模板句"
+  ],
+  "before": {
+   "score": 86,
+   "hits": 3,
+   "hit_kinds": [
+    "翻案腔"
+   ],
+   "hz": 97,
+   "flu_rules": 0,
+   "flu_llm": 1,
+   "chars": 2932,
+   "flu_llm_items": [
+    {
+     "kind": "模型抽查·搭配不当",
+     "quote": "牛黑子挥舞着扁担，冲上去砍翻了一个冲上来的敌兵。",
+     "why": "扁担为钝器，不能与“砍”搭配",
+     "fix": "将“砍翻”改为“击翻”或“打翻”"
+    }
+   ],
+   "flu_model": "gemini/gemma-4-31b-it"
+  },
+  "after": {
+   "score": 100,
+   "hits": 0,
+   "hit_kinds": [],
+   "hz": 98,
+   "flu_rules": 0,
+   "flu_llm": 0,
+   "chars": 2906,
+   "flu_llm_items": [],
+   "flu_model": "gemini#2/gemma-4-31b-it"
+  },
+  "gates_after": [
+   "禁用/句式：禁用词「瞬间」×1",
+   "段落：过碎（115段，单句段48%，平均段长29.2字；要求单句段≤40%、平均≥18字）"
+  ],
+  "no_worse": true,
+  "no_worse_why": "通顺规则问题0→0，人味分86→100",
+  "would_adopt": false
  }
 }
