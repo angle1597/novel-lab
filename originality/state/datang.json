@@ -1,6 +1,6 @@
 {
 "book": "datang",
-"time": "2026-12-08 14:04 CST",
+"time": "2026-12-08 14:09 CST",
 "text": {
 "1": {
 "exact": [],
@@ -3594,7 +3594,96 @@
 }
 ],
 "structure_lexical": [],
-"structure_llm": null,
+"structure_llm": [
+{
+"group": "开篇三章正文",
+"score": 0,
+"pairs": [],
+"dropped_pairs": 0,
+"advice": "我方作品为原创历史军事穿越小说，细节描写（如红土、泥洼、战术细节等）极具张力和个人风格，与所给竞品在情节和文风上均无实质性重合，无需修改。",
+"model": "gemini#2/gemini-3.5-flash-lite",
+"note": ""
+},
+{
+"group": "datang/novel/outline/vol1.md",
+"score": 2,
+"pairs": [],
+"dropped_pairs": 0,
+"advice": "我方作品为原创“后勤基建+算学破局”流，主角通过算粮账、排积水、做望远镜切入历史硬核战争。需继续保持这种具体的战术细节和市井算筹风格，避免落入纯系统打脸或纯大发明家套路。",
+"model": "gemini#2/gemini-3.5-flash-lite",
+"note": ""
+},
+{
+"group": "datang/novel/outline/vol2.md",
+"score": 0,
+"pairs": [],
+"dropped_pairs": 0,
+"advice": "我方作品属于原创剧情，聚焦安市城冬营的极寒筑防、医疗防疫及洛阳老宅接母的独立支线，与竞品无实质性情节套用，保持现有风格继续创作即可。",
+"model": "gemini#2/gemini-3.5-flash-lite",
+"note": ""
+},
+{
+"group": "datang/novel/outline/vol3.md",
+"score": 0,
+"pairs": [],
+"dropped_pairs": 0,
+"advice": "我方内容主要聚焦于贞观二十年陆兴汉在辽东前线的后勤粮草调度、水军将领刘仁轨的举荐与改造旧船、挖掘掩体及朝堂派系对物资的暗中卡扣等情节。而竞品多为系统流、轻松种田、虚构皇子或直接穿越至战役开局推进，历史细节与核心事件完全不同。保持现有原创的行军细节与历史考据即可，无需修改。",
+"model": "gemini#2/gemini-3.5-flash-lite",
+"note": ""
+},
+{
+"group": "datang/novel/outline/vol4.md",
+"score": 8,
+"pairs": [
+{
+"ref": "xuzhenguan",
+"ours": "薛仁贵率领白衣先锋队夜袭，陆兴汉在外围用火药筒做声东击西。",
+"theirs": "安市城巷战（鸳鸯阵）→辽泽撤退救人（绑腿、羊皮筏）→进长安",
+"why": "两书均描写贞观十九/二十年东征高句丽，且主角身边绑定薛仁贵，在安市城/平壤前线使用特殊战法进行夜袭攻城。"
+}
+],
+"dropped_pairs": 0,
+"advice": "增加主角原创的科技树或行政后勤独创情节，避免与常见唐穿东征小说的薛仁贵夜袭和平壤战役过分雷同。",
+"model": "gemini#2/gemini-flash-lite-latest",
+"note": ""
+},
+{
+"group": "datang/novel/outline/vol5.md",
+"score": 0,
+"pairs": [],
+"dropped_pairs": 0,
+"advice": "我方作品与竞品虽同属大唐隋唐历史穿越题材，但人物设定、具体情节节点、桥段顺序完全不同。我方聚焦于平壤都护府的后勤账目、春耕、医馆防疫、新罗政变及对半岛南部的经略，具有高度原创性，无需修改。",
+"model": "gemini#2/gemini-flash-lite-latest",
+"note": ""
+},
+{
+"group": "datang/novel/outline/vol6.md",
+"score": 0,
+"pairs": [],
+"dropped_pairs": 0,
+"advice": "当前片段聚焦于大唐远征舰队的海上航行、后勤整备、风暴险情及与新罗、倭国的外交谍战，属于原创的军事群像与大航海技术流情节，未见明显套用竞品桥段，保持当前自主创作的节奏和细节即可。",
+"model": "gemini#2/gemini-flash-lite-latest",
+"note": ""
+},
+{
+"group": "datang/novel/outline/vol7.md",
+"score": 0,
+"pairs": [],
+"dropped_pairs": 0,
+"advice": "我方作品为历史军事后勤流，竞品涉及穿越、争霸、大唐或悍卒战争等不同方向，虽然同属历史题材和网文套路，但在具体人物设置、情节节点和桥段顺序上均无逐字或高度同质化的融梗现象，保持现状即可。",
+"model": "gemini#2/gemini-flash-lite-latest",
+"note": ""
+},
+{
+"group": "datang/novel/outline/vol8.md",
+"score": 0,
+"pairs": [],
+"dropped_pairs": 0,
+"advice": "我方小说聚焦于贞观末期海权、硬帆及权力交接，人物与竞品完全不同，无需调整。",
+"model": "gemini#2/gemini-flash-lite-latest",
+"note": ""
+}
+],
 "queue": {
 "164": {
 "why": [
