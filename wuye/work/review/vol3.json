@@ -382,5 +382,26 @@
   "gates_after": [
    "禁用词1处"
   ]
+ },
+ "106": {
+  "score": 10,
+  "chars_before": 2959,
+  "index_before": 85,
+  "gates_before": [
+   "出现禁用词：积分"
+  ],
+  "issues": [
+   {
+    "type": "门槛",
+    "desc": "出现禁用词：积分",
+    "how": ""
+   }
+  ],
+  "fixed": true,
+  "tries": 1,
+  "light_rechecked": true,
+  "chars_after": 3399,
+  "index_after": 85,
+  "gates_after": []
  }
 }
