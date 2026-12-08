@@ -1,0 +1,22 @@
+{
+ "286": {
+  "score": 10,
+  "chars_before": 4232,
+  "issues": [
+   {
+    "type": "硬检",
+    "desc": "字数过多：4232字，删过场与重复，压到3800以内",
+    "how": ""
+   }
+  ],
+  "fixed": true,
+  "at": "2026-12-08 19:13",
+  "chars_after": 3701,
+  "qc_fixed": [
+   "合并碎段/去重句"
+  ],
+  "qc_ok": true,
+  "qc_left": "",
+  "index": 89
+ }
+}
