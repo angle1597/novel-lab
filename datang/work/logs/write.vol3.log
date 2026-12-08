@@ -179,3 +179,11 @@
 [12-08 10:02:18] 模型 w99_p0_12_j0 → gemini/gemma-4-31b-it finish=STOP
 [12-08 10:04:32] 模型 w99_trk_j0 → gemini/gemma-4-31b-it finish=STOP
 [12-08 10:04:32] 第99章 约束卡核对给了不合格但没写理由，视为误判：{'must': True, 'forbid_hit': True, 'time': True, 'ending': True, 'why': ''}
+[12-08 10:04:35] 第99章 定稿：3219字 指数87 
+[12-08 10:04:35] ===== 第100章 开写
+[12-08 10:17:31] 模型 w100_d0 → zai/glm-4.7-flash finish=stop
+[12-08 10:31:15] 模型 w100_ext0 → gemini/gemma-4-31b-it finish=STOP
+[12-08 10:31:15] 第100章 续写缺失场景 2206→3330字
+[12-08 10:31:15] 第100章 质检第1轮未过：['禁用/句式：禁用词「一抹」×1', '现代物/现代词：酒精', '去味指数84<85']
+[12-08 10:33:46] 模型 w100_p0_0_j0 → gemini/gemma-4-26b-a4b-it finish=STOP
+[12-08 10:34:56] 模型 w100_trk_j0 → gemini/gemma-4-31b-it finish=STOP
