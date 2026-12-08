@@ -266,3 +266,8 @@
 [12-08 08:17:23] llm ok rv311_fix gemini#2/gemini-flash-lite-latest 6秒
 [12-08 08:17:23] 第311章修稿未过门槛：去味84<85；禁用词1处
 [12-08 08:17:24] 第311章 修稿队列第1次：新稿未过门槛，原稿保留；格式修稿（2026-12-08 用户反馈）：叙事段过长：3段
+[12-08 08:17:27] llm ok rv313_fix_light gemini#2/gemini-flash-lite-latest 0秒
+[12-08 08:17:27] 第313章 轻修：2→1项未过
+[12-08 08:17:28] llm ok rv313_track gemini#2/gemini-flash-lite-latest 0秒
+[12-08 08:17:38] llm ok rv313_fix gemini/gemini-3.1-flash-lite-preview 9秒
+[12-08 08:17:39] 第313章 评分9 去味90 字数2891→2821 已修；破折号4处，旁白不用破折号
