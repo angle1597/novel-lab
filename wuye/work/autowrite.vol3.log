@@ -583,3 +583,12 @@
 [12-08 10:26:17] llm ok ch92_fix3 gemini/gemini-3.1-flash-lite-preview 5秒
 [12-08 10:26:18] 第92章 体检(修3轮后): ok=False 去味指数=96 字数=2577
 [12-08 10:26:18] 第92章修3轮仍不达收稿门槛（字数2577），草稿存 work/repair/，进待精修队列，跳过
+[12-08 10:27:50] llm ok ch93_draft gemini/gemma-4-31b-it 90秒
+[12-08 10:27:50] 第93章 体检(修0轮后): ok=False 去味指数=71 字数=2770 禁用词3 qc:段落过碎：叙述段里单句成段 17/40=42%（上限40%）
+[12-08 10:28:09] llm ok ch93_fix1 gemini/gemini-3.1-flash-lite-preview 18秒
+[12-08 10:28:10] 第93章 体检(修1轮后): ok=False 去味指数=79 字数=2697 禁用词1
+[12-08 10:28:16] llm ok ch93_fix2 gemini/gemini-3.1-flash-lite-preview 6秒
+[12-08 10:28:16] 第93章 体检(修2轮后): ok=False 去味指数=79 字数=2940
+[12-08 10:28:22] llm ok ch93_fix3 gemini/gemini-3.1-flash-lite-preview 5秒
+[12-08 10:28:23] 第93章 体检(修3轮后): ok=False 去味指数=79 字数=2937
+[12-08 10:28:23] 第93章修3轮仍不达收稿门槛（去味79<85），草稿存 work/repair/，进待精修队列，跳过
