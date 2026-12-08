@@ -286,5 +286,22 @@
   "tries": 1,
   "light_rechecked": true,
   "gates_after": []
+ },
+ "214": {
+  "score": 9,
+  "chars_before": 3035,
+  "index_before": 86,
+  "gates_before": [],
+  "issues": [
+   {
+    "type": "4",
+    "desc": "章尾部分提到‘永远算不平’的自嘲，略带有一丝过于强烈的总结性抒情，且结尾钩子对于账目差距的具象化描写稍显单薄。",
+    "how": "结尾钩子建议更明确地列出财务审计结果，突出108个月的亏损额，直接切入下一章报刊亭查账的动机。"
+   }
+  ],
+  "fixed": false,
+  "tries": 1,
+  "light_rechecked": true,
+  "gates_after": []
  }
 }
