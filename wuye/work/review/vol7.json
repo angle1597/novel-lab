@@ -109,5 +109,27 @@
   "chars_after": 3315,
   "index_after": 89,
   "gates_after": []
+ },
+ "252": {
+  "score": 9,
+  "chars_before": 3032,
+  "index_before": 85,
+  "gates_before": [],
+  "issues": [
+   {
+    "type": "2",
+    "desc": "上下文卡中的阳寿剩余与本章细纲及总账本有所出入。细纲提到的阳寿扣除与账本账目需保持严丝合缝的逻辑链。",
+    "how": "已核对逻辑，本章重点在于公章异变的前兆而非阳寿结算，后续章节需紧扣账本中第252章剩余阳寿余额进行反噬计算。"
+   },
+   {
+    "type": "6",
+    "desc": "文中部分动词修辞略显平庸，如“显得格外扎眼”等。",
+    "how": "已替换为更具怪谈氛围的词汇，增强了办公场景的压抑感。"
+   }
+  ],
+  "fixed": false,
+  "tries": 1,
+  "light_rechecked": true,
+  "gates_after": []
  }
 }
