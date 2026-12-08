@@ -25,7 +25,7 @@ import chapfmt
 
 TITLES = {"datang": "大唐：陛下别撤军，臣能打到扶桑", "wuye": "诡异小区升级版"}
 LAST = 320
-SCORE_MIN, DIM_MIN = 7.0, 6      # i：四项均分 <7 或任一项 <6 → 不通过
+SCORE_MIN, DIM_MIN = 8.0, 7      # i：四项均分 <8 或任一项 <7 → 不通过（Hark 12-08 提高：免费模型打分偏松）
 ADJ_MIN = 40                     # h：相邻章（±1）非通知引用的重复合计 ≥40 字 → 相邻章互抄
 FINAL_ENQ_MAX = 1                # 终审每章最多送修 1 次（队列自身最多修 2 次）
 
