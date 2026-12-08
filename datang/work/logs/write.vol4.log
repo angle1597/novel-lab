@@ -325,3 +325,13 @@
 [12-08 14:46:19] 模型 w152_p1_0_j0 → gemini#2/gemini-3.1-flash-lite finish=STOP
 [12-08 14:46:26] 模型 w152_trk_j0 → gemini#2/gemini-3.1-flash-lite-preview finish=STOP
 [12-08 14:46:26] 第152章 约束卡核对给了不合格但没写理由，视为误判：{'must': True, 'forbid_hit': True, 'time': True, 'ending': True, 'why': ''}
+[12-08 14:46:27] 第152章 定稿：3662字 指数93 
+[12-08 14:46:27] ===== 第153章 开写
+[12-08 14:46:45] 模型 w153_d0 → gemini#2/gemini-3.1-flash-lite-preview finish=STOP
+[12-08 14:47:47] 模型 w153_ext0 → gemini#2/gemini-3.1-flash-lite-preview finish=STOP
+[12-08 14:47:47] 第153章 续写缺失场景 2032→3408字
+[12-08 14:47:47] 第153章 质检第1轮未过：['禁用/句式：禁用词「不容置疑」×1', '现代物/现代词：效率、原理', '去味指数84<85']
+[12-08 14:50:10] 模型 w153_p0_0_j0 → gemini/gemma-4-31b-it finish=STOP
+[12-08 14:51:23] 模型 w153_p0_12_j0 → gemini/gemma-4-31b-it finish=STOP
+[12-08 14:51:29] 模型 w153_trk_j0 → gemini#2/gemini-3.1-flash-lite finish=STOP
+[12-08 14:51:29] 第153章 约束卡核对给了不合格但没写理由，视为误判：{'must': True, 'forbid_hit': True, 'time': True, 'ending': True, 'why': ''}
