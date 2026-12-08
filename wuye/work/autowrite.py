@@ -128,7 +128,9 @@ def plot_rules():
     return rd("work/prompts/plot_rules.md").strip()
 
 def opening(n):
-    return f"\n【开篇要求（第1–3章）】{CFG['opening_rule']}" if n <= 3 else ""
+    """第1–3章：book.json 的开篇要求 + work/prompts/opening_rules.md 黄金三章规则（2026-12-08 读者反馈开头太长太AI）。"""
+    if n > 3: return ""
+    return f"\n【开篇要求（第1–3章）】{CFG['opening_rule']}\n" + rd("work/prompts/opening_rules.md").strip()
 
 def vol_of(n):
     return LG.vol_of(n, VOLS)

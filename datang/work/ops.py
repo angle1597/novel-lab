@@ -7,6 +7,10 @@ import cfg, core, facts as F
 from core import rd, wr, log, N
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "originality")); import prompt_hook as OH
 
+def opening_rules(n):
+    """第1–3章黄金三章规则（work/prompts/opening_rules.md，2026-12-08）；其余章返回空串。"""
+    return rd("work/prompts/opening_rules.md").strip() if n <= 3 else ""
+
 def orig_rules(n):
     """2026-12-08 原创性审查：修稿/补写提示词都带上禁区；第 n 章若在原创性待修队列，再带上必须换写法的句子。"""
     return (OH.block("datang") + "\n" + OH.chapter_note("datang", n)).strip()
@@ -189,6 +193,7 @@ def edit_full(n, text, title, instructions, tag, ol="", min_ratio=0.85, tries=2)
 {HARD_RULES}
 {DEAI_GUIDE}
 {orig_rules(n)}
+{opening_rules(n)}
 【修改指令】\n{instructions}
 {('【本章细纲】' + chr(10) + ol) if ol else ''}
 【原稿（约{c}字）】\n{text}"""

@@ -130,7 +130,7 @@ def audit(n, path):
 {A.ANTI_COPY}
 【本章正文】\n{text}
 检查：1偏离细纲或漏掉关键事件 2与上一章/上下文卡矛盾（人名、地点、第几夜、阳寿账、已生效通知、谁死谁活） 3违反红线 4情节重复、原地打转、注水 5人物降智或OOC 6明显AI腔（总结升华、排比空话、仿佛/不禁/一丝之类） 7章末没有钩子 8违反【剧情与设定硬要求】（阳寿无来由回填、反噬无声复位、投票/登记当武器、通知越出管辖范围、打脸后无实际收获、配角只当摆设、对手降智）。
-{A.plot_rules()}
+{A.plot_rules()}{A.opening(n)}
 JSON格式：{{"score":1到10的整数,"verdict":"ok或fix","issues":[{{"type":"上面编号对应的类别","desc":"具体问题，指出原句或段落位置","how":"怎么改"}}]}}
 score≥8且无1/2/3类问题时 verdict=ok。"""
     out = A.gemini(p, f"rv{n}_track")   # track 角色：Gemma 优先，额度最宽
@@ -147,7 +147,7 @@ def repair(n, path, issues, chars, adopt_better=False):
 【本章细纲】\n{A.outline_of(n) or '（缺）'}
 【上一章结尾】\n{A.rd(f"novel/chapters/第{n-1:03d}章.md")[-1200:]}
 【卷上下文卡】\n{A.rd(A.T('context-card.md'))[:2500]}
-【反AI味要点】\n{A.rules()[:2000]}
+【反AI味要点】\n{A.rules()[:2000]}{A.opening(n)}
 {DE.GUIDE}
 {A.ANTI_COPY}
 {A.OH.chapter_note("wuye", n)}

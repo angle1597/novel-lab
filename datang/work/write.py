@@ -50,6 +50,7 @@ def draft_prompt(n, title, ol, note="", card=""):
 【文风样本（第1章开头，照这个味道写）】\n{voice()}
 【反AI味手册】\n{ops.rules()}
 {ops.GUIDE_RULES}
+{ops.opening_rules(n)}
 {ops.HARD_RULES.replace('第一行写章头', f'第一行写“# 第{n}章 {title}”')}
 {('【上次此章没过关的原因，这次必须避免】' + chr(10) + note) if note else ''}"""
 

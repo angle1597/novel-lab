@@ -1,0 +1,42 @@
+name: opening-rewrite
+# 2026-12-08 开篇改写评测（读者反馈 wuye 第1章开头太长太AI）：wuye 第1–3章各生成 K 个候选（免费模型，opening_rules.md），
+# 用 deai_metrics / fluency / 本书原质检 / final_review 编辑打分选最佳；datang 第1–3章只打分体检不改写。
+# 只写 results/opening-rewrite/<书>/，正文不动。手动触发。
+on:
+  workflow_dispatch:
+    inputs:
+      chapters: {description: "章号（逗号分隔）", default: "1,2,3"}
+      k: {description: "每章候选数", default: "3"}
+      judge: {description: "每稿编辑打分次数", default: "2"}
+      minutes: {description: "每本最多几分钟", default: "40"}
+permissions:
+  contents: write
+concurrency: {group: opening-rewrite, cancel-in-progress: false}
+env:
+  GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+  GEMINI_API_KEY_2: ${{ secrets.GEMINI_API_KEY_2 }}
+  ZAI_API_KEY: ${{ secrets.ZAI_API_KEY }}
+  GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+  MODELSCOPE_API_KEY: ${{ secrets.MODELSCOPE_API_KEY }}
+  OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix: {book: [wuye, datang]}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: {node-version: 20}
+      - run: git config user.name hark-bot && git config user.email hark-bot@users.noreply.github.com
+      - name: run
+        run: LLM_LANE=${{ matrix.book == 'datang' && 7 || 8 }} python3 tools/opening_rewrite.py --book ${{ matrix.book }} --chapters "${{ inputs.chapters }}" --k ${{ inputs.k }} --judge ${{ inputs.judge }} --minutes ${{ inputs.minutes }} ${{ matrix.book == 'wuye' && '--rewrite' || '' }}
+      - name: commit results only
+        if: always()
+        run: |
+          [ -f results/opening-rewrite/${{ matrix.book }}/report.md ] || { echo "没有生成报告" >> "$GITHUB_STEP_SUMMARY"; exit 1; }
+          git add results/opening-rewrite/${{ matrix.book }}
+          git diff --cached --quiet || git commit -qm "opening-rewrite ${{ matrix.book }} 开篇评测结果"
+          bash tools/safe_push.sh -o "results/opening-rewrite/${{ matrix.book }}/"
