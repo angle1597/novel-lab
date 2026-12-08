@@ -700,5 +700,21 @@
   "qc_ok": true,
   "qc_left": "",
   "index": 90
+ },
+ "32": {
+  "score": null,
+  "chars_before": 3434,
+  "issues": [],
+  "fixed": true,
+  "at": "2026-12-08 23:24",
+  "chars_after": 3715,
+  "deai": null,
+  "qc_fixed": [
+   "合并碎段/去重句",
+   "逐段修5段"
+  ],
+  "qc_ok": true,
+  "qc_left": "",
+  "index": 91
  }
 }
