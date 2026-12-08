@@ -332,3 +332,12 @@
 [12-08 09:03:29] 模型 w71_p0_12_j0 → zai/glm-4.7-flash finish=stop
 [12-08 09:04:36] 模型 w71_trk_j0 → gemini/gemma-4-31b-it finish=STOP
 [12-08 09:04:36] 第71章 约束卡核对给了不合格但没写理由，视为误判：{'must': True, 'forbid_hit': True, 'time': True, 'ending': True, 'why': ''}
+[12-08 09:04:38] 第71章 定稿：3489字 指数90 
+[12-08 09:04:38] ===== 第72章 开写
+[12-08 09:06:38] 模型 w72_d0 → gemini/gemma-4-31b-it finish=STOP
+[12-08 09:06:42] 模型 w72_ext0 → groq/openai/gpt-oss-120b finish=stop
+[12-08 09:06:42] 第72章 续写缺失场景 2583→3166字
+[12-08 09:06:42] 第72章 质检第1轮未过：['禁用/句式：禁用词「眼中闪过」×1', '禁用/句式：禁用词「这意味着」×1', '禁用/句式：旁白破折号 ×1', '去味指数84<85']
+[12-08 09:13:34] 模型 w72_p0_0_j0 → gemini/gemma-4-31b-it finish=STOP
+[12-08 09:14:30] 模型 w72_p0_12_j0 → gemini/gemma-4-31b-it finish=STOP
+[12-08 09:16:06] 模型 w72_trk_j0 → gemini/gemma-4-31b-it finish=STOP
