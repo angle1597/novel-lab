@@ -1,0 +1,148 @@
+{
+ "book": "wuye",
+ "title": "诡异小区升级版",
+ "at": "2026-12-08 18:47",
+ "range": [
+  1,
+  40
+ ],
+ "status": "TRIAL",
+ "items": {
+  "a": {
+   "name": "a 章数/章号/空章/字数",
+   "pass": false,
+   "done": true,
+   "chapters": [
+    36
+   ],
+   "count": 1,
+   "note": "全书 250 章（试跑范围 1–40，章数=320 不判）"
+  },
+  "b": {
+   "name": "b 逐章质检",
+   "pass": false,
+   "done": true,
+   "chapters": [
+    2,
+    3,
+    4,
+    5,
+    7,
+    10,
+    12,
+    17,
+    20,
+    21,
+    22,
+    26,
+    30,
+    33,
+    35,
+    38
+   ],
+   "count": 16,
+   "note": ""
+  },
+  "c": {
+   "name": "c 修稿队列/待重修清单为空",
+   "pass": false,
+   "done": true,
+   "chapters": [
+    3,
+    4,
+    5,
+    7,
+    10,
+    20,
+    22,
+    33,
+    35,
+    36
+   ],
+   "count": 10,
+   "note": ""
+  },
+  "d": {
+   "name": "d 原创性（竞品）无高风险",
+   "pass": true,
+   "done": true,
+   "chapters": [],
+   "count": 0,
+   "note": "文本层+设定层在内存里按 originality/scan.py 同一算法与阈值重扫本次范围；结构层（细纲 vs 竞品，需模型）沿用 originality 每日扫描结果"
+  },
+  "e": {
+   "name": "e 连贯性无未解决严重问题",
+   "pass": false,
+   "done": true,
+   "chapters": [
+    27,
+    28,
+    33
+   ],
+   "count": 3,
+   "note": "读 continuity/check.py 生成的台账与队列；全书终审的工作流会先跑一次 check.py 补抽新/被改章"
+  },
+  "f": {
+   "name": "f 阳寿账本余额≥6且与正文一致",
+   "pass": false,
+   "done": true,
+   "chapters": [
+    3,
+    5
+   ],
+   "count": 2,
+   "note": ""
+  },
+  "g": {
+   "name": "g 精修清单未处理条目",
+   "pass": false,
+   "done": true,
+   "chapters": [
+    1,
+    2,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    19,
+    20,
+    21,
+    28,
+    32,
+    33,
+    34,
+    35,
+    38,
+    39,
+    40
+   ],
+   "count": 20,
+   "note": "以 research/精修清单.md 的“- [ ]”为准，做完改“- [x]”"
+  },
+  "h": {
+   "name": "h 全书跨章重复段落",
+   "pass": false,
+   "done": true,
+   "chapters": [
+    14,
+    22,
+    38
+   ],
+   "count": 3,
+   "note": "13 字片段比对（originality/fingerprint.py 同一算法）；相邻章互抄的送修后一章"
+  },
+  "i": {
+   "name": "i 关键章编辑打分",
+   "pass": true,
+   "done": true,
+   "chapters": [],
+   "count": 0,
+   "note": "复用本书 work/llm.py 免费模型链（role=track）"
+  }
+ },
+ "enqueue": null,
+ "seconds": 28
+}
