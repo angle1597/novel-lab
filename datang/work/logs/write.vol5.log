@@ -443,3 +443,14 @@
 [12-08 16:12:18] 模型 w192_p0_12_j0 → gemini/gemini-3.5-flash-lite finish=STOP
 [12-08 16:12:31] 模型 w192_trk_j0 → gemini#2/gemini-3.1-flash-lite finish=STOP
 [12-08 16:12:31] 第192章 约束卡核对给了不合格但没写理由，视为误判：{'must': True, 'forbid_hit': True, 'time': True, 'ending': True, 'why': ''}
+[12-08 16:12:33] 第192章 定稿：2998字 指数92 
+[12-08 16:12:33] ===== 第193章 开写
+[12-08 16:12:43] 模型 w193_d0 → gemini#2/gemini-3.1-flash-lite finish=STOP
+[12-08 16:12:53] 模型 w193_ext0 → gemini#2/gemini-3.1-flash-lite finish=STOP
+[12-08 16:12:53] 第193章 续写段2362字，补完会超上限，丢弃
+[12-08 16:13:06] 模型 w193_ext1 → gemini#2/gemini-3.1-flash-lite finish=STOP
+[12-08 16:13:06] 第193章 续写缺失场景 1836→3318字
+[12-08 16:13:06] 第193章 质检第1轮未过：['禁用/句式：禁用词「瞬间」×1', '禁用/句式：禁用词「一丝」×1', '禁用/句式：禁用词「一抹」×1', '现代物/现代词：惯性、营养', '重复：整句重复 码头上，几艘挂着医署旗帜的小船正在艰难靠岸，船板', '去味指数82<85']
+[12-08 16:13:13] 模型 w193_p0_0_j0 → gemini#2/gemini-3.1-flash-lite finish=STOP
+[12-08 16:13:21] 模型 w193_p0_12_j0 → gemini/gemini-3.1-flash-lite finish=STOP
+[12-08 16:13:25] 模型 w193_trk_j0 → gemini#2/gemini-3.5-flash-lite finish=STOP
