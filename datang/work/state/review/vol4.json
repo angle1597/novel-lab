@@ -1006,5 +1006,23 @@
   "qc_ok": true,
   "qc_left": "",
   "index": 93
+ },
+ "158": {
+  "score": 10,
+  "chars_before": 3571,
+  "issues": [
+   {
+    "type": "硬检",
+    "desc": "对白引号不配对2段（如：正说着，偏门外传一阵沉重的脚步声。老秦头…），人物说出口的话必须用全角“”完整括起",
+    "how": ""
+   }
+  ],
+  "fixed": true,
+  "at": "2026-12-09 03:38",
+  "chars_after": 3877,
+  "deai": null,
+  "qc_ok": true,
+  "qc_left": "",
+  "index": 95
  }
 }
