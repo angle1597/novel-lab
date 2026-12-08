@@ -832,5 +832,23 @@
   "qc_ok": true,
   "qc_left": "",
   "index": 99
+ },
+ "152": {
+  "score": 9,
+  "chars_before": 3662,
+  "issues": [
+   {
+    "type": "硬检",
+    "desc": "对白引号不配对2段（如：“中间的空档用不着人去填，用眼睛和蹄子填…），人物说出口的话必须用全角“”完整括起",
+    "how": ""
+   }
+  ],
+  "fixed": true,
+  "at": "2026-12-09 03:02",
+  "chars_after": 3677,
+  "deai": null,
+  "qc_ok": true,
+  "qc_left": "",
+  "index": 98
  }
 }
