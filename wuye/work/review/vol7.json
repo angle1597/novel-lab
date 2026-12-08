@@ -273,5 +273,28 @@
   "tries": 1,
   "light_rechecked": true,
   "gates_after": []
+ },
+ "264": {
+  "score": 9,
+  "chars_before": 3056,
+  "index_before": 85,
+  "gates_before": [
+   "阳寿余额写成负数：阳寿已经赤字到了-536.7个月（删掉余额数字，只写他感到的代价，不写账面余额）"
+  ],
+  "issues": [
+   {
+    "type": "门槛",
+    "desc": "阳寿余额写成负数：阳寿已经赤字到了-536.7个月（删掉余额数字，只写他感到的代价，不写账面余额）",
+    "how": ""
+   }
+  ],
+  "fixed": false,
+  "tries": 1,
+  "light_rechecked": true,
+  "chars_after": 3024,
+  "index_after": 85,
+  "gates_after": [
+   "阳寿余额写成负数：阳寿已经赤字到了-536.7个月（删掉余额数字，只写他感到的代价，不写账面余额）"
+  ]
  }
 }
