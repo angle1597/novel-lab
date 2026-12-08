@@ -350,7 +350,8 @@
    }
   ],
   "fixed": false,
-  "gates_after": []
+  "gates_after": [],
+  "light_rechecked": true
  },
  "12": {
   "score": 8,
