@@ -10,7 +10,7 @@ on:
     inputs:
       books: {description: "哪几本，JSON 数组", default: '["datang","wuye"]'}
       range: {description: "强制检查的章号范围，如 1-80；留空=上次检查后的新章", default: ""}
-      minutes: {description: "每本书最多跑几分钟", default: "45"}
+      minutes: {description: "每本书最多跑几分钟", default: "50"}
       full: {description: "true=忽略缓存全部重抽", default: "false"}
 permissions:
   contents: write
@@ -35,7 +35,7 @@ jobs:
       - run: git config user.name hark-bot && git config user.email hark-bot@users.noreply.github.com
       - name: check
         run: |
-          ARGS="--book ${{ matrix.book }} --minutes ${{ github.event.inputs.minutes || '45' }} --workers 3"
+          ARGS="--book ${{ matrix.book }} --minutes ${{ github.event.inputs.minutes || '50' }} --workers 3"
           [ -n "${{ github.event.inputs.range }}" ] && ARGS="$ARGS --range ${{ github.event.inputs.range }}"
           [ "${{ github.event.inputs.full }}" = "true" ] && ARGS="$ARGS --full"
           LLM_LANE=${{ matrix.book == 'datang' && '3' || '6' }} python3 continuity/check.py $ARGS 2> >(tee /tmp/llm.err >&2)
