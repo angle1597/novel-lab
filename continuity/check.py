@@ -152,7 +152,7 @@ def seed(B):
             s["source"].append("datang/novel/tracking/ledger.md")
             sec = read(lp).split("## 人物状态", 1)[-1].split("\n## ", 1)[0]
             for m in re.finditer(r"^\|\s*([^|\s]{2,6})\s*\|", sec, re.M):
-                if m.group(1) not in ("人物", "---") and m.group(1) not in s["names"]: s["names"].append(m.group(1))
+                if m.group(1) not in ("人物", "---") and m.group(1) not in s["names"] and not GENERIC.fullmatch(m.group(1)): s["names"].append(m.group(1))
         s["later_places"] = {str(k): v for k, v in C.LATER_PLACES.items()}
     else:
         fm = os.path.join(ROOT, "wuye", "novel", "facts.md")
@@ -291,6 +291,11 @@ def sim(a, b):
     A, Bb = bigrams(a), bigrams(b)
     return len(A & Bb) / max(1, len(A | Bb))
 
+GENERIC = re.compile(r"(?:一名|一个|那名|那个|两名|几名|众)?.{0,3}(?:斥候|士兵|亲兵|传令兵|兵卒|小兵|探子|哨兵|守卫|护卫|侍卫|亲卫|军士|士卒|将士|太监|宦官|内侍|宫女|使者|信使|百姓|村民|路人|刺客|死士|细作|黑衣人|保安|住户|业主|邻居|快递员|老者|妇人|男子|女子|少年|众人|敌将|敌兵|倭兵|俘虏)")
+def generic(name, S):
+    """无名龙套（“斥候”“一名倭兵”）不进生死台账：同一称呼是不同的人，死了一个不代表后面的都是死人。"""
+    return bool(GENERIC.fullmatch(name or ""))
+
 def tgt(x):
     return norm(re.split(r"[（(]", x or "", 1)[0])
 
@@ -304,7 +309,8 @@ def analyze(B, S, st, deadline, budget, texts):
     # 1) 死亡台账：正文抽出的死亡（原文校验过）+ 账本/史实
     deaths = collections.defaultdict(list)
     for n in sorted(ex):
-        for d in ex[n]["deaths"]: deaths[d["name"]].append((n, d))
+        for d in ex[n]["deaths"]:
+            if not generic(d["name"], S): deaths[d["name"]].append((n, d))
     dead_at = {nm: L[0][0] for nm, L in deaths.items()}
     for x in S["dead"]:
         if x.get("ledger_only") or x["chapter"] <= 0: continue
@@ -331,6 +337,17 @@ def analyze(B, S, st, deadline, budget, texts):
             r = confirm(B, cache, key, cf_prompt(B, n, ctx, f"{base}已在第{d}章死去。这段里{base}是不是以活人身份当下亲口说话或亲自行动？"), texts[n], deadline, budget)
             if r is None: pending += 1; continue
             if r["real"]: add(n, "死人复活", 3, f"{base}已在第{d}章死去，第{n}章又以活人身份说话/行动", r["quote"], f"把{base}的戏份换给在世人物，或改成回忆/转述；{base}死于第{d}章")
+    # 1c) 写死后又在≥3章以活人出场：多半是“死”的那一章写错了（误杀），只把死亡那章进队改成重伤/失踪/被救，后面各章不动
+    first_death = {nm: L[0] for nm, L in deaths.items()}
+    by = collections.defaultdict(list)
+    for x in issues:
+        if x["kind"] == "死人复活": by[x["desc"].split("已在第", 1)[0]].append(x)
+    for nm, L in by.items():
+        if len(L) < 3 or nm not in first_death: continue
+        d, dq = first_death[nm]
+        if int(re.search(r"已在第(\d+)章", L[0]["desc"]).group(1)) != d: continue   # 死期来自账本/史实的，不按误杀处理
+        for x in L: issues.remove(x)
+        add(d, "误杀", 3, f"{nm}在第{d}章写死了，但后文第{'、'.join(str(x['n']) for x in L[:12])}章仍以活人身份出场（如第{L[0]['n']}章“{L[0]['quote'][:40]}”），以后文为准", dq["quote"], f"把第{d}章{nm}的死亡改成重伤/昏迷/失踪/被救，不写死；若剧情必须死，改为后文那些章的问题（另行处理）")
     # 2) 重大事件重复/倒退
     evs = []
     for n in sorted(ex):
