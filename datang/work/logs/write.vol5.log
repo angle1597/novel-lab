@@ -249,3 +249,21 @@
 [12-08 14:46:00] 模型 w179_p0_12_j0 → gemini#2/gemini-3.1-flash-lite-preview finish=STOP
 [12-08 14:46:37] 模型 w179_trk_j0 → gemini#2/gemini-3.1-flash-lite-preview finish=STOP
 [12-08 14:46:37] 第179章 约束卡核对给了不合格但没写理由，视为误判：{'must': True, 'forbid_hit': True, 'time': True, 'ending': True, 'why': ''}
+[12-08 14:46:39] 第179章 定稿：3941字 指数91 
+[12-08 14:46:39] ===== 第180章 开写
+[12-08 14:46:50] 模型 w180_d0 → gemini#2/gemini-3.1-flash-lite-preview finish=STOP
+[12-08 14:49:52] 模型 w180_ext0 → gemini#2/gemma-4-31b-it finish=STOP
+[12-08 14:49:52] 第180章 续写段3115字，补完会超上限，丢弃
+[12-08 14:50:12] 模型 w180_ext1 → gemini#2/gemini-3.1-flash-lite finish=STOP
+[12-08 14:50:12] 第180章 续写段2783字，补完会超上限，丢弃
+[12-08 14:50:12] 第180章 质检第1轮未过：['字数2188（要求2800–4300）', '禁用/句式：禁用词「一丝」×2', '禁用/句式：禁用词「眼中闪过」×1', '去味指数78<85']
+[12-08 14:50:27] 模型 w180_p0_0_j0 → gemini#2/gemini-3.1-flash-lite finish=STOP
+[12-08 14:50:41] 模型 w180_e0_edit0 → gemini#2/gemini-3.1-flash-lite finish=STOP
+[12-08 14:51:03] 模型 w180_x0_ext0 → gemini#2/gemini-3.1-flash-lite-preview finish=STOP
+[12-08 14:51:03] 第180章 续写段2699字，补完会超上限，丢弃
+[12-08 14:51:19] 模型 w180_x0_ext1 → gemini#2/gemini-3.1-flash-lite-preview finish=STOP
+[12-08 14:51:19] 第180章 续写缺失场景 2083→3542字
+[12-08 14:51:19] 第180章 质检第2轮未过：['禁用/句式：禁用词「不禁」×1', '禁用/句式：禁用词「一丝」×1', '禁用/句式：禁用词「不容置疑」×1', '去味指数78<85']
+[12-08 14:53:09] 模型 w180_p1_0_j0 → gemini#2/gemma-4-31b-it finish=STOP
+[12-08 14:53:21] 模型 w180_trk_j0 → gemini#2/gemini-3.1-flash-lite finish=STOP
+[12-08 14:53:21] 第180章 约束卡核对给了不合格但没写理由，视为误判：{'must': True, 'forbid_hit': True, 'time': True, 'ending': True, 'why': ''}
