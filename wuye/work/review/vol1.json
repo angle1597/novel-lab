@@ -524,11 +524,11 @@
    }
   ],
   "fixed": false,
-  "tries": 3,
+  "tries": 4,
   "light_rechecked": true,
-  "chars_after": 1806,
+  "orig_tries": 2,
+  "chars_after": 2640,
   "index_after": 91,
-  "orig_tries": 1,
   "gates_after": [
    "有半角引号，对白改用全角“”",
    "引号外出现第一/二人称16句（如：\"家里老人喝不了那红水，你这……｜你抢钱呢？），多半是漏了引号的对白，补上全角“”"
