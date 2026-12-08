@@ -141,5 +141,16 @@
   "tries": 1,
   "light_rechecked": true,
   "gates_after": []
+ },
+ "62": {
+  "score": 9,
+  "chars_before": 2957,
+  "index_before": 85,
+  "gates_before": [],
+  "issues": [],
+  "fixed": false,
+  "tries": 1,
+  "light_rechecked": true,
+  "gates_after": []
  }
 }
