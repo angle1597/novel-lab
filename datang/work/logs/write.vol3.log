@@ -246,3 +246,11 @@
 [12-08 12:03:19] 模型 w107_p0_12_j0 → gemini/gemma-4-31b-it finish=STOP
 [12-08 12:04:53] 模型 w107_trk_j0 → gemini/gemma-4-31b-it finish=STOP
 [12-08 12:04:53] 第107章 约束卡核对给了不合格但没写理由，视为误判：{'must': True, 'forbid_hit': True, 'time': True, 'ending': True, 'why': ''}
+[12-08 12:11:53] ===== 第108章 开写
+[12-08 12:18:52] 模型 w108_d0 → gemini/gemma-4-26b-a4b-it finish=STOP
+[12-08 12:21:37] 模型 w108_ext0 → gemini/gemma-4-31b-it finish=STOP
+[12-08 12:21:37] 第108章 续写缺失场景 2597→3414字
+[12-08 12:21:37] 第108章 质检第1轮未过：['禁用/句式：禁用词「一丝」×2', '禁用/句式：禁用词「一抹」×1', '禁用/句式：禁用词「不易察觉」×1', '去味指数70<85']
+[12-08 12:24:19] 模型 w108_p0_0_j0 → gemini/gemma-4-31b-it finish=STOP
+[12-08 12:25:24] 模型 w108_p0_12_j0 → gemini/gemma-4-31b-it finish=STOP
+[12-08 12:27:27] 模型 w108_trk_j0 → gemini/gemma-4-31b-it finish=STOP
