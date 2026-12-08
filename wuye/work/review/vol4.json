@@ -216,5 +216,26 @@
   "tries": 1,
   "light_rechecked": true,
   "gates_after": []
+ },
+ "144": {
+  "score": 10,
+  "chars_before": 3101,
+  "index_before": 92,
+  "gates_before": [
+   "破折号4处，旁白不用破折号"
+  ],
+  "issues": [
+   {
+    "type": "门槛",
+    "desc": "破折号4处，旁白不用破折号",
+    "how": ""
+   }
+  ],
+  "fixed": true,
+  "tries": 1,
+  "light_rechecked": true,
+  "chars_after": 2991,
+  "index_after": 89,
+  "gates_after": []
  }
 }
