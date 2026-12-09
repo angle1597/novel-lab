@@ -2,18 +2,20 @@
  "chapters": {
   "datang": {
    "183": {
-    "stage": "alt_requested",
+    "stage": "passed",
     "at": 1796825449.1068282,
     "kind": "repair",
     "vol": 5,
     "prefer": "groq,zai,modelscope"
    },
    "216": {
-    "stage": "alt_requested",
+    "stage": "released",
     "at": 1796825449.1068974,
     "kind": "repair",
     "vol": 6,
-    "prefer": "groq,zai,modelscope"
+    "prefer": "groq,zai,modelscope",
+    "released_at": "2026-12-09 22:17",
+    "why": "换族重写仍未过：复核后质检仍未过：禁用/句式：心理总结句（他知道/意识到…是）×1"
    }
   },
   "wuye": {
@@ -505,5 +507,5 @@
   148330973160,
   148330973300
  ],
- "updated_bj": "2026-12-09 22:11"
+ "updated_bj": "2026-12-09 22:17"
 }
