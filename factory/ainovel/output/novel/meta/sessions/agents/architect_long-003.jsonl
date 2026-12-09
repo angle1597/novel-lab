@@ -1,0 +1,1 @@
+{"role":"user","content":[{"type":"text","text":"针对‘北方县城夜市经营’题材进行初始化。因之前的 save_foundation 工具调用触发了 Gemini 校验错误（HTTP 400，提示 Proto 字段结构不匹配），请调整执行策略：不要在单次请求中尝试填充 foundation 的所有数组项。本次请仅针对 premise（创作前提）进行落盘。请严格检查生成的 JSON 结构，确保属性不被错误地包装在不需要的列表（List/Items）中。待 premise 成功存盘后，再分步骤处理大纲、角色与世界规则。"}],"timestamp":"2026-12-09T10:51:52.149105907Z"}
