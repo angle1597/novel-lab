@@ -1386,3 +1386,50 @@
 [12-10 02:25:56] 模型 rq245_qt2_156_j0 → gemini#2/gemma-4-31b-it finish=STOP
 [12-10 02:25:57] 模型 rq245_qt2_168_j0 → groq/qwen/qwen3.8-27b finish=stop
 [12-10 02:25:57] 第245章 评分10 字数3017→3549 已修；引号外出现第一/二人称3句（如：在扶桑这个局里，苏我赤狛就是那个试图控制权柄｜如
+[12-10 02:27:08] ===== 待修队列 第246章 第1次（完整复核）：连贯性审查（通顺）｜原队列：复核后质检仍未过：对白：引号外出现第一/二人称3句（如：他要找那些被苏我赤狛压在底层、渴望翻身的边缘｜苏我赤狛在利用经济手段在扶桑内
+[12-10 02:28:38] 模型 rv246_j0 → gemini/gemma-4-31b-it finish=STOP
+[12-10 02:28:52] 模型 rv246_edit0 → gemini#2/gemini-3.5-flash-lite finish=STOP
+[12-10 02:28:52] 第246章 质检第1轮未过：['禁用/句式：禁用词「深邃」×1', '叙述第一人称', '输出门：对白缺少全角引号“”（人物说出口的话必须用“”括起来）', '对白：引号外出现第一/二人称24句（如：这东西，是能让你们在扶桑社会跃迁阶层的敲门砖｜我们现在面对的是苏我赤狛，他是个聪明人，聪明），多半是漏了引号的对白，补上全角“”']
+[12-10 02:30:08] 模型 rq246_p0_0_j0 → gemini#2/gemma-4-31b-it finish=STOP
+[12-10 02:31:08] 模型 rq246_qt0_0_j0 → gemini#2/gemma-4-26b-a4b-it finish=STOP
+[12-10 02:34:08] 模型 rq246_qt0_12_j0 → gemini#2/gemini-3.5-flash-lite finish=STOP
+[12-10 02:35:33] 模型 rq246_qt0_24_j0 → gemini#2/gemma-4-31b-it finish=STOP
+[12-10 02:36:28] 模型 rq246_qt0_36_j0 → gemini#2/gemma-4-31b-it finish=STOP
+[12-10 02:38:14] 模型 rq246_qt0_48_j0 → gemini#2/gemma-4-26b-a4b-it finish=STOP
+[12-10 02:39:30] 模型 rq246_qt0_60_j0 → gemini#2/gemma-4-31b-it finish=STOP
+[12-10 02:40:54] 模型 rq246_qt0_72_j0 → gemini#2/gemma-4-31b-it finish=STOP
+[12-10 02:41:36] 模型 rq246_qt0_84_j0 → gemini#2/gemma-4-31b-it finish=STOP
+[12-10 02:44:35] 模型 rq246_qt0_96_j0 → gemini/gemma-4-26b-a4b-it finish=STOP
+[12-10 02:46:13] 模型 rq246_qt0_108_j0 → gemini#2/gemma-4-26b-a4b-it finish=STOP
+[12-10 02:47:31] 模型 rq246_qt0_120_j0 → gemini#2/gemma-4-31b-it finish=STOP
+[12-10 02:50:00] 模型 rq246_qt0_132_j0 → gemini#2/gemma-4-31b-it finish=STOP
+[12-10 02:50:00] 第246章 质检第2轮未过：['对白：引号外出现第一/二人称3句（如：他要找那些被苏我赤狛压在下层、渴望翻身的末流｜一个被苏我氏排挤的资深商贾。），多半是漏了引号的对白，补上全角“”']
+[12-10 02:52:03] 模型 rq246_p1_0_j0 → gemini#2/gemma-4-31b-it finish=STOP
+[12-10 02:52:59] 模型 rq246_qt1_0_j0 → gemini#2/gemma-4-31b-it finish=STOP
+[12-10 02:55:08] 模型 rq246_qt1_12_j0 → gemini#2/gemma-4-31b-it finish=STOP
+[12-10 02:56:37] 模型 rq246_qt1_24_j0 → gemini#2/gemma-4-31b-it finish=STOP
+[12-10 02:58:43] 模型 rq246_qt1_36_j0 → gemini#2/gemma-4-31b-it finish=STOP
+[12-10 03:00:36] 模型 rq246_qt1_48_j0 → gemini#2/gemma-4-31b-it finish=STOP
+[12-10 03:02:07] 模型 rq246_qt1_60_j0 → gemini#2/gemma-4-31b-it finish=STOP
+[12-10 03:04:15] 模型 rq246_qt1_72_j0 → gemini#2/gemma-4-31b-it finish=STOP
+[12-10 03:07:12] 模型 rq246_qt1_84_j0 → gemini#2/gemma-4-26b-a4b-it finish=STOP
+[12-10 03:08:26] 模型 rq246_qt1_96_j0 → gemini#2/gemma-4-31b-it finish=STOP
+[12-10 03:08:31] 模型 rq246_qt1_108_j0 → groq/openai/gpt-oss-120b finish=stop
+[12-10 03:08:34] 模型 rq246_qt1_120_j0 → groq/openai/gpt-oss-120b finish=stop
+[12-10 03:10:43] 模型 rq246_qt1_132_j0 → gemini/gemma-4-31b-it finish=STOP
+[12-10 03:10:44] 第246章 质检第3轮未过：['对白：引号外出现第一/二人称3句（如：他要找那些被苏我赤狛压在下层、渴望翻身的末流｜一个被苏我氏排挤的资深商贾。），多半是漏了引号的对白，补上全角“”']
+[12-10 03:12:01] 模型 rq246_p2_0_j0 → gemini#2/gemma-4-31b-it finish=STOP
+[12-10 03:12:33] 模型 rq246_qt2_0_j0 → gemini#2/gemma-4-31b-it finish=STOP
+[12-10 03:14:27] 模型 rq246_qt2_12_j0 → gemini#2/gemma-4-31b-it finish=STOP
+[12-10 03:16:21] 模型 rq246_qt2_24_j0 → gemini#2/gemma-4-26b-a4b-it finish=STOP
+[12-10 03:17:44] 模型 rq246_qt2_36_j0 → gemini#2/gemma-4-31b-it finish=STOP
+[12-10 03:19:52] 模型 rq246_qt2_48_j0 → gemini#2/gemma-4-31b-it finish=STOP
+[12-10 03:21:50] 模型 rq246_qt2_60_j0 → gemini#2/gemma-4-31b-it finish=STOP
+[12-10 03:23:46] 模型 rq246_qt2_72_j0 → gemini/gemma-4-31b-it finish=STOP
+[12-10 03:25:38] 模型 rq246_qt2_84_j0 → gemini/gemma-4-31b-it finish=STOP
+[12-10 03:27:59] 模型 rq246_qt2_96_j0 → gemini/gemma-4-31b-it finish=STOP
+[12-10 03:30:19] 模型 rq246_qt2_108_j0 → gemini#2/gemma-4-31b-it finish=STOP
+[12-10 03:30:21] 模型 rq246_qt2_120_j0 → groq/qwen/qwen3.8-27b finish=stop
+[12-10 03:30:22] 模型 rq246_qt2_132_j0 → groq/qwen/qwen3.8-27b finish=stop
+[12-10 03:34:11] 模型 rq246_e2_edit0 → gemini#2/gemma-4-31b-it finish=STOP
+[12-10 03:34:11] 第246章 评分6 字数3386→3221 已修；重复啰嗦：同一句话连续重复出现两次（本章通顺分4）；指代不清：叙述性文字被错误地加上了对话引号（本章通顺分4）；指代不清：叙述性文字被错误地加上了对话引号（本章通顺分4）；指代不清：叙述性文字被错误地加上了对话引号（本章通顺分4）
