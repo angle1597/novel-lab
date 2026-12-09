@@ -1,0 +1,93 @@
+name: qiusheng-state
+run-name: "qiusheng-state ${{ inputs.mode }}"
+# 游乐园“状态先行”（2026-12-10，设计见 research/状态先行设计.md；脚本 qiusheng/work/state_ledger.py、state_eval.py）。
+# mode=all：回填状态账（异族免费模型从已有正文抽“状态变更”，引文脚本核对）→ 硬规则对账（纯代码，问题进 qiusheng/state/repair_queue.json）
+#           → 埋 10 个错测召回（qiusheng/eval/召回报告.md）→ 召回≥80% 且埋满 10 个才重建 qiusheng/WRITE_ENABLED，否则闸门保持关闭
+#           → 逐章修队列里的章（只改出问题的句子，过原门禁+状态校验才收，3 次不过标待精修、正文不动）。
+# mode=backfill / reconcile / eval / fix：只跑那一步。回填没跑完会自动续派（rounds_left 轮），用完仍没完显性失败。
+on:
+  workflow_dispatch:
+    inputs:
+      mode: {description: "all / backfill / reconcile / eval / fix", default: "all"}
+      minutes: {description: "本轮回填最多几分钟", default: "200"}
+      fix_max: {description: "本轮最多修几章", default: "30"}
+      rounds_left: {description: "回填没完时最多再续派几轮", default: "2"}
+permissions:
+  contents: write
+  actions: write
+concurrency: {group: "qiusheng-state", cancel-in-progress: false}
+env:
+  GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+  GEMINI_API_KEY_2: ${{ secrets.GEMINI_API_KEY_2 }}
+  ZAI_API_KEY: ${{ secrets.ZAI_API_KEY }}
+  GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+  MODELSCOPE_API_KEY: ${{ secrets.MODELSCOPE_API_KEY }}
+  OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+  LLM_LANE: "7"
+jobs:
+  state:
+    runs-on: ubuntu-latest
+    timeout-minutes: 345
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: {node-version: 20}
+      - run: git config user.name hark-bot && git config user.email hark-bot@users.noreply.github.com
+      - name: 检查 mode
+        run: |
+          case "${{ inputs.mode }}" in all|backfill|reconcile|eval|fix) ;; *) echo "### mode 只能是 all/backfill/reconcile/eval/fix，收到 ${{ inputs.mode }}" >> "$GITHUB_STEP_SUMMARY"; exit 1;; esac
+          [ -f qiusheng/STOP ] && { echo "### qiusheng/STOP 存在，不跑" >> "$GITHUB_STEP_SUMMARY"; exit 1; }
+          if [ -f qiusheng/WRITE_ENABLED ]; then g=开; else g=关; fi
+          echo "WRITE_ENABLED 现在：$g" >> "$GITHUB_STEP_SUMMARY"
+      - name: 回填状态账
+        id: bf
+        if: ${{ inputs.mode == 'all' || inputs.mode == 'backfill' }}
+        working-directory: qiusheng
+        run: |
+          python3 work/state_ledger.py backfill --minutes ${{ inputs.minutes }}
+          left=$(python3 -c "
+          import sys; sys.path.insert(0,'work'); import state_ledger as S
+          print(len([n for n in S.chapters() if (S.jload(S.dpath(n),{}) or {}).get('fp') != S.fp(S.text_of(n))]))")
+          echo "left=$left" >> "$GITHUB_OUTPUT"
+          echo "### 回填：还缺 $left 章" >> "$GITHUB_STEP_SUMMARY"
+      - name: 回填没完就续派
+        if: ${{ steps.bf.outputs.left != '' && steps.bf.outputs.left != '0' }}
+        env: {GH_TOKEN: "${{ github.token }}"}
+        run: |
+          git add -A qiusheng/state; git diff --cached --quiet || git commit -qm "qiusheng 状态账回填（未完）"
+          bash tools/safe_push.sh -o "qiusheng/state/"
+          if [ "${{ inputs.rounds_left }}" = "0" ]; then echo "### 续派轮数用完，回填仍缺 ${{ steps.bf.outputs.left }} 章，显性失败" >> "$GITHUB_STEP_SUMMARY"; exit 1; fi
+          gh workflow run qiusheng-state.yml -f mode=${{ inputs.mode }} -f minutes=${{ inputs.minutes }} -f fix_max=${{ inputs.fix_max }} -f rounds_left=$(( ${{ inputs.rounds_left }} - 1 ))
+          echo "### 已续派下一轮" >> "$GITHUB_STEP_SUMMARY"
+      - name: 硬规则对账
+        if: ${{ (steps.bf.outputs.left == '' || steps.bf.outputs.left == '0') && (inputs.mode == 'all' || inputs.mode == 'reconcile') }}
+        working-directory: qiusheng
+        run: |
+          python3 work/state_ledger.py reconcile --enqueue
+          sed -n 1,40p state/对账报告.md >> "$GITHUB_STEP_SUMMARY"
+      - name: 埋错测召回 + 闸门
+        if: ${{ (steps.bf.outputs.left == '' || steps.bf.outputs.left == '0') && (inputs.mode == 'all' || inputs.mode == 'eval') }}
+        working-directory: qiusheng
+        run: |
+          python3 work/state_eval.py
+          cat eval/召回报告.md >> "$GITHUB_STEP_SUMMARY"
+          pass=$(python3 -c "import json;print(json.load(open('eval/result.json'))['pass'])")
+          if [ "$pass" = "True" ]; then
+            echo "$(TZ=Asia/Shanghai date '+%F %H:%M') CST 状态先行：埋错召回达标（见 qiusheng/eval/召回报告.md），qiusheng-state 工作流自动重开。写章前塞状态切片、写后异族抽状态变更校验合法才落章。" > WRITE_ENABLED
+            echo "### 召回达标，已重开正文闸门 WRITE_ENABLED" >> "$GITHUB_STEP_SUMMARY"
+          else
+            rm -f WRITE_ENABLED
+            echo "### 召回未达标，正文闸门保持关闭" >> "$GITHUB_STEP_SUMMARY"
+          fi
+      - name: 修出问题的章
+        if: ${{ (steps.bf.outputs.left == '' || steps.bf.outputs.left == '0') && (inputs.mode == 'all' || inputs.mode == 'fix') }}
+        working-directory: qiusheng
+        run: |
+          python3 work/state_ledger.py fix --max ${{ inputs.fix_max }} --minutes 90
+          python3 work/state_ledger.py reconcile
+          { echo "### 修稿后队列"; cat state/待重修.txt 2>/dev/null | head -40; } >> "$GITHUB_STEP_SUMMARY"
+      - name: save
+        if: always()
+        run: |
+          git add -A qiusheng; git diff --cached --quiet || git commit -qm "qiusheng 状态先行 ${{ inputs.mode }}"
+          bash tools/safe_push.sh -o "qiusheng/state/" -o "qiusheng/eval/" -o "qiusheng/WRITE_ENABLED"

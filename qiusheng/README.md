@@ -18,3 +18,8 @@
 - 修：`mode=repair` 逐章重做 hold 章，3轮（第3轮换模型族），不过放行记 `novel/outline/待精修细纲.txt`。
 - 写：hold 章前停；单次初稿太短改分场逐场写；3轮修不过换模型族重来；再不过进待精修、继续往下写；修稿变差自动退回。
 - 第121–320章旧骨架/细纲质量差（175章章名是钩子类型名、事件套话），已移到 `novel/outline/_old_v1/`，由 outline 模式按新提示重生。
+
+## 状态先行（2026-12-10 起，新底座核心，详见项目 research/状态先行设计.md）
+- `state/deltas/NNN.json` 每章状态变更（异族模型抽、引文脚本核对）是唯一源头；`state/ledger.json` 重放快照；`state/对账报告.md`、`repair_queue.json` 硬规则问题与修稿队列。
+- 写章：写前 `slice_for` 状态切片进提示；原门禁全过后 `state_rounds` 抽变更校验，最多 3 次，合法才落章落账，不合法打回或标待精修。
+- `work/state_eval.py` 埋 10 个错测召回（`eval/召回报告.md`），≥80% 才由 qiusheng-state 工作流重建 WRITE_ENABLED。

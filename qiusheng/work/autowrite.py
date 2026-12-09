@@ -12,6 +12,7 @@ N = lambda p: os.path.join(ROOT, p)
 sys.path.insert(0, os.path.join(ROOT, "work"))
 import ledger as LG
 import qc
+import state_ledger as SL   # 2026-12-10 状态先行：写前切片 + 写后状态变更校验（research/状态先行设计.md）
 CFG = json.load(open(N("book.json"), encoding="utf-8"))
 BOOK = CFG["title"]; SLUG = CFG.get("slug", "qiusheng"); HERO = CFG["protagonist"]; GENRE = CFG["genre"]
 LAST = CFG["last"]; VOLS = [tuple(v) for v in CFG["vols"]]
@@ -57,6 +58,7 @@ def own_paths():
     if not VOL: return ["."]
     lo, hi = VOLS[VOL - 1]
     out = [f"novel/chapters/第{n:03d}章.md" for n in range(lo, hi + 1)] + [f"work/repair/第{n:03d}章.*" for n in range(lo, hi + 1)]
+    out += [f"state/deltas/{n:03d}.json" for n in range(lo, hi + 1)]
     return out + [f"work/*vol{VOL}.*", f"work/review/vol{VOL}.*", f"work/review/*vol{VOL}.*", f"novel/outline/vol{VOL}.*", f"novel/tracking/vol{VOL}/"]
 
 def push(msg):
@@ -704,6 +706,7 @@ def write_chapter(n):
 【设定集】\n{rd('novel/01-设定集.md')}
 【事实账本与领地台账（截至本章，以此为准）】\n{LG.summary(LG.load(FACTS), CFG, n)}
 【前情上下文卡（不得矛盾）】\n{rd(T('context-card.md'))}
+{SL.slice_for(n, ol)}
 【本章细纲】\n{ol}
 【上一章结尾】\n{prev}
 {('【文风样本（第1章开头，照这个味道写）】' + chr(10) + voice) if voice else ''}
@@ -822,9 +825,42 @@ def _write_rounds(n, title, base, rel, path, ol, rmax=None):
         log(f"第{n}章修{RMAX}轮仍不达收稿门槛（{why}）")
         LAST_WHY[n] = why
         return None
+    sok, swhy = state_rounds(n, title, rel, path)   # 状态先行：原门禁全过之后，再过状态变更校验，合法才落章落账
+    if not sok:
+        LAST_WHY[n] = "状态账不合法：" + swhy
+        return None
     final = N(f"novel/chapters/第{n:03d}章.md")
     os.replace(path, final)
     return title, idx, count_chars(final)
+
+def _gates_ok(path, n):
+    """原门禁（体检总判定、去味、禁用词含“瞬间”、半角引号、字数硬区间、查重、qc 四项）。返回问题列表，空=过。"""
+    ok, idx, issues = check(path); chars = count_chars(path); dup = dup_issue(path, n)
+    extra = qc.issues(open(path, encoding="utf-8").read(), n)
+    banned = [l for l in issues.splitlines() if "禁用词" in l or "半角引号" in l]
+    return ([f"去味{idx}<{CFG.get('accept_min_index', 85)}"] if idx < CFG.get("accept_min_index", 85) else []) + banned[:3] + \
+           ([f"字数{chars}"] if not (CHARD <= chars <= CHMAX) else []) + ([dup] if dup else []) + extra
+
+def state_rounds(n, title, rel, path, tries=3):
+    """写完先让异族模型抽“状态变更”JSON，脚本校验（引文在正文里、死人无动作台词、天数不倒流、等级/人数/存量减少须有事件、
+    一次性事件不重演、没被告知的人不说秘密）。不合法：抽取问题就重抽，正文问题就打回改那几句（改完原门禁必须仍全过），最多 tries 次。"""
+    why = ""
+    for r in range(tries):
+        text = open(path, encoding="utf-8").read()
+        d, probs, textual = SL.gate_state(n, text)
+        if d is not None and not probs:
+            SL.save_delta(n, d, text); log(f"第{n}章状态变更合法（第{r+1}次），落账 state/deltas/{n:03d}.json"); return True, ""
+        why = "；".join(probs)[:300]
+        log(f"第{n}章状态校验第{r+1}次不合法：{why}")
+        if r == tries - 1 or not textual: continue
+        fixp = f"""下面是本书第{n}章的稿子，状态账校验查出它和前文矛盾。只改下面列出的句子（删掉或改成与状态账一致），其余一字不动，输出完整章节，第一行仍是“# 第{n}章 {title}”。不要说明，不用英文，不写“瞬间”，对话用全角“”。
+{SL.slice_for(n)}
+【矛盾】\n""" + "\n".join("- " + x for x in probs) + f"\n【当前稿子】\n{text}"
+        new = gen_gated(fixp, f"ch{n}_statefix{r+1}", n, title)
+        if not new: continue
+        wr(rel, new); g = _gates_ok(path, n)
+        if g: log(f"第{n}章状态改稿后原门禁不过（{'；'.join(x[:20] for x in g)}），退回改前稿"); wr(rel, text)
+    return False, why
 
 def queued():
     """待精修队列里“草稿未收”的章号（这些章跳过，后续补；要重写就从队列文件删掉那一行）。"""
