@@ -439,7 +439,7 @@
   "gates_after": []
  },
  "80": {
-  "score": 9,
+  "score": 10,
   "chars_before": 3639,
   "index_before": 87,
   "gates_before": [],
@@ -451,15 +451,15 @@
     "how": "把第80章王大妈的死亡改成重伤/昏迷/失踪/被救，不写死；若剧情必须死，改为后文那些章的问题（另行处理）"
    }
   ],
-  "fixed": false,
-  "tries": 5,
+  "fixed": true,
+  "tries": 6,
   "light_rechecked": true,
   "orig_tries": 2,
-  "cont_tries": 1,
+  "cont_tries": 2,
   "cont_sig": "df5628d6e8af",
-  "cont_sig_done": "8f4a654fd3a2",
-  "chars_after": 3570,
-  "index_after": 82,
+  "cont_sig_done": "df5628d6e8af",
+  "chars_after": 3601,
+  "index_after": 86,
   "gates_after": []
  }
 }
