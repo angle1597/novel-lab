@@ -226,5 +226,29 @@
   "note": "第189章 监工换族重写修稿队列：已修",
   "at": "2026-12-09 23:17",
   "prefer": "groq,zai,modelscope"
+ },
+ "wuye:212": {
+  "fixed": true,
+  "note": "第212章 监工换族重写修稿队列：已修",
+  "at": "2026-12-09 23:21",
+  "prefer": "groq,zai,modelscope"
+ },
+ "wuye:214": {
+  "fixed": false,
+  "note": "第214章 监工换族重写修稿队列：新稿未过门槛，原稿保留",
+  "at": "2026-12-09 23:21",
+  "prefer": "groq,zai,modelscope"
+ },
+ "wuye:216": {
+  "fixed": false,
+  "note": "第216章 监工换族重写修稿队列：新稿未过门槛，原稿保留",
+  "at": "2026-12-09 23:21",
+  "prefer": "groq,zai,modelscope"
+ },
+ "wuye:217": {
+  "fixed": false,
+  "note": "第217章 监工换族重写修稿队列：新稿未过门槛，原稿保留",
+  "at": "2026-12-09 23:21",
+  "prefer": "groq,zai,modelscope"
  }
 }
