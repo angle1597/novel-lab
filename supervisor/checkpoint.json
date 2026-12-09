@@ -18,11 +18,13 @@
     "why": "换族重写仍未过：复核后质检仍未过：禁用/句式：心理总结句（他知道/意识到…是）×1"
    },
    "245": {
-    "stage": "alt_requested",
+    "stage": "released",
     "at": 1796827516.506026,
     "kind": "repair",
     "vol": 7,
-    "prefer": "groq,zai,modelscope"
+    "prefer": "groq,zai,modelscope",
+    "released_at": "2026-12-09 23:01",
+    "why": "换族重写仍未过：复核后质检仍未过：对白：引号外出现第一/二人称3句（如：在扶桑这个局里，苏我赤狛就是那个试图控制权柄｜如果能通过这个俘虏，反向给苏我赤狛传递一个错），多半是漏了"
    }
   },
   "wuye": {
@@ -317,11 +319,13 @@
     "why": "排队等换族名额"
    },
    "18": {
-    "stage": "alt_requested",
+    "stage": "released",
     "at": 1796826482.5606165,
     "kind": "fixq",
     "vol": 1,
-    "prefer": "groq,zai,modelscope"
+    "prefer": "groq,zai,modelscope",
+    "released_at": "2026-12-09 23:01",
+    "why": "换族重写仍未过：第18章 监工换族重写修稿队列：新稿未过门槛，原稿保留"
    },
    "20": {
     "stage": "passed",
@@ -331,18 +335,22 @@
     "prefer": "groq,zai,modelscope"
    },
    "30": {
-    "stage": "alt_requested",
+    "stage": "released",
     "at": 1796826482.5606387,
     "kind": "fixq",
     "vol": 1,
-    "prefer": "groq,zai,modelscope"
+    "prefer": "groq,zai,modelscope",
+    "released_at": "2026-12-09 23:01",
+    "why": "换族重写仍未过：第30章 监工换族重写修稿队列：新稿未过门槛，原稿保留"
    },
    "33": {
-    "stage": "alt_requested",
+    "stage": "released",
     "at": 1796827516.5061033,
     "kind": "fixq",
     "vol": 1,
-    "prefer": "groq,zai,modelscope"
+    "prefer": "groq,zai,modelscope",
+    "released_at": "2026-12-09 23:01",
+    "why": "换族重写仍未过：第33章 监工换族重写修稿队列：新稿未过门槛，原稿保留"
    },
    "170": {
     "stage": "waiting",
@@ -447,11 +455,13 @@
     "why": "排队等换族名额"
    },
    "10": {
-    "stage": "alt_requested",
+    "stage": "released",
     "at": 1796826482.5605445,
     "kind": "fixq",
     "vol": 1,
-    "prefer": "groq,zai,modelscope"
+    "prefer": "groq,zai,modelscope",
+    "released_at": "2026-12-09 23:01",
+    "why": "换族重写仍未过：第10章 监工换族重写修稿队列：新稿未过门槛，原稿保留"
    },
    "102": {
     "stage": "released",
@@ -551,5 +561,5 @@
   148285871221,
   148285871440
  ],
- "updated_bj": "2026-12-09 22:45"
+ "updated_bj": "2026-12-09 23:01"
 }
