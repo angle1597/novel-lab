@@ -627,12 +627,12 @@
    }
   ],
   "fixed": false,
-  "tries": 3,
+  "tries": 4,
   "light_rechecked": true,
-  "cont_tries": 1,
+  "cont_tries": 2,
   "cont_sig": "30c7d6559dcc",
-  "chars_after": 3457,
-  "index_after": 89,
+  "chars_after": 3385,
+  "index_after": 83,
   "gates_after": []
  },
  "31": {
