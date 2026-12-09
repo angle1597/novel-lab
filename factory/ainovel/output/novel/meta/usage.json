@@ -1,14 +1,15 @@
 {
   "schema": 2,
-  "updated_at": "2026-12-09T12:38:29.933682899Z",
+  "updated_at": "2026-12-09T13:15:39.668424491Z",
   "overall": {
-    "input": 321930,
-    "output": 9440,
-    "cache_read": 210101,
+    "input": 1067833,
+    "output": 27049,
+    "cache_read": 738288,
     "cache_write": 0,
-    "cost_usd": 0.038507279,
-    "saved_usd": 0.044510281000000006,
-    "cache_capable": true
+    "cost_usd": 0.158760989,
+    "saved_usd": 0.18390777100000005,
+    "cache_capable": true,
+    "cache_breaks": 1
   },
   "per_agent": {
     "arbiter": {
@@ -30,13 +31,14 @@
       "cache_capable": true
     },
     "writer": {
-      "input": 124965,
-      "output": 2243,
-      "cache_read": 89749,
+      "input": 870868,
+      "output": 19852,
+      "cache_read": 617936,
       "cache_write": 0,
-      "cost_usd": 0.01886477,
-      "saved_usd": 0.02423223,
-      "cache_capable": true
+      "cost_usd": 0.13911848,
+      "saved_usd": 0.16362972000000003,
+      "cache_capable": true,
+      "cache_breaks": 1
     }
   },
   "per_model": {
@@ -58,13 +60,22 @@
       "saved_usd": 0.000461131,
       "cache_capable": true
     },
-    "openai/gemini-3.5-flash-lite": {
-      "input": 241480,
-      "output": 3828,
-      "cache_read": 163145,
+    "openai/gemini-3.1-flash-lite": {
+      "input": 123144,
+      "output": 1985,
+      "cache_read": 71400,
       "cache_write": 0,
-      "cost_usd": 0.037964849999999994,
-      "saved_usd": 0.04404915000000001,
+      "cost_usd": 0.0176985,
+      "saved_usd": 0.016065,
+      "cache_capable": true
+    },
+    "openai/gemini-3.5-flash-lite": {
+      "input": 864239,
+      "output": 19452,
+      "cache_read": 619932,
+      "cache_write": 0,
+      "cost_usd": 0.14052005999999997,
+      "saved_usd": 0.16738164000000005,
       "cache_capable": true
     }
   },

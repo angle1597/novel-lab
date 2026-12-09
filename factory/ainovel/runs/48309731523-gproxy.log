@@ -1,0 +1,5 @@
+13:12:39 gproxy 监听 127.0.0.1:8787，2 个 key，候选模型 ['gemini-3.5-flash-lite', 'gemini-3.1-flash-lite', 'gemini-3-flash-preview', 'gemini-3.6-flash']
+13:13:21 key1/gemini-3.5-flash-lite HTTP 429(PerMinute)，冷却60秒，换下一个候选
+13:14:04 key2/gemini-3.5-flash-lite HTTP 429(PerMinute)，冷却60秒，换下一个候选
+13:14:45 key1/gemini-3.5-flash-lite HTTP 503，冷却15秒，换下一个候选
+13:15:25 key1/gemini-3.5-flash-lite HTTP 503，冷却15秒，换下一个候选
