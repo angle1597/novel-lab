@@ -121,7 +121,7 @@ def failed_sig(run):
 # ───────────────────────── ② 决策表 + ③ 执行 ─────────────────────────
 def release(book, n, info, ck):
     """放行：确定性搬动，不调模型。返回 (ok, 说明)。"""
-    line = f"- [ ] 第{n}章｜监工放行（{now_bj()}）：{info.get('reason','')}｜精修时按原因修；"
+    line = f"- [ ] 第{n}章｜监工放行（{now_bj()}）：{' '.join(str(info.get('reason','')).split())}｜精修时按原因修；"
     if book == "datang":
         src = P(f"datang/work/state/repair/{n:03d}.json")
         if not os.path.exists(src): return False, "待修记录已不在（可能被书自己的流程修好/移走）"

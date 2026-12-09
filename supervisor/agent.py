@@ -79,15 +79,16 @@ PROMPT = """你是小说生产流水线（GitHub Actions + Python 脚本，免�
 
 def check_patch(patch):
     if not patch.strip(): return "无补丁"
-    files = sorted(set(re.findall(r"^\+\+\+ b/(\S+)", patch, re.M)))
-    if not files: return "补丁格式不对（没有 +++ b/ 行）"
+    files = sorted(set(re.findall(r"^\+\+\+ (?:b/)?(\S+)", patch, re.M)))
+    if not files: return "补丁格式不对（没有 +++ 行）"
+    strip = "-p1" if re.search(r"^\+\+\+ b/", patch, re.M) else "-p0"   # 模型常漏 a/ b/ 前缀
     bad = [f for f in files if any(re.search(rx, f) for rx in PROTECTED) and not f.startswith(".github/workflows/")]
     if bad: return f"作废：触及保护路径 {bad}"
     if re.search(r"continue-on-error|\|\|\s*(echo|true)", patch): return "作废：补丁里有吞错误的写法"
     n = sum(1 for l in patch.splitlines() if l[:1] in "+-" and not l.startswith(("+++", "---")))
     if n > MAX_PATCH_LINES or len(files) > MAX_FILES: return f"作废：改动 {n} 行 / {len(files)} 个文件，超过上限"
     with tempfile.NamedTemporaryFile("w", suffix=".diff", delete=False, encoding="utf-8") as f: f.write(patch if patch.endswith("\n") else patch + "\n")
-    r = subprocess.run(["git", "apply", "--check", f.name], cwd=ROOT, capture_output=True, text=True)
+    r = subprocess.run(["git", "apply", strip, "--check", f.name], cwd=ROOT, capture_output=True, text=True)
     return f"可应用（git apply --check 通过，{n} 行，{files}）" if r.returncode == 0 else f"不能直接应用：{r.stderr.strip()[:200]}"
 
 
