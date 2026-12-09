@@ -187,46 +187,56 @@
     "why": "换族重写仍未过：第257章 监工换族重写修稿队列：新稿未过门槛，原稿保留"
    },
    "258": {
-    "stage": "alt_requested",
+    "stage": "released",
     "at": 1796830606.9009602,
     "kind": "fixq",
     "vol": 7,
-    "prefer": "groq,zai,modelscope"
+    "prefer": "groq,zai,modelscope",
+    "released_at": "2026-12-10 00:45",
+    "why": "换族重写仍未过：第258章 监工换族重写修稿队列：新稿未过门槛，原稿保留"
    },
    "260": {
-    "stage": "alt_requested",
+    "stage": "released",
     "at": 1796830606.9009678,
     "kind": "fixq",
     "vol": 7,
-    "prefer": "groq,zai,modelscope"
+    "prefer": "groq,zai,modelscope",
+    "released_at": "2026-12-10 00:45",
+    "why": "换族重写仍未过：第260章 监工换族重写修稿队列：新稿未过门槛，原稿保留"
    },
    "266": {
-    "stage": "alt_requested",
+    "stage": "released",
     "at": 1796830606.9009748,
     "kind": "fixq",
     "vol": 7,
-    "prefer": "groq,zai,modelscope"
+    "prefer": "groq,zai,modelscope",
+    "released_at": "2026-12-10 00:45",
+    "why": "换族重写仍未过：第266章 监工换族重写修稿队列：新稿未过门槛，原稿保留"
    },
    "268": {
-    "stage": "alt_requested",
+    "stage": "released",
     "at": 1796830606.9009807,
     "kind": "fixq",
     "vol": 7,
-    "prefer": "groq,zai,modelscope"
+    "prefer": "groq,zai,modelscope",
+    "released_at": "2026-12-10 00:45",
+    "why": "换族重写仍未过：第268章 监工换族重写修稿队列：新稿未过门槛，原稿保留"
    },
    "269": {
-    "stage": "alt_requested",
+    "stage": "passed",
     "at": 1796832166.1917737,
     "kind": "fixq",
     "vol": 7,
     "prefer": "groq,zai,modelscope"
    },
    "270": {
-    "stage": "alt_requested",
+    "stage": "released",
     "at": 1796832166.1917822,
     "kind": "fixq",
     "vol": 7,
-    "prefer": "groq,zai,modelscope"
+    "prefer": "groq,zai,modelscope",
+    "released_at": "2026-12-10 00:45",
+    "why": "换族重写仍未过：第270章 监工换族重写修稿队列：新稿未过门槛，原稿保留"
    },
    "273": {
     "stage": "alt_requested",
@@ -490,18 +500,22 @@
     "why": "换族重写仍未过：第236章 监工换族重写修稿队列：新稿未过门槛，原稿保留"
    },
    "238": {
-    "stage": "alt_requested",
+    "stage": "released",
     "at": 1796832166.1916912,
     "kind": "fixq",
     "vol": 6,
-    "prefer": "groq,zai,modelscope"
+    "prefer": "groq,zai,modelscope",
+    "released_at": "2026-12-10 00:45",
+    "why": "换族重写仍未过：第238章 监工换族重写修稿队列：新稿未过门槛，原稿保留"
    },
    "240": {
-    "stage": "alt_requested",
+    "stage": "released",
     "at": 1796832166.1917605,
     "kind": "fixq",
     "vol": 6,
-    "prefer": "groq,zai,modelscope"
+    "prefer": "groq,zai,modelscope",
+    "released_at": "2026-12-10 00:45",
+    "why": "换族重写仍未过：第240章 监工换族重写修稿队列：新稿未过门槛，原稿保留"
    },
    "10": {
     "stage": "released",
@@ -664,5 +678,5 @@
   148426781585,
   148429351339
  ],
- "updated_bj": "2026-12-10 00:03"
+ "updated_bj": "2026-12-10 00:45"
 }
