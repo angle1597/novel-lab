@@ -353,46 +353,53 @@
     "why": "换族重写仍未过：第33章 监工换族重写修稿队列：新稿未过门槛，原稿保留"
    },
    "170": {
-    "stage": "waiting",
+    "stage": "alt_requested",
+    "at": 1796828550.0889554,
     "kind": "fixq",
     "vol": 5,
-    "why": "排队等换族名额"
+    "prefer": "groq,zai,modelscope"
    },
    "187": {
-    "stage": "waiting",
+    "stage": "alt_requested",
+    "at": 1796828550.0890315,
     "kind": "fixq",
     "vol": 5,
-    "why": "排队等换族名额"
+    "prefer": "groq,zai,modelscope"
    },
    "189": {
-    "stage": "waiting",
+    "stage": "alt_requested",
+    "at": 1796828550.0890398,
     "kind": "fixq",
     "vol": 5,
-    "why": "排队等换族名额"
+    "prefer": "groq,zai,modelscope"
    },
    "201": {
-    "stage": "waiting",
+    "stage": "alt_requested",
+    "at": 1796828550.0890498,
     "kind": "fixq",
     "vol": 6,
-    "why": "排队等换族名额"
+    "prefer": "groq,zai,modelscope"
    },
    "203": {
-    "stage": "waiting",
+    "stage": "alt_requested",
+    "at": 1796828550.0890574,
     "kind": "fixq",
     "vol": 6,
-    "why": "排队等换族名额"
+    "prefer": "groq,zai,modelscope"
    },
    "205": {
-    "stage": "waiting",
+    "stage": "alt_requested",
+    "at": 1796828550.0890634,
     "kind": "fixq",
     "vol": 6,
-    "why": "排队等换族名额"
+    "prefer": "groq,zai,modelscope"
    },
    "207": {
-    "stage": "waiting",
+    "stage": "alt_requested",
+    "at": 1796828550.0890694,
     "kind": "fixq",
     "vol": 6,
-    "why": "排队等换族名额"
+    "prefer": "groq,zai,modelscope"
    },
    "212": {
     "stage": "waiting",
@@ -473,10 +480,11 @@
     "why": "换族重写仍未过：第102章 监工换族重写修稿队列：新稿未过门槛，原稿保留"
    },
    "182": {
-    "stage": "waiting",
+    "stage": "alt_requested",
+    "at": 1796828550.0890207,
     "kind": "fixq",
     "vol": 5,
-    "why": "排队等换族名额"
+    "prefer": "groq,zai,modelscope"
    },
    "199": {
     "stage": "waiting",
@@ -559,7 +567,19 @@
   148285867947,
   148285870275,
   148285871221,
-  148285871440
+  148285871440,
+  148285872003,
+  148353069970,
+  148285730035,
+  148285868225,
+  148285871546,
+  148285872222,
+  148285994162,
+  148258718903,
+  148258819648,
+  148258819673,
+  148258819692,
+  148258819694
  ],
- "updated_bj": "2026-12-09 23:01"
+ "updated_bj": "2026-12-09 23:02"
 }
