@@ -91,3 +91,8 @@
 [12-09 17:28:24] 第126章细纲修复：通过
 [12-09 17:30:10] llm ok detail_repair_153_0 gemini/gemma-4-26b-a4b-it 106秒
 [12-09 17:30:10] 第153章细纲修复：通过
+[12-09 18:14:01] llm ok detail_repair_186_0 gemini/gemma-4-31b-it 89秒
+[12-09 18:14:01] 第186章细纲修复：通过
+[12-09 18:15:08] llm ok detail_repair_191_0 gemini/gemma-4-26b-a4b-it 66秒
+[12-09 18:19:40] llm ok detail_repair_191_1 gemini/gemma-4-31b-it 271秒
+[12-09 18:19:40] 第191章细纲修复：通过
