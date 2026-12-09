@@ -6,8 +6,8 @@
    "fail_sig": "",
    "fails": 0,
    "seen_fail": 0,
-   "k": 0,
-   "dispatched": 0,
+   "k": 1,
+   "dispatched": 1796850771.60377,
    "alerted": ""
   },
   "cold-reader": {
@@ -16,8 +16,8 @@
    "fail_sig": "",
    "fails": 0,
    "seen_fail": 0,
-   "k": 0,
-   "dispatched": 0,
+   "k": 1,
+   "dispatched": 1796850773.4436727,
    "alerted": ""
   },
   "eval-recall": {
@@ -36,8 +36,8 @@
    "fail_sig": "",
    "fails": 0,
    "seen_fail": 0,
-   "k": 0,
-   "dispatched": 0,
+   "k": 1,
+   "dispatched": 1796850775.6411467,
    "alerted": ""
   },
   "datang-main": {

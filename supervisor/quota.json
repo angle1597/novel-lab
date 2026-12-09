@@ -102,5 +102,13 @@
   "until_bj": "2026-12-10 16:04",
   "wf": "datang-main.yml",
   "run": 48388729153
+ },
+ "gemini#2/gemini-3.1-flash-lite": {
+  "until": 1796889899,
+  "why": "Gemini 日额度用完，熔到北京16:00重置",
+  "seen_bj": "2026-12-10 04:53",
+  "until_bj": "2026-12-10 16:04",
+  "wf": "continuity.yml",
+  "run": 48401551386
  }
 }
