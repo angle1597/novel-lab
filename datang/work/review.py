@@ -89,7 +89,9 @@ def review_one(n, k, st, sp, rp, light=False, rq=0, reason=""):
         if cn: issues = [x for x in cont.CH.issues(cont.BOOK, n)] + issues
         dq = DE.PREFIX in (reason or "")   # 2026-12-08 去味通顺修稿：问题单带逐条原句和改法，通顺第一
         if dq: issues = [{"type": "去味通顺", "desc": reason[reason.find(DE.PREFIX):][:2600], "how": "通顺问题逐条改通；AI腔按清单里的改法改；剧情、人物、对白内容不变"}] + issues
-        need = dq or on or cn or bool(li) or rv.get("verdict") != "ok" or int(rv.get("score") or 0) < 8
+        cr = "冷读者终审：" in (reason or "")   # 2026-12-10 冷读者逐章终审（tools/cold_reader.py）：问题单带逐字原文和改法，缺的五要素要补
+        if cr: issues = [{"type": "冷读者终审", "desc": reason[reason.find("冷读者终审："):].split("｜原队列：", 1)[0][:2600], "how": "按问题单逐条改；缺的目标/阻碍/转折/小兑现/追读钩子补成具体场面；剧情走向、人物、细纲不变"}] + issues
+        need = cr or dq or on or cn or bool(li) or rv.get("verdict") != "ok" or int(rv.get("score") or 0) < 8
         rec = {"score": rv.get("score"), "chars_before": chars, "issues": issues, "fixed": False, "at": ops.now()}
         if need:
             t2 = ops.edit_full(n, text, core.title_of(n), "按问题单修改：\n" + json.dumps(issues, ensure_ascii=False, indent=1)[:5000], f"rv{n}", core.outline_of(n) or "")

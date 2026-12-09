@@ -1,0 +1,45 @@
+name: eval-recall
+# 埋错测召回（2026-12-10）：在《大唐》正文副本里埋 20 个已知错，跑现有大事账抽取+对账（现有规则 A / 升级规则 B），算召回率与误报。
+# 只读正文；只写 datang/eval/（副本 seeded/ 不进仓库，每次重建）。报告 datang/eval/召回报告.md。
+on:
+  workflow_dispatch:
+    inputs:
+      minutes: {description: "每轮 check.py 最多跑几分钟", default: "50"}
+      only: {description: "score=只重算分不调模型", default: ""}
+permissions:
+  contents: write
+concurrency: {group: eval-recall, cancel-in-progress: false}
+env:
+  GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+  GEMINI_API_KEY_2: ${{ secrets.GEMINI_API_KEY_2 }}
+  ZAI_API_KEY: ${{ secrets.ZAI_API_KEY }}
+  GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+  MODELSCOPE_API_KEY: ${{ secrets.MODELSCOPE_API_KEY }}
+  OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+jobs:
+  eval:
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    steps:
+      - uses: actions/checkout@v4
+      - run: git config user.name hark-bot && git config user.email hark-bot@users.noreply.github.com
+      - name: seed
+        run: python3 tools/seed_errors.py
+      - name: eval
+        # 抽取/确认走 track 链；LLM_LANE=5 错开正书连贯性(3)与终审(7/8)的首选
+        run: |
+          ARGS="--minutes ${{ inputs.minutes || '50' }}"
+          [ "${{ inputs.only }}" = "score" ] && ARGS="$ARGS --only score"
+          LLM_LANE=5 python3 tools/eval_recall.py $ARGS 2> >(tee /tmp/llm.err >&2)
+      - name: summary
+        if: always()
+        run: |
+          [ -f datang/eval/召回报告.md ] && sed -n '1,60p' datang/eval/召回报告.md >> "$GITHUB_STEP_SUMMARY"
+          echo '### 模型调用错误（末尾）' >> "$GITHUB_STEP_SUMMARY"; touch /tmp/llm.err; awk '/fail|熔断|不可用/' /tmp/llm.err | tail -n 12 | cut -c1-240 >> "$GITHUB_STEP_SUMMARY"
+      - name: save
+        if: always()
+        run: |
+          git add datang/eval
+          git diff --cached --quiet && { echo "没有可提交的产出" >> "$GITHUB_STEP_SUMMARY"; exit 1; }
+          git commit -qm "埋错测召回 大唐"
+          bash tools/safe_push.sh -o datang/eval/

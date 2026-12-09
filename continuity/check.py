@@ -22,7 +22,11 @@ HERE = os.path.join(ROOT, "continuity")
 sys.path.insert(0, os.path.join(ROOT, "datang", "work"))   # 共用免费模型调用层（只用免费模型，自带熔断）
 LOCK = threading.Lock()
 GAP = 3            # 相隔≥GAP章才算“又发生一次”（跨章收尾/接续不算）
-CONFIRM_MAX = 80   # 每本书每次最多发多少条确认请求，其余留到下一小时
+CONFIRM_MAX = int(os.getenv("CONT_CONFIRM_MAX") or 80)   # 每本书每次最多发多少条确认请求，其余留到下一小时（埋错测召回时放大）
+# 2026-12-10 埋错测召回（tools/eval_recall.py）：CONT_CHDIR 换正文目录（埋错副本），CONT_OUT 换输出目录（台账/报告/队列），正书默认不变。
+OUT = os.path.join(ROOT, os.getenv("CONT_OUT")) if os.getenv("CONT_OUT") else HERE
+# CONT_EXTRA=1：升级版对账规则（时间线倒流、称谓官职倒退、全员兵力单调），只算不重抽；召回达标前只在测评里开。
+EXTRA = os.getenv("CONT_EXTRA") == "1"
 VERSION = 4        # 2026-12-09 v4：加 forces（麾下兵力）、first_meets（写成初次见面）； 抽取提示词版本，改了提示词就 +1，旧缓存自动重抽
 
 def now():
@@ -40,18 +44,20 @@ def book_cfg(book):
     else:
         bj = json.load(open(os.path.join(ROOT, "wuye", "book.json"), encoding="utf-8"))
         vols = [tuple(x) for x in bj["vols"]]; last = bj["last"]; title = bj["title"]
-    return {"book": book, "vols": vols, "last": last, "title": title, "dir": os.path.join(ROOT, book)}
+    d = os.path.join(ROOT, book)
+    chdir = os.path.join(ROOT, os.getenv("CONT_CHDIR")) if os.getenv("CONT_CHDIR") else os.path.join(d, "novel", "chapters")
+    return {"book": book, "vols": vols, "last": last, "title": title, "dir": d, "chdir": chdir}
 
 def vol_of(B, n):
     for k, (a, b) in enumerate(B["vols"], 1):
         if a <= n <= b: return k
     return len(B["vols"])
 
-def ch_path(B, n): return os.path.join(B["dir"], "novel", "chapters", f"第{n:03d}章.md")
+def ch_path(B, n): return os.path.join(B["chdir"], f"第{n:03d}章.md")
 
 def chapters(B):
     out = []
-    for p in glob.glob(os.path.join(B["dir"], "novel", "chapters", "第*章.md")):
+    for p in glob.glob(os.path.join(B["chdir"], "第*章.md")):
         m = re.search(r"第(\d+)章\.md$", p)
         if m: out.append(int(m.group(1)))
     return sorted(out)
@@ -501,12 +507,120 @@ def analyze(B, S, st, deadline, budget, texts):
         names = sorted(x for x in acts if x)
         for i in range(len(names)):
             for j in range(i + 1, len(names)): together[frozenset((names[i], names[j]))].append(n)
+    # 3e) 升级版对账规则（2026-12-10，借 novel-harness 单调账/时间线思路，只借思路自写）：CONT_EXTRA=1 才开
+    if EXTRA: pending += extra_checks(B, S, ex, texts, cache, deadline, budget, add, dead_at)
     # 4) 通顺度
     for n in sorted(ex):
         fl = ex[n]["fluency"]; sc = fl.get("score")
         for x in fl.get("issues", []):
             add(n, "通顺", 1 if (sc or 10) >= 6 else 2, f"{x.get('kind','')}：{x.get('why','')}（本章通顺分{sc}）", x["quote"], x.get("fix", ""))
     return issues, pending
+
+# ---------------- 升级版对账规则（CONT_EXTRA=1） ----------------
+ERAS = {"贞观": 627, "永徽": 650, "显庆": 656, "龙朔": 661, "麟德": 664, "乾封": 666, "总章": 668, "咸亨": 670}
+CNUM = {"元": 1, "正": 1, "一": 1, "二": 2, "三": 3, "四": 4, "五": 5, "六": 6, "七": 7, "八": 8, "九": 9, "十": 10, "冬": 11, "腊": 12}
+def cn2i(t):
+    if t.isdigit(): return int(t)
+    if t in ("冬",): return 11
+    if t in ("腊",): return 12
+    if "十" in t:
+        a, _, b = t.partition("十"); return (CNUM.get(a, 1) if a else 1) * 10 + (CNUM.get(b, 0) if b else 0)
+    return CNUM.get(t, 0)
+DATE = re.compile(r"(贞观|永徽|显庆|龙朔|麟德|乾封|总章|咸亨)([元一二三四五六七八九十\d]{1,4})年(?:(闰)?([正腊冬元一二三四五六七八九十\d]{1,3})月)?")
+NOT_NOW = re.compile(r"当年|那年|那一年|回想|想起|想到|记得|回忆|曾经|曾|昔|从前|往年|去年|前年|旧事|以前|之前|早在|明年|来年|后年|将要|将在|届时|待到|等到|之后|以后|预计|计划|最迟|限期|史书|史载|历史|记载|前世|上辈子|原本|本该|本应|生于|出生|梦")
+SPEAK = r"(?:道|说|笑道|喝道|吼道|问道|答道|抱拳|拱手|点头|摇头|起身|上前|拔刀|下令|沉声|开口|大笑|冷笑|应道|领命)"
+def sents(t):
+    return [x for x in re.split(r"(?<=[。！？!?])|\n", body(t)) if x and x.strip()]
+
+def extra_checks(B, S, ex, texts, cache, deadline, budget, add, dead_at):
+    import cards as CDS
+    pend = 0
+    # E1 时间线：按故事内年月记“当下时间”，后文当下时间早于前文 ≥3 个月 → 时间倒流（回忆/计划/旧事句不算）
+    T = None
+    for n in sorted(texts):
+        cand = None; upd = []
+        for x in sents(texts[n]):
+            if NOT_NOW.search(x): continue
+            for m in DATE.finditer(x):
+                y = ERAS[m[1]] + cn2i(m[2]) - 1; mo = cn2i(m[4]) if m[4] else 0
+                hi = y * 12 + (mo or 12); lo = y * 12 + (mo or 1)
+                if T and hi < T[0] - 2 and n > T[1] and cand is None: cand = (x.strip(), m.group(0))
+                else: upd.append((lo, m.group(0)))
+        if cand:
+            key = f"time|{n}|{fp(cand[0])}"
+            ctx = para_around(texts[n], cand[0], 2) or cand[0]
+            r = confirm(B, cache, key, cf_prompt(B, n, ctx, f"前文第{T[1]}章故事当下时间已到“{T[2]}”。本章这句“{cand[0][:60]}”是不是把故事当下的时间写成了更早的“{cand[1]}”（时间倒流）？回忆、追述、引用旧事、书信落款旧日期不算。"), texts[n], deadline, budget)
+            if r is None: pend += 1
+            elif r["real"]: add(n, "时间倒流", 2, f"第{T[1]}章已是{T[2]}，第{n}章当下又写成{cand[1]}", r["quote"], f"按时间线改成{T[2]}之后的时间，或删去年月")
+        for v, lab in upd:
+            if T is None or v > T[0]: T = (v, n, lab)
+    # E2 称谓里的官职：“校尉陆兴汉”“陆兴汉校尉”这类当下称呼低于台账最高官职 → 官职倒退（补抽取只记新授官职的漏）
+    rw = "|".join(p for _, p in CDS.RANKS)
+    best = {}
+    for n in sorted(texts):
+        for x in (ex.get(n) or {}).get("posts", []):
+            nm, r0 = x.get("name", ""), CDS.rank_of(x.get("title"))
+            if nm and r0 and (nm not in best or r0 > best[nm][0]): best[nm] = (r0, n, x.get("title"))
+        hit = None
+        for nm, (r0, m0, t0) in list(best.items()):
+            if m0 >= n or len(nm) < 2: continue
+            for x in sents(texts[n]):
+                if NOT_NOW.search(x) or re.search(CDS.SKIP, x): continue
+                for m in re.finditer(rf"(?:{rw}){re.escape(nm)}|{re.escape(nm)}(?:{rw})", x):
+                    w = m.group(0).replace(nm, "")
+                    rr = CDS.rank_of(w)
+                    if rr and rr < r0: hit = (nm, x.strip(), w, r0, m0, t0); break
+                if hit: break
+            if hit: break
+        if hit:
+            nm, x, w, r0, m0, t0 = hit
+            key = f"rankname|{nm}|{n}|{fp(x)}"
+            r = confirm(B, cache, key, cf_prompt(B, n, para_around(texts[n], x, 2) or x, f"{nm}在第{m0}章已是“{t0}”。本章这句“{x[:60]}”是不是把{nm}的现任官职写成了更低的“{w}”（官职倒退）？兼任、旧称、回忆、别人口误不算。"), texts[n], deadline, budget)
+            if r is None: pend += 1
+            elif r["real"]: add(n, "官职倒退", 2, f"{nm}第{m0}章已是{t0}，第{n}章称作{w}", r["quote"], f"按台账写{t0}；若要降职，本章写出贬职事件")
+    # E3 兵力单调扩到全部具名统兵人（原规则只看主角）
+    hero = CDS.HERO.get(B["book"]); troop = {}
+    for n in sorted(ex):
+        for x in ex[n].get("forces", []):
+            nm = x.get("name", ""); c = str(x.get("count", ""))
+            if not nm or nm == hero or generic(nm, S) or not c.isdigit(): continue
+            c = int(c)
+            if nm in troop and c < troop[nm][0] * 0.6 and n - troop[nm][1] >= GAP:
+                key = f"troopdown|{nm}|{n}|{fp(x.get('quote',''))}"
+                rr = confirm(B, cache, key, cf_prompt(B, n, para_around(texts[n], x.get("quote", ""), 2), f"{nm}在第{troop[nm][1]}章麾下已有{troop[nm][0]}人，本章写他麾下只有{c}人。是不是没交代战损、分兵、调走、裁撤等原因就把兵力写少了？（只带分队执行任务并写明的不算）"), texts[n], deadline, budget)
+                if rr is None: pend += 1
+                elif rr["real"]: add(n, "兵力倒退", 2, f"{nm}第{troop[nm][1]}章麾下{troop[nm][0]}人，第{n}章无故只剩{c}人", rr["quote"], f"写清其余兵马去向，或按{troop[nm][0]}人写")
+            if nm not in troop or c >= troop[nm][0]: troop[nm] = (c, n)
+    # E4 已攻克之地又写“攻破/拿下”（原规则只看 stage=首次）
+    fall = {}
+    for n in sorted(ex):
+        for e in ex[n]["events"]:
+            t = tgt(e.get("target")); typ = e.get("type", "")
+            if not t or typ not in ("攻城", "城池易手", "征服", "战役"): continue
+            if t in fall and n - fall[t][0] >= GAP and e.get("stage") in ("完成", "首次") and re.search(r"破|克|陷|降|占|夺|拿下|攻下", e.get("key", "") + e.get("quote", "")):
+                m, f = fall[t]
+                key = f"refall|{t}|{m}|{n}|{fp(e['quote'])}"
+                r = confirm(B, cache, key, cf_prompt(B, n, para_around(texts[n], e["quote"], 2), f"{e.get('target')}已在第{m}章被攻克（原文：“{f['quote']}”）。第{n}章是不是在没交代失守/叛乱的情况下，又把它当作新攻下的写了一遍（事件重演）？"), texts[n], deadline, budget)
+                if r is None: pend += 1
+                elif r["real"]: add(n, "重复事件", 3, f"{e.get('target')}第{m}章已攻克，第{n}章又攻克一次", r["quote"], f"改成已占领后的后续，与第{m}章一致")
+            elif typ in ("攻城", "城池易手", "征服") and e.get("stage") in ("完成", "首次") and re.search(r"破|克|陷|降|占|夺|拿下|攻下|平定|灭", e.get("key", "") + e.get("quote", "")):
+                fall.setdefault(t, (n, e))
+    # E5 死人开口：已死具名人物名字后紧跟说话/动作（补 actors 抽取的漏）
+    for nm, d in dead_at.items():
+        if len(nm) < 2 or generic(nm, S): continue
+        tried = 0
+        for n in sorted(texts):
+            if n <= d or tried >= 4: continue
+            for x in sents(texts[n]):
+                if NOT_NOW.search(x) or re.search(r"残影|鬼|魂|尸|灵|牌位|遗|墓|祭", x): continue
+                if re.search(re.escape(nm) + r"[^。！？“”]{0,8}" + SPEAK, x):
+                    tried += 1
+                    key = f"deadspeak|{nm}|{n}|{fp(x)}"
+                    r = confirm(B, cache, key, cf_prompt(B, n, para_around(texts[n], x, 2) or x, f"{nm}已在第{d}章死去。这段里{nm}是不是以活人身份当下亲口说话或亲自行动？"), texts[n], deadline, budget)
+                    if r is None: pend += 1
+                    elif r["real"]: add(n, "死人复活", 3, f"{nm}已在第{d}章死去，第{n}章又以活人身份说话/行动", r["quote"], f"把{nm}的戏份换给在世人物，或改成回忆；{nm}死于第{d}章")
+                    break
+    return pend
 
 def ledger(B, S, st):
     """逐章累加出当前台账（给人看、给后续检查用）。"""
@@ -537,7 +651,7 @@ def ledger(B, S, st):
 # ---------------- 主流程 ----------------
 def run_book(book, rng, minutes, workers, full):
     B = book_cfg(book); S = seed(B)
-    sp = os.path.join(HERE, f"state_{book}.json")
+    sp = os.path.join(OUT, f"state_{book}.json")
     st = json.load(open(sp, encoding="utf-8")) if os.path.exists(sp) else {}
     st.setdefault("chapters", {}); st.setdefault("confirm", {}); st.setdefault("runs", [])
     t0 = time.time(); deadline = t0 + minutes * 60 * 0.75; cdeadline = t0 + minutes * 60   # 留四分之一时间给确认请求
@@ -576,7 +690,7 @@ def run_book(book, rng, minutes, workers, full):
     budget = [CONFIRM_MAX]
     issues, pending = analyze(B, S, st, cdeadline, budget, texts) if (unavailable[0] is None) else ([], 0)
     if unavailable[0] is not None:
-        old = json.load(open(os.path.join(HERE, "state", f"queue_{book}.json"), encoding="utf-8")) if os.path.exists(os.path.join(HERE, "state", f"queue_{book}.json")) else {}
+        old = json.load(open(os.path.join(OUT, "state", f"queue_{book}.json"), encoding="utf-8")) if os.path.exists(os.path.join(OUT, "state", f"queue_{book}.json")) else {}
         issues = old.get("issues", []); pending = old.get("pending", 0)
     ok_now = [n for n, _ in done]
     st["ledger"] = ledger(B, S, st); st["seed"] = {"source": S["source"], "dead": S["dead"], "names": S["names"]}
@@ -601,8 +715,8 @@ def write_queue(B, issues, pending):
         flu = [x for x in L if x["kind"] == "通顺"]
         if any(x["sev"] >= QUEUE_SEV for x in L) or len(flu) >= 2:
             q[str(n)] = {"issues": [{"type": "连贯性·" + x["kind"], "desc": x["desc"], "quote": x["quote"], "how": x["how"]} for x in sorted(L, key=lambda y: -y["sev"])][:10]}
-    os.makedirs(os.path.join(HERE, "state"), exist_ok=True)
-    json.dump({"at": now(), "chapters": q, "issues": issues, "pending": pending}, open(os.path.join(HERE, "state", f"queue_{B['book']}.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+    os.makedirs(os.path.join(OUT, "state"), exist_ok=True)
+    json.dump({"at": now(), "chapters": q, "issues": issues, "pending": pending}, open(os.path.join(OUT, "state", f"queue_{B['book']}.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
 
 def write_report(B, st, issues, ok_now, failed, pending, unavail):
     L = [f"# 连贯性审查 · {B['title']}（{now()} 北京时间，脚本生成）", ""]
@@ -612,7 +726,7 @@ def write_report(B, st, issues, ok_now, failed, pending, unavail):
     L.append(f"- 已建台账章数：{len(st['chapters'])}；累计未解决问题：{len(issues)} 条（严重 {sum(x['sev']==3 for x in issues)}，中 {sum(x['sev']==2 for x in issues)}，通顺 {sum(x['kind']=='通顺' for x in issues)}）；候选待模型确认：{pending} 条（下次继续）")
     rej = sum(int(v.get("ext", {}).get("rejected", 0)) for v in st["chapters"].values())
     L.append(f"- 原文校验拒掉的模型条目（引文不在正文里）：累计 {rej} 条，不计入问题")
-    nq = len(json.load(open(os.path.join(HERE, "state", f"queue_{B['book']}.json"), encoding="utf-8"))["chapters"])
+    nq = len(json.load(open(os.path.join(OUT, "state", f"queue_{B['book']}.json"), encoding="utf-8"))["chapters"])
     L.append(f"- 台账：continuity/state_{B['book']}.json；修稿队列：continuity/state/queue_{B['book']}.json（进队 {nq} 章，由两书复核流程修）")
     L += ["", "## 本次新查章节里的问题", ""]
     new = [x for x in issues if x["n"] in set(ok_now)]
@@ -621,7 +735,7 @@ def write_report(B, st, issues, ok_now, failed, pending, unavail):
     L += [fmt(x) for x in sorted(issues, key=lambda y: (-y["sev"], y["n"]))] or ["（无）"]
     dead = {k: v for k, v in st.get("ledger", {}).get("people", {}).items() if v.get("died")}
     L += ["", "## 台账摘要：正文里已死人物", ""] + [f"- {k}：第{v['died']}章（{v.get('how','')}）" for k, v in sorted(dead.items(), key=lambda kv: kv[1]["died"])][:120]
-    open(os.path.join(HERE, f"report_{B['book']}.md"), "w", encoding="utf-8").write("\n".join(L) + "\n")
+    open(os.path.join(OUT, f"report_{B['book']}.md"), "w", encoding="utf-8").write("\n".join(L) + "\n")
 
 SEVN = {3: "严重", 2: "中", 1: "轻"}
 def fmt(x):

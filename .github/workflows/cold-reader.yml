@@ -1,0 +1,56 @@
+name: cold-reader
+# 冷读者逐章终审（2026-12-10）：免费模型以番茄读者身份逐章冷读《大唐》，问题必须带正文原句（脚本核对），五要素缺一不过。
+# 结果 datang/work/final/cold/（每章 NNN.json + report.md，断点续跑）；enqueue=true 时不过的章进大唐修稿队列并触发 datang-main 复核消化。
+# Groq 审稿为主（LLM_PREFER=groq），Gemini 等免费链兜底；模型全不可用 → 已完成的照存，红灯退出，重跑接着审。
+on:
+  workflow_dispatch:
+    inputs:
+      chapters: {description: "章号：a-b,单章,vol=各卷首末章", default: "1-30,vol"}
+      minutes: {description: "最多跑几分钟", default: "150"}
+      enqueue: {description: "不过的章送修稿队列", default: "true"}
+permissions:
+  contents: write
+  actions: write
+concurrency: {group: cold-reader, cancel-in-progress: false}
+env:
+  GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+  GEMINI_API_KEY_2: ${{ secrets.GEMINI_API_KEY_2 }}
+  ZAI_API_KEY: ${{ secrets.ZAI_API_KEY }}
+  GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+  MODELSCOPE_API_KEY: ${{ secrets.MODELSCOPE_API_KEY }}
+  OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+jobs:
+  read:
+    runs-on: ubuntu-latest
+    timeout-minutes: 200
+    steps:
+      - uses: actions/checkout@v4
+      - run: git config user.name hark-bot && git config user.email hark-bot@users.noreply.github.com
+      - name: cold-read
+        id: cr
+        run: |
+          ARGS="--chapters ${{ inputs.chapters }} --minutes ${{ inputs.minutes }}"
+          [ "${{ inputs.enqueue }}" = "true" ] && ARGS="$ARGS --enqueue"
+          LLM_PREFER=groq LLM_LANE=9 python3 tools/cold_reader.py $ARGS 2> >(tee /tmp/llm.err >&2)
+      - name: summary
+        if: always()
+        run: |
+          [ -f datang/work/final/cold/report.md ] && sed -n '1,80p' datang/work/final/cold/report.md >> "$GITHUB_STEP_SUMMARY"
+          echo '### 模型调用错误（末尾）' >> "$GITHUB_STEP_SUMMARY"; touch /tmp/llm.err; awk '/fail|熔断|不可用/' /tmp/llm.err | tail -n 12 | cut -c1-240 >> "$GITHUB_STEP_SUMMARY"
+      - name: save
+        if: always()
+        run: |
+          git add datang/work/final/cold datang/work/state/repair datang/work/review/待重修.txt
+          git diff --cached --quiet && { echo "没有可提交的产出" >> "$GITHUB_STEP_SUMMARY"; exit 1; }
+          git commit -qm "冷读者终审 大唐 ${{ inputs.chapters }}"
+          bash tools/safe_push.sh -o datang/work/final/cold/
+      - name: dispatch-repair
+        # 有章送修、且 datang-main 没在跑 → 触发 stage=review 消化待修队列
+        if: ${{ always() && inputs.enqueue == 'true' }}
+        env: {GH_TOKEN: "${{ github.token }}"}
+        run: |
+          N=$(grep -l '冷读者终审：' datang/work/state/repair/*.json 2>/dev/null | wc -l)
+          echo "- 修稿队列里冷读者送修章：$N" >> "$GITHUB_STEP_SUMMARY"
+          [ "$N" = "0" ] && exit 0
+          RR=$(gh run list -w datang-main.yml --json status -q '[.[]|select(.status=="in_progress" or .status=="queued")]|length')
+          if [ "$RR" = "0" ]; then gh workflow run datang-main.yml -f stage=review -f rounds_left=6; echo "- 已触发 datang-main（stage=review）" >> "$GITHUB_STEP_SUMMARY"; else echo "- datang-main 正在跑，交给它消化" >> "$GITHUB_STEP_SUMMARY"; fi
