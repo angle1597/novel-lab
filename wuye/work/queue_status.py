@@ -15,7 +15,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))   # wuye/
 N = lambda p: os.path.join(ROOT, p)
 CFG = json.load(open(N("book.json"), encoding="utf-8"))
 VOLS = CFG["vols"]
-DRAFT_MAX, RESET_MAX = 3, 2
+DRAFT_MAX, RESET_MAX = 3, 3  # 2026-12-09 Hark：20章卡在去味82-84，再从头重写一次
 ORIG_MAX = 2   # 原创性待修章（originality/待修.wuye.md）每章最多按原创性修 2 次
 sys.path.insert(0, os.path.join(os.path.dirname(ROOT), "originality")); import prompt_hook as OH
 
