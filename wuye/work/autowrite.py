@@ -74,6 +74,41 @@ def push(msg):
         log(f"push 失败：{msg}"); sys.exit(4)
 
 import llm as LLM
+sys.path.append(os.path.join(os.path.dirname(ROOT), "continuity")); import cards as CD   # 2026-12-09 交接卡 + 人物状态卡（只读台账）
+sys.path.append(os.path.join(os.path.dirname(ROOT), "tools")); import beat_extend as BX   # 2026-12-09 短章 beat 扩写
+
+def cards(n, ol=None):
+    return CD.block("wuye", n, outline_of(n) if ol is None else ol)
+
+def clean_piece(raw):
+    """beat 补写段落的门：去章头/代码块，元文字或英文思考稿不收。"""
+    s = re.sub(r"```.*?```", "", (raw or "").replace("\r", ""), flags=re.S).strip()
+    s = re.sub(r"^#.*\n", "", s).strip()
+    if not s or any(w in s for w in META) or len(re.findall(r"[A-Za-z]{3,}", s)) > 5: return None
+    return s
+
+def beat_expand(n, text, title, ol=None):
+    """字数不足时只补写薄/缺的场景节拍（tools/beat_extend.py），不整章重写。返回新稿或 None。"""
+    cnt = lambda t: len(re.sub(r"\s", "", t.split("\n", 1)[-1] if t.startswith("# ") else t))
+    c = cnt(text)
+    if c >= CMIN: return None
+    def aj(p, tg):
+        for i in range(2):
+            o = parse_json_loose(llm(p + ("" if i == 0 else "\n只输出一个合法 JSON 对象。"), f"{tg}_track"))
+            if o: return o
+        return None
+    try:
+        return BX.expand(text, outline_of(n) if ol is None else ol, CMIN + 250 - c, aj, lambda p, tg: llm(p, tg), clean_piece, cnt,
+                         n=n, title=title, rules=ANTI_COPY, cards=cards(n, ol), log=log, cap=CMAX + 200)
+    except Exception as e:
+        log(f"第{n}章 beat 扩写异常：{type(e).__name__} {e}"); return None
+
+def parse_json_loose(s):
+    s = re.sub(r"```(?:json)?", "", s or "")
+    i, j = s.find("{"), s.rfind("}")
+    if i < 0 or j <= i: return None
+    try: return json.loads(s[i:j + 1])
+    except Exception: return None
 
 def llm(prompt, tag):
     """调免费模型（进程内调用 llm.generate，带熔断/错峰）。截断稿重试；到 deadline 仍无模型可用 → 显性失败（退出码3）。"""
@@ -566,6 +601,7 @@ def write_chapter(n):
 【前情上下文卡（不得矛盾）】\n{rd(T('context-card.md'))}
 【本章细纲】\n{ol}
 【上一章结尾】\n{prev}
+{cards(n, ol)}
 {('【文风样本（第1章开头，照这个味道写）】' + chr(10) + voice) if voice else ''}
 【反AI味手册（必须遵守）】\n{rules()}{opening(n)}
 {plot_rules()}
@@ -599,6 +635,9 @@ def write_chapter(n):
         log(f"第{n}章 体检(修{rnd}轮后): ok={ok} 去味指数={idx} 字数={chars}{' 禁用词' + str(len(banned)) if banned else ''}{' ' + dup if dup else ''}{' qc:' + '；'.join(x[:30] for x in extra) if extra else ''}")
         if not why: accepted = True; break   # 门槛：去味≥85、禁用词0、字数硬区间、不查重 + qc.py 四项（句级/末尾重复、长段超限、阳寿账、套路钩子）全过才收
         if rnd == RMAX: break
+        if chars < CMIN:   # 2026-12-09 短章：先 beat 扩写补薄/缺的场景，成了就进下一轮体检，不整章重写
+            bx = beat_expand(n, open(path, encoding="utf-8").read(), title, ol)
+            if bx: wr(rel, bx); log(f"第{n}章 beat 扩写 {chars}→{count_chars(path)}字"); continue
         fix = f"""下面是本书第{n}章的稿子和自动体检报告。请逐条修掉报告里的问题，输出修改后的完整章节（第一行仍是“# 第{n}章 {title}”）。
 只改有问题的句子和段落，剧情、人物、结尾都不变；不要新增套话；不要输出说明、思考过程；不写书名；不用英文。
 {ANTI_COPY}

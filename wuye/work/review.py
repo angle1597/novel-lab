@@ -126,10 +126,11 @@ def audit(n, path):
 【下一章细纲】\n{A.outline_of(n+1) or '（无）'}
 【事实账本】\n{A.LG.summary(A.LG.load(A.FACTS), A.CFG, n)}\n【卷上下文卡】\n{A.rd(A.T('context-card.md'))[:3000]}
 【上一章结尾】\n{prev}
+{A.cards(n)}
 【红线】{A.CFG["redlines"]}
 {A.ANTI_COPY}
 【本章正文】\n{text}
-检查：1偏离细纲或漏掉关键事件 2与上一章/上下文卡矛盾（人名、地点、第几夜、阳寿账、已生效通知、谁死谁活） 3违反红线 4情节重复、原地打转、注水 5人物降智或OOC 6明显AI腔（总结升华、排比空话、仿佛/不禁/一丝之类） 7章末没有钩子 8违反【剧情与设定硬要求】（阳寿无来由回填、反噬无声复位、投票/登记当武器、通知越出管辖范围、打脸后无实际收获、配角只当摆设、对手降智）。
+检查：1偏离细纲或漏掉关键事件 2与上一章/上下文卡/交接卡/人物状态卡矛盾（人名、地点、第几夜、阳寿账、已生效通知、谁死谁活、已见过的人写成初见、换场无过渡） 3违反红线 4情节重复、原地打转、注水 5人物降智或OOC 6明显AI腔（总结升华、排比空话、仿佛/不禁/一丝之类） 7章末没有钩子 8违反【剧情与设定硬要求】（阳寿无来由回填、反噬无声复位、投票/登记当武器、通知越出管辖范围、打脸后无实际收获、配角只当摆设、对手降智）。
 {A.plot_rules()}{A.opening(n)}
 JSON格式：{{"score":1到10的整数,"verdict":"ok或fix","issues":[{{"type":"上面编号对应的类别","desc":"具体问题，指出原句或段落位置","how":"怎么改"}}]}}
 score≥8且无1/2/3类问题时 verdict=ok。"""
@@ -139,6 +140,15 @@ score≥8且无1/2/3类问题时 verdict=ok。"""
 def repair(n, path, issues, chars, adopt_better=False):
     text = open(path, encoding="utf-8").read()
     title = (re.match(r"#\s*第\d+章\s*(.*)", text) or [None, ""])[1].strip()
+    if chars < A.CMIN:   # 2026-12-09 短章先 beat 扩写（只补薄/缺的场景节拍），过门槛项不变多才收，再按问题单修其余问题
+        bx = A.beat_expand(n, text, title)
+        if bx:
+            g0 = gates(path)[0]; tmpx = A.N(f"work/drafts/bx第{n:03d}章.md"); os.makedirs(os.path.dirname(tmpx), exist_ok=True)
+            open(tmpx, "w", encoding="utf-8").write(bx); gx, _, cx = gates(tmpx)
+            if cx > chars and len(gx) <= len(g0):
+                os.replace(tmpx, path); A.log(f"第{n}章 beat 扩写收下 {chars}→{cx}字"); text, chars = bx, cx
+                issues = [i for i in issues if "字数不足" not in str(i.get("desc", ""))]
+                if not gx and not [i for i in issues if i.get("type") != "门槛"]: return True, cx, gates(path)[1]
     p = f"""下面是本书第{n}章和编辑问题单。按问题单修改，输出修改后的完整章节，第一行“# 第{n}章 {title}”，之后直接正文，不要任何说明。
 不得删减情节和场景，输出字数不少于原稿的95%（原稿约{chars}字）；剧情走向、人物、章末钩子按细纲保留；与上一章衔接；删除重复段落；正文{A.CHARS}（当前约{chars}字），不写书名，不输出说明、思考过程和英文。{'字数不够：在关键交锋、对白往来、具体物件与动作处扩写成完整场景，不灌水不总结。' if chars < A.CMIN else ''}
 分段按番茄长篇手机排版（research/番茄排版规范.md）：基本一句一段，叙事段一般不超过50字、最长不超过100字，几个很短的句子可以两三句并一段，段长错落；台词单独成段，换人换段，“某某说”和他的台词同段；爽点、反转、悬念句单独成段；只在句号/问号/叹号处分段，不在逗号处断行；不要为了分段把句子写成三五字的碎句，句子本身照常长短交错；全章不重复同一句，结尾不复述前文；章末不用套路悬念句，落在具体规则/事件的未完成动作或新信息上。
@@ -146,6 +156,7 @@ def repair(n, path, issues, chars, adopt_better=False):
 对话用全角“”；旁白不用破折号；不写仿佛、不禁、一丝、一抹、嘴角勾起、眼中闪过、深吸一口气、瞬间、猛地、这一刻、不是A而是B。
 【本章细纲】\n{A.outline_of(n) or '（缺）'}
 【上一章结尾】\n{A.rd(f"novel/chapters/第{n-1:03d}章.md")[-1200:]}
+{A.cards(n)}
 【卷上下文卡】\n{A.rd(A.T('context-card.md'))[:2500]}
 【反AI味要点】\n{A.rules()[:2000]}{A.opening(n)}
 {DE.GUIDE}

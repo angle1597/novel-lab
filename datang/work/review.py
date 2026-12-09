@@ -43,9 +43,10 @@ def audit(n, text):
 【下一章细纲】\n{core.outline_of(n+1) or '（无）'}
 【事实账本（截至本章前）】\n{F.view(n)[:5000]}
 【上一章结尾】\n{ops.prev_tail(n, 1200)}
+{ops.cards(n)}
 【修正清单】\n{ops.fixes()[:3500]}
 【本章正文】\n{text}
-检查：1偏离细纲或漏关键事件 2与上一章/事实账本矛盾（人名、官职、地点、时间、谁死谁活、一次性事件重复） 3违反修正清单或红线 4情节重复、原地打转、注水 5人物降智或OOC 6明显AI腔 7章末没有钩子 8违反修正清单第13条剧情与设定硬要求（升迁错位、郑景隆提前倒台、取胜手段照搬前卷、金手指赢了却无代价、打脸无收获、伏笔被错误回收或出现超时代地理、核心配角只当摆设）。
+检查：1偏离细纲或漏关键事件 2与上一章/事实账本/交接卡/人物状态卡/官职兵力账矛盾（人名、官职与兵力无故倒退、地点、时间、谁死谁活、已见过的人写成初见、走出某处后无过渡接着在原地对话、一次性事件重复） 3违反修正清单或红线 4情节重复、原地打转、注水 5人物降智或OOC 6明显AI腔 7章末没有钩子 8违反修正清单第13条剧情与设定硬要求（升迁错位、郑景隆提前倒台、取胜手段照搬前卷、金手指赢了却无代价、打脸无收获、伏笔被错误回收或出现超时代地理、核心配角只当摆设）。
 JSON：{{"score":1到10的整数,"verdict":"ok或fix","issues":[{{"type":"类别编号","desc":"具体问题，指出原句","how":"怎么改"}}]}}。score≥8且无1/2/3类问题时 verdict=ok。"""
     return core.ask_json(p, "track", f"rv{n}", need=["score"])
 
@@ -71,6 +72,11 @@ def review_one(n, k, st, sp, rp, light=False, rq=0, reason=""):
     """复核一章。light=True：只做收稿质检修整（qc_repair，逐段小修），不调审稿模型。返回 False 表示审稿 JSON 失败、下轮再来。"""
     if True:
         text = rd(core.ch_path(n)); chars, li = local_issues(text)
+        if chars < cfg.TARGET[0]:   # 2026-12-09 短章先 beat 扩写（只补薄/缺的场景节拍），不让整章修稿去硬撑字数
+            tx = ops.extend(n, text, core.title_of(n), core.outline_of(n), f"rvx{n}")
+            cx, lx = local_issues(tx)
+            if cx > chars and core.in_hard(cx) and len(lx) <= len(li):
+                wr(core.ch_path(n), tx); log(f"第{n}章 beat 扩写收下 {chars}→{cx}字"); text, chars, li = tx, cx, lx
         if light:
             rv = {"score": None, "verdict": "ok", "issues": []}; li = []
         else:

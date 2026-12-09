@@ -42,6 +42,7 @@ def draft_prompt(n, title, ol, note="", card=""):
 【上一卷结尾状态卡（本卷开局的事实来源）】\n{rd(f'novel/outline/vol{k}.start.md')[:6000] or '（第一卷，无）'}
 【最近5章摘要】\n{ops.recent_summaries(n)}
 【上一章结尾】\n{ops.prev_tail(n)}
+{ops.cards(n, ol)}
 {led}
 【本章细纲（必须写到其中每个情节节点）】\n{ol}
 【写前约束卡（写完会逐条核对，不满足退回待修）】\n{card}

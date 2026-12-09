@@ -103,6 +103,12 @@ def recent_summaries(n, k=5):
         elif core.outline_of(m): out.append(f"第{m}章（未写出，按细纲）：{core.outline_of(m)[:300]}")
     return "\n".join(out) or "（无）"
 
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))), "continuity")); import cards as CD   # 2026-12-09 交接卡/人物状态卡/官职兵力账
+
+def cards(n, ol=None):
+    """【上一章交接】+【出场人物状态】+【官职兵力账】（continuity/cards.py，只读台账，失败返回空串）。"""
+    return CD.block("datang", n, core.outline_of(n) if ol is None else ol)
+
 def prev_tail(n, size=1500):
     t = rd(core.ch_path(n - 1))
     if t: return core.body_of(t)[-size:]
@@ -137,8 +143,22 @@ def clean_piece(raw):
     if any(w in s for w in cfg.BANNED_TEXT): return None
     return s.replace('"', "")
 
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))), "tools")); import beat_extend as BX   # 2026-12-09 短章 beat 扩写
+
 def extend(n, text, title, ol, tag, rounds=2):
-    """续写缺失场景：模型只写要插进去的新场景，插在倒数第 3 段之前，保住章尾钩子。"""
+    """字数不足：先走 beat 扩写（列 4–6 个节拍，只补薄/缺的拍，插在锚点段后，不整章重写）；
+    节拍表失败或仍不够，再用旧法（模型写一段缺失场景，插在倒数第 3 段之前），保住章尾钩子。"""
+    c0 = core.count_chars(text)
+    if c0 < cfg.TARGET[0]:
+        try:
+            t2 = BX.expand(text, ol, cfg.TARGET[0] + 250 - c0,
+                           lambda p, tg: core.ask_json(p, "track", f"{tag}_{tg}", need=["beats"]),
+                           lambda p, tg: core.ask(p, "draft", f"{tag}_{tg}")["text"],
+                           clean_piece, core.count_chars, n=n, title=title, rules=HARD_RULES + "\n" + OH.block("datang"),
+                           cards=cards(n, ol), log=log, cap=cfg.TARGET[1] + 200)
+            if t2: log(f"第{n}章 beat 扩写 {c0}→{core.count_chars(t2)}字"); text = t2
+        except core.llm.LLMUnavailable: raise
+        except Exception as e: log(f"第{n}章 beat 扩写异常：{type(e).__name__} {e}")
     for r in range(rounds):
         c = core.count_chars(text)
         if c >= cfg.TARGET[0]: break
@@ -194,6 +214,7 @@ def edit_full(n, text, title, instructions, tag, ol="", min_ratio=0.85, tries=2)
 {DEAI_GUIDE}
 {orig_rules(n)}
 {opening_rules(n)}
+{cards(n, ol)}
 【修改指令】\n{instructions}
 {('【本章细纲】' + chr(10) + ol) if ol else ''}
 【原稿（约{c}字）】\n{text}"""
