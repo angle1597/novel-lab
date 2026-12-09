@@ -1,0 +1,66 @@
+{
+ "day": 21,
+ "day_quote": "",
+ "people": [],
+ "acts": [
+  {
+   "name": "宗铖",
+   "quote": "“先断电。”他低声念出规程。"
+  },
+  {
+   "name": "庄羚",
+   "quote": "“宗工，这雾够劲。跟游泳馆蒸汽房似的。”"
+  }
+ ],
+ "facilities": [],
+ "resources": [],
+ "items": [
+  {
+   "name": "检修本",
+   "holder": "宗铖",
+   "state": "湿了一角",
+   "quote": "检修本已经湿了一角的页面上"
+  }
+ ],
+ "events": [
+  {
+   "name": "浓雾封锁乐园",
+   "keys": [
+    "浓雾",
+    "能见度"
+   ],
+   "once": true,
+   "quote": "浓雾在半小时内封死了青禾乐园。"
+  },
+  {
+   "name": "供水系统报废",
+   "keys": [
+    "水井",
+    "泥浆",
+    "报废"
+   ],
+   "once": true,
+   "quote": "深水井及供水系统。状态：报废。"
+  }
+ ],
+ "foreshadow_new": [
+  {
+   "quote": "对岸，水厂那边。有灯光在晃！"
+  },
+  {
+   "quote": "那面墙上挂着一块巨大的红色布幅。上面印着几个白字。"
+  }
+ ],
+ "foreshadow_closed": [],
+ "secrets_new": [],
+ "reveals": [],
+ "uses_knowledge": [],
+ "staff": {
+  "value": 6,
+  "quote": "六个人。每人每天一份净水。"
+ },
+ "dropped": [],
+ "fp": "90f6482e2957",
+ "n": 42,
+ "at": "2026-12-10 05:51"
+}
