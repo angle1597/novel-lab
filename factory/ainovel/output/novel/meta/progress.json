@@ -1,9 +1,11 @@
 {
-  "phase": "outline",
-  "current_chapter": 0,
+  "phase": "writing",
+  "current_chapter": 1,
   "total_chapters": 72,
   "completed_chapters": null,
   "total_word_count": 0,
+  "in_progress_chapter": 1,
+  "flow": "writing",
   "current_volume": 1,
   "current_arc": 1,
   "layered": true
