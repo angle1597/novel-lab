@@ -1,0 +1,72 @@
+{
+ "at": "2026-12-10 02:44",
+ "exit_codes": {
+  "baseA": 0,
+  "seedA": 0,
+  "baseB": 0,
+  "seedB": 0
+ },
+ "rounds": {
+  "A 现有规则": {
+   "recall": 0.15,
+   "hit": [
+    "D2",
+    "D3",
+    "R1"
+   ],
+   "miss": [
+    "D1",
+    "D4",
+    "R2",
+    "R3",
+    "R4",
+    "T1",
+    "T2",
+    "T3",
+    "T4",
+    "E1",
+    "E2",
+    "E3",
+    "E4",
+    "F1",
+    "F2",
+    "F3",
+    "F4"
+   ],
+   "false_pos": 4,
+   "fluency_new": 1,
+   "pending_confirm": 0
+  },
+  "B 升级规则（CONT_EXTRA=1）": {
+   "recall": 0.65,
+   "hit": [
+    "D1",
+    "D2",
+    "D3",
+    "D4",
+    "E2",
+    "F4",
+    "R1",
+    "R2",
+    "R3",
+    "T1",
+    "T2",
+    "T3",
+    "T4"
+   ],
+   "miss": [
+    "R4",
+    "E1",
+    "E3",
+    "E4",
+    "F1",
+    "F2",
+    "F3"
+   ],
+   "false_pos": 12,
+   "fluency_new": 1,
+   "pending_confirm": 0
+  }
+ },
+ "real_book_new_by_B": 11
+}
