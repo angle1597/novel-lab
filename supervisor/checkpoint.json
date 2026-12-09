@@ -16,60 +16,76 @@
   },
   "wuye": {
    "58": {
-    "stage": "alt_requested",
+    "stage": "released",
     "at": 1796812900.6260605,
     "kind": "draft",
     "vol": 2,
-    "prefer": "groq,zai,modelscope"
+    "prefer": "groq,zai,modelscope",
+    "released_at": "2026-12-09 19:08",
+    "why": "换族重写仍未过：第58章 监工换族重写仍未过：分句复读：“如果接受这种变相的捐赠”出现2次（删或换写法，别靠重复凑字数）"
    },
    "70": {
-    "stage": "alt_requested",
+    "stage": "released",
     "at": 1796812900.6261322,
     "kind": "draft",
     "vol": 2,
-    "prefer": "groq,zai,modelscope"
+    "prefer": "groq,zai,modelscope",
+    "released_at": "2026-12-09 19:08",
+    "why": "换族重写仍未过：第70章 监工换族重写仍未过：去味79<85"
    },
    "54": {
-    "stage": "alt_requested",
+    "stage": "released",
     "at": 1796812900.6261463,
     "kind": "fixq",
     "vol": 2,
-    "prefer": "groq,zai,modelscope"
+    "prefer": "groq,zai,modelscope",
+    "released_at": "2026-12-09 19:08",
+    "why": "换族重写仍未过：第54章 监工换族重写修稿队列：新稿未过门槛，原稿保留"
    },
    "59": {
-    "stage": "alt_requested",
+    "stage": "released",
     "at": 1796812900.626157,
     "kind": "fixq",
     "vol": 2,
-    "prefer": "groq,zai,modelscope"
+    "prefer": "groq,zai,modelscope",
+    "released_at": "2026-12-09 19:08",
+    "why": "换族重写仍未过：第59章 监工换族重写修稿队列：新稿未过门槛，原稿保留"
    },
    "86": {
-    "stage": "alt_requested",
+    "stage": "released",
     "at": 1796812900.6261687,
     "kind": "draft",
     "vol": 3,
-    "prefer": "groq,zai,modelscope"
+    "prefer": "groq,zai,modelscope",
+    "released_at": "2026-12-09 19:08",
+    "why": "换族重写仍未过：第86章 监工换族重写仍未过：去味77<85"
    },
    "93": {
-    "stage": "alt_requested",
+    "stage": "released",
     "at": 1796812900.6261775,
     "kind": "draft",
     "vol": 3,
-    "prefer": "groq,zai,modelscope"
+    "prefer": "groq,zai,modelscope",
+    "released_at": "2026-12-09 19:08",
+    "why": "换族重写仍未过：第93章 监工换族重写仍未过：去味74<85"
    },
    "99": {
-    "stage": "alt_requested",
+    "stage": "released",
     "at": 1796812900.6261854,
     "kind": "draft",
     "vol": 3,
-    "prefer": "groq,zai,modelscope"
+    "prefer": "groq,zai,modelscope",
+    "released_at": "2026-12-09 19:08",
+    "why": "换族重写仍未过：第99章 监工换族重写仍未过：去味64<85"
    },
    "101": {
-    "stage": "alt_requested",
+    "stage": "released",
     "at": 1796812900.6261926,
     "kind": "draft",
     "vol": 3,
-    "prefer": "groq,zai,modelscope"
+    "prefer": "groq,zai,modelscope",
+    "released_at": "2026-12-09 19:08",
+    "why": "换族重写仍未过：第101章 监工换族重写仍未过：去味82<85"
    },
    "84": {
     "stage": "waiting",
@@ -358,5 +374,5 @@
   148049448049,
   148049450895
  ],
- "updated_bj": "2026-12-09 18:41"
+ "updated_bj": "2026-12-09 19:08"
 }
