@@ -74,3 +74,13 @@
 [12-09 13:42:20] 第78章细纲修复：通过
 [12-09 13:44:38] llm ok detail_repair_79_0 zai/glm-4.5-flash 137秒
 [12-09 13:44:38] 第79章细纲修复：通过
+[12-09 13:47:44] llm ok detail_repair_80_0 zai/glm-4.5-flash 184秒
+[12-09 13:47:44] 第80章细纲修复：通过
+[12-09 13:50:16] llm ok detail_repair_82_0 zai/glm-4.5-flash 152秒
+[12-09 13:50:16] 第82章细纲修复：通过
+[12-09 13:51:42] llm ok detail_repair_94_0 gemini/gemma-4-26b-a4b-it 86秒
+[12-09 13:51:42] 第94章细纲修复：通过
+[12-09 13:53:08] llm ok detail_repair_103_0 gemini/gemma-4-26b-a4b-it 85秒
+[12-09 13:53:08] 第103章细纲修复：通过
+[12-09 13:55:31] llm ok detail_repair_119_0 gemini/gemma-4-31b-it 143秒
+[12-09 13:55:31] 第119章细纲修复：通过
