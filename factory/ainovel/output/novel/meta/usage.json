@@ -1,0 +1,45 @@
+{
+  "schema": 2,
+  "updated_at": "2026-12-09T10:56:04.909678449Z",
+  "overall": {
+    "input": 8680,
+    "output": 397,
+    "cache_read": 0,
+    "cache_write": 0,
+    "cost_usd": 0.005531,
+    "saved_usd": 0,
+    "cache_capable": true
+  },
+  "per_agent": {
+    "arbiter": {
+      "input": 980,
+      "output": 387,
+      "cache_read": 0,
+      "cache_write": 0,
+      "cost_usd": 0.001651,
+      "saved_usd": 0,
+      "cache_capable": true
+    },
+    "architect": {
+      "input": 7700,
+      "output": 10,
+      "cache_read": 0,
+      "cache_write": 0,
+      "cost_usd": 0.00388,
+      "saved_usd": 0,
+      "cache_capable": true
+    }
+  },
+  "per_model": {
+    "openai/gemini-3-flash-preview": {
+      "input": 8680,
+      "output": 397,
+      "cache_read": 0,
+      "cache_write": 0,
+      "cost_usd": 0.005531,
+      "saved_usd": 0,
+      "cache_capable": true
+    }
+  },
+  "missing_assistant_usage": 0
+}
