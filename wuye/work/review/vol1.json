@@ -608,8 +608,26 @@
   "resets": 1
  },
  "30": {
-  "draft_tries": 0,
-  "resets": 1
+  "score": 10,
+  "chars_before": 2803,
+  "index_before": 89,
+  "gates_before": [],
+  "issues": [
+   {
+    "type": "连贯性·提前写死",
+    "desc": "小赵在第30章写死，但细纲第83、84、106章仍要他出场，以细纲为准",
+    "quote": "小赵所有的挣扎都戛然而止。他整个人像个被抽干了气的皮囊",
+    "how": "把第30章小赵的死亡改成重伤/昏迷/被擒/逃走，保留本章冲突与代价；细纲安排的退场章才能写死"
+   }
+  ],
+  "fixed": false,
+  "tries": 1,
+  "light_rechecked": true,
+  "chars_after": 3540,
+  "index_after": 87,
+  "cont_sig": "0015418176ee",
+  "cont_tries": 1,
+  "gates_after": []
  },
  "31": {
   "draft_tries": 2
