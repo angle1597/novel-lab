@@ -41,17 +41,19 @@ ga, gb = ("gemini" if G1 else "gemini2"), ("gemini2" if G2 else "gemini")
 def r(p, m): return {"provider": p, "model": m}
 alt_judge = [r("glm", "glm-4.7-flash")] if Z else []
 alt_judge += [r("groq", "openai/gpt-oss-120b")] if Q else []
+# 12-09 第3轮：gemini-3-flash 免费档每天只有 20 次（key1 已被大唐用完），Arbiter 用顶层模型且对 429 原地重试不切后备 → 卡死。
+# 改：全程不用 Flash；顶层（Arbiter）与 architect 用 key2 Flash-Lite，writer 用 key1 Flash-Lite，editor 用 GLM，互为后备。
 roles = {
-    "architect": {**r(ga, FLASH), "fallbacks": [r(gb, FLASH), r(ga, LITE), r(gb, LITE)] + alt_judge},
-    "writer": {**r(gb, LITE), "fallbacks": [r(ga, LITE), r(gb, FLASH), r(ga, FLASH)] + alt_judge},
-    "editor": {**(alt_judge[0]), "fallbacks": alt_judge[1:] + [r(ga, LITE), r(gb, LITE)]},
+    "architect": {**r(gb, LITE), "fallbacks": [r(ga, LITE)] + alt_judge},
+    "writer": {**r(ga, LITE), "fallbacks": [r(gb, LITE)] + alt_judge},
+    "editor": {**(alt_judge[0]), "fallbacks": alt_judge[1:] + [r(gb, LITE), r(ga, LITE)]},
 }
 for v in roles.values():   # 单 key 时去掉和主模型重复的后备
     seen = {(v["provider"], v["model"])}; fb = []
     for x in v["fallbacks"]:
         if (x["provider"], x["model"]) not in seen: seen.add((x["provider"], x["model"])); fb.append(x)
     v["fallbacks"] = fb
-cfg = {"provider": ga, "model": FLASH, "providers": providers, "roles": roles,
+cfg = {"provider": gb, "model": LITE, "providers": providers, "roles": roles,
        "style": "default", "disable_update_check": True, "notify": {"enabled": False}}
 home = os.path.expanduser("~/.ainovel"); os.makedirs(home, exist_ok=True)
 p = os.path.join(home, "config.json")
