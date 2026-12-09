@@ -317,3 +317,5 @@
 [12-09 18:29:42] llm ok ch27_fix1 gemini/gemma-4-31b-it 107秒
 [12-09 18:29:43] 第27章 体检(修1轮后): ok=True 去味指数=91 字数=2697
 [12-09 18:29:43] 第27章《频道对峙》定稿 2697字 去味指数91 用时4分
+[12-09 18:32:03] llm ok ch27_track zai/glm-4.5-flash 138秒
+[12-09 18:32:03] 追踪 JSON 解析失败: Expecting ':' delimiter: line 12 column 56 (char 577)
