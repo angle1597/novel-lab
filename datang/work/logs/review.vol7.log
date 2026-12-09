@@ -606,3 +606,45 @@
 [12-09 11:28:30] 模型 rv272_cmp1 → gemini#2/gemma-4-31b-it finish=MAX_TOKENS
 [12-09 11:28:30] 第272章 压缩稿被输出门拦下：finishReason=MAX_TOKENS（被截断）
 [12-09 11:28:30] 第272章 评分7 字数3688 修稿未采用；遗漏核心转折情节：细纲中明确要求‘都督府在推行互市时，遭到了当地神官的暗中抵制，；章尾钩子偏移且与次章冲突：细纲要求章尾是‘感慨规矩运转’，但正文在感慨后强行加入
+[12-09 11:29:38] 模型 rv273_j0 → gemini#2/gemma-4-31b-it finish=STOP
+[12-09 11:33:14] 模型 rv273_edit0 → gemini#2/gemma-4-31b-it finish=STOP
+[12-09 11:37:59] 模型 rv273_ext0 → gemini#2/gemma-4-31b-it finish=MAX_TOKENS
+[12-09 11:37:59] 第273章 续写第1轮不合格，丢弃
+[12-09 11:38:02] 模型 rv273_ext1 → groq/openai/gpt-oss-120b finish=stop
+[12-09 11:38:02] 第273章 续写缺失场景 2912→3359字
+[12-09 11:38:02] 第273章 质检第1轮未过：['现代物/现代词：数据', '对白：引号外出现第一/二人称2句（如：在他身侧，那些曾经依附于苏我氏的西国豪族首领｜苏我赤狛的尸身还没凉透，难波宫外的破口还没补），多半是漏了引号的对白，补上全角“”']
+[12-09 11:38:03] 模型 rq273_p0_0_j0 → groq/qwen/qwen3.8-27b finish=stop
+[12-09 11:38:05] 模型 rq273_qt0_0_j0 → groq/qwen/qwen3.8-27b finish=stop
+[12-09 11:38:06] 模型 rq273_qt0_12_j0 → groq/qwen/qwen3.8-27b finish=stop
+[12-09 11:40:01] 模型 rq273_qt0_24_j0 → gemini#2/gemma-4-31b-it finish=STOP
+[12-09 11:40:04] 模型 rq273_qt0_36_j0 → groq/openai/gpt-oss-120b finish=stop
+[12-09 11:40:05] 模型 rq273_qt0_48_j0 → groq/qwen/qwen3.8-27b finish=stop
+[12-09 11:40:06] 模型 rq273_qt0_60_j0 → groq/qwen/qwen3.8-27b finish=stop
+[12-09 11:42:42] 模型 rq273_qt0_72_j0 → gemini/gemma-4-31b-it finish=STOP
+[12-09 11:43:53] 模型 rq273_qt0_84_j0 → gemini#2/gemma-4-31b-it finish=STOP
+[12-09 11:45:51] 模型 rq273_qt0_96_j0 → gemini#2/gemma-4-31b-it finish=STOP
+[12-09 11:45:51] 第273章 质检第2轮未过：['对白：引号外出现第一/二人称2句（如：在他身侧，那些曾经依附于苏我氏的西国豪族首领｜苏我赤狛的尸身还没凉透，难波宫外的破口还没补），多半是漏了引号的对白，补上全角“”']
+[12-09 11:46:54] 模型 rq273_p1_0_j0 → gemini#2/gemma-4-31b-it finish=STOP
+[12-09 11:48:00] 模型 rq273_qt1_0_j0 → gemini#2/gemma-4-31b-it finish=STOP
+[12-09 11:49:33] 模型 rq273_qt1_12_j0 → gemini#2/gemma-4-31b-it finish=STOP
+[12-09 11:51:18] 模型 rq273_qt1_24_j0 → gemini#2/gemma-4-31b-it finish=STOP
+[12-09 11:54:37] 模型 rq273_qt1_36_j0 → gemini/gemma-4-31b-it finish=STOP
+[12-09 11:56:27] 模型 rq273_qt1_48_j0 → gemini/gemma-4-31b-it finish=STOP
+[12-09 11:58:15] 模型 rq273_qt1_60_j0 → gemini#2/gemma-4-31b-it finish=STOP
+[12-09 11:59:25] 模型 rq273_qt1_72_j0 → gemini#2/gemma-4-31b-it finish=STOP
+[12-09 12:03:58] 模型 rq273_qt1_84_j0 → gemini#2/gemma-4-31b-it finish=STOP
+[12-09 12:08:41] 模型 rq273_qt1_96_j0 → gemini/gemma-4-26b-a4b-it finish=MAX_TOKENS
+[12-09 12:08:41] rq273_qt1_96 JSON 解析失败（第1次）：'```json\n{"194": "数名豪族首领相互点头，手中握着绢帛印章，缓缓压在卷轴朱砂印旁。", "196": "中大兄皇子将卷轴递于陆兴汉手中，陆轻轻颔首，指尖触及纸面，炭灰仍残。", "198": "皇子俯身向孝德天皇行礼，天皇双手'
+[12-09 12:12:21] 模型 rq273_qt1_96_j1 → gemini/gemma-4-31b-it finish=STOP
+[12-09 12:12:21] 第273章 质检第3轮未过：['对白：引号外出现第一/二人称2句（如：在他身侧，那些曾经依附于苏我氏的西国豪族首领｜苏我赤狛的尸身还没凉透，难波宫外的破口还没补），多半是漏了引号的对白，补上全角“”']
+[12-09 12:13:02] 模型 rq273_p2_0_j0 → gemini#2/gemma-4-31b-it finish=STOP
+[12-09 12:14:06] 模型 rq273_qt2_0_j0 → gemini#2/gemma-4-31b-it finish=STOP
+[12-09 12:15:56] 模型 rq273_qt2_12_j0 → gemini#2/gemma-4-31b-it finish=STOP
+[12-09 12:18:30] 模型 rq273_qt2_24_j0 → gemini/gemma-4-31b-it finish=STOP
+[12-09 12:19:52] 模型 rq273_qt2_36_j0 → gemini#2/gemma-4-31b-it finish=STOP
+[12-09 12:22:06] 模型 rq273_qt2_48_j0 → gemini#2/gemma-4-31b-it finish=STOP
+[12-09 12:23:49] 模型 rq273_qt2_60_j0 → gemini#2/gemma-4-31b-it finish=STOP
+[12-09 12:29:02] 模型 rq273_qt2_72_j0 → gemini#2/gemma-4-26b-a4b-it finish=STOP
+[12-09 12:31:17] 模型 rq273_qt2_84_j0 → gemini#2/gemma-4-31b-it finish=STOP
+[12-09 12:34:01] 模型 rq273_qt2_96_j0 → gemini#2/gemma-4-31b-it finish=STOP
+[12-09 12:34:01] 第273章 评分4 字数3052→3359 已修；引号外出现第一/二人称2句（如：在他身侧，那些曾经依附于苏我氏的西国豪族首领｜苏；严重剧情抢跑：正文中关于‘李勣质疑矿脉来源’、‘陆兴汉用海商凭单解释’以及‘主动；核心事件缺失：细纲明确要求的‘郑景隆导致政事堂裁撤海东战后三成赏银’以及‘为郑氏；关键转折缺失：缺少李勣叮嘱陆兴汉‘裁撤的赏银必须由海东互市关税自行补齐’的对话，
