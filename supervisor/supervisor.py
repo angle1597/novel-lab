@@ -138,6 +138,7 @@ def release(book, n, info, ck):
         shutil.move(d, P(f"wuye/work/repair/released/第{n:03d}章.md"))
         cc = len(re.sub(r"\s", "", txt))
         line += f"未过门槛的草稿已转正占位（约{cc}字）" + ("，字数不足，精修时用 tools/beat_extend.py 补节拍" if cc < 2800 else "")
+        if re.match(r"#\s*第\d+章\s*(章名|标题)?\s*$", txt.split("\n", 1)[0]): line += "；标题是占位“章名”，精修时按细纲补章名"
     else:   # wuye fixq 修满：正文不动，只记精修清单
         line += "正文保持当前版本，修稿队列不再空转"
     md = RELEASE_MD(book); os.makedirs(os.path.dirname(md), exist_ok=True)
