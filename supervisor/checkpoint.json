@@ -106,46 +106,53 @@
     "why": "排队等换族名额"
    },
    "154": {
-    "stage": "waiting",
+    "stage": "alt_requested",
+    "at": 1796815174.4830651,
     "kind": "draft",
     "vol": 4,
-    "why": "排队等换族名额"
+    "prefer": "groq,zai,modelscope"
    },
    "126": {
-    "stage": "waiting",
+    "stage": "alt_requested",
+    "at": 1796815174.483103,
     "kind": "fixq",
     "vol": 4,
-    "why": "排队等换族名额"
+    "prefer": "groq,zai,modelscope"
    },
    "150": {
-    "stage": "waiting",
+    "stage": "alt_requested",
+    "at": 1796815174.4831133,
     "kind": "fixq",
     "vol": 4,
-    "why": "排队等换族名额"
+    "prefer": "groq,zai,modelscope"
    },
    "244": {
-    "stage": "waiting",
+    "stage": "alt_requested",
+    "at": 1796815174.4831214,
     "kind": "draft",
     "vol": 7,
-    "why": "排队等换族名额"
+    "prefer": "groq,zai,modelscope"
    },
    "278": {
-    "stage": "waiting",
+    "stage": "alt_requested",
+    "at": 1796815174.4831269,
     "kind": "draft",
     "vol": 7,
-    "why": "排队等换族名额"
+    "prefer": "groq,zai,modelscope"
    },
    "249": {
-    "stage": "waiting",
+    "stage": "alt_requested",
+    "at": 1796815174.483132,
     "kind": "fixq",
     "vol": 7,
-    "why": "排队等换族名额"
+    "prefer": "groq,zai,modelscope"
    },
    "257": {
-    "stage": "waiting",
+    "stage": "alt_requested",
+    "at": 1796815174.4831376,
     "kind": "fixq",
     "vol": 7,
-    "why": "排队等换族名额"
+    "prefer": "groq,zai,modelscope"
    },
    "258": {
     "stage": "waiting",
@@ -356,6 +363,42 @@
     "kind": "fixq",
     "vol": 6,
     "why": "排队等换族名额"
+   },
+   "227": {
+    "stage": "waiting",
+    "kind": "fixq",
+    "vol": 6,
+    "why": "排队等换族名额"
+   },
+   "229": {
+    "stage": "waiting",
+    "kind": "fixq",
+    "vol": 6,
+    "why": "排队等换族名额"
+   },
+   "230": {
+    "stage": "waiting",
+    "kind": "fixq",
+    "vol": 6,
+    "why": "排队等换族名额"
+   },
+   "236": {
+    "stage": "waiting",
+    "kind": "fixq",
+    "vol": 6,
+    "why": "排队等换族名额"
+   },
+   "238": {
+    "stage": "waiting",
+    "kind": "fixq",
+    "vol": 6,
+    "why": "排队等换族名额"
+   },
+   "240": {
+    "stage": "waiting",
+    "kind": "fixq",
+    "vol": 6,
+    "why": "排队等换族名额"
    }
   }
  },
@@ -372,7 +415,19 @@
   148049448023,
   148049448031,
   148049448049,
-  148049450895
+  148049450895,
+  148049450971,
+  148049451143,
+  148204853461,
+  148205463205,
+  148205622056,
+  148205625019,
+  148205798620,
+  148254689978,
+  148254690389,
+  148254690542,
+  148250829112,
+  148250829571
  ],
- "updated_bj": "2026-12-09 19:08"
+ "updated_bj": "2026-12-09 19:19"
 }

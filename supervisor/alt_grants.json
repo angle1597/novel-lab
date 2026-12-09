@@ -1,1 +1,58 @@
-{}
+{
+ "wuye:154": {
+  "book": "wuye",
+  "n": 154,
+  "kind": "draft",
+  "vol": 4,
+  "prefer": "groq,zai,modelscope",
+  "at": "2026-12-09 19:19"
+ },
+ "wuye:126": {
+  "book": "wuye",
+  "n": 126,
+  "kind": "fixq",
+  "vol": 4,
+  "prefer": "groq,zai,modelscope",
+  "at": "2026-12-09 19:19"
+ },
+ "wuye:150": {
+  "book": "wuye",
+  "n": 150,
+  "kind": "fixq",
+  "vol": 4,
+  "prefer": "groq,zai,modelscope",
+  "at": "2026-12-09 19:19"
+ },
+ "wuye:244": {
+  "book": "wuye",
+  "n": 244,
+  "kind": "draft",
+  "vol": 7,
+  "prefer": "groq,zai,modelscope",
+  "at": "2026-12-09 19:19"
+ },
+ "wuye:278": {
+  "book": "wuye",
+  "n": 278,
+  "kind": "draft",
+  "vol": 7,
+  "prefer": "groq,zai,modelscope",
+  "at": "2026-12-09 19:19"
+ },
+ "wuye:249": {
+  "book": "wuye",
+  "n": 249,
+  "kind": "fixq",
+  "vol": 7,
+  "prefer": "groq,zai,modelscope",
+  "at": "2026-12-09 19:19"
+ },
+ "wuye:257": {
+  "book": "wuye",
+  "n": 257,
+  "kind": "fixq",
+  "vol": 7,
+  "prefer": "groq,zai,modelscope",
+  "at": "2026-12-09 19:19"
+ }
+}
