@@ -1,0 +1,108 @@
+{
+ "day": 19,
+ "day_quote": "时间：荒潮第19天",
+ "people": [
+  {
+   "name": "宗铖",
+   "status": "在场",
+   "where": "摩天轮瞭望吊舱",
+   "injury": "",
+   "quote": "他爬上了二级的瞭望吊舱"
+  },
+  {
+   "name": "庄羚",
+   "status": "在场",
+   "where": "摩天轮瞭望吊舱",
+   "injury": "",
+   "quote": "此时正蹲在观测窗前"
+  },
+  {
+   "name": "宁大满",
+   "status": "在场",
+   "where": "摩天轮瞭望吊舱",
+   "injury": "",
+   "quote": "宁大满很快爬上了吊舱"
+  },
+  {
+   "name": "郝闻",
+   "status": "在场",
+   "where": "配电房",
+   "injury": "",
+   "quote": "他在配电房那边没回信号"
+  }
+ ],
+ "acts": [
+  {
+   "name": "宗铖",
+   "quote": "他爬上了二级的瞭望吊舱"
+  },
+  {
+   "name": "庄羚",
+   "quote": "庄羚突然指着下方喊道"
+  },
+  {
+   "name": "宁大满",
+   "quote": "宁大满把布袋重重地砸在吊舱的地板上"
+  }
+ ],
+ "facilities": [
+  {
+   "name": "摩天轮",
+   "level": 2,
+   "state": "损坏",
+   "quote": "望远镜目镜发现裂纹"
+  }
+ ],
+ "resources": [
+  {
+   "name": "粮食",
+   "value": 46,
+   "change": null,
+   "why": "",
+   "quote": "发放后剩余：46单位"
+  }
+ ],
+ "items": [
+  {
+   "name": "望远镜",
+   "holder": "摩天轮",
+   "state": "出现裂纹",
+   "quote": "望远镜的目镜边缘，有一道细小的纹路"
+  }
+ ],
+ "events": [],
+ "foreshadow_new": [
+  {
+   "quote": "这是换季的征兆，地底下的东西要出来了"
+  },
+  {
+   "quote": "现在看，裂纹正在往里走"
+  }
+ ],
+ "foreshadow_closed": [
+  {
+   "id": "F030-37",
+   "quote": "摩天轮的瞭望灯在闪，灯光跳得特别乱"
+  }
+ ],
+ "secrets_new": [
+  {
+   "content": "粮食账目出现异常，宁大满涉嫌瞒报或挪用",
+   "keys": [
+    "粮食",
+    "宁大满"
+   ],
+   "known_by": [
+    "宗铖"
+   ],
+   "quote": "粮食账目出现异常，宁大满眼神闪烁"
+  }
+ ],
+ "reveals": [],
+ "uses_knowledge": [],
+ "staff": {},
+ "dropped": [],
+ "fp": "1ef37c3c1729",
+ "n": 31,
+ "at": "2026-12-10 05:36"
+}
