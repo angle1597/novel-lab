@@ -87,12 +87,12 @@
   "wf": "datang-main.yml",
   "run": 48275758969
  },
- "groq/openai/gpt-oss-120b": {
-  "until": 1796838387,
+ "groq/qwen/qwen3.8-27b": {
+  "until": 1796840932,
   "why": "groq 日额度/余额",
-  "seen_bj": "2026-12-10 00:46",
-  "until_bj": "2026-12-10 01:46",
-  "wf": "qiusheng.yml",
-  "run": 48298945515
+  "seen_bj": "2026-12-10 01:28",
+  "until_bj": "2026-12-10 02:28",
+  "wf": "continuity.yml",
+  "run": 48362104233
  }
 }
