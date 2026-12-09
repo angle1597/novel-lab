@@ -1,0 +1,98 @@
+{
+ "day": 38,
+ "day_quote": "荒潮第38天，咱们的粮食和净水储备就在这儿摆着",
+ "people": [
+  {
+   "name": "宁大满",
+   "status": "在场",
+   "where": "伙房",
+   "injury": "",
+   "quote": "宁大满动作顿住了。他把抹布往围裙上一搭"
+  },
+  {
+   "name": "唐果",
+   "status": "在场",
+   "where": "伙房",
+   "injury": "",
+   "quote": "唐果拿着那本被翻得卷边的账本"
+  },
+  {
+   "name": "宗铖",
+   "status": "在场",
+   "where": "伙房",
+   "injury": "",
+   "quote": "宗铖走了进来。"
+  }
+ ],
+ "acts": [
+  {
+   "name": "唐果",
+   "quote": "她把账本重重地拍在满是油渍的木质灶台上"
+  },
+  {
+   "name": "宁大满",
+   "quote": "他抬起手，指了指角落里坐着的三个老人"
+  }
+ ],
+ "facilities": [],
+ "resources": [
+  {
+   "name": "粮食",
+   "value": null,
+   "change": -12,
+   "why": "私自给老人加餐",
+   "quote": "实际消耗的粮食比登记的发放量多了约十二碗"
+  },
+  {
+   "name": "净水",
+   "value": null,
+   "change": null,
+   "why": "私自给老人加餐",
+   "quote": "净水消耗也超出了标准"
+  }
+ ],
+ "items": [
+  {
+   "name": "账本",
+   "holder": "宗铖",
+   "state": "被翻得卷边",
+   "quote": "唐果拿着那本被翻得卷边的账本"
+  },
+  {
+   "name": "量筒",
+   "holder": "宁大满",
+   "state": "底部有缺口",
+   "quote": "宁大满那个缺了底的量筒上"
+  }
+ ],
+ "events": [],
+ "foreshadow_new": [
+  {
+   "quote": "最后，它形成了一个巨大的、类似耳朵形状的轮廓"
+  }
+ ],
+ "foreshadow_closed": [],
+ "secrets_new": [
+  {
+   "content": "伙房昨夜出现2kW的异常耗电",
+   "keys": [
+    "伙房",
+    "电费",
+    "异常"
+   ],
+   "known_by": [
+    "宗铖"
+   ],
+   "quote": "伙房配电支路，昨夜电流异常波动，估测耗电约 2kW"
+  }
+ ],
+ "reveals": [],
+ "uses_knowledge": [],
+ "staff": {},
+ "dropped": [
+  "acts:宗铖 引文不在正文“他从口袋里掏出自己的检修本，翻开了一页”"
+ ],
+ "fp": "89a4df8bc2e9",
+ "n": 58,
+ "at": "2026-12-10 06:24"
+}
