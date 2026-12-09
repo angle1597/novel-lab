@@ -13,7 +13,7 @@ HERO = {"datang": "陆兴汉", "wuye": "沈一"}
 ALIAS = {"datang": {"李世民": ["陛下", "太宗", "天子", "圣上", "皇帝"]}, "wuye": {}}
 
 # 唐军职/官阶粗分级（只用于“不许无故倒退”）：数字越大越高。匹配取最高一档；匹配不到不参与比较。
-RANKS = [(1, r"火长|伍长"), (2, r"队正|队副"), (3, r"旅帅"), (4, r"校尉"), (5, r"别将|果毅"), (6, r"折冲"),
+RANKS = [(1, r"火长|伍长"), (2, r"队正|队副"), (3, r"旅帅"), (4, r"校尉"), (5, r"别将|果毅都尉|果毅"), (6, r"折冲都尉|折冲"),
          (7, r"(?<!中)郎将"), (8, r"中郎将"), (9, r"(?<!大)将军"), (10, r"大将军|行军总管|总管"), (11, r"都护|节度|经略"),
          (12, r"国公|郡公|县公|侯|王")]
 SKIP = r"兼|代理|暂代|权知|追赠|虚衔|赐号|假称|冒充|曾任|旧职|前任"
@@ -21,7 +21,12 @@ SKIP = r"兼|代理|暂代|权知|追赠|虚衔|赐号|假称|冒充|曾任|旧�
 def rank_of(title):
     t = str(title or "")
     if not t or re.search(SKIP, t): return 0
-    return max((r for r, p in RANKS if re.search(p, t)), default=0)
+    t = re.sub(r"[（(].*?[)）]", "", t).strip()
+    best = (-1, 0)   # 取“中心词”：结尾处那个职名（“折冲府校尉”是校尉，“安东都护府长史”结尾是长史→不比较）
+    for r, p in RANKS:
+        for m in re.finditer(p, t):
+            if (m.end(), r) > best: best = (m.end(), r)
+    return best[1] if best[0] >= len(t) - 1 else 0
 
 _ST = {}
 def state(book):
@@ -121,9 +126,12 @@ def rank_ledger(n, who=None):
     if not posts and not forces: return ""
     L = [f"【{who}官职兵力账（截至第{n-1}章；只能升或持平，降必须在本章写明贬职/受罚/战损/分兵/调走的事件）】"]
     if posts:
-        L.append("- 官职沿革：" + " → ".join(f"{t}（第{k}章）" for k, t in posts[-8:]))
-        top = max(posts, key=lambda x: (rank_of(x[1]), x[0]))
-        L.append(f"- 当前官职按最近一条：{posts[-1][1]}；历来最高：{top[1]}（第{top[0]}章）。称呼、座次、能调动的人马与此相符")
+        formal = [p for p in posts if rank_of(p[1])]; other = [p for p in posts if not rank_of(p[1])]
+        if formal:
+            L.append("- 正式官职沿革：" + " → ".join(f"{t}（第{k}章）" for k, t in formal[-8:]))
+            top = max(formal, key=lambda x: (rank_of(x[1]), x[0]))
+            L.append(f"- 现任：{formal[-1][1]}；历来最高：{top[1]}（第{top[0]}章）。称呼、座次、能调动的人马与此相符")
+        if other: L.append("- 差遣/兼职（可随事变动）：" + "；".join(f"{t}（第{k}章）" for k, t in other[-4:]))
     if forces:
         L.append("- 麾下兵力：" + " → ".join(f"{c}{u or '人'}（第{k}章）" for k, c, u in forces[-8:]) + f"；本章起点按最近一条（{forces[-1][1]}）")
     return "\n".join(L)

@@ -23,7 +23,7 @@ sys.path.insert(0, os.path.join(ROOT, "datang", "work"))   # 共用免费模型�
 LOCK = threading.Lock()
 GAP = 3            # 相隔≥GAP章才算“又发生一次”（跨章收尾/接续不算）
 CONFIRM_MAX = 80   # 每本书每次最多发多少条确认请求，其余留到下一小时
-VERSION = 3        # 抽取提示词版本，改了提示词就 +1，旧缓存自动重抽
+VERSION = 4        # 2026-12-09 v4：加 forces（麾下兵力）、first_meets（写成初次见面）； 抽取提示词版本，改了提示词就 +1，旧缓存自动重抽
 
 def now():
     return (datetime.datetime.utcnow() + datetime.timedelta(hours=8)).strftime("%Y-%m-%d %H:%M")
@@ -184,6 +184,8 @@ SCHEMA = """{"deaths":[{"name":"人物正式姓名","how":"怎么死的(≤15字
 "events":[{"key":"标准化事件名(≤12字，如“攻克白岩城”“白江口大战”“太宗驾崩”)","type":"战役|攻城|城池易手|征服|一次性事件|驾崩|即位|婚约|规则生效|规则作废|阳寿|其他","target":"地点/国家/规则编号/人物","stage":"首次|进行中|完成|再次","quote":"原句"}],
 "rules":[{"id":"规则编号或简称","status":"生效|作废|引用","quote":""}],
 "lifespan":[{"what":"阳寿变化或余额(≤20字)","quote":""}],
+"forces":[{"name":"统兵的人","count":"本章当下他麾下/统领的人数，阿拉伯数字","unit":"人|骑|船","quote":"写出这个人数的原句"}],
+"first_meets":[{"a":"人物甲","b":"人物乙","quote":"本章把两人写成第一次见面/初次相识的原句"}],
 "fluency":{"score":1到10,"issues":[{"kind":"病句|前后句不接|指代不清|重复啰嗦","quote":"有问题的原句，逐字照抄","why":"问题(≤30字)","fix":"改法(≤30字)"}]}}"""
 
 def sample_ranges(t, k=3, size=650):
@@ -225,6 +227,7 @@ def extract_prompt(B, S, n, text):
 - 每条都要带 quote：从正文逐字照抄 8–40 字的一句，不得改字、不得概括；照抄不了就不要写这一条。
 - 人名用正式姓名（全书已知人物：{names}）；称呼“陛下”“太宗”“二郎”等要换成本名。
 - actors 只列在本章当下场景里亲口说话或亲自动作的人（最多 15 人），尸体、牌位、被提起、回忆里的人不列。
+- forces 只列正文明写了人数的（“麾下三百人”“领五千骑”），估算、敌军总数、全军总数不列；first_meets 只列正文明确写成两人第一次见面/初次相识的，久别重逢不列。
 - deaths 只列本章当下真的死去的人；“传来死讯”“假死”“生死不明”不列。
 - events 只列重大事件（战役、攻城、城池易手、征服一国一地、帝王驾崩即位、婚约、规则生效作废、阳寿关键扣除），日常琐事不列；stage 写这是该事件第一次发生还是已经发生过又来一次。
 - fluency：只看正文里〔抽查段X开始〕到〔抽查段X结束〕之间的文字（标记是审读用的，不是正文），给通顺度 1–10 分；issues 最多 5 条，只指出确实读不通的句子（病句、前后句接不上、代词指代不清），quote 必须逐字照抄抽查段里的原句，不要带标记。没有问题就给空数组。
@@ -235,7 +238,7 @@ def extract_prompt(B, S, n, text):
 def clean_ext(o, text):
     """只留下原文校验通过的条目；统计被拒条数。"""
     out = {"rejected": 0}
-    for k in ("deaths", "injuries", "posts", "actors", "events", "rules", "lifespan"):
+    for k in ("deaths", "injuries", "posts", "actors", "events", "rules", "lifespan", "forces", "first_meets"):
         keep = []
         for x in o.get(k) or []:
             if not isinstance(x, dict): continue
@@ -455,6 +458,49 @@ def analyze(B, S, st, deadline, budget, texts):
             r = confirm(B, cache, key, cf_prompt(B, n, ctx, f"按细纲，“{best['event']}”计划在第{best['chapter']}章（第{kp}卷）发生，本章是第{n}章（第{k}卷）。这段是不是已经把这件事当下写了出来（提前发生）？"), texts[n], deadline, budget)
             if r is None: pending += 1
             elif r["real"]: add(n, "顺序冲突", 2, f"细纲第{best['chapter']}章的“{best['event'][:30]}”在第{n}章提前发生", r["quote"], "改成铺垫/伏笔，留到细纲规定章节再发生")
+    # 3c) 官职/兵力单调（2026-12-09，借 long-novel-writer progression）：降必须有事件（贬、罚、战损、分兵、调走）
+    import cards as CDS
+    hero = CDS.HERO.get(B["book"])
+    best = {}; troop = {}
+    for n in sorted(ex):
+        for x in ex[n].get("posts", []):
+            nm, r = x.get("name", ""), CDS.rank_of(x.get("title"))
+            if not nm or not r: continue
+            if nm in best and r < best[nm][0] and n - best[nm][1] >= 1:
+                key = f"rankdown|{nm}|{n}|{fp(x.get('quote',''))}"
+                ctx = para_around(texts[n], x.get("quote", ""), 2)
+                rr = confirm(B, cache, key, cf_prompt(B, n, ctx, f"{nm}在第{best[nm][1]}章已是“{best[nm][2]}”，本章写成“{x.get('title')}”（更低）。本章是不是在没写贬职、降罪、受罚、罢官等事件的情况下，把{nm}的现任官职写低了？（兼任、旧称、别人口误、回忆不算）"), texts[n], deadline, budget)
+                if rr is None: pending += 1
+                elif rr["real"]: add(n, "官职倒退", 2, f"{nm}第{best[nm][1]}章已是{best[nm][2]}，第{n}章无故写成{x.get('title')}", rr["quote"], f"按台账写{best[nm][2]}；若剧情要降职，本章必须写出贬职事件")
+            if nm not in best or r >= best[nm][0]: best[nm] = (r, n, x.get("title"))
+        if B["book"] != "datang": continue
+        for x in ex[n].get("forces", []):
+            nm = x.get("name", ""); c = str(x.get("count", ""))
+            if nm != hero or not c.isdigit(): continue
+            c = int(c)
+            if nm in troop and c < troop[nm][0] * 0.6 and n - troop[nm][1] >= GAP:
+                key = f"troopdown|{nm}|{n}|{fp(x.get('quote',''))}"
+                ctx = para_around(texts[n], x.get("quote", ""), 2)
+                rr = confirm(B, cache, key, cf_prompt(B, n, ctx, f"{nm}在第{troop[nm][1]}章麾下已有{troop[nm][0]}人，本章写他麾下只有{c}人。本章或这段前后是不是没交代战损、分兵、调走、裁撤等原因，就把他的兵力写少了？（只带一支分队执行任务并写明了的不算）"), texts[n], deadline, budget)
+                if rr is None: pending += 1
+                elif rr["real"]: add(n, "兵力倒退", 2, f"{nm}第{troop[nm][1]}章麾下{troop[nm][0]}人，第{n}章无故只剩{c}人", rr["quote"], f"写清其余兵马去向（分兵/留守/战损），或按{troop[nm][0]}人写")
+            if nm not in troop or c >= troop[nm][0]: troop[nm] = (c, n)
+    # 3d) 重复初见：已同场过的两人又被写成第一次见面
+    together = collections.defaultdict(list)
+    for n in sorted(ex):
+        acts = {a.get("name") for a in ex[n]["actors"]}
+        for m in ex[n].get("first_meets", []):
+            a_, b_ = m.get("a", ""), m.get("b", "")
+            prev = [k for k in together.get(frozenset((a_, b_)), []) if k < n - 1]
+            if a_ and b_ and prev:
+                key = f"meet2|{a_}|{b_}|{n}|{fp(m.get('quote',''))}"
+                ctx = para_around(texts[n], m.get("quote", ""), 2)
+                rr = confirm(B, cache, key, cf_prompt(B, n, ctx, f"{a_}和{b_}在第{prev[0]}章就已同场说话（共{len(prev)}章）。本章是不是把他俩写成了第一次见面、互不相识？"), texts[n], deadline, budget)
+                if rr is None: pending += 1
+                elif rr["real"]: add(n, "重复初见", 2, f"{a_}与{b_}第{prev[0]}章已见过，第{n}章又写成初见", rr["quote"], f"改成再见/重逢的写法，可提一句第{prev[0]}章那次")
+        names = sorted(x for x in acts if x)
+        for i in range(len(names)):
+            for j in range(i + 1, len(names)): together[frozenset((names[i], names[j]))].append(n)
     # 4) 通顺度
     for n in sorted(ex):
         fl = ex[n]["fluency"]; sc = fl.get("score")
@@ -482,6 +528,8 @@ def ledger(B, S, st):
             if x.get("status") == "生效": r.setdefault("start", n)
             if x.get("status") == "作废": r.setdefault("void", n)
         for x in e["lifespan"]: life.append({"n": n, "what": x.get("what")})
+        for x in e.get("forces", []):
+            if x.get("name"): people.setdefault(x["name"], {})["forces"] = f"{x.get('count','')}{x.get('unit','') or '人'}（第{n}章）"
     for x in S["dead"]:
         p = people.setdefault(x["name"], {}); p.setdefault("ledger_dead", f"第{x['chapter']}章前：{x['how']}" if x["chapter"] else x["how"])
     return {"people": people, "events": events, "rules": rules, "lifespan": life}
