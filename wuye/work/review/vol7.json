@@ -51,8 +51,27 @@
   "resets": 1
  },
  "267": {
-  "draft_tries": 1,
-  "resets": 1
+  "score": 10,
+  "chars_before": 3165,
+  "index_before": 89,
+  "gates_before": [],
+  "issues": [
+   {
+    "type": "连贯性·规则倒退",
+    "desc": "规则R019第192章已作废，第267章又当作生效",
+    "quote": "他刚用R019规则从三个试图冒充业主的阴气源头强制登记了非法入侵",
+    "how": "补一句重新颁布的交代，或改成引用别的生效规则"
+   }
+  ],
+  "fixed": true,
+  "tries": 1,
+  "light_rechecked": true,
+  "chars_after": 3190,
+  "index_after": 89,
+  "cont_sig": "ffb50b6a3e24",
+  "cont_tries": 1,
+  "cont_sig_done": "ffb50b6a3e24",
+  "gates_after": []
  },
  "268": {
   "draft_tries": 0,
