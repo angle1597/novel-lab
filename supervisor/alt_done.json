@@ -256,5 +256,29 @@
   "note": "第199章 监工换族重写修稿队列：新稿未过门槛，原稿保留",
   "at": "2026-12-09 23:22",
   "prefer": "groq,zai,modelscope"
+ },
+ "wuye:227": {
+  "fixed": true,
+  "note": "第227章 监工换族重写修稿队列：已修",
+  "at": "2026-12-09 23:41",
+  "prefer": "groq,zai,modelscope"
+ },
+ "wuye:229": {
+  "fixed": false,
+  "note": "第229章 监工换族重写修稿队列：新稿未过门槛，原稿保留",
+  "at": "2026-12-09 23:44",
+  "prefer": "groq,zai,modelscope"
+ },
+ "wuye:230": {
+  "fixed": false,
+  "note": "第230章 监工换族重写修稿队列：新稿未过门槛，原稿保留",
+  "at": "2026-12-09 23:44",
+  "prefer": "groq,zai,modelscope"
+ },
+ "wuye:236": {
+  "fixed": false,
+  "note": "第236章 监工换族重写修稿队列：新稿未过门槛，原稿保留",
+  "at": "2026-12-09 23:50",
+  "prefer": "groq,zai,modelscope"
  }
 }
