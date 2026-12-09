@@ -1,5 +1,5 @@
 {
- "updated_bj": "2026-12-09 17:36",
+ "updated_bj": "2026-12-09 17:45",
  "pipelines": {
   "datang-main": {
    "last_success_bj": "2026-12-09 12:34",
@@ -9,8 +9,8 @@
     48229475768,
     48267858486
    ],
-   "stuck": false,
-   "stuck_reason": null,
+   "stuck": true,
+   "stuck_reason": "排队 35 分钟（排在 run 48229475768 后面）",
    "consecutive_failures_2": false
   },
   "wuye": {
@@ -79,10 +79,12 @@
    "consecutive_failures_2": false
   },
   "watchdog": {
-   "last_success_bj": "2026-12-09 17:36",
-   "last_run_bj": "2026-12-09 17:36",
-   "state": "idle",
-   "active_runs": [],
+   "last_success_bj": "2026-12-09 17:45",
+   "last_run_bj": "2026-12-09 17:44",
+   "state": "running",
+   "active_runs": [
+    48273946023
+   ],
    "stuck": false,
    "stuck_reason": null,
    "consecutive_failures_2": false
