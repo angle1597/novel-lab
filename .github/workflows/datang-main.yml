@@ -176,10 +176,11 @@ jobs:
     # 2026-12-08 卡死修正：8 卷只并行 2 路、每路可跑 320 分钟，后面的卷要排队等好几个小时，run 一直显示 queued、datang 组被占住；
     # 改为每卷最多 90 分钟，整批最多约 4 波×110 分钟，不再比复核 job 拖得更久，没修完的下一轮续链接着修。
     runs-on: ubuntu-latest
+    # 2026-12-10 理顺冲刺：修稿队列 4 卷并行（LLM_LANE=卷号，各卷首选不同模型族/密钥分摊限流），只修队列里出问题的章
     timeout-minutes: 110
     strategy:
       fail-fast: false
-      max-parallel: 2
+      max-parallel: 4
       matrix:
         vol: ${{ fromJSON(needs.prep.outputs.qvols) }}
     steps:

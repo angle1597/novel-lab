@@ -1,0 +1,151 @@
+name: story-walk
+# 故事走查 / 状态账对账（2026-12-10，通用：book=书目录；大唐先用，诡异以后加 <book>/continuity/walk.json 直接套）。
+# 1) extract：按卷 matrix 并行，免费模型逐章抽“状态变更”JSON（须引原文，脚本模糊核对），按正文指纹缓存，改过的章才重抽。
+# 2) ledger：单 job 顺序 1→N 记账对账（死人出场、官职倒退、时间倒流、事件重演、兵力骤变），疑点交另一模型族裁决，
+#    真冲突写 <book>/continuity/walk_report.md 并送修稿队列（mode=full）；mode=eval 用埋错副本算召回（<book>/eval/走查召回报告.md）。
+# chain=true：eval 达标（≥80%）自动接 full；full 有送修 → 触发 datang-main 修稿，并留 LOOP 标记，定时每小时等修稿车道空闲时再走一遍，
+#   连续两遍完整走查零冲突写 DONE、撤 LOOP。失败显性：抽取缺章/裁决未完/召回未达标 → run 红灯（已完成的照存）。
+on:
+  workflow_dispatch:
+    inputs:
+      book: {description: "书目录", default: "datang"}
+      mode: {description: "eval=埋错副本测召回 / full=正书走查并送修", default: "eval"}
+      minutes: {description: "每个 job 最多跑几分钟", default: "150"}
+      adjudicate_max: {description: "本次最多裁决几条", default: "250"}
+      chain: {description: "eval 达标自动接 full；full 送修后自动循环", default: "true"}
+  schedule:
+    - cron: "17 * * * *"
+permissions:
+  contents: write
+  actions: write
+concurrency: {group: story-walk, cancel-in-progress: false}
+env:
+  GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+  GEMINI_API_KEY_2: ${{ secrets.GEMINI_API_KEY_2 }}
+  ZAI_API_KEY: ${{ secrets.ZAI_API_KEY }}
+  GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+  MODELSCOPE_API_KEY: ${{ secrets.MODELSCOPE_API_KEY }}
+  OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+  BOOK: ${{ inputs.book || 'datang' }}
+  MODE: ${{ inputs.mode || 'full' }}
+  CHAIN: ${{ inputs.chain || 'true' }}
+jobs:
+  prep:
+    runs-on: ubuntu-latest
+    outputs:
+      go: ${{ steps.g.outputs.go }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: g
+        env: {GH_TOKEN: "${{ github.token }}"}
+        run: |
+          [ -f "$BOOK/continuity/walk.json" ] || { echo "::error::缺 $BOOK/continuity/walk.json"; exit 1; }
+          if [ "${{ github.event_name }}" = "schedule" ]; then
+            # 定时只做“修完再走一遍”：有 LOOP 标记、修稿车道空闲才走
+            if [ ! -f "$BOOK/continuity/walk/LOOP" ]; then echo "go=0" >> "$GITHUB_OUTPUT"; echo "- 无 LOOP 标记，不走" >> "$GITHUB_STEP_SUMMARY"; exit 0; fi
+            RR=$(gh run list -w datang-main.yml --json status -q '[.[]|select(.status=="in_progress" or .status=="queued")]|length')
+            if [ "$RR" != "0" ]; then echo "go=0" >> "$GITHUB_OUTPUT"; echo "- 修稿车道还在跑，下个整点再看" >> "$GITHUB_STEP_SUMMARY"; exit 0; fi
+          fi
+          echo "go=1" >> "$GITHUB_OUTPUT"
+          echo "- book=$BOOK mode=$MODE chain=$CHAIN" >> "$GITHUB_STEP_SUMMARY"
+
+  extract:
+    needs: prep
+    if: ${{ needs.prep.outputs.go == '1' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 170
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [0, 1, 2, 3, 4, 5, 6, 7]
+    steps:
+      - uses: actions/checkout@v4
+      - name: seed
+        if: ${{ env.MODE == 'eval' }}
+        run: python3 tools/seed_errors.py
+      - name: extract
+        # 抽取走 draft 链（Flash-Lite 为主，不碰 gemini 非 lite 的 flash）；LLM_GKEY_LANE 让 8 路在两个 Gemini key 间错开
+        run: |
+          ARGS="--book $BOOK --shard ${{ matrix.shard }} --shards 8 --minutes ${{ inputs.minutes || '150' }}"
+          [ "$MODE" = "eval" ] && ARGS="$ARGS --eval"
+          LLM_GKEY_LANE=${{ matrix.shard }} python3 tools/story_walk.py extract $ARGS 2> >(tee /tmp/llm.err >&2)
+      - name: errors
+        if: always()
+        run: |
+          echo "### 分片 ${{ matrix.shard }} 模型调用错误（末尾）" >> "$GITHUB_STEP_SUMMARY"; touch /tmp/llm.err
+          awk '/fail|熔断|不可用/' /tmp/llm.err | tail -n 8 | cut -c1-220 >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: walk-cache-${{ matrix.shard }}
+          path: ${{ env.BOOK }}/continuity/walk/cache/
+          if-no-files-found: ignore
+          retention-days: 3
+
+  ledger:
+    needs: [prep, extract]
+    if: ${{ always() && needs.prep.outputs.go == '1' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 170
+    steps:
+      - uses: actions/checkout@v4
+      - run: git config user.name hark-bot && git config user.email hark-bot@users.noreply.github.com
+      - name: seed
+        if: ${{ env.MODE == 'eval' }}
+        run: python3 tools/seed_errors.py
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: walk-cache-*
+          merge-multiple: true
+          path: ${{ env.BOOK }}/continuity/walk/cache/
+      - name: ledger
+        id: led
+        run: |
+          ARGS="--book $BOOK --minutes ${{ inputs.minutes || '150' }} --adjudicate-max ${{ inputs.adjudicate_max || '250' }}"
+          if [ "$MODE" = "eval" ]; then ARGS="$ARGS --eval"; else ARGS="$ARGS --enqueue"; fi
+          python3 tools/story_walk.py ledger $ARGS 2> >(tee /tmp/llm.err >&2)
+      - name: score
+        if: ${{ always() && env.MODE == 'eval' }}
+        run: python3 tools/story_walk.py score --book $BOOK
+      - name: loop-mark
+        if: ${{ always() && env.MODE == 'full' && env.CHAIN == 'true' }}
+        run: |
+          W=$BOOK/continuity/walk; mkdir -p $W
+          if [ -f $W/DONE ]; then rm -f $W/LOOP; echo "- **连续两遍零冲突：已理顺**，撤 LOOP" >> "$GITHUB_STEP_SUMMARY"
+          else date -u +%FT%TZ > $W/LOOP; echo "- 留 LOOP：修稿车道空闲后整点再走一遍" >> "$GITHUB_STEP_SUMMARY"; fi
+      - name: summary
+        if: always()
+        run: |
+          for f in "$BOOK/eval/走查召回报告.md" "$BOOK/continuity/walk_report.md" "$BOOK/eval/走查报告.md"; do if [ -f "$f" ]; then sed -n '1,30p' "$f" >> "$GITHUB_STEP_SUMMARY"; echo >> "$GITHUB_STEP_SUMMARY"; fi; done
+          echo '### 裁决模型调用错误（末尾）' >> "$GITHUB_STEP_SUMMARY"; touch /tmp/llm.err; awk '/fail|熔断|不可用/' /tmp/llm.err | tail -n 10 | cut -c1-220 >> "$GITHUB_STEP_SUMMARY"
+      - name: save
+        if: always()
+        run: |
+          P=""; for f in "$BOOK/continuity/walk" "$BOOK/continuity/walk_report.md" "$BOOK/eval" "$BOOK/work/state/repair" "$BOOK/work/review/待重修.txt"; do [ -e "$f" ] && P="$P $f"; done
+          git add -A $P
+          git diff --cached --quiet && { echo "没有可提交的产出" >> "$GITHUB_STEP_SUMMARY"; exit 1; }
+          git commit -qm "故事走查 $BOOK $MODE"
+          bash tools/safe_push.sh -o "$BOOK/continuity/walk" -o "$BOOK/continuity/walk_report.md" -o "$BOOK/eval/"
+      - name: chain
+        if: ${{ always() && env.CHAIN == 'true' && needs.extract.result == 'success' && steps.led.outcome == 'success' }}
+        env: {GH_TOKEN: "${{ github.token }}"}
+        run: |
+          if [ "$MODE" = "eval" ]; then
+            [ -f "$BOOK/eval/walk/recall.txt" ] || { echo "::error::没有召回结果"; exit 1; }
+            R=$(cat "$BOOK/eval/walk/recall.txt")
+            if [ "$R" -ge 80 ]; then gh workflow run story-walk.yml -f book=$BOOK -f mode=full -f chain=true; echo "- 召回 $R% 达标，已接正书走查" >> "$GITHUB_STEP_SUMMARY"
+            else echo "### 召回 $R% 未达标，不跑正书（改规则后重跑 eval）" >> "$GITHUB_STEP_SUMMARY"; exit 1; fi
+          else
+            G=0; [ -f "$BOOK/continuity/walk/enqueued.txt" ] && G=$(cat "$BOOK/continuity/walk/enqueued.txt")
+            echo "- 本遍新送修 $G 条" >> "$GITHUB_STEP_SUMMARY"
+            if [ "$G" != "0" ] && [ "$BOOK" = "datang" ]; then
+              RR=$(gh run list -w datang-main.yml --json status -q '[.[]|select(.status=="in_progress" or .status=="queued")]|length')
+              if [ "$RR" = "0" ]; then gh workflow run datang-main.yml -f stage=review -f rounds_left=6; echo "- 已触发 datang-main 修稿" >> "$GITHUB_STEP_SUMMARY"; else echo "- datang-main 正在跑，交给它消化" >> "$GITHUB_STEP_SUMMARY"; fi
+            fi
+          fi
+      - name: verdict
+        if: always()
+        run: |
+          # 失败显性：抽取缺章、对账/裁决没完成都算红灯（已完成的上面已保存）
+          [ "${{ needs.extract.result }}" = "success" ] || { echo "::error::抽取有分片失败（见各分片日志），重跑接着抽"; exit 1; }
+          [ "${{ steps.led.outcome }}" = "success" ] || { echo "::error::对账/裁决未完成（缺抽取或待裁决），重跑接着做"; exit 1; }

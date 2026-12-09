@@ -166,13 +166,19 @@ def _classify(prov, key, code, body):
 def _gorder():
     """本路的 Gemini key 尝试顺序：[(熔断名前缀, key)]。按 LLM_LANE 轮转首选槽，让各路分摊到两个 key。"""
     if len(GSLOTS) < 2: return [("gemini", k) for _, k in GSLOTS[:1]]
-    i = (int(os.getenv("LLM_LANE") or 0) + 0) % len(GSLOTS)
+    i = (int(os.getenv("LLM_GKEY_LANE") or os.getenv("LLM_LANE") or 0) + 0) % len(GSLOTS)   # 2026-12-10 LLM_GKEY_LANE 只错开 Gemini key，不轮转模型链
     return [("gemini" if n == 1 else f"gemini#{n}", k) for n, k in GSLOTS[i:] + GSLOTS[:i]]
 
-def generate(prompt, role="draft", json_mode=False, deadline=None, tag=""):
+def family(prov, m=""):
+    """模型族（2026-12-10）：抽取与复核/裁决要用不同族。Gemini 与 Gemma 同属谷歌族。"""
+    return "google" if prov == "gemini" else prov
+
+def generate(prompt, role="draft", json_mode=False, deadline=None, tag="", keep=None):
+    """keep(prov, model) -> bool：2026-12-10 只在链里留下满足条件的模型（换模型族重问、给 3-flash 省额度用）。"""
     deadline = deadline or float(os.getenv("DATANG_DEADLINE") or (time.time() + 3600))
     chain = chains().get(role) or chains()["draft"]
-    if not chain: raise LLMUnavailable("没有任何可用的 API key")
+    if keep: chain = [(p, m) for p, m in chain if keep(p, m)]
+    if not chain: raise LLMUnavailable("没有任何可用的 API key" + ("（按 keep 过滤后为空）" if keep else ""))
     while True:
         tried = 0
         for prov, m, gname, gkey in [(p, m, g, k) for p, m in chain for g, k in (_gorder() if p == "gemini" else [(p, None)])]:
