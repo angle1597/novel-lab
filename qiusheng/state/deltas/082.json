@@ -1,0 +1,87 @@
+{
+ "day": null,
+ "day_quote": "",
+ "people": [
+  {
+   "name": "宗铖",
+   "status": "在场",
+   "where": "配电房/仓库",
+   "injury": "手背烫伤",
+   "quote": "他瘫坐在地上，背靠着配电柜嗡嗡作响的金属外壳"
+  },
+  {
+   "name": "罗师傅",
+   "status": "在场",
+   "where": "医务室",
+   "injury": "腿断了",
+   "quote": "罗师傅腿断了！"
+  }
+ ],
+ "acts": [
+  {
+   "name": "宗铖",
+   "quote": "按规程，多吃的扣明天口粮。"
+  },
+  {
+   "name": "唐果",
+   "quote": "宁大满，罗师傅那勺米，我记在应急储备金里。"
+  },
+  {
+   "name": "宁大满",
+   "quote": "这可是硬通货！荒野里换零件都行！"
+  },
+  {
+   "name": "戴琳",
+   "quote": "应急指挥部调拨的紧急物资，送你们门口了。"
+  }
+ ],
+ "facilities": [
+  {
+   "name": "配电房",
+   "level": 4,
+   "state": "正常",
+   "quote": "配电房 型号DH-99 等级4"
+  }
+ ],
+ "resources": [],
+ "items": [
+  {
+   "name": "过期罐头",
+   "holder": "废品箱",
+   "state": "过期",
+   "quote": "过期罐头27罐"
+  }
+ ],
+ "events": [
+  {
+   "name": "应急物资入库",
+   "keys": [
+    "应急指挥部",
+    "粮食",
+    "净水"
+   ],
+   "once": true,
+   "quote": "物资入库，账本更新：粮食300，净水300"
+  }
+ ],
+ "foreshadow_new": [
+  {
+   "quote": "一只死鱼突然从货架后弹出来，砸在宁大满脚边。"
+  },
+  {
+   "quote": "巨鲶群没退，大汛预警还没解除！"
+  }
+ ],
+ "foreshadow_closed": [],
+ "secrets_new": [],
+ "reveals": [],
+ "uses_knowledge": [],
+ "staff": {},
+ "dropped": [
+  "resources:粮食 引文不在正文“库存280”",
+  "resources:净水 引文不在正文“库存280”"
+ ],
+ "fp": "865eca5689fd",
+ "n": 82,
+ "at": "2026-12-10 07:07"
+}

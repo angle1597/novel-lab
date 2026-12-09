@@ -1,0 +1,96 @@
+{
+ "day": 52,
+ "day_quote": "",
+ "people": [
+  {
+   "name": "宗铖",
+   "status": "在场",
+   "where": "车库",
+   "injury": "",
+   "quote": "宗铖眯起眼睛，左手拿着角磨机，右手稳稳地握着焊枪"
+  },
+  {
+   "name": "鲍大川",
+   "status": "在场",
+   "where": "车库",
+   "injury": "",
+   "quote": "鲍大川蹲在一旁，手里拿着那个满是油污的图纸卷轴"
+  }
+ ],
+ "acts": [
+  {
+   "name": "宗铖",
+   "quote": "宗铖眯起眼睛，左手拿着角磨机，右手稳稳地握着焊枪"
+  },
+  {
+   "name": "鲍大川",
+   "quote": "鲍大川在旁边嘟囔了一句，那堆废料都快被你摸秃了"
+  }
+ ],
+ "facilities": [
+  {
+   "name": "小火车",
+   "level": null,
+   "state": "损坏",
+   "quote": "小火车L1升阶维修记录"
+  }
+ ],
+ "resources": [
+  {
+   "name": "钢材",
+   "value": null,
+   "change": -3,
+   "why": "小火车维修补充",
+   "quote": "我需要三块钢材，两根电料"
+  },
+  {
+   "name": "电料",
+   "value": null,
+   "change": -2,
+   "why": "小火车维修补充",
+   "quote": "我需要三块钢材，两根电料"
+  },
+  {
+   "name": "零件",
+   "value": null,
+   "change": -1,
+   "why": "强行拆卸导致损耗",
+   "quote": "轮轴螺丝锈死，强行拆卸导致手柄断裂，损耗零件1"
+  }
+ ],
+ "items": [
+  {
+   "name": "红皮焊条盒",
+   "holder": "鲍大川",
+   "state": "使用中",
+   "quote": "宗铖把盒子塞进鲍大川手里"
+  }
+ ],
+ "events": [],
+ "foreshadow_new": [
+  {
+   "quote": "迅速排列成一个个规则的几何形状"
+  }
+ ],
+ "foreshadow_closed": [],
+ "secrets_new": [
+  {
+   "content": "荒潮环境下金属侵蚀速度远超预期",
+   "keys": [
+    "金属侵蚀",
+    "荒潮环境"
+   ],
+   "known_by": [
+    "宗铖"
+   ],
+   "quote": "荒潮环境对金属的侵蚀速度远超他的想象"
+  }
+ ],
+ "reveals": [],
+ "uses_knowledge": [],
+ "staff": {},
+ "dropped": [],
+ "fp": "b5af29c40dd4",
+ "n": 84,
+ "at": "2026-12-10 07:11"
+}
