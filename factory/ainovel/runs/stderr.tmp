@@ -1,0 +1,70 @@
+headless 启动: output/novel
+[12:01:35] [SYSTEM] 规则归一化
+[12:01:35] [SYSTEM] 规则归一化
+[12:01:39] [DECISION] 启动裁定
+[12:01:39] [DECISION] 启动裁定
+[12:01:41] [SYSTEM] 开始创作（规划师: architect_long——用户明确要求长篇都市种田小说，全书规划约300章，分多卷，超出25章的短篇限定，故默认选择长篇规划师 architect_long。）
+[12:01:41] [DISPATCH] architect_long（请创作一本番茄小说男频都市种田长篇，具体需求如下：）
+[12:01:41] [MODEL] 等待模型
+[12:01:41] [MODEL] 思考中
+[12:01:41] [MODEL] 生成回复
+[12:01:41] [MODEL] 生成 novel_context
+[12:01:41] [MODEL] 模型响应
+[12:01:57] [TOOL] novel_context
+[12:01:57] [TOOL] novel_context
+[12:01:57] [MODEL] 等待模型
+[12:01:57] [MODEL] 模型响应
+[12:01:41] [DISPATCH] architect_long（请创作一本番茄小说男频都市种田长篇，具体需求如下：）
+[12:04:57] [DISPATCH] architect_long（请创作一本番茄小说男频都市种田长篇，具体需求如下：）
+[12:04:57] [MODEL] 等待模型
+[12:04:57] [MODEL] 模型响应
+[12:05:02] [TOOL] novel_context
+[12:05:02] [TOOL] novel_context
+[12:05:02] [MODEL] 等待模型
+[12:05:02] [MODEL] 模型响应
+[12:06:43] [TOOL] save_book
+[12:06:43] [TOOL] save_book
+[12:06:43] [MODEL] 等待模型
+[12:06:43] [MODEL] 思考中
+[12:06:43] [MODEL] 生成回复
+[12:06:43] [MODEL] 生成 save_foundation
+[12:06:43] [MODEL] 模型响应
+[12:08:16] [TOOL] save_foundation[premise]
+[12:08:16] [TOOL] save_foundation[premise]
+[12:08:16] [MODEL] 等待模型
+[12:08:17] [SYSTEM] 重试 (1/7): 1305: The service may be temporarily overloaded, please try again later [rate_li…
+[12:16:41] [SYSTEM] 重试 (2/7): 1234: Network error, error id: 2026120920124045c997e4644e4bb1, please try again …
+[12:16:44] [SYSTEM] 重试 (3/7): 1302: Rate limit reached for requests [rate_limit, HTTP 429, glm]
+[12:16:49] [SYSTEM] 重试 (4/7): 1302: Rate limit reached for requests [rate_limit, HTTP 429, glm]
+[12:16:58] [SYSTEM] 重试 (5/7): 1302: Rate limit reached for requests [rate_limit, HTTP 429, glm]
+[12:17:15] [SYSTEM] 重试 (6/7): 1302: Rate limit reached for requests [rate_limit, HTTP 429, glm]
+[12:17:49] [SYSTEM] 重试 (7/7): 1302: Rate limit reached for requests [rate_limit, HTTP 429, glm]
+[12:08:16] [MODEL] 等待模型 错误: 1302: Rate limit reached for requests [rate_limit, HTTP 429, glm]
+[12:04:57] [DISPATCH] architect_long（请创作一本番茄小说男频都市种田长篇，具体需求如下：） 错误: 1302: Rate limit reached for requests [rate_limit, HTTP 429, glm]
+[12:18:51] [DISPATCH] architect_long（补齐基础设定与作品信息缺项：outline、characte…）
+[12:18:51] [MODEL] 等待模型
+[12:18:52] [SYSTEM] 重试 (1/7): 1302: Rate limit reached for requests [rate_limit, HTTP 429, glm]
+[12:18:54] [SYSTEM] 重试 (2/7): 1302: Rate limit reached for requests [rate_limit, HTTP 429, glm]
+[12:18:57] [SYSTEM] 重试 (3/7): 1302: Rate limit reached for requests [rate_limit, HTTP 429, glm]
+[12:19:03] [SYSTEM] 重试 (4/7): 1302: Rate limit reached for requests [rate_limit, HTTP 429, glm]
+[12:18:51] [MODEL] 思考中
+[12:18:51] [MODEL] 生成回复
+[12:18:51] [MODEL] 生成 novel_context
+[12:18:51] [MODEL] 模型响应
+[12:19:30] [TOOL] novel_context
+[12:19:30] [TOOL] novel_context
+[12:19:30] [MODEL] 等待模型
+[12:19:30] [MODEL] 思考中
+[12:19:30] [MODEL] 生成回复
+[12:19:30] [MODEL] 生成 save_foundation
+[12:19:30] [MODEL] 模型响应
+[12:20:41] [TOOL] save_foundation[layered_outline]
+[12:20:41] [TOOL] save_foundation[layered_outline]
+[12:20:41] [MODEL] 等待模型
+[12:20:41] [MODEL] 思考中
+[12:20:41] [MODEL] 生成回复
+[12:20:41] [MODEL] 生成 save_foundation
+[12:20:41] [MODEL] 模型响应
+[12:21:29] [TOOL] save_foundation[characters]
+[12:21:29] [TOOL] save_foundation[characters]
+[12:21:29] [MODEL] 等待模型

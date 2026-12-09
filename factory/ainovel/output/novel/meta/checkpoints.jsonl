@@ -1,0 +1,4 @@
+{"seq":1,"scope":{"kind":"global"},"step":"book","artifact":"meta/book.json","digest":"sha256:077b202949218d15fab2548870c7ae8de373efca5a296a9a347d6f4833de3ddb","occurred_at":"2026-12-09T12:06:43.898181561Z"}
+{"seq":2,"scope":{"kind":"global"},"step":"premise","artifact":"premise.md","digest":"sha256:63babe67e6e11fade2ae43a73bf8526253f5f83d4c568855123f3b05970621e7","occurred_at":"2026-12-09T12:08:16.458858223Z"}
+{"seq":3,"scope":{"kind":"global"},"step":"layered_outline","artifact":"layered_outline.json","digest":"sha256:f721074d8374c11e62fcc2d65cb7e624e82f8b6f17ab83c039bab765728d199e","occurred_at":"2026-12-09T12:20:41.952078761Z"}
+{"seq":4,"scope":{"kind":"global"},"step":"characters","artifact":"characters.json","digest":"sha256:4b6dd472a250297dcec01b0ca5dde93bcdb25d1f82fdeb8f634c0bc3b429367e","occurred_at":"2026-12-09T12:21:29.091565517Z"}

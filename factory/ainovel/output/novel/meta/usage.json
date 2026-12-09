@@ -1,0 +1,63 @@
+{
+  "schema": 2,
+  "updated_at": "2026-12-09T12:21:29.590058481Z",
+  "overall": {
+    "input": 81430,
+    "output": 6272,
+    "cache_read": 46956,
+    "cache_write": 0,
+    "cost_usd": 0.002486429,
+    "saved_usd": 0.000461131,
+    "cache_capable": true
+  },
+  "per_agent": {
+    "arbiter": {
+      "input": 980,
+      "output": 660,
+      "cache_read": 0,
+      "cache_write": 0,
+      "cost_usd": 0.001944,
+      "saved_usd": 0,
+      "cache_capable": true
+    },
+    "architect": {
+      "input": 80450,
+      "output": 5612,
+      "cache_read": 46956,
+      "cache_write": 0,
+      "cost_usd": 0.000542429,
+      "saved_usd": 0.000461131,
+      "cache_capable": true
+    }
+  },
+  "per_model": {
+    "glm/glm-4.5-flash": {
+      "input": 67730,
+      "output": 5027,
+      "cache_read": 39334,
+      "cache_write": 0,
+      "cost_usd": 0,
+      "saved_usd": 0,
+      "cache_capable": true
+    },
+    "glm/glm-4.7-flash": {
+      "input": 12720,
+      "output": 585,
+      "cache_read": 7622,
+      "cache_write": 0,
+      "cost_usd": 0.000542429,
+      "saved_usd": 0.000461131,
+      "cache_capable": true
+    },
+    "openai/gemini-3.5-flash-lite": {
+      "input": 980,
+      "output": 660,
+      "cache_read": 0,
+      "cache_write": 0,
+      "cost_usd": 0.001944,
+      "saved_usd": 0,
+      "cache_capable": true
+    }
+  },
+  "missing_assistant_usage": 0
+}
