@@ -1,0 +1,102 @@
+{
+ "day": 41,
+ "day_quote": "",
+ "people": [
+  {
+   "name": "宗铖",
+   "status": "在场",
+   "where": "售票亭",
+   "injury": "",
+   "quote": "钻进售票亭狭窄的柜台后"
+  },
+  {
+   "name": "唐果",
+   "status": "在场",
+   "where": "售票亭",
+   "injury": "",
+   "quote": "唐果快步跟了上来"
+  },
+  {
+   "name": "宁大满",
+   "status": "在场",
+   "where": "售票亭附近",
+   "injury": "",
+   "quote": "宁大满扛着一个巨大的面粉袋"
+  }
+ ],
+ "acts": [
+  {
+   "name": "宗铖",
+   "quote": "直接按在了广播系统的回放键上"
+  },
+  {
+   "name": "唐果",
+   "quote": "直接按下了对讲机的通话键"
+  },
+  {
+   "name": "宁大满",
+   "quote": "把面粉袋往地上一顿"
+  },
+  {
+   "name": "鲁三门",
+   "quote": "鲁三门在频道里咆哮"
+  },
+  {
+   "name": "戴琳",
+   "quote": "鲁三门，别再演了"
+  }
+ ],
+ "facilities": [
+  {
+   "name": "美食街",
+   "level": null,
+   "state": "损坏",
+   "quote": "去把美食街的电暂时关了"
+  },
+  {
+   "name": "海盗船",
+   "level": null,
+   "state": "损坏",
+   "quote": "试图刷掉海盗船断裂摆臂上的铁锈"
+  }
+ ],
+ "resources": [
+  {
+   "name": "粮食",
+   "value": null,
+   "change": 102,
+   "why": "宁大满搬运面粉袋",
+   "quote": "这袋子加上包装纸正好一百零二斤"
+  }
+ ],
+ "items": [
+  {
+   "name": "M12六角螺母",
+   "holder": "分类零件盒",
+   "state": "正常",
+   "quote": "精准地丢进分类零件盒中"
+  }
+ ],
+ "events": [
+  {
+   "name": "鲁三门违约调查",
+   "keys": [
+    "应急指挥部",
+    "违约调查",
+    "鲁三门"
+   ],
+   "once": true,
+   "quote": "鲁三门契地因违约调查"
+  }
+ ],
+ "foreshadow_new": [],
+ "foreshadow_closed": [],
+ "secrets_new": [],
+ "reveals": [],
+ "uses_knowledge": [],
+ "staff": {},
+ "dropped": [],
+ "fp": "90c2bd7a3d65",
+ "n": 67,
+ "at": "2026-12-10 06:52"
+}

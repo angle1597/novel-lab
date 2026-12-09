@@ -1,0 +1,68 @@
+{
+ "day": null,
+ "day_quote": "",
+ "people": [],
+ "acts": [
+  {
+   "name": "宁大满",
+   "quote": "宁大满把铁铲往灶台上一搁，发出一声闷响。"
+  },
+  {
+   "name": "宗铖",
+   "quote": "宗铖翻开本子，钢笔尖抵着纸面。"
+  },
+  {
+   "name": "唐果",
+   "quote": "唐果拿着厚厚的排班表走了进来。"
+  }
+ ],
+ "facilities": [],
+ "resources": [
+  {
+   "name": "粮食",
+   "value": 49,
+   "change": null,
+   "why": "核对统计记录",
+   "quote": "当前存量：49单位"
+  }
+ ],
+ "items": [
+  {
+   "name": "检修本",
+   "holder": "宗铖",
+   "state": "记录了配给减半的数值",
+   "quote": "他划掉了一个模糊的痕迹，改写成了“0.5”。"
+  }
+ ],
+ "events": [],
+ "foreshadow_new": [
+  {
+   "quote": "三天后雾散，戴琳的粮食就该到。"
+  }
+ ],
+ "foreshadow_closed": [],
+ "secrets_new": [
+  {
+   "content": "宗铖为了维持系统运转，私自将自己的配给减半",
+   "keys": [
+    "配给减半",
+    "内部冗余"
+   ],
+   "known_by": [
+    "宗铖",
+    "唐果"
+   ],
+   "quote": "他划掉了一个模糊的痕迹，改写成了“0.5”。"
+  }
+ ],
+ "reveals": [],
+ "uses_knowledge": [],
+ "staff": {
+  "value": 20,
+  "quote": "确认了，一共二十个。"
+ },
+ "dropped": [],
+ "fp": "4435032677b2",
+ "n": 69,
+ "at": "2026-12-10 06:56"
+}
