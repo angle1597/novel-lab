@@ -1,1 +1,0 @@
-{"role":"user","content":[{"type":"text","text":"启动《北方县城夜市》长篇创作任务。由于底层接口在处理大规模初始化数据时触发了 JSON 参数校验错误（Proto field is not repeating），请改为分步执行：1. 仅调用 save_foundation 提交 `book`（基础信息）与 `premise`（核心前提）。2. 待上述信息落盘成功后，在下一轮对话中再分次提交 `characters`、`world_rules` 与 `outline`。3. 严格核对 save_foundation 的参数格式，确保非数组字段不要误传为列表，避免触发 HTTP 400 错误。"}],"timestamp":"2026-12-09T10:52:06.796038271Z"}

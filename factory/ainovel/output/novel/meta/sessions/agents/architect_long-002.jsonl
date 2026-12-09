@@ -1,1 +1,0 @@
-{"role":"user","content":[{"type":"text","text":"由于先前在调用 save_foundation 时发生 JSON 结构解析错误（Proto field is not repeating），现在请调整策略：不要一次性提交所有基础项。请先仅针对 'book' 和 'premise' 两项内容进行规划并调用 save_foundation。请严格核对工具定义的字段要求，避免在 items 数组中产生非法的嵌套结构。完成这两项落盘后，再分批次处理大纲与角色设定。"}],"timestamp":"2026-12-09T10:51:34.561285812Z"}

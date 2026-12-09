@@ -28,8 +28,11 @@ FLASH = first(["gemini-3-flash-preview", "gemini-3.6-flash"])
 LITE = first(["gemini-3.5-flash-lite", "gemini-3.1-flash-lite"])
 CTX = 1000000
 providers = {}
-if G1: providers["gemini"] = {"api_key": G1, "models": [{"name": FLASH, "context_window": CTX}, {"name": LITE, "context_window": CTX}]}
-if G2: providers["gemini2"] = {"type": "gemini", "api_key": G2, "models": [{"name": FLASH, "context_window": CTX}, {"name": LITE, "context_window": CTX}]}
+# 12-09 首轮：内置 gemini 原生适配器把工具参数里的 "type": [..] 原样发给 Gemini，HTTP 400 “Proto field is not repeating”，
+# 且 400 不触发后备 → 僵局熔断。改走 Gemini 的 OpenAI 兼容端点（type openai）。
+GB = "https://generativelanguage.googleapis.com/v1beta/openai"
+if G1: providers["gemini"] = {"type": "openai", "base_url": GB, "api_key": G1, "models": [{"name": FLASH, "context_window": CTX}, {"name": LITE, "context_window": CTX}]}
+if G2: providers["gemini2"] = {"type": "openai", "base_url": GB, "api_key": G2, "models": [{"name": FLASH, "context_window": CTX}, {"name": LITE, "context_window": CTX}]}
 if Z: providers["glm"] = {"api_key": Z, "base_url": "https://api.z.ai/api/paas/v4", "models": [{"name": "glm-4.7-flash", "context_window": 128000}]}
 if Q: providers["groq"] = {"type": "openai", "api_key": Q, "base_url": "https://api.groq.com/openai/v1",
                            "models": [{"name": "openai/gpt-oss-120b", "context_window": 128000}],
