@@ -556,3 +556,39 @@
 [12-09 10:06:44] 模型 rq269_qt2_108_j0 → gemini#2/gemma-4-31b-it finish=STOP
 [12-09 10:07:58] 模型 rq269_qt2_120_j0 → gemini/gemma-4-31b-it finish=STOP
 [12-09 10:07:58] 第269章 评分5 字数2877→3376 已修；字数不足：2877字，需补到3000以上（扩写细纲里写薄了的场景，不灌水）；引号外出现第一/二人称2句（如：难波宫的守军被苏我赤狛带走了一半精锐去搞政变｜他；严重违背细纲关于配角牛黑子的设定。细纲明确要求【配角自主议题：牛黑子此时留在后方；明显的AI腔，特别是对话处理极其业余。文中大量出现“XX说‘...’”、“XX问
+[12-09 10:08:54] 模型 rv270_j0 → gemini/gemma-4-31b-it finish=STOP
+[12-09 10:11:41] 模型 rv270_edit0 → gemini#2/gemma-4-31b-it finish=STOP
+[12-09 10:11:42] 第270章 质检第1轮未过：['对白：引号外出现第一/二人称6句（如：广场西北角的走廊下，几十名苏我氏的亲信死士正｜负伤的苏我赤狛被薛仁贵像拧破麻袋一样从废墟里），多半是漏了引号的对白，补上全角“”']
+[12-09 10:12:07] 模型 rq270_p0_0_j0 → gemini#2/gemma-4-31b-it finish=STOP
+[12-09 10:13:57] 模型 rq270_qt0_0_j0 → gemini#2/gemma-4-31b-it finish=STOP
+[12-09 10:15:48] 模型 rq270_qt0_12_j0 → gemini#2/gemma-4-31b-it finish=STOP
+[12-09 10:17:06] 模型 rq270_qt0_24_j0 → gemini#2/gemma-4-31b-it finish=STOP
+[12-09 10:18:46] 模型 rq270_qt0_36_j0 → gemini#2/gemma-4-31b-it finish=STOP
+[12-09 10:20:33] 模型 rq270_qt0_48_j0 → gemini#2/gemma-4-31b-it finish=STOP
+[12-09 10:23:21] 模型 rq270_qt0_60_j0 → gemini#2/gemma-4-31b-it finish=STOP
+[12-09 10:25:08] 模型 rq270_qt0_72_j0 → gemini#2/gemma-4-31b-it finish=STOP
+[12-09 10:26:58] 模型 rq270_qt0_84_j0 → gemini#2/gemma-4-31b-it finish=STOP
+[12-09 10:28:33] 模型 rq270_qt0_96_j0 → gemini#2/gemma-4-31b-it finish=STOP
+[12-09 10:28:33] 第270章 质检第2轮未过：['对白：引号外出现第一/二人称6句（如：广场西北角的走廊下，几十名苏我氏的亲信死士正｜负伤的苏我赤狛被薛仁贵像拧破麻袋一样从废墟里），多半是漏了引号的对白，补上全角“”']
+[12-09 10:29:13] 模型 rq270_p1_0_j0 → gemini#2/gemma-4-31b-it finish=STOP
+[12-09 10:30:59] 模型 rq270_qt1_0_j0 → gemini#2/gemma-4-31b-it finish=STOP
+[12-09 10:32:33] 模型 rq270_qt1_12_j0 → gemini#2/gemma-4-31b-it finish=STOP
+[12-09 10:34:47] 模型 rq270_qt1_24_j0 → gemini#2/gemma-4-31b-it finish=STOP
+[12-09 10:36:29] 模型 rq270_qt1_36_j0 → gemini/gemma-4-31b-it finish=STOP
+[12-09 10:36:30] 模型 rq270_qt1_48_j0 → groq/qwen/qwen3.8-27b finish=stop
+[12-09 10:38:34] 模型 rq270_qt1_60_j0 → gemini/gemma-4-31b-it finish=STOP
+[12-09 10:40:27] 模型 rq270_qt1_72_j0 → gemini#2/gemma-4-31b-it finish=STOP
+[12-09 10:44:43] 模型 rq270_qt1_84_j0 → gemini#2/gemma-4-31b-it finish=STOP
+[12-09 10:46:25] 模型 rq270_qt1_96_j0 → gemini/gemma-4-31b-it finish=STOP
+[12-09 10:46:25] 第270章 质检第3轮未过：['对白：引号外出现第一/二人称6句（如：广场西北角的走廊下，几十名苏我氏的亲信死士正｜负伤的苏我赤狛被薛仁贵像拧破麻袋一样从废墟里），多半是漏了引号的对白，补上全角“”']
+[12-09 10:47:11] 模型 rq270_p2_0_j0 → gemini#2/gemma-4-31b-it finish=STOP
+[12-09 10:49:06] 模型 rq270_qt2_0_j0 → gemini/gemma-4-31b-it finish=STOP
+[12-09 10:51:42] 模型 rq270_qt2_12_j0 → gemini/gemma-4-31b-it finish=STOP
+[12-09 10:53:48] 模型 rq270_qt2_24_j0 → gemini#2/gemma-4-31b-it finish=STOP
+[12-09 10:54:49] 模型 rq270_qt2_36_j0 → gemini#2/gemma-4-31b-it finish=STOP
+[12-09 10:57:10] 模型 rq270_qt2_48_j0 → gemini#2/gemma-4-31b-it finish=STOP
+[12-09 10:59:02] 模型 rq270_qt2_60_j0 → gemini#2/gemma-4-31b-it finish=STOP
+[12-09 11:02:03] 模型 rq270_qt2_72_j0 → gemini#2/gemma-4-26b-a4b-it finish=STOP
+[12-09 11:04:48] 模型 rq270_qt2_84_j0 → gemini#2/gemma-4-31b-it finish=STOP
+[12-09 11:06:28] 模型 rq270_qt2_96_j0 → gemini#2/gemma-4-31b-it finish=STOP
+[12-09 11:06:28] 第270章 评分10 字数3080→3111 已修；引号外出现第一/二人称6句（如：广场西北角的走廊下，几十名苏我氏的亲信死士正｜负
