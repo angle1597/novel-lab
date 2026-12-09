@@ -9,6 +9,7 @@ on:
       target: {description: "目标总章数（第一次 3 验证，通了 30）", default: "3"}
       rounds_left: {description: "没到目标时最多再续几轮", default: "0"}
       gate: {description: "跑完后打门禁分（≥10章才有意义）", default: "true"}
+      next_target: {description: "到 target 后自动开下一阶段的目标章数（0=不开）", default: "0"}
 permissions:
   contents: write
   actions: write
@@ -69,5 +70,13 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
-          gh workflow run factory-ainovel.yml --ref main -f target=${{ inputs.target }} -f rounds_left=$(( ${{ inputs.rounds_left }} - 1 )) -f gate=${{ inputs.gate }}
+          gh workflow run factory-ainovel.yml --ref main -f target=${{ inputs.target }} -f rounds_left=$(( ${{ inputs.rounds_left }} - 1 )) -f gate=${{ inputs.gate }} -f next_target=${{ inputs.next_target }}
           echo "- 已触发下一轮（剩 $(( ${{ inputs.rounds_left }} - 1 )) 轮）" >> "$GITHUB_STEP_SUMMARY"
+      - name: 下一阶段
+        if: ${{ success() && fromJSON(inputs.next_target) > fromJSON(inputs.target) && fromJSON(steps.w.outputs.chapters) >= fromJSON(inputs.target) }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          gh workflow run factory-ainovel.yml --ref main -f target=${{ inputs.next_target }} -f rounds_left=3 -f gate=true -f next_target=0
+          echo "- ${{ inputs.target }}章验证通过，已开下一阶段：目标 ${{ inputs.next_target }} 章" >> "$GITHUB_STEP_SUMMARY"

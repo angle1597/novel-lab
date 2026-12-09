@@ -45,12 +45,15 @@ alt_judge += [r("groq", "openai/gpt-oss-120b")] if Q else []
 # 12-09 第4轮：Gemini 3 走 OpenAI 兼容端点时，多轮工具调用要回传 thought_signature，ainovel-cli v0.7.10 不回传 → HTTP 400；
 #   走原生适配器则工具 schema 400（第1轮）。所以 Gemini 3 不能当带工具的角色，只给 Arbiter/规则归一化（无工具、已验证可用）。
 #   带工具的角色改用 Z.ai glm-4.7-flash（免费）为主、Groq gpt-oss-120b 为后备；editor 反过来，写评异族。
-if not Z: sys.exit("::error::第4轮起 writer/architect 主力是 Z.ai GLM，ZAI_API_KEY 没配")
-G = [r("glm", "glm-4.7-flash")]; Gq = [r("groq", "openai/gpt-oss-120b")] if Q else []
+# 12-09 第5轮：GLM 429 后切到 Groq，Groq 拒收会话里 GLM 留下的 reasoning_content（HTTP 400）→ 僵局。同一会话里不能跨厂商切换，
+#   所以带工具的角色后备只用同厂商同格式：glm-4.7-flash → glm-4.5-flash（同 key、不同模型限流）；editor 独立会话用 Groq → glm-4.5-flash。
+if not Z: sys.exit("::error::writer/architect 主力是 Z.ai GLM，ZAI_API_KEY 没配")
+providers["glm"]["models"].append({"name": "glm-4.5-flash", "context_window": 128000})
+G = [r("glm", "glm-4.7-flash"), r("glm", "glm-4.5-flash")]
 roles = {
-    "architect": {**G[0], "fallbacks": Gq},
-    "writer": {**G[0], "fallbacks": Gq},
-    "editor": {**(Gq[0] if Gq else G[0]), "fallbacks": G if Gq else []},
+    "architect": {**G[0], "fallbacks": G[1:]},
+    "writer": {**G[0], "fallbacks": G[1:]},
+    "editor": ({**r("groq", "openai/gpt-oss-120b"), "fallbacks": G[1:]} if Q else {**G[1], "fallbacks": G[:1]}),
 }
 for v in roles.values():   # 单 key 时去掉和主模型重复的后备
     seen = {(v["provider"], v["model"])}; fb = []

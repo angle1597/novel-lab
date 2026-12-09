@@ -39,6 +39,8 @@
 - 第3轮 run 48286058340（18:57，手动取消于 19:18）：20分钟0章。headless.log 34 次 429，全是 gemini-3-flash 免费档“每天 20 次”用完（key1 白天被大唐 plan 用光）；而且 Arbiter（调度裁定）用顶层模型，对 429 原地重试 23 次不切 roles 后备 → 实际卡死。修：全程不用 Flash（每天才20次，扛不住 agent 式多次调用）；顶层/architect = key2 Flash-Lite，writer = key1 Flash-Lite，editor = GLM；卡住判定 75→45 分钟（下一轮起生效）。
 - 第4轮 run 48289923873（19:17，续写第3轮存档）：断点续写本身正常（从存档接着派 architect）；但 Gemini 3 Flash-Lite 走 OpenAI 兼容端点做多轮工具调用时报 HTTP 400“Function call is missing a thought_signature”——Gemini 3 要求回传思维签名，ainovel-cli v0.7.10（最新版，main 分支到 11-28 也没修）不回传；原生适配器又有第1轮的 schema 400。**结论：Gemini 3 当不了 ainovel-cli 带工具的角色。** 1分钟后僵局熔断，0章。
 - 第5轮（19:45 触发）：architect/writer = Z.ai glm-4.7-flash（后备 Groq gpt-oss-120b），editor = Groq（后备 GLM），Gemini Flash-Lite 只留给 Arbiter/规则归一化；清空 output 重开。
+- 第5轮 run 48293454706（19:38–19:46）：Gemini 做 Arbiter 正常；GLM 真的开始干活了（architect 调到 novel_context 工具，用了 1.5 万 token），但 Z.ai 429（别的书也在用 GLM）→ 切 Groq → Groq 也限流 → 切回来时 Groq 拒收会话里 GLM 留下的 reasoning_content 字段（HTTP 400）→ 僵局熔断，0章。**同一个 agent 会话里不能跨厂商切换。**
+- 第6轮（20:00 触发）：带工具的角色只用同厂商后备 glm-4.7-flash → glm-4.5-flash；editor 独立会话 Groq → glm-4.5-flash。target=3、next_target=30：3章验证过了工作流自动开 30 章阶段（每轮≤315分钟，最多再续3轮，跑完门禁打分）。
 - 教训（给“直接拿来用”打折）：ainovel-cli 的调度 agent 很费调用，默认假设是付费 API；免费档的每日次数是它的第一瓶颈。
 
 ## 结论
