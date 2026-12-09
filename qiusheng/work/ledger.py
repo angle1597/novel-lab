@@ -149,12 +149,17 @@ def validate(L, entries, start, end, cfg, outline_texts):
             o = str(o).strip(); key = re.sub(r"\W", "", o)
             for kk, v in once.items():
                 k2 = re.sub(r"\W", "", kk)
-                if key and k2 and (key == k2 or (len(key) >= 6 and (key in k2 or k2 in key))):
+                if key and k2 and (key == k2 or (min(len(key), len(k2)) >= 6 and (key in k2 or k2 in key))):
                     P.append(f"第{n}章一次性事件“{o}”与第{v}章“{kk}”重复"); break
             else:
                 if o: once[o] = n
+    back = {}
+    for o, on in once.items():
+        for g in gone:
+            if g in o and re.search(r"返园|回园|归队|回来|重回|复工", o): back[g] = min(back.get(g, 10**6), int(on))
     for g, gn in gone.items():
         for n, t in outline_texts.items():
+            if g in back and n >= back[g]: continue
             if n > int(gn) and len(g) >= 2 and t and g in t and not re.search(r"回忆|遗物|照片|想起|提起|生前|悼念|托人带话|信里", t):
                 P.append(f"第{n}章出现已退场角色{g}（第{gn}章退场）"); break
     return P, {"gone": gone, "once": once, "by": by}
@@ -224,8 +229,98 @@ def chapter_brief(L, cfg, n):
     ups = "；".join(f"{u.get('facility')}从{lv0.get(u.get('facility'),0)}级升到{u.get('to')}级（脚本扣成本：" + "、".join(f"{r}{v}" for r, v in up_cost(cfg, u.get('facility'), int(num(u.get('to')))).items()) + f"），试车：{e.get('test_ride','宗铖')}" for u in e.get("upgrades") or []) or "本章不升级设施"
     g = "、".join(f"{r}{v:g}" for r, v in (e.get("gain") or {}).items()) or "无"
     sp = "、".join(f"{r}{v:g}" for r, v in (e.get("spend") or {}).items()) or "无"
+    fx = e.get("gain_fix") or {}
+    if fx: g += "（其中" + "、".join(f"{r}{v:g}" for r, v in fx.items()) + "是对账补上的进项：细纲没写来路就按情节顺手交代一句，拆旧件、搜刮、伙房省下、应急指挥部配给或交易，别写成凭空出现）"
     return (f"荒潮第{d1:g}天。{ups}。本章获得：{g}；其他支出：{sp}；员工变动{num(e.get('staff_delta')):+g}人（章后共{st1}人）；威胁等级{num(e.get('threat')):g}。"
             f"章前台账：{fmt_state(cfg, lv0, res0, st0)}。章后台账：{fmt_state(cfg, lv1, res1, st1)}。")
 
 def levels_at(L, cfg, n):
     return state_at(L, cfg, n)[0]
+
+
+# ======================= 2026-12-09 v2：资源账代码直接修（不靠模型做算术） =======================
+# 根因（12-09 审查）：开局库存只够一次大设施1级升级（摩天轮1级扣木料12，第4章配电房2级再扣24，开局木料只有20），
+# 模型只会按“一级基数”填 gain、不会按 等级×大设施系数 和 人数×天数 算，校验4次不过后“收最优稿”把负数写进账本，
+# 负数一路滚下去，后面每段都在同一个窟窿上报错。修法：模型只管“发生了什么”，数字由 autofix 按规则补齐。
+def autofix(cfg, entries, base_state=None, vols=None):
+    """按章顺序修账目（原地改 entries，返回修改说明列表）。规则：
+    to 一律改成当前级+1；超卷上限/不在设施表/同章重复的升级删掉；有升级没写 test_ride 补“宗铖”；
+    威胁、员工变动、员工总数夹到卷上限；用电超了先在本章补升配电房（有名额且不超上限），不行就删最后一个耗电升级；
+    单章获得超上限的削到上限；资源变负就在本章补 gain（不超上限），还不够往前几章摊，再不够删本章升级；补的量记在 gain_fix。"""
+    s = _st(cfg); vols = vols or [tuple(v) for v in cfg["vols"]]; notes = []
+    by = sorted((e for e in entries if isinstance(e, dict) and str(e.get("n", "")).strip().isdigit()), key=lambda e: int(e["n"]))
+    for e in by: _norm(e)
+    lv, res, staff, day = base_state or ({f: s["start_levels"].get(f, 0) for f in s["facilities"]}, dict(s["start_resources"]), s["start_staff"], 0)
+    hist = []   # (entry, staff_before, dd, lim_by_res)
+    i = 0
+    while i < len(by):
+        e = by[i]; n = int(e["n"]); k = vol_of(n, vols); cap = s["vol_level_cap"][k - 1]
+        d = num(e.get("day"))
+        if e.get("day") in (None, "") or d < day: e["day"] = day; d = day; notes.append(f"第{n}章 day 改为{day:g}")
+        ups, seen = [], set()
+        for u in e["upgrades"]:
+            f = str(u.get("facility", ""))
+            if f not in lv or f in seen: notes.append(f"第{n}章删掉无效升级{f}"); continue
+            to = lv[f] + 1
+            if to > cap: notes.append(f"第{n}章{f}已到卷上限{cap}级，删掉这次升级"); continue
+            if int(num(u.get("to"))) != to: notes.append(f"第{n}章{f} to {u.get('to')}→{to}")
+            u["to"] = to; seen.add(f); ups.append(u)
+        e["upgrades"] = ups[: s["max_upgrades_per_chapter"]]
+        if e["upgrades"] and not str(e.get("test_ride") or "").strip():
+            e["test_ride"] = f"宗铖（契纸规定契主试乘）"; notes.append(f"第{n}章补 test_ride")
+        tc = s["vol_threat_cap"][k - 1]
+        if num(e.get("threat")) > tc: notes.append(f"第{n}章威胁{num(e.get('threat')):g}→{tc}"); e["threat"] = tc
+        sc = s["vol_staff_delta_cap"][k - 1]; sd = num(e.get("staff_delta"))
+        sd = max(-sc, min(sc, sd)); sd = max(1 - staff, min(s["vol_staff_cap"][k - 1] - staff, sd))
+        if sd != num(e.get("staff_delta")): notes.append(f"第{n}章员工变动→{sd:+g}")
+        e["staff_delta"] = int(sd)
+        # 用电
+        for _ in range(3):
+            lv2 = dict(lv); [lv2.__setitem__(u["facility"], u["to"]) for u in e["upgrades"]]
+            if power_use(cfg, lv2) <= power_cap(cfg, lv2): break
+            pd = lv.get("配电房", 0) + 1
+            if "配电房" not in [u["facility"] for u in e["upgrades"]] and len(e["upgrades"]) < s["max_upgrades_per_chapter"] and pd <= cap:
+                e["upgrades"].insert(0, {"facility": "配电房", "to": pd}); notes.append(f"第{n}章用电超了，补升配电房到{pd}级")
+                if not str(e.get("test_ride") or "").strip(): e["test_ride"] = "宗铖（契纸规定契主试乘）"
+            else:
+                drop = [u for u in e["upgrades"] if u["facility"] != "配电房"]
+                if not drop: break
+                e["upgrades"].remove(drop[-1]); notes.append(f"第{n}章用电超了，删掉{drop[-1]['facility']}升级")
+        dd = max(0, d - day); gcap = s["vol_gain_cap"][k - 1]
+        lim = {r: gcap + (staff * (dd + 2) if r in s["daily_use_per_person"] else 0) for r in s["resources"]}
+        for r, v in list(e["gain"].items()):
+            if v > lim.get(r, gcap): e["gain"][r] = lim[r]; notes.append(f"第{n}章{r}获得削到{lim[r]:g}")
+        # 资源
+        for attempt in range(6):
+            lv2, res2, staff2, day2, det = step(cfg, lv, res, staff, day, e)
+            neg = {r: -v for r, v in res2.items() if v < 0}
+            if not neg: break
+            for r, need in neg.items():
+                need = need + (3 if r not in s["daily_use_per_person"] else staff)   # 留一点余量
+                room = lim[r] - e["gain"].get(r, 0)
+                add = min(need, max(0, room))
+                if add > 0:
+                    e["gain"][r] = e["gain"].get(r, 0) + add; e.setdefault("gain_fix", {})[r] = e.get("gain_fix", {}).get(r, 0) + add; need -= add
+                j = len(hist) - 1
+                while need > 0 and j >= 0 and j >= len(hist) - 5:    # 往前最多摊5章（前面章只增不减，账不会变坏）
+                    pe, plim = hist[j]
+                    room = plim[r] - pe["gain"].get(r, 0)
+                    add = min(need, max(0, room))
+                    if add > 0:
+                        pe["gain"][r] = pe["gain"].get(r, 0) + add; pe.setdefault("gain_fix", {})[r] = pe.get("gain_fix", {}).get(r, 0) + add
+                        need -= add; res[r] = res.get(r, 0) + add    # 前章补的直接进当前库存
+                    j -= 1
+            if attempt == 4 and e["upgrades"]:
+                notes.append(f"第{n}章材料怎么补都不够，删掉{e['upgrades'][-1]['facility']}升级"); e["upgrades"].pop()
+        if any(v < 0 for v in res2.values()): notes.append(f"第{n}章补账后仍为负：{ {r: v for r, v in res2.items() if v < 0} }")
+        hist.append((e, lim))
+        lv, res, staff, day = lv2, res2, staff2, day2
+        i += 1
+    return notes
+
+def gone_clean(L, rows_by_n):
+    """gone 只记人：设施名、带“设施”的删掉。"""
+    for g in list(L["gone"]):
+        if "设施" in g or g in _FACS: del L["gone"][g]
+
+_FACS = ["摩天轮", "鬼屋", "碰碰车", "过山车", "旋转木马", "小火车", "激流勇进", "海盗船", "售票亭", "玩偶仓库", "配电房", "美食街"]

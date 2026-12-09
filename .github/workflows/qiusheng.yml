@@ -1,21 +1,23 @@
 name: qiusheng
+run-name: "qiusheng ${{ inputs.mode }}"
 # 第三本《全民求生：我的领地是座游乐园》流水线（配置见 qiusheng/book.json），与 datang、wuye 完全独立：只读写 qiusheng/。qiusheng/STOP 存在即停。
 # 模式：
 #   bible   ：校验设定四件套（00定位/01设定集/02总纲/05手册，开书时 Hark 手写定稿），缺/不合格才用免费模型补；补齐03/04/进度/上下文卡。
 #   outline ：bible 校验 → skeleton（单路串行，每20章骨架+逐章领地台账，唯一写 facts.md/state.md）∥ details（各卷按骨架补细纲 novel/outline/volK.md）
 #             → next：骨架或细纲没齐就续跑（rounds_left 轮），本轮无产出标记失败。
+#   repair  ：v2 细纲闸门闭环——逐章重做 novel/outline/hold.volK.json 里审出问题的章（最多3轮，第3轮换模型族），仍不过就“待精修”放行，绝不卡死。
 #   write   ：正文写作。须 qiusheng/WRITE_ENABLED 存在（要等《诡异小区》写完、Hark 确认后再建），否则本 run 显性失败、不写任何章。
 # 模型：只用免费源，Z.ai glm flash 优先，其次 Gemma、Groq、魔搭、OpenRouter :free；不用 Gemini Flash/Flash-Lite（让给大唐和诡异小区）。
 on:
   workflow_dispatch:
     inputs:
-      mode: {description: "bible / outline / write", default: "outline"}
+      mode: {description: "bible / outline / repair / write", default: "outline"}
       chapters: {description: "write 模式每卷本轮最多写几章", default: "20"}
       rounds_left: {description: "本轮结束后最多再续跑几轮", default: "6"}
 permissions:
   contents: write
   actions: write
-concurrency: {group: qiusheng, cancel-in-progress: false}
+concurrency: {group: "qiusheng-${{ inputs.mode }}", cancel-in-progress: false}   # v2：各模式各排各的队，细纲修复和正文能同时跑
 env:
   GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
   ZAI_API_KEY: ${{ secrets.ZAI_API_KEY }}
@@ -36,12 +38,12 @@ jobs:
       - uses: actions/checkout@v4
       - id: p
         run: |
-          case "${{ inputs.mode }}" in bible|outline|write) ;; *) echo "### mode 只能是 bible/outline/write，收到 ${{ inputs.mode }}" >> "$GITHUB_STEP_SUMMARY"; exit 1;; esac
+          case "${{ inputs.mode }}" in bible|outline|repair|write) ;; *) echo "### mode 只能是 bible/outline/repair/write，收到 ${{ inputs.mode }}" >> "$GITHUB_STEP_SUMMARY"; exit 1;; esac
           python3 qiusheng/work/status.py >> "$GITHUB_OUTPUT"
           { echo "### qiusheng 状态（mode=${{ inputs.mode }}）"; python3 qiusheng/work/status.py; echo "- 已配置的免费源：$(for v in ZAI_API_KEY GEMINI_API_KEY GROQ_API_KEY MODELSCOPE_API_KEY OPENROUTER_API_KEY; do [ -n "${!v}" ] && printf '%s ' $v; done)"; } | tee -a "$GITHUB_STEP_SUMMARY"
   bible:
     needs: prep
-    if: ${{ needs.prep.outputs.stop == '0' && inputs.mode != 'write' }}
+    if: ${{ needs.prep.outputs.stop == '0' && (inputs.mode == 'bible' || inputs.mode == 'outline') }}
     runs-on: ubuntu-latest
     timeout-minutes: 60
     steps:
@@ -102,6 +104,23 @@ jobs:
         run: |
           git add -A qiusheng; git diff --cached --quiet || git commit -qm "qiusheng 卷${{ matrix.vol }} 细纲日志"
           bash tools/safe_push.sh -o "qiusheng/work/*vol${{ matrix.vol }}.*"
+  repair:
+    needs: prep
+    if: ${{ needs.prep.outputs.stop == '0' && inputs.mode == 'repair' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    steps:
+      - uses: actions/checkout@v4
+      - run: git config user.name hark-bot && git config user.email hark-bot@users.noreply.github.com
+      - working-directory: qiusheng
+        run: |
+          git pull -q --rebase
+          LLM_LANE=8 python3 work/autowrite.py --repair --minutes 280
+      - name: save
+        if: always()
+        run: |
+          git add -A qiusheng; git diff --cached --quiet || git commit -qm "qiusheng 细纲修复日志"
+          bash tools/safe_push.sh -o qiusheng/work/repair.log -o "qiusheng/novel/outline/hold.vol*.json"
   write:
     needs: prep
     if: ${{ needs.prep.outputs.stop == '0' && inputs.mode == 'write' }}
@@ -135,7 +154,7 @@ jobs:
           git add -A qiusheng; git diff --cached --quiet || git commit -qm "qiusheng 卷${{ matrix.vol }} 日志"
           bash tools/safe_push.sh -o "qiusheng/work/*vol${{ matrix.vol }}.*"
   next:
-    needs: [prep, bible, skeleton, details, write]
+    needs: [prep, bible, skeleton, details, repair, write]
     if: ${{ !cancelled() && needs.prep.result == 'success' && inputs.mode != 'bible' }}
     runs-on: ubuntu-latest
     steps:
@@ -145,16 +164,21 @@ jobs:
         run: |
           git pull -q
           S=$(python3 qiusheng/work/status.py); echo "$S"
-          upto=$(echo "$S" | sed -n 's/^upto=//p'); ov=$(echo "$S" | sed -n 's/^ovols=//p'); wv=$(echo "$S" | sed -n 's/^wvols=//p'); ch=$(echo "$S" | sed -n 's/^chapters=//p')
+          hold=$(echo "$S" | sed -n 's/^hold=//p'); upto=$(echo "$S" | sed -n 's/^upto=//p'); ov=$(echo "$S" | sed -n 's/^ovols=//p'); wv=$(echo "$S" | sed -n 's/^wvols=//p'); ch=$(echo "$S" | sed -n 's/^chapters=//p')
           echo "本轮前：骨架到 ${{ needs.prep.outputs.upto }}，细纲未齐卷 ${{ needs.prep.outputs.ovols }}，正文 ${{ needs.prep.outputs.chapters }} 章；现在：骨架到 $upto，细纲未齐卷 $ov，正文 $ch 章。skeleton=${{ needs.skeleton.result }} details=${{ needs.details.result }} write=${{ needs.write.result }}" | tee -a "$GITHUB_STEP_SUMMARY"
           [ -f qiusheng/STOP ] && { echo "STOP"; exit 0; }
-          if [ "${{ inputs.mode }}" = "outline" ]; then
+          if [ "${{ inputs.mode }}" = "repair" ]; then
+            [ "$hold" = "0" ] && { echo "### hold 清空，细纲闸门过关" >> "$GITHUB_STEP_SUMMARY"; exit 0; }
+            [ "${{ needs.repair.result }}" != "success" ] && { echo "### 细纲修复失败，不续跑" >> "$GITHUB_STEP_SUMMARY"; exit 1; }
+          elif [ "${{ inputs.mode }}" = "outline" ]; then
             last=$(python3 -c "import json;print(json.load(open('qiusheng/book.json'))['last'])")
-            if [ "$upto" -ge "$last" ] && [ "$ov" = "[]" ]; then echo "### 设定、骨架、细纲全部齐了（正文未放开）" >> "$GITHUB_STEP_SUMMARY"; exit 0; fi
+            if [ "$upto" -ge "$last" ] && [ "$ov" = "[]" ]; then echo "### 设定、骨架、细纲全部齐了，交 repair 清 hold（$hold 章）" >> "$GITHUB_STEP_SUMMARY"; [ "$hold" != "0" ] && gh workflow run qiusheng.yml -f mode=repair -f rounds_left=4; exit 0; fi
             if [ "$upto" -le "${{ needs.prep.outputs.upto }}" ] && [ "$ov" = "${{ needs.prep.outputs.ovols }}" ] && [ "${{ needs.details.result }}" != "success" ]; then echo "### 本轮无产出（骨架没前进、细纲卷数没变），不续跑，标记失败" >> "$GITHUB_STEP_SUMMARY"; exit 1; fi
           else
             [ "$wv" = "[]" ] && exit 0
-            if [ "$ch" -le "${{ needs.prep.outputs.chapters }}" ]; then echo "### 本轮没有新定稿章，不续跑，标记失败" >> "$GITHUB_STEP_SUMMARY"; exit 1; fi
+            if [ "$ch" -le "${{ needs.prep.outputs.chapters }}" ]; then
+              if [ "$hold" != "0" ]; then echo "### 本轮没有新定稿章：写作路停在 hold 章前等细纲修复（$hold 章），不算失败；repair 放行后由推进任务续派 write" >> "$GITHUB_STEP_SUMMARY"; exit 0; fi
+              echo "### 本轮没有新定稿章，不续跑，标记失败" >> "$GITHUB_STEP_SUMMARY"; exit 1; fi
           fi
           [ "${{ inputs.rounds_left }}" = "0" ] && exit 0
           gh workflow run qiusheng.yml -f mode=${{ inputs.mode }} -f chapters=${{ inputs.chapters }} -f rounds_left=$(( ${{ inputs.rounds_left }} - 1 ))

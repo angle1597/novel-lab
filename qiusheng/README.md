@@ -11,3 +11,10 @@
 - 原创禁区：`originality/禁区.qiusheng.md`（开书撞车检查结论）。
 - 工作流：`.github/workflows/qiusheng.yml`，`mode=bible|outline|write`。
 - 停止：在 qiusheng/ 下建 `STOP` 文件。
+
+## 省心架构 v2（2026-12-09 起，详见项目 research/省心架构v2.md）
+- 账：`work/ledger.py autofix` 代码修资源账（模型只写发生了什么，数字由脚本补；补的进项记 gain_fix，写章时提示交代来路）。修正记录 `novel/outline/ledger_fix.md`。
+- 审：`work/outline_audit.py` 纯代码剧情审 → `novel/outline/hold.volK.json`；`audited.volK` 标记该卷审过。
+- 修：`mode=repair` 逐章重做 hold 章，3轮（第3轮换模型族），不过放行记 `novel/outline/待精修细纲.txt`。
+- 写：hold 章前停；单次初稿太短改分场逐场写；3轮修不过换模型族重来；再不过进待精修、继续往下写；修稿变差自动退回。
+- 第121–320章旧骨架/细纲质量差（175章章名是钩子类型名、事件套话），已移到 `novel/outline/_old_v1/`，由 outline 模式按新提示重生。

@@ -100,12 +100,18 @@ def facts_qiusheng():
     import subprocess
     out = subprocess.run([sys.executable, P("qiusheng/work/status.py")], capture_output=True, text=True, check=True).stdout
     kv = dict(l.split("=", 1) for l in out.splitlines() if "=" in l)
-    return {"stop": os.path.exists(P("qiusheng/STOP")), "ovols": json.loads(kv.get("ovols", "[]")),
+    return {"stop": os.path.exists(P("qiusheng/STOP")), "ovols": json.loads(kv.get("ovols", "[]")), "wvols": json.loads(kv.get("wvols", "[]")),
+            "hold": int(kv.get("hold", 0) or 0),
             "write_enabled": os.path.exists(P("qiusheng/WRITE_ENABLED")), "chapters": int(kv.get("chapters", 0))}
 
 
 def facts_lanes():
-    return {wf: [{"id": r["id"], "status": r["status"]} for r in active(wf)] for wf in ["datang-main.yml", "wuye.yml", "wuye-review.yml", "qiusheng.yml"]}
+    out = {wf: [{"id": r["id"], "status": r["status"]} for r in active(wf)] for wf in ["datang-main.yml", "wuye.yml", "wuye-review.yml"]}
+    # 2026-12-09 v2：qiusheng 各模式各排各的队（run-name “qiusheng <mode>”），按模式分车道
+    qa = active("qiusheng.yml")
+    for m in ("outline", "repair", "write", "bible"):
+        out[f"qiusheng.yml#{m}"] = [{"id": r["id"], "status": r["status"]} for r in qa if (r.get("display_title") or "").endswith(" " + m)]
+    return out
 
 
 def failed_sig(run):
@@ -215,16 +221,20 @@ def lane_rules(F, ck):
         if F["wuye"]["review_vols"]: plan.append(("wuye-review.yml", {"vols": json.dumps(F["wuye"]["review_vols"])}, f"待复核卷{F['wuye']['review_vols']}"))
     q = F["qiusheng"]
     if q["stop"]: decide("R0 STOP", "qiusheng/STOP 存在", "跳过")
-    elif q["ovols"]: plan.append(("qiusheng.yml", {"mode": "outline"}, f"细纲未齐卷{q['ovols']}"))
-    elif not q["write_enabled"]: decide("R9 闸门", "游乐园骨架细纲已齐、qiusheng/WRITE_ENABLED 不存在", "不写正文，等用户确认")
-    for wf, inputs, why in plan:
-        if L.get(wf):
-            decide("R6 车道忙", f"{wf} 有 {len(L[wf])} 个 run 在跑/排队", "不派", why); continue
-        if time.time() - last.get(wf, 0) < DISPATCH_COOLDOWN_MIN * 60:
+    else:
+        if q["ovols"]: plan.append(("qiusheng.yml#outline", {"mode": "outline"}, f"细纲未齐卷{q['ovols']}"))
+        if q["hold"]: plan.append(("qiusheng.yml#repair", {"mode": "repair"}, f"细纲 hold {q['hold']} 章待重做"))
+        if q["write_enabled"] and q["wvols"]: plan.append(("qiusheng.yml#write", {"mode": "write"}, f"正文未齐卷{q['wvols']}"))
+        elif not q["write_enabled"]: decide("R9 闸门", "qiusheng/WRITE_ENABLED 不存在", "不写正文")
+    for key, inputs, why in plan:
+        wf = key.split("#")[0]
+        if L.get(key):
+            decide("R6 车道忙", f"{wf} 有 {len(L[key])} 个 run 在跑/排队", "不派", why); continue
+        if time.time() - last.get(key, 0) < DISPATCH_COOLDOWN_MIN * 60:
             decide("R6 冷却", f"{wf} 空闲有活（{why}）", f"{DISPATCH_COOLDOWN_MIN} 分钟内已派过，等下一轮"); continue
         if A.dry or A.settle: decide("R6 空闲有活", f"{wf}：{why}", "（本轮不派）"); continue
-        dispatch(wf, inputs); last[wf] = time.time()
-        decide("R6 车道空闲但有活→派", f"{wf}：{why}", f"dispatch {inputs or '默认参数'}", "已触发")
+        dispatch(wf, inputs); last[key] = time.time()
+        decide("R6 车道空闲但有活→派", f"{key}：{why}", f"dispatch {inputs or '默认参数'}", "已触发")
 
 
 def quota_rules(ck):

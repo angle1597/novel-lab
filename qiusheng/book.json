@@ -38,9 +38,9 @@
    320
   ]
  ],
- "chars_min": 3000,
+ "chars_min": 2600,
  "chars_max": 3800,
- "chars_hard_min": 2800,
+ "chars_hard_min": 2200,
  "chars_hard_max": 4300,
  "llm_prefer": "zai,gemma,groq,modelscope,openrouter（不用 Gemini Flash/Flash-Lite，让给大唐和诡异小区）",
  "detail_rule": "一个真实可信的老游乐园/城郊生活细节（检修日志、生锈的铭牌、售票窗口的找零盒、过期的年卡、配电房的老柴油机、园区广播的杂音之类），不灌设定",

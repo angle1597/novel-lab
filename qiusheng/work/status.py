@@ -15,7 +15,14 @@ ovols, wvols, done = [], [], 0
 for k, (a, b) in enumerate(C["vols"], 1):
     if not all(has_ol(k, n) for n in range(a, b + 1)): ovols.append(k)
     got = sum(os.path.exists(os.path.join(ROOT, f"novel/chapters/第{n:03d}章.md")) for n in range(a, b + 1)); done += got
-    if got < b - a + 1: wvols.append(k)
+    # v2：只有细纲齐了且剧情审过（novel/outline/audited.volK 存在）的卷才进正文；hold 里的章由写作路自己停下等 repair
+    if got < b - a + 1 and os.path.exists(os.path.join(ROOT, f"novel/outline/audited.vol{k}")): wvols.append(k)
+hold = 0
+for k in range(1, len(C["vols"]) + 1):
+    try:
+        h = json.load(open(os.path.join(ROOT, f"novel/outline/hold.vol{k}.json"), encoding="utf-8"))
+        hold += len([x for x in (h.get("chapters") or {}) if x not in (h.get("released") or {})])
+    except Exception: pass
 out = {"upto": L["upto"], "ovols": json.dumps(ovols), "wvols": json.dumps(wvols), "chapters": done,
-       "write_enabled": int(os.path.exists(os.path.join(ROOT, "WRITE_ENABLED"))), "stop": int(os.path.exists(os.path.join(ROOT, "STOP")))}
+       "write_enabled": int(os.path.exists(os.path.join(ROOT, "WRITE_ENABLED"))), "stop": int(os.path.exists(os.path.join(ROOT, "STOP"))), "hold": hold}
 for k, v in out.items(): print(f"{k}={v}")
