@@ -81,3 +81,8 @@
 [12-09 18:47:33] 第89章《防御的抉择》定稿 2353字 去味指数94 用时18分
 [12-09 18:49:30] llm ok ch89_track zai/glm-4.5-flash 113秒
 [12-09 18:49:30] 追踪 JSON 解析失败: Illegal trailing comma before end of object: line 5 column 802 (char 1319)
+[12-09 18:51:05] llm ok ch90_draft gemini/gemma-4-26b-a4b-it 93秒
+[12-09 18:51:06] 第90章 体检(修0轮后): ok=False 去味指数=87 字数=2298 禁用词1
+[12-09 18:53:22] llm ok ch90_fix1 gemini/gemma-4-26b-a4b-it 136秒
+[12-09 18:53:22] 第90章 体检(修1轮后): ok=False 去味指数=86 字数=2323
+[12-09 18:53:22] 第90章《断裂的防线》定稿 2323字 去味指数86 用时3分
