@@ -299,6 +299,22 @@ def generic(name, S):
 def tgt(x):
     return norm(re.split(r"[（(]", x or "", 1)[0])
 
+OUTLINE_SKIP = re.compile(r"回忆|遗物|遗照|墓|悼|生前|死去的|已故|亡魂|鬼魂|残影|残魂|灵柩|祭")
+class _OL:
+    def __init__(self, texts): self.t = texts
+    def get(self, nm, default=()): return [n for n, t in self.t.items() if nm in t] or default
+def outline_mentions(B):
+    """细纲每章正文（去掉回忆/祭奠类句子），按名字查它在哪些章出场。"""
+    texts = {}; hd = re.compile(r"^###\s*第\s*(\d+)\s*章")
+    for f in sorted(glob.glob(os.path.join(B["dir"], "novel", "outline", "vol*.md"))):
+        if "skeleton" in f or "review_queue" in f: continue
+        cur = None
+        for line in open(f, encoding="utf-8"):
+            m = hd.match(line)
+            if m: cur = int(m.group(1)); texts.setdefault(cur, ""); continue
+            if cur and not OUTLINE_SKIP.search(line): texts[cur] += line
+    return _OL(texts)
+
 def analyze(B, S, st, deadline, budget, texts):
     """对全书缓存做检查。返回问题列表（每条已确认、带原文）。"""
     ex = {int(k): v["ext"] for k, v in st["chapters"].items() if v.get("ext") and int(k) in texts}
@@ -348,6 +364,16 @@ def analyze(B, S, st, deadline, budget, texts):
         if int(re.search(r"已在第(\d+)章", L[0]["desc"]).group(1)) != d: continue   # 死期来自账本/史实的，不按误杀处理
         for x in L: issues.remove(x)
         add(d, "误杀", 3, f"{nm}在第{d}章写死了，但后文第{'、'.join(str(x['n']) for x in L[:12])}章仍以活人身份出场（如第{L[0]['n']}章“{L[0]['quote'][:40]}”），以后文为准", dq["quote"], f"把第{d}章{nm}的死亡改成重伤/昏迷/失踪/被救，不写死；若剧情必须死，改为后文那些章的问题（另行处理）")
+    # 1d) 提前写死（2026-12-09，参照 dsh-novel-forge 细纲闸门）：正文写死的具名人物，在之后章节的细纲里仍出场 → 以细纲为准，死亡那章进队改成重伤/被擒/逃走
+    ol = outline_mentions(B)
+    flagged = {x["n"] for x in issues if x["kind"] == "误杀"}
+    for nm, (d, dq) in first_death.items():
+        later = sorted(c for c in ol.get(nm, ()) if c > d)
+        if not later: continue
+        # 以细纲为准：后文“死人复活”不改后文，只改死亡章
+        for x in [x for x in issues if x["kind"] == "死人复活" and x["desc"].startswith(f"{nm}已在第{d}章")]: issues.remove(x)
+        if d in flagged: continue
+        add(d, "提前写死", 3, f"{nm}在第{d}章写死，但细纲第{'、'.join(map(str, later[:10]))}章仍要他出场，以细纲为准", dq["quote"], f"把第{d}章{nm}的死亡改成重伤/昏迷/被擒/逃走，保留本章冲突与代价；细纲安排的退场章才能写死")
     # 2) 重大事件重复/倒退
     evs = []
     for n in sorted(ex):
