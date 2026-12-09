@@ -1,0 +1,90 @@
+{
+ "day": 53,
+ "day_quote": "",
+ "people": [
+  {
+   "name": "宗铖",
+   "status": "在场",
+   "where": "小火车车库",
+   "injury": "",
+   "quote": "他站在小火车车库的门口，手里攥着那根从水厂带回来的高强度钢材。"
+  },
+  {
+   "name": "鲍大川",
+   "status": "在场",
+   "where": "小火车车库",
+   "injury": "",
+   "quote": "鲍大川正蹲在报废的碰碰车旁边。"
+  },
+  {
+   "name": "宁大满",
+   "status": "在场",
+   "where": "伙房",
+   "injury": "",
+   "quote": "他在远处的灶台边正对着一袋面粉较劲"
+  }
+ ],
+ "acts": [
+  {
+   "name": "宗铖",
+   "quote": "他拧动钥匙，咔哒——咔哒——点火声干涩而沉重。"
+  },
+  {
+   "name": "鲍大川",
+   "quote": "鲍大川没抬头，声音闷在胸口里。“别催。”"
+  }
+ ],
+ "facilities": [
+  {
+   "name": "小火车",
+   "level": 1,
+   "state": "损坏",
+   "quote": "青禾乐园 小火车 型号QH-05 等级1 用途：园内环线"
+  }
+ ],
+ "resources": [
+  {
+   "name": "钢材",
+   "value": null,
+   "change": -50,
+   "why": "小火车车库轨道加固",
+   "quote": "投入钢材50（L3级）"
+  }
+ ],
+ "items": [],
+ "events": [
+  {
+   "name": "小火车首趟试乘",
+   "keys": [
+    "宗铖",
+    "小火车",
+    "试乘"
+   ],
+   "once": true,
+   "quote": "他拧动钥匙，咔哒——咔哒——点火声干涩而沉重。"
+  }
+ ],
+ "foreshadow_new": [],
+ "foreshadow_closed": [],
+ "secrets_new": [
+  {
+   "content": "小火车的运行状态为“虚弱”",
+   "keys": [
+    "小火车",
+    "运行状态",
+    "虚弱"
+   ],
+   "known_by": [
+    "宗铖"
+   ],
+   "quote": "「运行状态：虚弱」"
+  }
+ ],
+ "reveals": [],
+ "uses_knowledge": [],
+ "staff": {},
+ "dropped": [],
+ "fp": "a9140cf8746e",
+ "n": 86,
+ "at": "2026-12-10 07:18"
+}

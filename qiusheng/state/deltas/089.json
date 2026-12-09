@@ -1,0 +1,105 @@
+{
+ "day": 53,
+ "day_quote": "",
+ "people": [
+  {
+   "name": "戴琳",
+   "status": "离园",
+   "where": "水厂",
+   "injury": "",
+   "quote": "戴琳？水厂那边出事了？"
+  }
+ ],
+ "acts": [
+  {
+   "name": "宗铖",
+   "quote": "在“运行状态”下面重重地写下一行字"
+  },
+  {
+   "name": "唐果",
+   "quote": "把地图摊平在满是划痕的桌面上"
+  },
+  {
+   "name": "戴琳",
+   "quote": "对讲机里的声音断断续续"
+  }
+ ],
+ "facilities": [],
+ "resources": [
+  {
+   "name": "粮食",
+   "value": 90,
+   "change": null,
+   "why": "",
+   "quote": "看看粮食账，剩下九十斤"
+  },
+  {
+   "name": "净水",
+   "value": 60,
+   "change": null,
+   "why": "",
+   "quote": "水只有六十方了。咱们现在的处境是"
+  },
+  {
+   "name": "钢材",
+   "value": 170,
+   "change": null,
+   "why": "",
+   "quote": "钢材还有170，够用"
+  }
+ ],
+ "items": [
+  {
+   "name": "检修本",
+   "holder": "宗铖",
+   "state": "被雨水打湿",
+   "quote": "手里捏着那本被雨水打湿了一半的检修本"
+  }
+ ],
+ "events": [
+  {
+   "name": "水厂危机",
+   "keys": [
+    "水厂",
+    "漩涡",
+    "戴琳"
+   ],
+   "once": true,
+   "quote": "水厂的进水口……漩涡流速不对"
+  }
+ ],
+ "foreshadow_new": [
+  {
+   "quote": "这不是在警告，这是在试探。它们在找界最薄的地方。"
+  }
+ ],
+ "foreshadow_closed": [],
+ "secrets_new": [
+  {
+   "content": "界会沿着轨道延伸方向变窄/稀释",
+   "keys": [
+    "轨道",
+    "界",
+    "稀释"
+   ],
+   "known_by": [
+    "宗铖",
+    "唐果"
+   ],
+   "quote": "界会沿着轨道变窄"
+  }
+ ],
+ "reveals": [],
+ "uses_knowledge": [
+  {
+   "who": "唐果",
+   "secret": "S017-11",
+   "quote": "根据契纸背面那条‘延伸’的规矩"
+  }
+ ],
+ "staff": {},
+ "dropped": [],
+ "fp": "ceb040d9d30c",
+ "n": 89,
+ "at": "2026-12-10 07:23"
+}

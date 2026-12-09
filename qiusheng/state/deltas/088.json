@@ -1,0 +1,111 @@
+{
+ "day": 53,
+ "day_quote": "",
+ "people": [
+  {
+   "name": "宗铖",
+   "status": "在场",
+   "where": "过山车轨道",
+   "injury": "胸腔钝痛",
+   "quote": "他浑身抖得厉害，双手死死抠住金属扶手"
+  },
+  {
+   "name": "鲍大川",
+   "status": "在场",
+   "where": "过山车轨道",
+   "injury": "",
+   "quote": "鲍大川正站在轨道底部的安全线外"
+  },
+  {
+   "name": "郝闻",
+   "status": "在场",
+   "where": "配电房",
+   "injury": "",
+   "quote": "配电房准备就绪，老柴油机转速已经拉高"
+  }
+ ],
+ "acts": [
+  {
+   "name": "宗铖",
+   "quote": "他钻进狭窄的吊笼，四周是冰冷的钢条"
+  },
+  {
+   "name": "鲍大川",
+   "quote": "鲍大川放下焊枪，声音闷闷的"
+  },
+  {
+   "name": "郝闻",
+   "quote": "‘好……好的。配电房准备就绪’"
+  }
+ ],
+ "facilities": [
+  {
+   "name": "过山车",
+   "level": 1,
+   "state": "损坏",
+   "quote": "结果：试乘勉强通过，制动系统严重缺陷，需返工"
+  },
+  {
+   "name": "配电房",
+   "level": null,
+   "state": "损坏",
+   "quote": "配电房负荷顶到125kW了"
+  },
+  {
+   "name": "摩天轮",
+   "level": null,
+   "state": "损坏",
+   "quote": "电量不足，吊舱停在半空了"
+  }
+ ],
+ "resources": [
+  {
+   "name": "钢材",
+   "value": null,
+   "change": -20,
+   "why": "过山车L1级改造",
+   "quote": "消耗：钢材20"
+  }
+ ],
+ "items": [
+  {
+   "name": "L1级重型吊笼",
+   "holder": "过山车",
+   "state": "压力阀爆裂",
+   "quote": "焊接L1级重型吊笼"
+  }
+ ],
+ "events": [
+  {
+   "name": "过山车升级至L1",
+   "keys": [
+    "过山车",
+    "L1",
+    "试乘"
+   ],
+   "once": true,
+   "quote": "过山车L1，货运提升试乘"
+  }
+ ],
+ "foreshadow_new": [
+  {
+   "quote": "制动系统严重缺陷，需返工"
+  },
+  {
+   "quote": "两台设施在抢同一路电"
+  }
+ ],
+ "foreshadow_closed": [],
+ "secrets_new": [],
+ "reveals": [],
+ "uses_knowledge": [],
+ "staff": {},
+ "dropped": [
+  "resources:木料 引文不在正文“木料12”",
+  "resources:零件 引文不在正文“零件8”",
+  "resources:电料 引文不在正文“电料6”"
+ ],
+ "fp": "62d2e95b40a8",
+ "n": 88,
+ "at": "2026-12-10 07:21"
+}
