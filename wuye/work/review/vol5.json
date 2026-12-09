@@ -425,8 +425,8 @@
   "gates_after": []
  },
  "189": {
-  "score": 10,
-  "chars_before": 2957,
+  "score": 9,
+  "chars_before": 3412,
   "index_before": 89,
   "gates_before": [],
   "issues": [
@@ -437,14 +437,15 @@
     "how": "把第189章买办的死亡改成重伤/昏迷/被擒/逃走，保留本章冲突与代价；细纲安排的退场章才能写死"
    }
   ],
-  "fixed": false,
-  "tries": 4,
+  "fixed": true,
+  "tries": 5,
   "light_rechecked": true,
   "orig_tries": 2,
-  "chars_after": 3221,
-  "index_after": 89,
+  "cont_tries": 2,
   "cont_sig": "022380f5f2aa",
-  "cont_tries": 1,
+  "chars_after": 3432,
+  "index_after": 89,
+  "cont_sig_done": "022380f5f2aa",
   "gates_after": []
  },
  "195": {
