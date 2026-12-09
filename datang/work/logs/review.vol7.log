@@ -1444,3 +1444,49 @@
 [12-10 04:19:06] 模型 rv245_j0 → gemini#2/gemma-4-31b-it finish=STOP
 [12-10 04:22:08] 模型 rv245_edit0 → gemini/gemma-4-31b-it finish=STOP
 [12-10 04:22:08] 第245章 评分10 字数3551→3545 已修；陆兴汉第199章麾下30000人，第245章无故只剩3000人；引号外出现第一/二人称2句（如：如果能通过这个俘虏，反向给苏我赤狛传递一个错｜而
+[12-10 04:22:10] ===== 待修队列 第246章 第2次（完整复核）：复核后质检仍未过：对白：引号外出现第一/二人称2句（如：他要找那些被苏我赤狛压在下层、渴望翻身的末流｜一个被苏我氏排挤的资深商贾。），多半是漏了引号的对白，补上
+[12-10 04:23:00] 模型 rv246_j0 → gemini#2/gemma-4-31b-it finish=STOP
+[12-10 04:26:11] 模型 rv246_edit0 → gemini#2/gemma-4-31b-it finish=STOP
+[12-10 04:26:11] 第246章 质检第1轮未过：['对白：引号外出现第一/二人称2句（如：他要找那些被苏我赤狛压在下层、渴望翻身的末流｜一个被苏我氏排挤的资深商贾。），多半是漏了引号的对白，补上全角“”']
+[12-10 04:28:03] 模型 rq246_p0_0_j0 → gemini#2/gemma-4-31b-it finish=STOP
+[12-10 04:30:17] 模型 rq246_qt0_0_j0 → gemini/gemma-4-31b-it finish=STOP
+[12-10 04:33:11] 模型 rq246_qt0_12_j0 → gemini#2/gemma-4-26b-a4b-it finish=STOP
+[12-10 04:34:45] 模型 rq246_qt0_24_j0 → gemini#2/gemma-4-31b-it finish=STOP
+[12-10 04:36:50] 模型 rq246_qt0_36_j0 → gemini/gemma-4-31b-it finish=STOP
+[12-10 04:39:00] 模型 rq246_qt0_48_j0 → gemini#2/gemma-4-31b-it finish=STOP
+[12-10 04:42:04] 模型 rq246_qt0_60_j0 → gemini/gemma-4-31b-it finish=STOP
+[12-10 04:43:24] 模型 rq246_qt0_72_j0 → gemini#2/gemma-4-31b-it finish=STOP
+[12-10 04:45:10] 模型 rq246_qt0_84_j0 → gemini#2/gemma-4-31b-it finish=STOP
+[12-10 04:46:10] 模型 rq246_qt0_96_j0 → gemini#2/gemma-4-31b-it finish=STOP
+[12-10 04:46:13] 模型 rq246_qt0_108_j0 → groq/openai/gpt-oss-120b finish=stop
+[12-10 04:46:14] 模型 rq246_qt0_120_j0 → groq/qwen/qwen3.8-27b finish=stop
+[12-10 04:46:14] 模型 rq246_qt0_132_j0 → groq/qwen/qwen3.8-27b finish=stop
+[12-10 04:46:14] 第246章 质检第2轮未过：['对白：引号外出现第一/二人称2句（如：他要找那些被苏我赤狛压在下层、渴望翻身的末流｜一个被苏我氏排挤的资深商贾。），多半是漏了引号的对白，补上全角“”']
+[12-10 04:46:15] 模型 rq246_p1_0_j0 → groq/qwen/qwen3.8-27b finish=stop
+[12-10 04:47:37] 模型 rq246_qt1_0_j0 → gemini#2/gemma-4-31b-it finish=STOP
+[12-10 04:49:22] 模型 rq246_qt1_12_j0 → gemini#2/gemma-4-31b-it finish=STOP
+[12-10 04:50:50] 模型 rq246_qt1_24_j0 → gemini#2/gemma-4-31b-it finish=STOP
+[12-10 04:52:10] 模型 rq246_qt1_36_j0 → gemini#2/gemma-4-31b-it finish=STOP
+[12-10 04:53:56] 模型 rq246_qt1_48_j0 → gemini#2/gemma-4-31b-it finish=STOP
+[12-10 04:57:11] 模型 rq246_qt1_60_j0 → gemini#2/gemma-4-26b-a4b-it finish=STOP
+[12-10 05:00:12] 模型 rq246_qt1_72_j0 → gemini/gemma-4-31b-it finish=STOP
+[12-10 05:02:32] 模型 rq246_qt1_84_j0 → gemini/gemma-4-31b-it finish=STOP
+[12-10 05:03:25] 模型 rq246_qt1_96_j0 → gemini/gemma-4-31b-it finish=STOP
+[12-10 05:05:51] 模型 rq246_qt1_108_j0 → gemini#2/gemma-4-31b-it finish=STOP
+[12-10 05:09:17] 模型 rq246_qt1_120_j0 → gemini#2/gemma-4-26b-a4b-it finish=STOP
+[12-10 05:12:08] 模型 rq246_qt1_132_j0 → gemini#2/gemma-4-26b-a4b-it finish=STOP
+[12-10 05:12:08] 第246章 质检第3轮未过：['对白：引号外出现第一/二人称2句（如：他要找那些被苏我赤狛压在下层、渴望翻身的末流｜一个被苏我氏排挤的资深商贾。），多半是漏了引号的对白，补上全角“”']
+[12-10 05:12:55] 模型 rq246_p2_0_j0 → gemini#2/gemma-4-31b-it finish=STOP
+[12-10 05:15:30] 模型 rq246_qt2_0_j0 → gemini#2/gemma-4-26b-a4b-it finish=STOP
+[12-10 05:18:01] 模型 rq246_qt2_12_j0 → gemini#2/gemma-4-31b-it finish=STOP
+[12-10 05:20:16] 模型 rq246_qt2_24_j0 → gemini/gemma-4-31b-it finish=STOP
+[12-10 05:21:44] 模型 rq246_qt2_36_j0 → gemini/gemma-4-31b-it finish=STOP
+[12-10 05:24:14] 模型 rq246_qt2_48_j0 → gemini/gemma-4-31b-it finish=STOP
+[12-10 05:26:12] 模型 rq246_qt2_60_j0 → gemini#2/gemma-4-31b-it finish=STOP
+[12-10 05:29:13] 模型 rq246_qt2_72_j0 → gemini#2/gemma-4-31b-it finish=STOP
+[12-10 05:32:05] 模型 rq246_qt2_84_j0 → gemini#2/gemma-4-31b-it finish=STOP
+[12-10 05:33:07] 模型 rq246_qt2_96_j0 → gemini#2/gemma-4-31b-it finish=STOP
+[12-10 05:35:41] 模型 rq246_qt2_108_j0 → gemini#2/gemma-4-31b-it finish=STOP
+[12-10 05:37:58] 模型 rq246_qt2_120_j0 → gemini#2/gemma-4-31b-it finish=STOP
+[12-10 05:39:11] 模型 rq246_qt2_132_j0 → gemini#2/gemma-4-31b-it finish=STOP
+[12-10 05:39:11] 第246章 评分9 字数3464→3474 已修；引号外出现第一/二人称2句（如：他要找那些被苏我赤狛压在下层、渴望翻身的末流｜一
