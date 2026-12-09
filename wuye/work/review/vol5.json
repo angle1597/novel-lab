@@ -450,27 +450,27 @@
   "gates_after": []
  },
  "189": {
-  "score": 9,
-  "chars_before": 3412,
+  "score": 10,
+  "chars_before": 3406,
   "index_before": 89,
   "gates_before": [],
   "issues": [
    {
     "type": "连贯性·提前写死",
     "desc": "买办在第189章写死，但细纲第190、191章仍要他出场，以细纲为准",
-    "quote": "黑色粘液在皮鞋底迅速被吸干，化作一道道灰色的烟雾",
+    "quote": "阴影彻底被规则禁锢，缩成了一团死寂的黑块",
     "how": "把第189章买办的死亡改成重伤/昏迷/被擒/逃走，保留本章冲突与代价；细纲安排的退场章才能写死"
    }
   ],
-  "fixed": true,
-  "tries": 5,
+  "fixed": false,
+  "tries": 6,
   "light_rechecked": true,
   "orig_tries": 2,
-  "cont_tries": 2,
-  "cont_sig": "022380f5f2aa",
-  "chars_after": 3432,
-  "index_after": 89,
+  "cont_tries": 1,
+  "cont_sig": "ac7df0be11cc",
   "cont_sig_done": "022380f5f2aa",
+  "chars_after": 3685,
+  "index_after": 89,
   "gates_after": []
  },
  "195": {
