@@ -41,12 +41,16 @@ ga, gb = ("gemini" if G1 else "gemini2"), ("gemini2" if G2 else "gemini")
 def r(p, m): return {"provider": p, "model": m}
 alt_judge = [r("glm", "glm-4.7-flash")] if Z else []
 alt_judge += [r("groq", "openai/gpt-oss-120b")] if Q else []
-# 12-09 第3轮：gemini-3-flash 免费档每天只有 20 次（key1 已被大唐用完），Arbiter 用顶层模型且对 429 原地重试不切后备 → 卡死。
-# 改：全程不用 Flash；顶层（Arbiter）与 architect 用 key2 Flash-Lite，writer 用 key1 Flash-Lite，editor 用 GLM，互为后备。
+# 12-09 第3轮：gemini-3-flash 免费档每天只有 20 次，Arbiter 对 429 原地重试不切后备 → 卡死，全程不用 Flash。
+# 12-09 第4轮：Gemini 3 走 OpenAI 兼容端点时，多轮工具调用要回传 thought_signature，ainovel-cli v0.7.10 不回传 → HTTP 400；
+#   走原生适配器则工具 schema 400（第1轮）。所以 Gemini 3 不能当带工具的角色，只给 Arbiter/规则归一化（无工具、已验证可用）。
+#   带工具的角色改用 Z.ai glm-4.7-flash（免费）为主、Groq gpt-oss-120b 为后备；editor 反过来，写评异族。
+if not Z: sys.exit("::error::第4轮起 writer/architect 主力是 Z.ai GLM，ZAI_API_KEY 没配")
+G = [r("glm", "glm-4.7-flash")]; Gq = [r("groq", "openai/gpt-oss-120b")] if Q else []
 roles = {
-    "architect": {**r(gb, LITE), "fallbacks": [r(ga, LITE)] + alt_judge},
-    "writer": {**r(ga, LITE), "fallbacks": [r(gb, LITE)] + alt_judge},
-    "editor": {**(alt_judge[0]), "fallbacks": alt_judge[1:] + [r(gb, LITE), r(ga, LITE)]},
+    "architect": {**G[0], "fallbacks": Gq},
+    "writer": {**G[0], "fallbacks": Gq},
+    "editor": {**(Gq[0] if Gq else G[0]), "fallbacks": G if Gq else []},
 }
 for v in roles.values():   # 单 key 时去掉和主模型重复的后备
     seen = {(v["provider"], v["model"])}; fb = []
