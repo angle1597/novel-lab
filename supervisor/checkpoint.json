@@ -329,28 +329,32 @@
     "why": "换族重写仍未过：第309章 监工换族重写修稿队列：新稿未过门槛，原稿保留"
    },
    "311": {
-    "stage": "waiting",
+    "stage": "alt_requested",
+    "at": 1796835782.9674208,
     "kind": "fixq",
     "vol": 8,
-    "why": "排队等换族名额"
+    "prefer": "groq,zai,modelscope"
    },
    "314": {
-    "stage": "waiting",
+    "stage": "alt_requested",
+    "at": 1796835782.967521,
     "kind": "fixq",
     "vol": 8,
-    "why": "排队等换族名额"
+    "prefer": "groq,zai,modelscope"
    },
    "316": {
-    "stage": "waiting",
+    "stage": "alt_requested",
+    "at": 1796835782.9675367,
     "kind": "fixq",
     "vol": 8,
-    "why": "排队等换族名额"
+    "prefer": "groq,zai,modelscope"
    },
    "319": {
-    "stage": "waiting",
+    "stage": "alt_requested",
+    "at": 1796835782.9675472,
     "kind": "fixq",
     "vol": 8,
-    "why": "排队等换族名额"
+    "prefer": "groq,zai,modelscope"
    },
    "18": {
     "stage": "released",
@@ -704,7 +708,14 @@
   148468091012,
   148468091236,
   148285849494,
-  148285994063
+  148285994063,
+  148285994106,
+  148285994150,
+  148285994153,
+  148285994186,
+  148467921781,
+  148465504174,
+  148465504498
  ],
- "updated_bj": "2026-12-10 00:55"
+ "updated_bj": "2026-12-10 01:03"
 }
