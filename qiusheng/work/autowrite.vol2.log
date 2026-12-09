@@ -208,3 +208,5 @@
 [12-09 16:12:39] llm ok ch56_fix2 zai/glm-4.5-flash 124秒
 [12-09 16:12:39] 第56章 体检(修2轮后): ok=True 去味指数=93 字数=2616
 [12-09 16:12:39] 第56章《口粮警报》定稿 2616字 去味指数93 用时5分
+[12-09 16:16:16] llm ok ch56_track zai/glm-4.5-flash 214秒
+[12-09 16:16:16] 追踪 JSON 解析失败: Expecting ':' delimiter: line 14 column 54 (char 684)
