@@ -423,29 +423,29 @@
  },
  "20": {
   "score": 9,
-  "chars_before": 3260,
+  "chars_before": 3141,
   "issues": [
    {
-    "type": "连贯性·通顺",
-    "desc": "前后句不接：该段描写突兀，与周围紧张的军情汇报氛围完全脱节（本章通顺分6）",
-    "quote": "门槛外的白霜里出现了一串梅花形的足迹",
-    "how": "删除该自然段或增加逻辑衔接"
+    "type": "冷读者终审",
+    "desc": "冷读者终审：“目标”引文不在正文里（按缺项算）\n【补目标】本章缺能落到原句的“目标”，按细纲补一处具体场面\n【番茄适配·一般】“他没应声，抓起一把昨夜从栅栏缝里漏进来的枯草。” → 开头环境描写略显压抑，缺乏爽点预告。；改法：在开头增加一两句对主角未来改变历史的心理独白。",
+    "how": "按问题单逐条改；缺的目标/阻碍/转折/小兑现/追读钩子补成具体场面；剧情走向、人物、细纲不变"
    },
    {
-    "type": "连贯性·通顺",
-    "desc": "指代不清：此处指薛仁贵，但前文无任何对话或指令可供其回应（本章通顺分6）",
-    "quote": "他没有立刻回应",
-    "how": "增加被回应的动作或话语"
+    "type": "details",
+    "desc": "The transition between the end of chapter 19 and the beginning of chapter 20 needs to remain tight.",
+    "how": "The current transition effectively bridges the state of the protagonist (wounded, exhausted) with the morning scene as requested by the instructions."
    }
   ],
   "fixed": true,
-  "at": "2026-12-09 20:25",
-  "chars_after": 3141,
+  "at": "2026-12-10 03:56",
+  "chars_after": 3185,
   "deai": null,
-  "continuity": "已按连贯性问题单修",
+  "qc_fixed": [
+   "逐段修1段"
+  ],
   "qc_ok": true,
   "qc_left": "",
-  "index": 97
+  "index": 91
  },
  "21": {
   "score": 7,
