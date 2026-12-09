@@ -88,5 +88,29 @@
   "note": "第154章 监工换族重写仍未过：禁用词3处",
   "at": "2026-12-09 21:52",
   "prefer": "groq,zai,modelscope"
+ },
+ "wuye:285": {
+  "fixed": false,
+  "note": "第285章 监工换族重写修稿队列：新稿未过门槛，原稿保留",
+  "at": "2026-12-09 21:57",
+  "prefer": "groq,zai,modelscope"
+ },
+ "wuye:286": {
+  "fixed": false,
+  "note": "第286章 监工换族重写仍未过：字数1585；字数不足：1585字，需补到3000以上（扩写关键场景，不灌水）",
+  "at": "2026-12-09 22:02",
+  "prefer": "groq,zai,modelscope"
+ },
+ "wuye:288": {
+  "fixed": false,
+  "note": "第288章 监工换族重写修稿队列：新稿未过门槛，原稿保留",
+  "at": "2026-12-09 22:04",
+  "prefer": "groq,zai,modelscope"
+ },
+ "wuye:292": {
+  "fixed": false,
+  "note": "第292章 监工换族重写修稿队列：新稿未过门槛，原稿保留",
+  "at": "2026-12-09 22:07",
+  "prefer": "groq,zai,modelscope"
  }
 }
