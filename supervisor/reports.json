@@ -1,1 +1,13 @@
-{}
+{
+ "supervisor.yml:48310923953:48314127618": {
+  "title": "supervisor.yml 连续2次同一处失败",
+  "detail": "layer1:Run set -euo pipefail",
+  "runs": [
+   48314127618,
+   48310923953
+  ],
+  "wf": "supervisor.yml",
+  "at": "2026-12-09 21:50",
+  "status": "open"
+ }
+}

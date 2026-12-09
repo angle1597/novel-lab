@@ -7,52 +7,36 @@
   "prefer": "groq,zai,modelscope",
   "at": "2026-12-09 19:19"
  },
- "wuye:126": {
+ "wuye:286": {
   "book": "wuye",
-  "n": 126,
-  "kind": "fixq",
-  "vol": 4,
-  "prefer": "groq,zai,modelscope",
-  "at": "2026-12-09 19:19"
- },
- "wuye:150": {
-  "book": "wuye",
-  "n": 150,
-  "kind": "fixq",
-  "vol": 4,
-  "prefer": "groq,zai,modelscope",
-  "at": "2026-12-09 19:19"
- },
- "wuye:244": {
-  "book": "wuye",
-  "n": 244,
+  "n": 286,
   "kind": "draft",
-  "vol": 7,
+  "vol": 8,
   "prefer": "groq,zai,modelscope",
-  "at": "2026-12-09 19:19"
+  "at": "2026-12-09 21:50"
  },
- "wuye:278": {
+ "wuye:285": {
   "book": "wuye",
-  "n": 278,
-  "kind": "draft",
-  "vol": 7,
-  "prefer": "groq,zai,modelscope",
-  "at": "2026-12-09 19:19"
- },
- "wuye:249": {
-  "book": "wuye",
-  "n": 249,
+  "n": 285,
   "kind": "fixq",
-  "vol": 7,
+  "vol": 8,
   "prefer": "groq,zai,modelscope",
-  "at": "2026-12-09 19:19"
+  "at": "2026-12-09 21:50"
  },
- "wuye:257": {
+ "wuye:288": {
   "book": "wuye",
-  "n": 257,
+  "n": 288,
   "kind": "fixq",
-  "vol": 7,
+  "vol": 8,
   "prefer": "groq,zai,modelscope",
-  "at": "2026-12-09 19:19"
+  "at": "2026-12-09 21:50"
+ },
+ "wuye:292": {
+  "book": "wuye",
+  "n": 292,
+  "kind": "fixq",
+  "vol": 8,
+  "prefer": "groq,zai,modelscope",
+  "at": "2026-12-09 21:50"
  }
 }

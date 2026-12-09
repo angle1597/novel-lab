@@ -113,46 +113,58 @@
     "prefer": "groq,zai,modelscope"
    },
    "126": {
-    "stage": "alt_requested",
+    "stage": "released",
     "at": 1796815174.483103,
     "kind": "fixq",
     "vol": 4,
-    "prefer": "groq,zai,modelscope"
+    "prefer": "groq,zai,modelscope",
+    "released_at": "2026-12-09 21:50",
+    "why": "换族重写仍未过：第126章 监工换族重写修稿队列：新稿未过门槛，原稿保留"
    },
    "150": {
-    "stage": "alt_requested",
+    "stage": "released",
     "at": 1796815174.4831133,
     "kind": "fixq",
     "vol": 4,
-    "prefer": "groq,zai,modelscope"
+    "prefer": "groq,zai,modelscope",
+    "released_at": "2026-12-09 21:50",
+    "why": "换族重写仍未过：第150章 监工换族重写修稿队列：新稿未过门槛，原稿保留"
    },
    "244": {
-    "stage": "alt_requested",
+    "stage": "released",
     "at": 1796815174.4831214,
     "kind": "draft",
     "vol": 7,
-    "prefer": "groq,zai,modelscope"
+    "prefer": "groq,zai,modelscope",
+    "released_at": "2026-12-09 21:50",
+    "why": "换族重写仍未过：第244章 监工换族重写仍未过：去味81<85"
    },
    "278": {
-    "stage": "alt_requested",
+    "stage": "released",
     "at": 1796815174.4831269,
     "kind": "draft",
     "vol": 7,
-    "prefer": "groq,zai,modelscope"
+    "prefer": "groq,zai,modelscope",
+    "released_at": "2026-12-09 21:50",
+    "why": "换族重写仍未过：第278章 监工换族重写仍未过：去味69<85；禁用词3处"
    },
    "249": {
-    "stage": "alt_requested",
+    "stage": "released",
     "at": 1796815174.483132,
     "kind": "fixq",
     "vol": 7,
-    "prefer": "groq,zai,modelscope"
+    "prefer": "groq,zai,modelscope",
+    "released_at": "2026-12-09 21:50",
+    "why": "换族重写仍未过：第249章 监工换族重写修稿队列：新稿未过门槛，原稿保留"
    },
    "257": {
-    "stage": "alt_requested",
+    "stage": "released",
     "at": 1796815174.4831376,
     "kind": "fixq",
     "vol": 7,
-    "prefer": "groq,zai,modelscope"
+    "prefer": "groq,zai,modelscope",
+    "released_at": "2026-12-09 21:50",
+    "why": "换族重写仍未过：第257章 监工换族重写修稿队列：新稿未过门槛，原稿保留"
    },
    "258": {
     "stage": "waiting",
@@ -203,28 +215,32 @@
     "why": "排队等换族名额"
    },
    "286": {
-    "stage": "waiting",
+    "stage": "alt_requested",
+    "at": 1796824217.708338,
     "kind": "draft",
     "vol": 8,
-    "why": "排队等换族名额"
+    "prefer": "groq,zai,modelscope"
    },
    "285": {
-    "stage": "waiting",
+    "stage": "alt_requested",
+    "at": 1796824217.7083497,
     "kind": "fixq",
     "vol": 8,
-    "why": "排队等换族名额"
+    "prefer": "groq,zai,modelscope"
    },
    "288": {
-    "stage": "waiting",
+    "stage": "alt_requested",
+    "at": 1796824217.708359,
     "kind": "fixq",
     "vol": 8,
-    "why": "排队等换族名额"
+    "prefer": "groq,zai,modelscope"
    },
    "292": {
-    "stage": "waiting",
+    "stage": "alt_requested",
+    "at": 1796824217.7083666,
     "kind": "fixq",
     "vol": 8,
-    "why": "排队等换族名额"
+    "prefer": "groq,zai,modelscope"
    },
    "299": {
     "stage": "waiting",
@@ -399,6 +415,30 @@
     "kind": "fixq",
     "vol": 6,
     "why": "排队等换族名额"
+   },
+   "10": {
+    "stage": "waiting",
+    "kind": "fixq",
+    "vol": 1,
+    "why": "排队等换族名额"
+   },
+   "102": {
+    "stage": "waiting",
+    "kind": "fixq",
+    "vol": 3,
+    "why": "排队等换族名额"
+   },
+   "182": {
+    "stage": "waiting",
+    "kind": "fixq",
+    "vol": 5,
+    "why": "排队等换族名额"
+   },
+   "199": {
+    "stage": "waiting",
+    "kind": "fixq",
+    "vol": 5,
+    "why": "排队等换族名额"
    }
   }
  },
@@ -427,7 +467,19 @@
   148254690389,
   148254690542,
   148250829112,
-  148250829571
+  148250829571,
+  148294100596,
+  148294457639,
+  148294457661,
+  148294457681,
+  148294457758,
+  148294457850,
+  148294459894,
+  148294459958,
+  148294461421,
+  148294461425,
+  148206106157,
+  148206106519
  ],
- "updated_bj": "2026-12-09 19:19"
+ "updated_bj": "2026-12-09 21:50"
 }
