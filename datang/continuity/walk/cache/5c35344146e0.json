@@ -1,0 +1,102 @@
+{
+ "v": 1,
+ "n": 171,
+ "fp": "5c35344146e0",
+ "at": "2026-12-10 04:20",
+ "model": "gemini#2/gemini-3.1-flash-lite",
+ "dropped": 0,
+ "total": 11,
+ "time": [
+  {
+   "quote": "七月流火，平壤校场被烈日烤得冒烟。",
+   "reign": "贞观",
+   "year": 19,
+   "month": 7,
+   "now": true,
+   "pos": 0.005
+  }
+ ],
+ "people": [
+  {
+   "name": "陆兴汉",
+   "present": true,
+   "status": "活",
+   "title": "行军副总管",
+   "title_change": "新授",
+   "quote": "擢升陆兴汉为行军副总管，节制南路军马，全权统筹南下百济与后勤调度。",
+   "pos": 0.081
+  },
+  {
+   "name": "李勣",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "李勣站在点将台上，明黄圣旨被风扯得猎猎作响。",
+   "pos": 0.028
+  },
+  {
+   "name": "陆承业",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "到了长史府偏厅，陆承业已经等在那里了。",
+   "pos": 0.195
+  },
+  {
+   "name": "薛仁贵",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "薛仁贵一身银甲，风尘仆仆地走了进来。",
+   "pos": 0.662
+  },
+  {
+   "name": "崔砚",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "崔砚突然出声，声音有些发颤，属下算过了。",
+   "pos": 0.832
+  }
+ ],
+ "troops": [
+  {
+   "commander": "陆兴汉",
+   "count": 3000,
+   "scope": "全军",
+   "reason": "无",
+   "quote": "校场上三千人，加上辅兵和民夫，这一趟出去得有一万多人。",
+   "pos": 0.328
+  }
+ ],
+ "events": [
+  {
+   "kind": "其他",
+   "target": "平壤",
+   "now": true,
+   "quote": "传令下去，各部将领立刻到长史府大帐集合。",
+   "pos": 0.151
+  }
+ ],
+ "foreshadow": [
+  {
+   "quote": "借……那边的。陆兴汉指了指南面，借新罗的。",
+   "note": "欲向新罗借粮，恐担通敌罪名",
+   "pos": 0.906
+  },
+  {
+   "quote": "我怕咱们算过了，老天爷却忘了算。",
+   "note": "暗示后勤或局势不可控",
+   "pos": 0.645
+  },
+  {
+   "quote": "这封信，咱们不能交给李大总管看。他会拦着咱们。",
+   "note": "隐瞒兵部催缴赋税急报",
+   "pos": 0.551
+  }
+ ]
+}

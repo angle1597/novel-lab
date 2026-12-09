@@ -1,0 +1,98 @@
+{
+ "v": 1,
+ "n": 42,
+ "fp": "835e5c6d92f4",
+ "at": "2026-12-10 04:19",
+ "model": "gemini#2/gemini-3.5-flash-lite",
+ "dropped": 0,
+ "total": 10,
+ "time": [],
+ "people": [
+  {
+   "name": "陆兴汉",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "陆兴汉蹲在雪地里，手中紧握着削尖的炭条，盯着地面。",
+   "pos": 0.035
+  },
+  {
+   "name": "老秦头",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "老秦头拄着残缺的左臂，费力地握住沉重的铁铲，眉头紧锁。",
+   "pos": 0.008
+  },
+  {
+   "name": "裴蘅",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "一人脚趾黑腐，被裴蘅割开时血中混杂着冰屑，寒气侵入血脉，死在哀号中。",
+   "pos": 0.07
+  },
+  {
+   "name": "牛黑子",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "牛黑子领着一队人马赶来，携着铁镐与凿子，面色阴沉。",
+   "pos": 0.233
+  },
+  {
+   "name": "崔砚",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "陆兴汉没有理会他的困惑，转向奔来报道的崔砚。",
+   "pos": 0.283
+  },
+  {
+   "name": "李勣",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "大总管李勣端坐在青马上，气势逼人。",
+   "pos": 0.535
+  },
+  {
+   "name": "赵校尉",
+   "present": true,
+   "status": "活",
+   "title": "校尉",
+   "title_change": "无",
+   "quote": "赵校尉率先迈出步子。",
+   "pos": 0.814
+  }
+ ],
+ "troops": [
+  {
+   "commander": "陆兴汉",
+   "count": 1200,
+   "scope": "全军",
+   "reason": "无",
+   "quote": "一千二百人住帐，每日消耗的炭火与干柴数量惊人。",
+   "pos": 0.204
+  }
+ ],
+ "events": [],
+ "foreshadow": [
+  {
+   "quote": "若风寒导致的兵力流失持续增加，存活之数跌至四成以下，明春将难守安城。",
+   "note": "兵力流失超四成明春难守",
+   "pos": 0.22
+  },
+  {
+   "quote": "子安，你若能让这万把人全须全尾熬过这冬，老夫回长安亲自替你表功。",
+   "note": "李勣允诺回长安表功",
+   "pos": 1.0
+  }
+ ]
+}

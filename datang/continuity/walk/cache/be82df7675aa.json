@@ -1,0 +1,110 @@
+{
+ "v": 1,
+ "n": 86,
+ "fp": "be82df7675aa",
+ "at": "2026-12-10 04:19",
+ "model": "gemini/gemini-3.1-flash-lite",
+ "dropped": 0,
+ "total": 11,
+ "time": [],
+ "people": [
+  {
+   "name": "陆兴汉",
+   "present": true,
+   "status": "活",
+   "title": "都尉",
+   "title_change": "无",
+   "quote": "陆兴汉站在岸边的一块高石上，手心里攥着一根浸透汗水的麻绳。",
+   "pos": 0.026
+  },
+  {
+   "name": "老秦头",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "岸上的老秦头扯着嗓子大喊，手中的铁锤抡得飞快，撞击声中带着火星。",
+   "pos": 0.058
+  },
+  {
+   "name": "薛仁贵",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "薛仁贵站在第一艘旗舰的船头，白衣在江风中猎猎作响。",
+   "pos": 0.207
+  },
+  {
+   "name": "牛黑子",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "牛黑子把头盔往地上一摔，挥舞着拳头。",
+   "pos": 0.332
+  },
+  {
+   "name": "高惠真",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "渊盖苏文的谋士高惠真站在城头，看着江面上的翻船，语气急促地向大将军建议。",
+   "pos": 0.443
+  },
+  {
+   "name": "渊盖苏文",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "远处的乌骨城内，渊盖苏文正坐在大帐里烤火。",
+   "pos": 0.456
+  },
+  {
+   "name": "刘仁轨",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "刘仁轨走了过来。他穿着一身洗得发白的青色官袍，手里拿着一块洁白的手帕在擦手。",
+   "pos": 0.644
+  },
+  {
+   "name": "崔砚",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "是一个怯生生的声音从船舱里传来。是崔砚，他手里端着一碗热气腾腾的粟米粥，正小心翼翼地走出来。",
+   "pos": 0.774
+  }
+ ],
+ "troops": [
+  {
+   "commander": "薛礼",
+   "count": 300,
+   "scope": "分队",
+   "reason": "无",
+   "quote": "三百名轻甲步兵从旗舰两侧跳下，踩着搭在船舷上的跳板，直接冲上了江滩。",
+   "pos": 0.294
+  }
+ ],
+ "events": [
+  {
+   "kind": "其他",
+   "target": "运粮船",
+   "now": true,
+   "quote": "那艘船的左舷就撞在了一块暗礁上。巨大的冲击力带动了整条船阵，后面的船被铁索拽得东倒西歪。运粮船的船底裂开了一道大口子，浑浊的江水迅速钻进了船舱。",
+   "pos": 0.376
+  }
+ ],
+ "foreshadow": [
+  {
+   "quote": "我要把江水倒灌进去，让这支唐军成为江底的亡魂！",
+   "note": "敌军计划放水淹没唐军",
+   "pos": 0.475
+  }
+ ]
+}

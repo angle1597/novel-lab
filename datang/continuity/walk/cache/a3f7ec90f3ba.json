@@ -1,0 +1,92 @@
+{
+ "v": 1,
+ "n": 293,
+ "fp": "a3f7ec90f3ba",
+ "at": "2026-12-10 04:20",
+ "model": "gemini#2/gemini-flash-lite-latest",
+ "dropped": 0,
+ "total": 9,
+ "time": [],
+ "people": [
+  {
+   "name": "陆兴汉",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "从牛黑子禀报监军到来，到此刻跪在翠微宫外的甬道上，陆兴汉已在这冰冷的青石板上僵持了三个时辰。",
+   "pos": 0.041
+  },
+  {
+   "name": "李世民",
+   "present": false,
+   "status": "死",
+   "title": "",
+   "title_change": "无",
+   "quote": "一个庞大的帝国，此刻只剩下一具沉寂的躯壳。李世民走了。",
+   "pos": 0.091
+  },
+  {
+   "name": "李治",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "是李治。这个年轻的皇帝此刻正跪在离他不远的地方。",
+   "pos": 0.123
+  },
+  {
+   "name": "长孙无忌",
+   "present": true,
+   "status": "活",
+   "title": "司空",
+   "title_change": "无",
+   "quote": "这位大唐的司空脸上没有表情。",
+   "pos": 0.25
+  },
+  {
+   "name": "郑景隆",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "郑景隆。他手里没有拿着哭丧棒，也没有弯腰鞠躬。",
+   "pos": 0.443
+  },
+  {
+   "name": "牛黑子",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "“大都护，后边那些穿着深色官袍的还没散呢。”牛黑子的声音从车窗外传进来",
+   "pos": 0.722
+  }
+ ],
+ "troops": [
+  {
+   "commander": "陆兴汉",
+   "count": 30000,
+   "scope": "全军",
+   "reason": "无",
+   "quote": "“海东那边，主力三万兵马还在原位守盾，但在这里，我只有一百九十五个弟兄。”陆兴汉平静地说。",
+   "pos": 0.282
+  },
+  {
+   "commander": "陆兴汉",
+   "count": 195,
+   "scope": "分队",
+   "reason": "无",
+   "quote": "“海东那边，主力三万兵马还在原位守盾，但在这里，我只有一百九十五个弟兄。”陆兴汉平静地说。",
+   "pos": 0.282
+  }
+ ],
+ "events": [],
+ "foreshadow": [
+  {
+   "quote": "“去查。查一查陆兴汉这几年的账。”“我要让所有人都知道，这位海东功臣到底是个什么成色。”",
+   "note": "郑景隆要查陆兴汉的账",
+   "pos": 1.0
+  }
+ ]
+}

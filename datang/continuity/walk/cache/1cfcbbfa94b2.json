@@ -1,0 +1,102 @@
+{
+ "v": 1,
+ "n": 110,
+ "fp": "1cfcbbfa94b2",
+ "at": "2026-12-10 04:29",
+ "model": "gemini#2/gemini-3.1-flash-lite",
+ "dropped": 0,
+ "total": 11,
+ "time": [
+  {
+   "quote": "此时已是八月，秋风吹得帐顶的牛皮猎猎作响。",
+   "reign": "贞观",
+   "year": 19,
+   "month": 8,
+   "now": true,
+   "pos": 0.494
+  }
+ ],
+ "people": [
+  {
+   "name": "陆兴汉",
+   "present": true,
+   "status": "活",
+   "title": "游击将军",
+   "title_change": "新授",
+   "quote": "官职一栏，赫然印着“游击将军”四个黑字。正四品下。",
+   "pos": 0.19
+  },
+  {
+   "name": "李勣",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "“李帅。”薛仁贵站了出来。",
+   "pos": 0.09
+  },
+  {
+   "name": "薛仁贵",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "“李帅。”薛仁贵站了出来。",
+   "pos": 0.09
+  },
+  {
+   "name": "刘仁轨",
+   "present": false,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "刘仁轨那水军，还有老秦头的船，你给他调多少？",
+   "pos": 0.369
+  },
+  {
+   "name": "崔砚",
+   "present": false,
+   "status": "活",
+   "title": "书记官",
+   "title_change": "无",
+   "quote": "崔砚只是个书记官，没什么武功。",
+   "pos": 0.594
+  }
+ ],
+ "troops": [
+  {
+   "commander": "陆兴汉",
+   "count": 3000,
+   "scope": "分队",
+   "reason": "无",
+   "quote": "我打算先调二十艘船，载三千石粮草，直接走水路。",
+   "pos": 0.377
+  },
+  {
+   "commander": "陆兴汉",
+   "count": 7000,
+   "scope": "分队",
+   "reason": "无",
+   "quote": "剩下的七千石，得靠陆路。",
+   "pos": 0.382
+  }
+ ],
+ "events": [],
+ "foreshadow": [
+  {
+   "quote": "海上有风浪，还有倭人的船。",
+   "note": "海上存在敌对威胁",
+   "pos": 0.527
+  },
+  {
+   "quote": "只要还有一口饭，就不会饿着弟兄们。",
+   "note": "埋下后续缺粮隐患",
+   "pos": 0.305
+  },
+  {
+   "quote": "要是丢了船，唯他是问。",
+   "note": "为后续水路任务立军令状",
+   "pos": 0.548
+  }
+ ]
+}

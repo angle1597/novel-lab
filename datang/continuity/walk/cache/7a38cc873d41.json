@@ -1,0 +1,83 @@
+{
+ "v": 1,
+ "n": 79,
+ "fp": "7a38cc873d41",
+ "at": "2026-12-10 04:27",
+ "model": "gemini/gemini-3.1-flash-lite",
+ "dropped": 0,
+ "total": 8,
+ "time": [
+  {
+   "quote": "春雷已动，冰雪将消！大唐的龙旗，不该只插在安市这片冻土上！",
+   "reign": "贞观",
+   "year": 19,
+   "month": 0,
+   "now": true,
+   "pos": 0.749
+  }
+ ],
+ "people": [
+  {
+   "name": "陆兴汉",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "陆兴汉站在码头的高处，披着契苾何力送的紫貂大氅",
+   "pos": 0.044
+  },
+  {
+   "name": "崔砚",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "崔砚手里攥着一叠刚誊录好的文书，站在陆兴汉身后",
+   "pos": 0.087
+  },
+  {
+   "name": "薛仁贵",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "薛仁贵。他今日套着紧身皮甲，长发利落地扎在脑后。",
+   "pos": 0.396
+  },
+  {
+   "name": "李勣",
+   "present": true,
+   "status": "活",
+   "title": "辽东道行军大总管",
+   "title_change": "无",
+   "quote": "李勣骑着一匹高大的乌骓马，正向这边的码头走来。",
+   "pos": 0.585
+  }
+ ],
+ "troops": [
+  {
+   "commander": "陆兴汉",
+   "count": 42,
+   "scope": "全军",
+   "reason": "无",
+   "quote": "目前修葺完毕的水军战船共计四十二艘，其中大型艨艟十二艘，中型盖船二十八艘，小型轻舟二十艘。",
+   "pos": 0.198
+  }
+ ],
+ "events": [
+  {
+   "kind": "其他",
+   "target": "安市冬营",
+   "now": true,
+   "quote": "李勣猛地一挥马鞭，指着南方的天际，声震云霄：“目标鸭绿水，给朕踏平高句丽！”",
+   "pos": 0.756
+  }
+ ],
+ "foreshadow": [
+  {
+   "quote": "三个月后，我要让郑景隆在长安的账本里，看到一笔他这辈子都算不通的账。",
+   "note": "三个月后对付郑景隆",
+   "pos": 1.0
+  }
+ ]
+}

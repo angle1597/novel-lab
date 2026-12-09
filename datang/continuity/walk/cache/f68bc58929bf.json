@@ -1,0 +1,102 @@
+{
+ "v": 1,
+ "n": 320,
+ "fp": "f68bc58929bf",
+ "at": "2026-12-10 04:24",
+ "model": "gemini#2/gemini-3.1-flash-lite",
+ "dropped": 0,
+ "total": 10,
+ "time": [
+  {
+   "quote": "洛阳城外，春意正浓。",
+   "reign": "贞观",
+   "year": 19,
+   "month": 2,
+   "now": true,
+   "pos": 0.003
+  }
+ ],
+ "people": [
+  {
+   "name": "陆兴汉",
+   "present": true,
+   "status": "活",
+   "title": "镇东大都护",
+   "title_change": "无",
+   "quote": "陆兴汉从内院匆匆出来，一身红色的喜服略显局促，领口有些紧。",
+   "pos": 0.183
+  },
+  {
+   "name": "陆承业",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "陆承业穿着一身崭新的圆领袍，腰间挂着玉带，正站在大门口迎宾。",
+   "pos": 0.141
+  },
+  {
+   "name": "牛黑子",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "牛黑子光着膀子，腰间扎着红花。",
+   "pos": 0.252
+  },
+  {
+   "name": "老秦头",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "老秦头盘腿坐在角落的石阶上，怀里紧紧揣着一把新造的连弩机关。",
+   "pos": 0.298
+  },
+  {
+   "name": "薛仁贵",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "薛仁贵被一群勋贵子弟围着敬酒，他面色如常。",
+   "pos": 0.348
+  },
+  {
+   "name": "文氏",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "文氏坐在高堂之上，正由裴济帮忙整理着大婚的礼服。",
+   "pos": 0.385
+  },
+  {
+   "name": "裴济",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "裴济在一旁拍了拍陆兴汉的肩膀，声音低沉而有力。",
+   "pos": 0.844
+  },
+  {
+   "name": "裴蘅",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "裴蘅一身大红嫁衣，由侍女扶着走入堂中。",
+   "pos": 0.45
+  }
+ ],
+ "troops": [],
+ "events": [],
+ "foreshadow": [
+  {
+   "quote": "他反手将桌边的墨条推向砚台，正欲沾染几滴新墨，将那已清算的账页最后封存。",
+   "note": "暗示归隐或重开新章",
+   "pos": 1.0
+  }
+ ]
+}

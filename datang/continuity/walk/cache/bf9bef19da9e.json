@@ -1,0 +1,102 @@
+{
+ "v": 1,
+ "n": 126,
+ "fp": "bf9bef19da9e",
+ "at": "2026-12-10 04:20",
+ "model": "gemini#2/gemini-3.1-flash-lite",
+ "dropped": 0,
+ "total": 11,
+ "time": [],
+ "people": [
+  {
+   "name": "陆兴汉",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "陆兴汉看着她惨白的脸色，对方眼底布满了红血丝，整个人瘦了一圈。",
+   "pos": 0.036
+  },
+  {
+   "name": "裴蘅",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "裴蘅手里捧着个粗陶碗，里面的水浑浊得像泥浆，水面上漂着两只死掉的灰老鼠。",
+   "pos": 0.011
+  },
+  {
+   "name": "刘仁轨",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "刘仁轨站在乱石滩上，手里攥着把黄铜水尺，衣摆被风扯得猎猎作响。",
+   "pos": 0.323
+  },
+  {
+   "name": "崔砚",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "崔砚怀揣着蓝皮账本跑过来，额头上全是汗珠。",
+   "pos": 0.447
+  },
+  {
+   "name": "牛黑子",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "“水囊不够。”牛黑子在旁边插嘴。",
+   "pos": 0.502
+  },
+  {
+   "name": "李勣",
+   "present": true,
+   "status": "活",
+   "title": "大总管",
+   "title_change": "无",
+   "quote": "李勣的大旗在晨雾中若隐若现，他策马走来，身后跟着一队亲兵。",
+   "pos": 0.892
+  }
+ ],
+ "troops": [
+  {
+   "commander": "陆兴汉",
+   "count": 100000,
+   "scope": "全军",
+   "reason": "无",
+   "quote": "他盯着江面，在心中盘算着城内十万人的饮水额度。",
+   "pos": 0.377
+  }
+ ],
+ "events": [
+  {
+   "kind": "其他",
+   "target": "平壤城",
+   "now": true,
+   "quote": "陆兴汉决定不强攻，改为绝水围困。他要把平壤城变成一座巨大的囚笼，让敌人自己在渴死和病死中崩溃。",
+   "pos": 0.111
+  }
+ ],
+ "foreshadow": [
+  {
+   "quote": "那士兵双眼通红，喉咙里发出咯咯的响声，像一只濒死的野兽。他猛地扑向裴蘅",
+   "note": "军中疑似爆发瘟疫",
+   "pos": 0.169
+  },
+  {
+   "quote": "等这江水结冰，他们就只能爬过来送死。",
+   "note": "冬季攻城计划",
+   "pos": 0.388
+  },
+  {
+   "quote": "昨天夜里，我看见城里有火光，那是他们在挖井。",
+   "note": "敌军寻找水源反抗",
+   "pos": 0.928
+  }
+ ]
+}

@@ -1,0 +1,71 @@
+{
+ "v": 1,
+ "n": 95,
+ "fp": "99a6eb6d6d4a",
+ "at": "2026-12-10 04:20",
+ "model": "gemini#2/gemini-3.1-flash-lite-preview",
+ "dropped": 0,
+ "total": 7,
+ "time": [],
+ "people": [
+  {
+   "name": "陆兴汉",
+   "present": true,
+   "status": "活",
+   "title": "都尉",
+   "title_change": "无",
+   "quote": "末将陆兴汉，参见大总管。",
+   "pos": 0.132
+  },
+  {
+   "name": "李勣",
+   "present": true,
+   "status": "活",
+   "title": "大总管",
+   "title_change": "无",
+   "quote": "李勣就坐在火盆后面。",
+   "pos": 0.086
+  },
+  {
+   "name": "刘仁轨",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "正是刚刚抵达乌骨城前线的刘仁轨。",
+   "pos": 0.12
+  },
+  {
+   "name": "张长贵",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "张长贵大步走到阵前，抱拳道：“末将愿领一队人马，先去探路！”",
+   "pos": 0.459
+  }
+ ],
+ "troops": [
+  {
+   "commander": "刘仁轨",
+   "count": 50,
+   "scope": "分队",
+   "reason": "补充",
+   "quote": "我可以调拨五十名水手，由我亲自担保，协助你搬运火药进入攻城阵地。",
+   "pos": 0.654
+  }
+ ],
+ "events": [],
+ "foreshadow": [
+  {
+   "quote": "那几斤黑色颗粒在城墙上炸开，红色火光照亮了整个乌骨城的夜空。",
+   "note": "火药将炸开乌骨城",
+   "pos": 0.971
+  },
+  {
+   "quote": "刘仁轨突然从帐帘后面走出来，在他耳边轻声说了一句话。“子安，其实我更想知道，除了炸石头，那东西还能用来做什么。”",
+   "note": "刘仁轨怀疑火药用途",
+   "pos": 1.0
+  }
+ ]
+}

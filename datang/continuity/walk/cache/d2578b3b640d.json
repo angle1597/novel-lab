@@ -1,0 +1,62 @@
+{
+ "v": 1,
+ "n": 137,
+ "fp": "d2578b3b640d",
+ "at": "2026-12-10 04:26",
+ "model": "gemini#2/gemini-3.1-flash-lite",
+ "dropped": 1,
+ "total": 7,
+ "time": [
+  {
+   "quote": "御医说，再也熬不过这个冬天了。",
+   "reign": "贞观",
+   "year": 19,
+   "month": 0,
+   "now": true,
+   "pos": 0.122
+  }
+ ],
+ "people": [
+  {
+   "name": "陆兴汉",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "陆兴汉接过册子，翻开第一页。",
+   "pos": 0.542
+  },
+  {
+   "name": "李勣",
+   "present": true,
+   "status": "活",
+   "title": "大总管",
+   "title_change": "无",
+   "quote": "李勣站起身，整理了一下身上那件已经洗得发白的明光铠。",
+   "pos": 0.35
+  },
+  {
+   "name": "崔砚",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "崔砚走了进来，手里捧着几卷从档案堆里翻出的旧册子。",
+   "pos": 0.525
+  }
+ ],
+ "troops": [],
+ "events": [],
+ "foreshadow": [
+  {
+   "quote": "陛下的……陛下风疾犯了。",
+   "note": "唐太宗病危",
+   "pos": 0.111
+  },
+  {
+   "quote": "郑景隆这根刺要是拔不掉，这海东的局怕是没法下。",
+   "note": "郑景隆是潜在威胁",
+   "pos": 0.222
+  }
+ ]
+}

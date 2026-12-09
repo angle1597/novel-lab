@@ -1,0 +1,82 @@
+{
+ "v": 1,
+ "n": 116,
+ "fp": "e8758ec797ce",
+ "at": "2026-12-10 04:32",
+ "model": "gemini/gemma-4-31b-it",
+ "dropped": 0,
+ "total": 8,
+ "time": [
+  {
+   "quote": "预示着贞观二十年八月的又一个清晨到来",
+   "reign": "贞观",
+   "year": 20,
+   "month": 8,
+   "now": true,
+   "pos": 0.955
+  }
+ ],
+ "people": [
+  {
+   "name": "陆兴汉",
+   "present": true,
+   "status": "活",
+   "title": "都尉",
+   "title_change": "无",
+   "quote": "陆兴汉盘腿坐在窄小的行军木案后头，脊背挺得直硬",
+   "pos": 0.031
+  },
+  {
+   "name": "崔砚",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "坐在侧面的崔砚猛地挺起腰，他正盯着另一份写在白麻纸上的明细",
+   "pos": 0.093
+  },
+  {
+   "name": "阿史那莫贺",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "阿史那莫贺一直蹲在帐篷角落里。这突厥汉子今日没穿甲",
+   "pos": 0.294
+  }
+ ],
+ "troops": [
+  {
+   "commander": "陆兴汉",
+   "count": 100000,
+   "scope": "全军",
+   "reason": "无",
+   "quote": "大唐十万大军南下，人吃马嚼是天大的窟窿",
+   "pos": 0.156
+  },
+  {
+   "commander": "阿史那莫贺",
+   "count": 200,
+   "scope": "分队",
+   "reason": "无",
+   "quote": "莫贺，你的两百精骑是用来衔尾追击的",
+   "pos": 0.353
+  }
+ ],
+ "events": [
+  {
+   "kind": "其他",
+   "target": "平壤",
+   "now": true,
+   "quote": "全军拔营！目标——平壤！",
+   "pos": 1.0
+  }
+ ],
+ "foreshadow": [
+  {
+   "quote": "藏着一枚边缘磨得很光滑的枣木牌。万春。这两个字在指尖的摩挲下，透着凉意。",
+   "note": "杨城主失踪之谜",
+   "pos": 0.681
+  }
+ ]
+}

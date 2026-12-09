@@ -1,0 +1,80 @@
+{
+ "v": 1,
+ "n": 63,
+ "fp": "1cf3b4b8a100",
+ "at": "2026-12-10 04:24",
+ "model": "gemini/gemini-3.1-flash-lite",
+ "dropped": 0,
+ "total": 8,
+ "time": [
+  {
+   "quote": "莫离支大人，如今是二月最冷的时候，雪原上的冰缝极多",
+   "reign": "无",
+   "year": 0,
+   "month": 2,
+   "now": true,
+   "pos": 0.37
+  }
+ ],
+ "people": [
+  {
+   "name": "渊盖苏文",
+   "present": true,
+   "status": "活",
+   "title": "莫离支",
+   "title_change": "无",
+   "quote": "渊盖苏文赤裸着上身，古铜色的皮肤上纵横交错着几道旧伤",
+   "pos": 0.032
+  },
+  {
+   "name": "幕僚",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "阴影里传来一个战战兢兢的声音。一名幕僚低着头，身体打颤",
+   "pos": 0.159
+  },
+  {
+   "name": "死士首领",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "他停在一个死士首领面前。这个首领脸上有一道贯穿右眼的刀疤",
+   "pos": 0.288
+  },
+  {
+   "name": "陆兴汉",
+   "present": true,
+   "status": "活",
+   "title": "都尉",
+   "title_change": "无",
+   "quote": "他记得那个叫陆兴汉的都尉。一个精于算计、把粮食当命根子的年轻人。",
+   "pos": 0.517
+  }
+ ],
+ "troops": [
+  {
+   "commander": "死士首领",
+   "count": 320,
+   "scope": "分队",
+   "reason": "分兵",
+   "quote": "雪狼死士已经点齐，共三百二十人，全部在校场候命。",
+   "pos": 0.175
+  }
+ ],
+ "events": [],
+ "foreshadow": [
+  {
+   "quote": "属下愿以性命起誓，三日之内，定将安市粮仓付之一炬！",
+   "note": "死士突袭粮仓",
+   "pos": 0.472
+  },
+  {
+   "quote": "死士首领在林缘处停下，手指触摸了一下冻得坚硬的树皮，低声给部下下令：分散成十组",
+   "note": "死士分兵潜行",
+   "pos": 0.655
+  }
+ ]
+}

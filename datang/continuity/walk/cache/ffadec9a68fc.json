@@ -1,0 +1,91 @@
+{
+ "v": 1,
+ "n": 288,
+ "fp": "ffadec9a68fc",
+ "at": "2026-12-10 04:19",
+ "model": "gemini#2/gemini-3.1-flash-lite",
+ "dropped": 0,
+ "total": 9,
+ "time": [],
+ "people": [
+  {
+   "name": "陆兴汉",
+   "present": true,
+   "status": "活",
+   "title": "扶桑都督府长史",
+   "title_change": "无",
+   "quote": "陆兴汉死死抓着船舷，身体撞在桅杆上，喉咙里涌上一股腥甜。",
+   "pos": 0.036
+  },
+  {
+   "name": "老秦头",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "一个瘸腿的老头从船舱里跌跌撞撞地跑下来，手里攥着几根粗大的牛筋鞭。",
+   "pos": 0.243
+  },
+  {
+   "name": "牛黑子",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "牛黑子从人群里挤出来，看着港口上堆积如山的金银，低声嘀咕了一句。",
+   "pos": 0.406
+  },
+  {
+   "name": "薛仁贵",
+   "present": true,
+   "status": "活",
+   "title": "白衣营统领",
+   "title_change": "无",
+   "quote": "白衣营统领薛仁贵一身银甲，已经整装待发。",
+   "pos": 0.464
+  },
+  {
+   "name": "李长风",
+   "present": true,
+   "status": "活",
+   "title": "登州府司马",
+   "title_change": "无",
+   "quote": "那个被甩在后面的登州府司马李长风在路边对着他们嘶吼。",
+   "pos": 0.755
+  }
+ ],
+ "troops": [
+  {
+   "commander": "陆兴汉",
+   "count": 100,
+   "scope": "分队",
+   "reason": "补充",
+   "quote": "“都在这儿了！一共一百匹！”",
+   "pos": 0.248
+  },
+  {
+   "commander": "薛仁贵",
+   "count": 200,
+   "scope": "分队",
+   "reason": "无",
+   "quote": "他身边，两百名白衣营精锐个个手按横刀，目光如炬。",
+   "pos": 0.472
+  }
+ ],
+ "events": [
+  {
+   "kind": "其他",
+   "target": "登州港",
+   "now": true,
+   "quote": "里面的金银，还有倭国进贡的夜明珠，全部留在原地。",
+   "pos": 0.198
+  }
+ ],
+ "foreshadow": [
+  {
+   "quote": "大……大人，关口那边……刚才来了一队人马，说是兵部急调的，正在封锁驿道……",
+   "note": "回京之路受阻",
+   "pos": 0.97
+  }
+ ]
+}

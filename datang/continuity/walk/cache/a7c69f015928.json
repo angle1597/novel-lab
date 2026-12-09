@@ -1,0 +1,101 @@
+{
+ "v": 1,
+ "n": 22,
+ "fp": "a7c69f015928",
+ "at": "2026-12-10 04:23",
+ "model": "gemini/gemini-3.1-flash-lite",
+ "dropped": 0,
+ "total": 10,
+ "time": [],
+ "people": [
+  {
+   "name": "陆兴汉",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "此时的山脚下，陆兴汉蹲在刨了一半的泄水沟旁。",
+   "pos": 0.135
+  },
+  {
+   "name": "傅伏爱",
+   "present": true,
+   "status": "被俘",
+   "title": "都尉",
+   "title_change": "无",
+   "quote": "傅伏爱被粗暴地反绑住双手，在泥地里打着滚，嘴里还在不停地辩解。",
+   "pos": 0.463
+  },
+  {
+   "name": "牛黑子",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "牛黑子把车轴往泥里一顿，抹了一把脸上的汗。",
+   "pos": 0.184
+  },
+  {
+   "name": "崔砚",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "崔砚抱着一捆干草跌跌撞撞跑过来。",
+   "pos": 0.242
+  },
+  {
+   "name": "老秦头",
+   "present": true,
+   "status": "重伤",
+   "title": "",
+   "title_change": "无",
+   "quote": "老秦头庞大的身躯晃了晃，手里攥着的铁锸当啷落地。",
+   "pos": 0.701
+  },
+  {
+   "name": "李世民",
+   "present": true,
+   "status": "活",
+   "title": "陛下",
+   "title_change": "无",
+   "quote": "御营高台上，李世民骑在白马背上，阴沉着脸看着土山方向的惨烈厮杀。",
+   "pos": 0.813
+  },
+  {
+   "name": "李勣",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "李勣在一旁躬身道。",
+   "pos": 0.844
+  }
+ ],
+ "troops": [
+  {
+   "commander": "陆兴汉",
+   "count": 20,
+   "scope": "分队",
+   "reason": "无",
+   "quote": "陆兴汉带着本部二十来个残兵，借着事先挖好的三条泄水沟，还有死死钉入冻土的松木桩，抗住了第一波泥石流的冲击。",
+   "pos": 0.493
+  }
+ ],
+ "events": [
+  {
+   "kind": "失守",
+   "target": "土山",
+   "now": true,
+   "quote": "高句丽的战旗在火光中猎猎作响，高高插在了原本属于大唐的制高点上。",
+   "pos": 1.0
+  }
+ ],
+ "foreshadow": [
+  {
+   "quote": "在土山崩塌露出的大片深土断层中，被泥水冲刷得干干净净的峭壁上，露出一堵深埋于地底数十尺的无字青砖墙。",
+   "note": "地底埋有古怪青砖墙",
+   "pos": 0.958
+  }
+ ]
+}

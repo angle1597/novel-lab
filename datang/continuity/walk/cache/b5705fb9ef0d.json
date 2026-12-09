@@ -1,0 +1,98 @@
+{
+ "v": 1,
+ "n": 119,
+ "fp": "b5705fb9ef0d",
+ "at": "2026-12-10 04:32",
+ "model": "gemini/gemini-3.1-flash-lite-preview",
+ "dropped": 0,
+ "total": 10,
+ "time": [
+  {
+   "quote": "贞观二十年八月初十，清晨。",
+   "reign": "贞观",
+   "year": 20,
+   "month": 8,
+   "now": true,
+   "pos": 0.004
+  }
+ ],
+ "people": [
+  {
+   "name": "陆兴汉",
+   "present": true,
+   "status": "活",
+   "title": "游击将军",
+   "title_change": "新授",
+   "quote": "自即日起，升你为游击将军，理辽东道南下全军粮秣辎重，见官高一级！",
+   "pos": 0.533
+  },
+  {
+   "name": "李勣",
+   "present": true,
+   "status": "活",
+   "title": "大总管",
+   "title_change": "无",
+   "quote": "大总管李勣步出中军帐，面容冷沉得能滴出水来。",
+   "pos": 0.172
+  },
+  {
+   "name": "赵监军",
+   "present": true,
+   "status": "被俘",
+   "title": "",
+   "title_change": "无",
+   "quote": "李勣眼中寒芒一闪，拍案而起：来人！将这狗官拿下，押入死牢！",
+   "pos": 0.484
+  },
+  {
+   "name": "崔砚",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "身侧跟着抱着蓝皮账本的崔砚。",
+   "pos": 0.186
+  },
+  {
+   "name": "阿史那莫贺",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "营房另一侧也传来了吵嚷声……阿史那莫贺听完安排，整个人愣在原地。",
+   "pos": 0.705
+  },
+  {
+   "name": "薛仁贵",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "薛仁贵因在此次封锁私仓的行动中，斩杀了两名试图烧毁粮草的郑氏死士",
+   "pos": 0.814
+  },
+  {
+   "name": "裴蘅",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "裴蘅拎着药箱走到陆兴汉身侧，看着远去的尘土，低声道",
+   "pos": 0.913
+  }
+ ],
+ "troops": [],
+ "events": [],
+ "foreshadow": [
+  {
+   "quote": "三日之内，大军必须全线渡过鸭绿水逼近平壤。",
+   "note": "三日内不逼近平壤则有粮草危机",
+   "pos": 0.985
+  },
+  {
+   "quote": "天亮后秋雨一降，泥沼封路，后方断粮，咱们全军都要死在这片荒原上。",
+   "note": "秋雨将导致全军覆没",
+   "pos": 1.0
+  }
+ ]
+}

@@ -1,0 +1,89 @@
+{
+ "v": 1,
+ "n": 192,
+ "fp": "41e7d9f904c6",
+ "at": "2026-12-10 04:29",
+ "model": "gemini/gemini-3.1-flash-lite",
+ "dropped": 0,
+ "total": 9,
+ "time": [
+  {
+   "quote": "贞观二十年，太原仓转运至辽东前线的军粮明细中，短少了精米三万四千石。",
+   "reign": "贞观",
+   "year": 20,
+   "month": 0,
+   "now": false,
+   "pos": 0.169
+  }
+ ],
+ "people": [
+  {
+   "name": "郑景隆",
+   "present": true,
+   "status": "活",
+   "title": "兵部侍郎",
+   "title_change": "无",
+   "quote": "荥阳郑氏出身的兵部侍郎郑景隆坐在案前。",
+   "pos": 0.033
+  },
+  {
+   "name": "陆兴汉",
+   "present": true,
+   "status": "活",
+   "title": "镇东大都护府长史",
+   "title_change": "无",
+   "quote": "内容直指现任镇东大都护府长史陆兴汉。",
+   "pos": 0.086
+  },
+  {
+   "name": "崔砚",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "崔砚抱着一叠厚厚的麻纸走进来，将其中一张放在陆兴汉手边。",
+   "pos": 0.287
+  },
+  {
+   "name": "阿史那莫贺",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "阿史那莫贺掀开粗布门帘走了进来，带进了一股夜里的寒气。",
+   "pos": 0.368
+  },
+  {
+   "name": "李世民",
+   "present": true,
+   "status": "活",
+   "title": "大唐天子",
+   "title_change": "无",
+   "quote": "这位大唐天子虽然因严重的风疾而不得不离开前线，但眉宇间的威严依旧。",
+   "pos": 0.462
+  }
+ ],
+ "troops": [
+  {
+   "commander": "陆兴汉",
+   "count": 20000,
+   "scope": "全军",
+   "reason": "无",
+   "quote": "今年若是不把百济的粮田种下去，到了秋天，咱们不仅要养两万唐军，还得搭进去几万张吃饭的嘴。",
+   "pos": 0.339
+  }
+ ],
+ "events": [],
+ "foreshadow": [
+  {
+   "quote": "这本记载着门阀蛀虫劣迹的铁证，才会真正变成砸向关陇世家的重锤。",
+   "note": "陆兴汉将利用账本反击",
+   "pos": 0.753
+  },
+  {
+   "quote": "只要陆兴汉在海东出一点差错，这份折子就是随时可以落下的断头刀。",
+   "note": "郑景隆等待机会弹劾",
+   "pos": 0.955
+  }
+ ]
+}

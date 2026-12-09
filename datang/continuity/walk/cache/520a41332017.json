@@ -1,0 +1,80 @@
+{
+ "v": 1,
+ "n": 154,
+ "fp": "520a41332017",
+ "at": "2026-12-10 04:31",
+ "model": "gemini/gemini-3.1-flash-lite-preview",
+ "dropped": 0,
+ "total": 8,
+ "time": [
+  {
+   "quote": "陆兴汉端着一碗热气腾腾的羊肉汤，看着远处灯火渐起的街道，低声说：“居然真的熬到了除夕。”",
+   "reign": "贞观",
+   "year": 19,
+   "month": 12,
+   "now": true,
+   "pos": 0.018
+  }
+ ],
+ "people": [
+  {
+   "name": "陆兴汉",
+   "present": true,
+   "status": "活",
+   "title": "游击将军",
+   "title_change": "无",
+   "quote": "如今你成了游击将军，还得盯着这几万人的嘴。",
+   "pos": 0.185
+  },
+  {
+   "name": "薛仁贵",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "薛仁贵站在他身侧，厚重的明光铠上落了薄薄一层雪。",
+   "pos": 0.061
+  },
+  {
+   "name": "裴蘅",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "他看向城下，裴蘅正带着几个医官从城后的伤兵营里出来。",
+   "pos": 0.2
+  },
+  {
+   "name": "崔砚",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "他在帮着那些被征召的本地苦力清点物资。说是你吩咐的，今夜的口粮要加一份炖菜",
+   "pos": 0.433
+  }
+ ],
+ "troops": [
+  {
+   "commander": "陆兴汉",
+   "count": 20000,
+   "scope": "全军",
+   "reason": "无",
+   "quote": "如今你成了游击将军，还得盯着这几万人的嘴。",
+   "pos": 0.185
+  }
+ ],
+ "events": [],
+ "foreshadow": [
+  {
+   "quote": "一是继续利用现在掌握的屯田收益和贸易权，直接向郑景隆的势力开战",
+   "note": "陆兴汉面临政治抉择",
+   "pos": 0.675
+  },
+  {
+   "quote": "二是将所有的屯田收益全部上缴，以此换取在朝堂上一个更稳固的文职",
+   "note": "陆兴汉的隐退选项",
+   "pos": 0.692
+  }
+ ]
+}

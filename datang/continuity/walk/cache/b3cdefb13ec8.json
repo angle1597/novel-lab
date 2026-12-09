@@ -1,0 +1,76 @@
+{
+ "v": 1,
+ "n": 120,
+ "fp": "b3cdefb13ec8",
+ "at": "2026-12-10 04:34",
+ "model": "gemini#2/gemma-4-31b-it",
+ "dropped": 0,
+ "total": 8,
+ "time": [],
+ "people": [
+  {
+   "name": "陆兴汉",
+   "present": true,
+   "status": "活",
+   "title": "游击将军",
+   "title_change": "无",
+   "quote": "直接将金色的游击将军印章压在蓝皮账本的封面上",
+   "pos": 0.042
+  },
+  {
+   "name": "陆承业",
+   "present": true,
+   "status": "活",
+   "title": "辎重校尉",
+   "title_change": "无",
+   "quote": "他如今穿着辎重校尉的软甲，身上那股洛阳嫡子的高傲早就磨得干净",
+   "pos": 0.109
+  },
+  {
+   "name": "裴蘅",
+   "present": true,
+   "status": "活",
+   "title": "医官",
+   "title_change": "无",
+   "quote": "随手解开身上的青布斗篷，露出身里面料粗糙的医官袍服",
+   "pos": 0.309
+  },
+  {
+   "name": "崔砚",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "崔砚连门都没有敲，一把推开房门摔了进来",
+   "pos": 0.603
+  }
+ ],
+ "troops": [
+  {
+   "commander": "大总管",
+   "count": 100000,
+   "scope": "全军",
+   "reason": "无",
+   "quote": "若是拖到九月秋雨大作，咱们的后勤补给线被沼泽切断，十万大军就会重蹈",
+   "pos": 0.838
+  }
+ ],
+ "events": [],
+ "foreshadow": [
+  {
+   "quote": "在安市城熬了整整一个冬天，风寒落了病根，如今连喘气都有杂音",
+   "note": "主角患有肺部病根",
+   "pos": 0.424
+  },
+  {
+   "quote": "咱们攒下的颗粒火药，只剩四十罐了！老秦头说，后续硝石提纯困难",
+   "note": "爆破火药严重不足",
+   "pos": 0.655
+  },
+  {
+   "quote": "高句丽莫离支渊盖苏文，在平壤城外布下了死局！",
+   "note": "平壤城外水陆死局",
+   "pos": 0.707
+  }
+ ]
+}

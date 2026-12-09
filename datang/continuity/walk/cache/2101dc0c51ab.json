@@ -1,0 +1,89 @@
+{
+ "v": 1,
+ "n": 80,
+ "fp": "2101dc0c51ab",
+ "at": "2026-12-10 04:27",
+ "model": "gemini/gemini-3.1-flash-lite",
+ "dropped": 0,
+ "total": 9,
+ "time": [],
+ "people": [
+  {
+   "name": "陆兴汉",
+   "present": true,
+   "status": "活",
+   "title": "陆都尉",
+   "title_change": "无",
+   "quote": "陆都尉，你真打算这么走？郑景隆那边，兵部给的粮草迟早会断。",
+   "pos": 0.274
+  },
+  {
+   "name": "裴蘅",
+   "present": true,
+   "status": "活",
+   "title": "医官",
+   "title_change": "无",
+   "quote": "裴蘅已经走到了他身边，手里端着一盏粗陶制的茶盏。",
+   "pos": 0.144
+  },
+  {
+   "name": "崔砚",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "崔砚小跑着上了城墙，他因为跑得太快，额头上渗出了细密的汗珠",
+   "pos": 0.456
+  },
+  {
+   "name": "陆承业",
+   "present": true,
+   "status": "活",
+   "title": "校尉",
+   "title_change": "无",
+   "quote": "那陆大校尉现在比咱们还像个管账的，连一斗米掉在地上，他都要亲自捡起来擦干净。",
+   "pos": 0.551
+  },
+  {
+   "name": "牛黑子",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "牛黑子那魁梧的身影在人群中格外显眼，他正一边嚼着干硬的胡饼",
+   "pos": 0.673
+  },
+  {
+   "name": "莫贺",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "莫贺带着他的突厥斥候队，正像是一道灰色的闪电，在营帐与码头之间穿梭",
+   "pos": 0.695
+  }
+ ],
+ "troops": [
+  {
+   "commander": "陆兴汉",
+   "count": 12,
+   "scope": "分队",
+   "reason": "无",
+   "quote": "刚才我去码头看了一眼，那十二艘大型艨艟都已经装满了。",
+   "pos": 0.489
+  }
+ ],
+ "events": [],
+ "foreshadow": [
+  {
+   "quote": "如果河滩的泥层超过三尺，辎重车的行军速度会下降三成",
+   "note": "鸭绿水河滩行军风险",
+   "pos": 0.867
+  },
+  {
+   "quote": "郑景隆想看我断粮，不是一天两天了。",
+   "note": "郑景隆可能暗中阻挠后勤",
+   "pos": 0.331
+  }
+ ]
+}

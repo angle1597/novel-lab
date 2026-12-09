@@ -1,0 +1,79 @@
+{
+ "v": 1,
+ "n": 109,
+ "fp": "4eb1b173d9b8",
+ "at": "2026-12-10 04:29",
+ "model": "gemini#2/gemini-3.1-flash-lite",
+ "dropped": 0,
+ "total": 8,
+ "time": [
+  {
+   "quote": "贞观二十年八月，乌骨城破后的第三日。",
+   "reign": "贞观",
+   "year": 20,
+   "month": 8,
+   "now": true,
+   "pos": 0.006
+  }
+ ],
+ "people": [
+  {
+   "name": "陆兴汉",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "陆兴汉站在案前，低头盯着面前这本厚重的册子。",
+   "pos": 0.039
+  },
+  {
+   "name": "李勣",
+   "present": true,
+   "status": "活",
+   "title": "辽东道行军大总管",
+   "title_change": "无",
+   "quote": "李勣正坐在一张铺着虎皮的太师椅上，手里捏着两枚磨得锃亮的核桃",
+   "pos": 0.093
+  },
+  {
+   "name": "刘仁轨",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "刘仁轨坐在下首，手里端着个粗瓷茶碗，喝了一口绿茶。",
+   "pos": 0.172
+  },
+  {
+   "name": "赵成",
+   "present": true,
+   "status": "活",
+   "title": "兵部员外郎",
+   "title_change": "无",
+   "quote": "末将兵部员外郎赵成，奉郑侍郎之命，特来面见李帅！",
+   "pos": 0.705
+  }
+ ],
+ "troops": [],
+ "events": [
+  {
+   "kind": "其他",
+   "target": "陆兴汉接下兵部银两",
+   "now": true,
+   "quote": "陆兴汉拿起那个木匣子，感觉到一个沉甸甸的重量压在掌心。",
+   "pos": 0.97
+  }
+ ],
+ "foreshadow": [
+  {
+   "quote": "兵部侍郎郑景隆，致书辽东道行军大总管李勣：闻乌骨城大捷，然军需开销巨大，恐有中饱私囊之嫌。",
+   "note": "兵部质疑账目意图陷害",
+   "pos": 0.626
+  },
+  {
+   "quote": "报！李帅，鸭绿江口发现高句丽水师异动，三艘大型战船正向乌骨城方向驶来！",
+   "note": "高句丽水师来袭",
+   "pos": 1.0
+  }
+ ]
+}

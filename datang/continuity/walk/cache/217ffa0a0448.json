@@ -1,0 +1,92 @@
+{
+ "v": 1,
+ "n": 211,
+ "fp": "217ffa0a0448",
+ "at": "2026-12-10 04:21",
+ "model": "gemini#2/gemma-4-31b-it",
+ "dropped": 0,
+ "total": 9,
+ "time": [],
+ "people": [
+  {
+   "name": "陆兴汉",
+   "present": true,
+   "status": "活",
+   "title": "副总管",
+   "title_change": "无",
+   "quote": "“副总管。”崔砚走了过来，手里拿着一叠刚刚整理好的海图。",
+   "pos": 0.817
+  },
+  {
+   "name": "金庾信",
+   "present": true,
+   "status": "活",
+   "title": "新罗大将军",
+   "title_change": "无",
+   "quote": "这新罗大将军踩着湿滑的跳板跳了上来。他身上那件金灿灿的明光铠没脱",
+   "pos": 0.067
+  },
+  {
+   "name": "薛仁贵",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "薛仁贵这时走了过来。他披着一件深蓝色的披风，手里提着那把长戟。",
+   "pos": 0.395
+  },
+  {
+   "name": "金春秋",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "金庾信抹了一把额头上的冷汗，看着坐在对面的金春秋，语气愤懑",
+   "pos": 0.594
+  },
+  {
+   "name": "刘仁轨",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "刘仁轨站在船头，手里拿着单筒望远镜，透过磨得极薄的水晶放大远处的景物。",
+   "pos": 0.703
+  },
+  {
+   "name": "崔砚",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "“副总管。”崔砚走了过来，手里拿着一叠刚刚整理好的海图。",
+   "pos": 0.817
+  }
+ ],
+ "troops": [
+  {
+   "commander": "金庾信",
+   "count": 120,
+   "scope": "全军",
+   "reason": "无",
+   "quote": "我们新罗水军一共有一百二十艘战船，分成三队，随唐军主力一同进发",
+   "pos": 0.17
+  },
+  {
+   "commander": "陆兴汉",
+   "count": 105,
+   "scope": "全军",
+   "reason": "无",
+   "quote": "定远号在前，两翼各两艘楼船跟随，后面跟着一百多艘辅助船只。",
+   "pos": 0.781
+  }
+ ],
+ "events": [],
+ "foreshadow": [
+  {
+   "quote": "我想让这白江口变成新罗人的葬身之地，而不是我们的。",
+   "note": "陆兴汉意图坑害新罗",
+   "pos": 0.891
+  }
+ ]
+}

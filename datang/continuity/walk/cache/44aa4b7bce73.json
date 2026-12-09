@@ -1,0 +1,88 @@
+{
+ "v": 1,
+ "n": 311,
+ "fp": "44aa4b7bce73",
+ "at": "2026-12-10 04:23",
+ "model": "gemini/gemma-4-31b-it",
+ "dropped": 0,
+ "total": 9,
+ "time": [
+  {
+   "quote": "那是户部度支司刚定下来的十一月总结底单",
+   "reign": "贞观",
+   "year": 23,
+   "month": 11,
+   "now": true,
+   "pos": 0.352
+  }
+ ],
+ "people": [
+  {
+   "name": "陆兴汉",
+   "present": true,
+   "status": "活",
+   "title": "镇东大都护",
+   "title_change": "新授",
+   "quote": "今加封为镇东大都护，正三品，持节镇守安东、扶桑、百济三境",
+   "pos": 0.07
+  },
+  {
+   "name": "李治",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "李治坐在御座上。他比去年去辽东监国时清瘦了一些",
+   "pos": 0.173
+  },
+  {
+   "name": "王御史",
+   "present": true,
+   "status": "活",
+   "title": "御史",
+   "title_change": "无",
+   "quote": "一名五十岁出头的御史迈出队列。他姓王，行三",
+   "pos": 0.224
+  },
+  {
+   "name": "郑景隆",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "郑景隆站在尚书省那头，低着头，双手拢在袖子里",
+   "pos": 0.259
+  },
+  {
+   "name": "崔砚",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "崔砚在广场边缘候着。见他出来，崔砚急忙跑上前来",
+   "pos": 0.873
+  }
+ ],
+ "troops": [],
+ "events": [
+  {
+   "kind": "其他",
+   "target": "陆兴汉",
+   "now": true,
+   "quote": "今加封为镇东大都护，正三品，持节镇守安东、扶桑、百济三境",
+   "pos": 0.07
+  }
+ ],
+ "foreshadow": [
+  {
+   "quote": "郑家在泾州的私盐引，今早刚送到大理寺了",
+   "note": "郑家私盐引被举报",
+   "pos": 0.962
+  },
+  {
+   "quote": "让薛礼把营里所有的铜钱都清点出来，一文都不要留",
+   "note": "筹钱准备政治斗争",
+   "pos": 0.996
+  }
+ ]
+}

@@ -1,0 +1,83 @@
+{
+ "v": 1,
+ "n": 262,
+ "fp": "c8cc21368044",
+ "at": "2026-12-10 04:22",
+ "model": "gemini/gemini-3.1-flash-lite",
+ "dropped": 0,
+ "total": 8,
+ "time": [
+  {
+   "quote": "正月初旬，东海道山地的积雪尚未融透。",
+   "reign": "贞观",
+   "year": 19,
+   "month": 1,
+   "now": true,
+   "pos": 0.017
+  }
+ ],
+ "people": [
+  {
+   "name": "陆兴汉",
+   "present": true,
+   "status": "活",
+   "title": "队正",
+   "title_change": "无",
+   "quote": "陆兴汉站在半山腰的巨石旁，身上的黑棉袍裹得很紧。",
+   "pos": 0.038
+  },
+  {
+   "name": "崔砚",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "崔砚喘着白气跑上来，鼻尖冻得发紫",
+   "pos": 0.089
+  },
+  {
+   "name": "老秦头",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "老秦头正蹲在一个用粗木搭起来的架子旁边，手中握着一把短柄铁锤",
+   "pos": 0.183
+  },
+  {
+   "name": "阿史那莫贺",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "不远处的山上，阿史那莫贺骑着马巡视回来。",
+   "pos": 0.365
+  }
+ ],
+ "troops": [
+  {
+   "commander": "陆兴汉",
+   "count": 3000,
+   "scope": "全军",
+   "reason": "无",
+   "quote": "三千多名运粮的军夫踩上去，一步一滑，连人带车往山沟里出溜。",
+   "pos": 0.031
+  }
+ ],
+ "events": [
+  {
+   "kind": "其他",
+   "target": "强行开辟山地栈道",
+   "now": true,
+   "quote": "一条悬在半空中的临时木质栈道，在百余名工兵的拼死施作下，一点点向山脊另一端延伸。",
+   "pos": 0.513
+  }
+ ],
+ "foreshadow": [
+  {
+   "quote": "如果困在这条狭窄的山道里磨蹭一个月，后勤粮草就得在半路见底。",
+   "note": "粮草短缺风险",
+   "pos": 0.082
+  }
+ ]
+}

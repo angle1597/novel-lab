@@ -1,0 +1,80 @@
+{
+ "v": 1,
+ "n": 64,
+ "fp": "d8e9a6efc119",
+ "at": "2026-12-10 04:24",
+ "model": "gemini/gemini-3.1-flash-lite",
+ "dropped": 0,
+ "total": 8,
+ "time": [],
+ "people": [
+  {
+   "name": "陆兴汉",
+   "present": true,
+   "status": "活",
+   "title": "都尉",
+   "title_change": "无",
+   "quote": "陆兴汉站在地窨子口，俯视着这些紧张的部下。",
+   "pos": 0.891
+  },
+  {
+   "name": "莫贺",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "莫贺在箭矢离弦后，勒马带着斥候小队朝大营狂奔。",
+   "pos": 0.203
+  },
+  {
+   "name": "牛黑子",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "牛黑子披着一件油腻的羊皮大氅，手里拎着一根粗重的木棒，正打着哈欠巡夜。",
+   "pos": 0.223
+  },
+  {
+   "name": "崔砚",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "崔砚抱着一叠文书匆匆跑出，被风一吹，单薄的身子晃了晃",
+   "pos": 0.451
+  },
+  {
+   "name": "裴蘅",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "让裴蘅准备好止血药和烧开的绷带，送到东侧三号掩体。",
+   "pos": 0.476
+  },
+  {
+   "name": "薛仁贵",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "薛仁贵披着一身简单的白袍，腰间挎着横刀，面色沉静地走到了他身边。",
+   "pos": 0.551
+  }
+ ],
+ "troops": [],
+ "events": [],
+ "foreshadow": [
+  {
+   "quote": "在碎片的内侧，用黑色墨汁歪歪斜斜地写着两个字：雪狼。",
+   "note": "出现神秘敌方势力",
+   "pos": 0.673
+  },
+  {
+   "quote": "在风雪的咆哮声之下，在那层厚厚的积雪深处，再次传来了那种沉闷的、像是大地在呼吸的异响。",
+   "note": "敌方潜入地道",
+   "pos": 0.993
+  }
+ ]
+}

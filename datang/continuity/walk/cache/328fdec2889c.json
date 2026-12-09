@@ -1,0 +1,80 @@
+{
+ "v": 1,
+ "n": 315,
+ "fp": "328fdec2889c",
+ "at": "2026-12-10 04:24",
+ "model": "gemini#2/gemini-3.1-flash-lite",
+ "dropped": 0,
+ "total": 8,
+ "time": [
+  {
+   "quote": "从贞观十九年六月起到如今，海东战役，我大唐调拨粮草总计九万五千九百七十石。",
+   "reign": "贞观",
+   "year": 19,
+   "month": 6,
+   "now": true,
+   "pos": 0.269
+  }
+ ],
+ "people": [
+  {
+   "name": "陆兴汉",
+   "present": true,
+   "status": "活",
+   "title": "镇东大都护",
+   "title_change": "无",
+   "quote": "陆兴汉走近了，也不看那几个兵部官员，随手把账本往薛仁贵身边的案几上一拍，震起一片浮雪。",
+   "pos": 0.22
+  },
+  {
+   "name": "薛仁贵",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "薛仁贵看着那几人的背影，长出了一口气。他转过身，对陆兴汉抱拳。",
+   "pos": 0.512
+  },
+  {
+   "name": "王德",
+   "present": true,
+   "status": "活",
+   "title": "兵部主事",
+   "title_change": "无",
+   "quote": "王德僵在原地，汗水顺着额角流进雪地里。",
+   "pos": 0.478
+  },
+  {
+   "name": "牛黑子",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "牛黑子跟在后头，手里提着个装满铜筹的木匣子。",
+   "pos": 0.202
+  }
+ ],
+ "troops": [
+  {
+   "commander": "薛仁贵",
+   "count": 320,
+   "scope": "分队",
+   "reason": "无",
+   "quote": "薛礼部下，自备战马三百二十匹，硬帆战船两艘，协助新罗及倭国平乱共计十六场",
+   "pos": 0.288
+  }
+ ],
+ "events": [],
+ "foreshadow": [
+  {
+   "quote": "那些门阀在渭水沿岸埋了暗哨，恐怕是想趁着我们离京时，清查我营中的旗号。",
+   "note": "门阀在暗中设伏",
+   "pos": 0.642
+  },
+  {
+   "quote": "兵部尚书急报，关外泾州转运仓的账目，被大理寺连夜封禁了",
+   "note": "泾州粮仓被大理寺封禁",
+   "pos": 0.735
+  }
+ ]
+}

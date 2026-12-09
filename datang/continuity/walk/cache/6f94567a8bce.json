@@ -1,0 +1,115 @@
+{
+ "v": 1,
+ "n": 130,
+ "fp": "6f94567a8bce",
+ "at": "2026-12-10 04:20",
+ "model": "gemini#2/gemini-3.1-flash-lite-preview",
+ "dropped": 0,
+ "total": 12,
+ "time": [
+  {
+   "quote": "回大人，去岁旱灾，有半数粮食运往南边的泗沘城了……回大人，去岁旱灾，有半数粮食运往南边的泗沘城了。……这上面写的平壤北仓，贞观十九年存粮三万石",
+   "reign": "贞观",
+   "year": 19,
+   "month": 0,
+   "now": true,
+   "pos": 0.646
+  }
+ ],
+ "people": [
+  {
+   "name": "陆兴汉",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "陆兴汉抬手抹了一把额头上的汗，指尖沾满黑灰。",
+   "pos": 0.036
+  },
+  {
+   "name": "薛仁贵",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "薛仁贵提着横刀走上前来，白袍上沾着大片黑褐色的血渍",
+   "pos": 0.053
+  },
+  {
+   "name": "崔砚",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "崔砚抱着一捆空白麻纸跟在后头，冻得直打哆嗦",
+   "pos": 0.102
+  },
+  {
+   "name": "宝藏王",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "最前方的是一个穿着明黄夹袄、身形瘦削的年轻人，正是高句丽的宝藏王。",
+   "pos": 0.194
+  },
+  {
+   "name": "李勣",
+   "present": true,
+   "status": "活",
+   "title": "大总管",
+   "title_change": "无",
+   "quote": "李勣带着几个校尉从侧门走来，明光铠在残阳下泛着冷光",
+   "pos": 0.251
+  },
+  {
+   "name": "裴蘅",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "裴蘅带着几名军医署的女医，手里提着装满烈酒和麻布的药箱，匆匆赶来。",
+   "pos": 0.363
+  },
+  {
+   "name": "老秦头",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "老秦头正带着几个工匠在殿门口检查木质结构",
+   "pos": 0.484
+  }
+ ],
+ "troops": [
+  {
+   "commander": "陆兴汉",
+   "count": 23000,
+   "scope": "全军",
+   "reason": "无",
+   "quote": "昨夜清点，内城仓库存粮两万三千石，豆料四千石。",
+   "pos": 0.096
+  }
+ ],
+ "events": [
+  {
+   "kind": "受降",
+   "target": "宝藏王",
+   "now": true,
+   "quote": "宝藏王跪在丹陛之下，膝盖磕在青石板上发出闷响。",
+   "pos": 0.224
+  }
+ ],
+ "foreshadow": [
+  {
+   "quote": "回大人，去岁旱灾，有半数粮食运往南边的泗沘城了。",
+   "note": "粮食疑似输送给百济",
+   "pos": 0.646
+  },
+  {
+   "quote": "正有几名高句丽内侍带着一名幼女试图潜逃，已被截获！",
+   "note": "皇室漏网之鱼",
+   "pos": 1.0
+  }
+ ]
+}

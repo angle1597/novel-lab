@@ -1,0 +1,80 @@
+{
+ "v": 1,
+ "n": 276,
+ "fp": "043ec7dfc137",
+ "at": "2026-12-10 04:25",
+ "model": "gemini/gemini-3.1-flash-lite",
+ "dropped": 0,
+ "total": 8,
+ "time": [
+  {
+   "quote": "即日起裁撤东征各军三成行军赏银，并派遣度支巡官前往难波查验账目。",
+   "reign": "贞观",
+   "year": 21,
+   "month": 0,
+   "now": true,
+   "pos": 0.238
+  }
+ ],
+ "people": [
+  {
+   "name": "陆兴汉",
+   "present": true,
+   "status": "活",
+   "title": "副总管",
+   "title_change": "无",
+   "quote": "陆兴汉站在码头栈桥的最前端，身上披着一件洗得发白的旧布袍。",
+   "pos": 0.043
+  },
+  {
+   "name": "牛黑子",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "牛黑子大步走过来，手里提着个沉甸甸的木箱，往栈桥上一撂，砸得木板咚的一响。",
+   "pos": 0.1
+  },
+  {
+   "name": "崔砚",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "崔砚快步走到陆兴汉身侧，将一卷用麻绳扎紧的公文呈上。",
+   "pos": 0.186
+  },
+  {
+   "name": "薛仁贵",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "薛仁贵大步上前，银甲在阳光下折射出冰冷的寒光。",
+   "pos": 0.657
+  }
+ ],
+ "troops": [
+  {
+   "commander": "陆兴汉",
+   "count": 100,
+   "scope": "分队",
+   "reason": "分兵",
+   "quote": "带上一百名白衣营精锐，随我去难波宫正门迎迎咱们的‘老朋友’。",
+   "pos": 0.665
+  }
+ ],
+ "events": [],
+ "foreshadow": [
+  {
+   "quote": "郑子明带的账册不光是户部的，还有新罗金春秋在长安走门路塞进去的密档。",
+   "note": "郑子明所携账册有新罗密档",
+   "pos": 0.861
+  },
+  {
+   "quote": "尤其是盯着登州广济仓和泗沘城转运的几批大米，务必把账面做平，别让人抓了把柄。",
+   "note": "大米账目存在隐患",
+   "pos": 0.341
+  }
+ ]
+}

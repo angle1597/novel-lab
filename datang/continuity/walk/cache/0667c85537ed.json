@@ -1,0 +1,62 @@
+{
+ "v": 1,
+ "n": 96,
+ "fp": "0667c85537ed",
+ "at": "2026-12-10 04:20",
+ "model": "gemini#2/gemini-flash-lite-latest",
+ "dropped": 0,
+ "total": 6,
+ "time": [],
+ "people": [
+  {
+   "name": "陆兴汉",
+   "present": true,
+   "status": "活",
+   "title": "都尉",
+   "title_change": "无",
+   "quote": "陆兴汉从帐篷走出来，厚底皮靴陷进泥浆。",
+   "pos": 0.066
+  },
+  {
+   "name": "牛黑子",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "牛黑子猛地拽了一下缰绳，震得马脖子上的皮带嗡嗡作响。",
+   "pos": 0.038
+  },
+  {
+   "name": "崔砚",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "崔砚抱着个布包跑过来，小脸也被泥点子溅得斑驳",
+   "pos": 0.282
+  },
+  {
+   "name": "阿史那莫贺",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "阿史那莫贺骑着一匹瘦削却矫健的突厥马，从营地的西北角疾驰而来。",
+   "pos": 0.437
+  }
+ ],
+ "troops": [],
+ "events": [],
+ "foreshadow": [
+  {
+   "quote": "泥水里滋生疫病，城墙后面还有无数眼睛，正等着泥泞吞噬唐军。",
+   "note": "疫病隐患与敌方窥探",
+   "pos": 0.991
+  },
+  {
+   "quote": "在这潮湿环境下，粮食的保存比运输更关键。",
+   "note": "粮草受潮变质风险",
+   "pos": 0.712
+  }
+ ]
+}

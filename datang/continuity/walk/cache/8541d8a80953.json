@@ -1,0 +1,71 @@
+{
+ "v": 1,
+ "n": 45,
+ "fp": "8541d8a80953",
+ "at": "2026-12-10 04:19",
+ "model": "gemini/gemini-3.1-flash-lite",
+ "dropped": 0,
+ "total": 7,
+ "time": [],
+ "people": [
+  {
+   "name": "崔砚",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "崔砚蹲在简陋的木凳上，面前是一大堆刚从伤员那里收回来的换洗衣物。",
+   "pos": 0.02
+  },
+  {
+   "name": "陆兴汉",
+   "present": true,
+   "status": "活",
+   "title": "都尉",
+   "title_change": "无",
+   "quote": "陆兴汉正坐在不远处的木桩上，手里攥着一截削尖的炭条",
+   "pos": 0.125
+  },
+  {
+   "name": "牛黑子",
+   "present": true,
+   "status": "活",
+   "title": "队正",
+   "title_change": "无",
+   "quote": "牛黑子拎着刀，大步跨了过来，瓮声瓮气地问。",
+   "pos": 0.321
+  },
+  {
+   "name": "裴蘅",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "不到半个时辰，裴蘅带着几个药童赶到了。",
+   "pos": 0.399
+  },
+  {
+   "name": "赵大石",
+   "present": true,
+   "status": "活",
+   "title": "火校尉",
+   "title_change": "无",
+   "quote": "是第三火校尉赵大石。这汉子带着几个穿着厚甲的士兵，跌跌撞撞地跑到了陆兴汉的营帐前。",
+   "pos": 0.549
+  }
+ ],
+ "troops": [],
+ "events": [],
+ "foreshadow": [
+  {
+   "quote": "他在账本的空白处，写下了一个词。“异。”",
+   "note": "虫子并非自然产生",
+   "pos": 0.95
+  },
+  {
+   "quote": "他收拢手指，将那只黑虫用两片木板死死夹住，放在烛火上炙烤。听着噼啪的脆响，他心里却泛起更深的恐慌：这绝不是自然生长的虫子。",
+   "note": "虫子可能有人为因素",
+   "pos": 1.0
+  }
+ ]
+}

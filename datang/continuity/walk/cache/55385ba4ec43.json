@@ -1,0 +1,66 @@
+{
+ "v": 1,
+ "n": 87,
+ "fp": "55385ba4ec43",
+ "at": "2026-12-10 04:19",
+ "model": "gemini/gemini-3.1-flash-lite",
+ "dropped": 0,
+ "total": 6,
+ "time": [
+  {
+   "quote": "由于连日的春雨，辽东这块地在四月的泥泞里像是一块发酵过头的面团",
+   "reign": "贞观",
+   "year": 19,
+   "month": 4,
+   "now": true,
+   "pos": 0.027
+  }
+ ],
+ "people": [
+  {
+   "name": "陆兴汉",
+   "present": true,
+   "status": "活",
+   "title": "都尉",
+   "title_change": "无",
+   "quote": "陆兴汉站在营地边缘，看着最后几辆辎重车缓缓驶入阵地。",
+   "pos": 0.016
+  },
+  {
+   "name": "牛黑子",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "牛黑子抹了一把脸上的雨水，那张粗犷的脸上全是泥点子。",
+   "pos": 0.046
+  },
+  {
+   "name": "陆承业",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "陆承业的声音从后头传来。他满身泥泞，手里攥着几张写满名字的纸单",
+   "pos": 0.128
+  },
+  {
+   "name": "崔砚",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "崔砚跟在后头，手里拿着小本子，正飞快地在上面勾画着。",
+   "pos": 0.298
+  }
+ ],
+ "troops": [],
+ "events": [],
+ "foreshadow": [
+  {
+   "quote": "城墙上的旗子……刚才还是红色的，这会儿，全换成黑了！",
+   "note": "城内局势或敌方变动",
+   "pos": 1.0
+  }
+ ]
+}

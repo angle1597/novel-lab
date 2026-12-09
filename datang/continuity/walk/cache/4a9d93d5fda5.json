@@ -1,0 +1,66 @@
+{
+ "v": 1,
+ "n": 254,
+ "fp": "4a9d93d5fda5",
+ "at": "2026-12-10 04:21",
+ "model": "gemini/gemini-3.1-flash-lite",
+ "dropped": 1,
+ "total": 7,
+ "time": [],
+ "people": [
+  {
+   "name": "陆兴汉",
+   "present": true,
+   "status": "活",
+   "title": "副总管",
+   "title_change": "无",
+   "quote": "陆兴汉站在泥浆边缘，感觉到那种粘稠的吸力正顺着靴底往上钻",
+   "pos": 0.04
+  },
+  {
+   "name": "牛黑子",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "牛黑子低声吼了一句。",
+   "pos": 0.053
+  },
+  {
+   "name": "阿史那莫贺",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "阿史那莫贺从侧翼的树影里钻出来",
+   "pos": 0.12
+  },
+  {
+   "name": "薛仁贵",
+   "present": true,
+   "status": "重伤",
+   "title": "",
+   "title_change": "无",
+   "quote": "那根崩断的弓弦精准地抽在他左肩的甲胄缝隙里，撕开了皮肉。",
+   "pos": 0.606
+  }
+ ],
+ "troops": [
+  {
+   "commander": "陆兴汉",
+   "count": 30,
+   "scope": "分队",
+   "reason": "无",
+   "quote": "已出动工匠兵三十人，伐木杉木六根，预计铺设长度五十步",
+   "pos": 0.426
+  }
+ ],
+ "events": [],
+ "foreshadow": [
+  {
+   "quote": "既然路铺好了，那就别在这儿磨蹭。",
+   "note": "将通过自造木桥突袭敌阵",
+   "pos": 0.718
+  }
+ ]
+}

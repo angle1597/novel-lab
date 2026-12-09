@@ -1,0 +1,101 @@
+{
+ "v": 1,
+ "n": 8,
+ "fp": "0f770f2855b5",
+ "at": "2026-12-10 04:20",
+ "model": "gemini#2/gemini-3.1-flash-lite",
+ "dropped": 0,
+ "total": 10,
+ "time": [
+  {
+   "quote": "九月中，安市城下，粮尽班师。",
+   "reign": "贞观",
+   "year": 19,
+   "month": 9,
+   "now": true,
+   "pos": 0.038
+  }
+ ],
+ "people": [
+  {
+   "name": "陆兴汉",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "陆兴汉被粗暴地架出中军大帐。",
+   "pos": 0.01
+  },
+  {
+   "name": "崔砚",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "陆兴汉被扔进柴房时，正好撞见崔砚。",
+   "pos": 0.095
+  },
+  {
+   "name": "李道宗",
+   "present": true,
+   "status": "活",
+   "title": "江夏王",
+   "title_change": "无",
+   "quote": "江夏王李道宗正带人在城东南筑土山。",
+   "pos": 0.145
+  },
+  {
+   "name": "老秦头",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "“队正，老秦头来了。”崔砚拽着个瘸腿老头钻进柴房。",
+   "pos": 0.389
+  },
+  {
+   "name": "牛黑子",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "牛黑子从外头挤进来，手里还攥着那块没啃完的胡饼",
+   "pos": 0.526
+  },
+  {
+   "name": "阿史那莫贺",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "阿史那莫贺在一旁用生硬的汉话插嘴。",
+   "pos": 0.574
+  }
+ ],
+ "troops": [
+  {
+   "commander": "陆兴汉",
+   "count": 30,
+   "scope": "分队",
+   "reason": "无",
+   "quote": "陆兴汉带着三十几个残兵，猫着腰潜行在齐膝深的荒草地里。",
+   "pos": 0.622
+  }
+ ],
+ "events": [
+  {
+   "kind": "其他",
+   "target": "土山排水渠",
+   "now": true,
+   "quote": "三十多个人像地鼠一样散开，铁铲刺入泥土的声音被风雨声掩盖过去。",
+   "pos": 0.709
+  }
+ ],
+ "foreshadow": [
+  {
+   "quote": "陆兴汉的脸色变了。这不是普通的渗水，是整座土山内部结构被雨水彻底泡透、即将发生大面积滑坡的前兆。",
+   "note": "土山即将发生大规模坍塌",
+   "pos": 0.993
+  }
+ ]
+}

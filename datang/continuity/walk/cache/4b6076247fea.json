@@ -1,0 +1,74 @@
+{
+ "v": 1,
+ "n": 237,
+ "fp": "4b6076247fea",
+ "at": "2026-12-10 04:24",
+ "model": "gemini/gemini-3.1-flash-lite",
+ "dropped": 0,
+ "total": 7,
+ "time": [
+  {
+   "quote": "贞观二十二年十月，阴雨连绵的长安城，笼罩在一股湿冷的霉气里。",
+   "reign": "贞观",
+   "year": 22,
+   "month": 10,
+   "now": true,
+   "pos": 0.01
+  }
+ ],
+ "people": [
+  {
+   "name": "陆兴汉",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "陆兴汉站在街角的阴影里，压低了斗笠。",
+   "pos": 0.316
+  },
+  {
+   "name": "赵三",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "负责抓捕的差役领头叫赵三，这人在御史台干了十年",
+   "pos": 0.037
+  },
+  {
+   "name": "郑景隆",
+   "present": true,
+   "status": "活",
+   "title": "兵部侍郎",
+   "title_change": "无",
+   "quote": "郑景隆从后院转出来时，正好看到赵三从袋子里抓出一把海米",
+   "pos": 0.244
+  },
+  {
+   "name": "郑家家主",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "郑家家主此刻正从内院奔出来，那人一身紫袍，神色阴沉如水",
+   "pos": 0.145
+  }
+ ],
+ "troops": [],
+ "events": [
+  {
+   "kind": "其他",
+   "target": "郑景隆府邸别院",
+   "now": true,
+   "quote": "赵三一脚踹开院门，木质门闩应声断裂。",
+   "pos": 0.064
+  }
+ ],
+ "foreshadow": [
+  {
+   "quote": "马上人身着轻甲，是前线送来的急递，怀中揣着一份海报，关于对马海域三艘艨艟失踪的消息。",
+   "note": "对马海域三艘艨艟失踪",
+   "pos": 0.986
+  }
+ ]
+}

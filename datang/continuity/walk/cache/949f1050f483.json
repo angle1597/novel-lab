@@ -1,0 +1,106 @@
+{
+ "v": 1,
+ "n": 17,
+ "fp": "949f1050f483",
+ "at": "2026-12-10 04:22",
+ "model": "gemini#2/gemini-3.5-flash-lite",
+ "dropped": 0,
+ "total": 11,
+ "time": [
+  {
+   "quote": "陆兴汉走出御帐时，七月的夜风闷热得让人窒息。",
+   "reign": "贞观",
+   "year": 19,
+   "month": 7,
+   "now": true,
+   "pos": 0.802
+  },
+  {
+   "quote": "刚走出地道，七月的夏夜闷热难耐，陆兴汉后背被太宗的目光盯得冰凉透骨。",
+   "reign": "贞观",
+   "year": 19,
+   "month": 7,
+   "now": true,
+   "pos": 0.993
+  }
+ ],
+ "people": [
+  {
+   "name": "李世民",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "李世民亲手给契苾何力掖了掖被角。",
+   "pos": 0.005
+  },
+  {
+   "name": "契苾何力",
+   "present": true,
+   "status": "活",
+   "title": "铁勒首领",
+   "title_change": "无",
+   "quote": "契苾何力躺在行军榻上，面如金纸，嘴唇干裂得全是血口子。",
+   "pos": 0.062
+  },
+  {
+   "name": "裴蘅",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "裴蘅站在御榻侧后方，手里端着个盛满黑褐色药汁的粗瓷碗。",
+   "pos": 0.091
+  },
+  {
+   "name": "长孙无忌",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "长孙无忌站在一旁，眉头拧成了一个疙瘩，冷哼了一声。",
+   "pos": 0.124
+  },
+  {
+   "name": "陆兴汉",
+   "present": true,
+   "status": "活",
+   "title": "队正",
+   "title_change": "无",
+   "quote": "陆兴汉被两个凶神恶煞的金吾卫架进御帐时，手里还攥着半截没削完的毛竹片。",
+   "pos": 0.184
+  },
+  {
+   "name": "牛黑子",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "牛黑子不知从哪个营帐钻出来，手里捏着个护身符直抱怨。",
+   "pos": 0.903
+  }
+ ],
+ "troops": [
+  {
+   "commander": "陆兴汉",
+   "count": 30,
+   "scope": "分队",
+   "reason": "无",
+   "quote": "曾用沸水煮麻布防疫，手下三十人无一溃烂染疫。",
+   "pos": 0.107
+  }
+ ],
+ "events": [],
+ "foreshadow": [
+  {
+   "quote": "臣听闻他在后营私下推算粮道，言之凿凿说九月中大军必得班师。",
+   "note": "九月中粮尽班师",
+   "pos": 0.624
+  },
+  {
+   "quote": "若是能把杨万春那群地老鼠挖出来，朕不仅不治他妄言之罪，还准他一个折冲都尉当当。",
+   "note": "许诺折冲都尉",
+   "pos": 0.794
+  }
+ ]
+}

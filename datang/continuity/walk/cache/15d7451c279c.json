@@ -1,0 +1,112 @@
+{
+ "v": 1,
+ "n": 266,
+ "fp": "15d7451c279c",
+ "at": "2026-12-10 04:24",
+ "model": "gemini/gemma-4-31b-it",
+ "dropped": 0,
+ "total": 12,
+ "time": [
+  {
+   "quote": "现在是正月十六，距离他们断粮，还有不到三十天",
+   "reign": "",
+   "year": 0,
+   "month": 1,
+   "now": true,
+   "pos": 0.252
+  }
+ ],
+ "people": [
+  {
+   "name": "刘仁轨",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "刘仁轨立在旗舰的船头。他裹着厚重的黑皮氅",
+   "pos": 0.048
+  },
+  {
+   "name": "薛仁贵",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "陆兴汉猛地转过头，看向薛仁贵。",
+   "pos": 0.821
+  },
+  {
+   "name": "陆兴汉",
+   "present": true,
+   "status": "活",
+   "title": "行军副总管",
+   "title_change": "无",
+   "quote": "这是他作为行军副总管必须掌握的硬数字",
+   "pos": 0.549
+  },
+  {
+   "name": "崔砚",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "崔砚蹲在旁边，怀里抱着一摞新裁开的算筹",
+   "pos": 0.152
+  },
+  {
+   "name": "牛黑子",
+   "present": true,
+   "status": "活",
+   "title": "队正",
+   "title_change": "无",
+   "quote": "队正，老秦头那边把剩下的二十个火药罐都搬上来了",
+   "pos": 0.284
+  },
+  {
+   "name": "阿史那莫贺",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "阿史那莫贺的身影在雪雾中逐渐清晰",
+   "pos": 0.732
+  },
+  {
+   "name": "赵三",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "那个人是去迎接那道即将靠岸的圣旨",
+   "pos": 0.901
+  }
+ ],
+ "troops": [
+  {
+   "commander": "中大兄皇子",
+   "count": 8000,
+   "scope": "全军",
+   "reason": "无",
+   "quote": "正经的守军不到八千，剩下的一万五，全是那些逃难进去的贵族",
+   "pos": 0.183
+  }
+ ],
+ "events": [],
+ "foreshadow": [
+  {
+   "quote": "那是一道催命的圣旨",
+   "note": "圣旨可能要求立即撤军",
+   "pos": 0.426
+  },
+  {
+   "quote": "他要把陆兴汉最后的虚实，一字不差地捅给那些传旨的钦差",
+   "note": "赵三向钦差泄露我方虚实",
+   "pos": 0.908
+  },
+  {
+   "quote": "那是来自长安的绝命书，比撤军更可怕",
+   "note": "长安传来比撤军更严重的密信",
+   "pos": 0.978
+  }
+ ]
+}

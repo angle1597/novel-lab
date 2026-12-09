@@ -1,0 +1,89 @@
+{
+ "v": 1,
+ "n": 277,
+ "fp": "94c08ae8da4d",
+ "at": "2026-12-10 04:25",
+ "model": "gemini#2/gemini-3.1-flash-lite",
+ "dropped": 0,
+ "total": 9,
+ "time": [
+  {
+   "quote": "你瞧这行，贞观二十一年冬，登州广济仓出粟米四万二千石，名义上是填补辽东前线缺口。",
+   "reign": "贞观",
+   "year": 21,
+   "month": 0,
+   "now": false,
+   "pos": 0.136
+  }
+ ],
+ "people": [
+  {
+   "name": "陆兴汉",
+   "present": true,
+   "status": "活",
+   "title": "行军副总管",
+   "title_change": "无",
+   "quote": "陆兴汉盘腿坐在木案后，身前摆着两排长短不一的竹算筹。",
+   "pos": 0.044
+  },
+  {
+   "name": "崔砚",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "崔砚抱着一叠发潮的黄麻纸，脚步轻轻地挪进公堂。",
+   "pos": 0.083
+  },
+  {
+   "name": "牛黑子",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "牛黑子从廊下大步跨进来，手里还攥着半截没吃完的胡饼，脸色黑得像锅底。",
+   "pos": 0.206
+  },
+  {
+   "name": "阿史那莫贺",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "阿史那莫贺掀帘而入，手里提着一柄沾着泥的横刀，压低声音道。",
+   "pos": 0.267
+  },
+  {
+   "name": "中臣镰足",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "不多时，中臣镰足那张阴鸷的脸便隐在门帘后。",
+   "pos": 0.304
+  }
+ ],
+ "troops": [
+  {
+   "commander": "牛黑子",
+   "count": 3,
+   "scope": "分队",
+   "reason": "收编",
+   "quote": "副总管，码头北头刚扣了三条本地豪族的走私船。",
+   "pos": 0.212
+  }
+ ],
+ "events": [],
+ "foreshadow": [
+  {
+   "quote": "只要这本册子上的缺口能跟这些走私货单对上，就算是郑家有天大的背景，这笔烂账我也能让他变成悬在头顶的铡刀。",
+   "note": "清算郑家粮账的手段",
+   "pos": 0.8
+  },
+  {
+   "quote": "中臣镰足想用银矿换我们的监管权，说明他们已经被郑家逼到了悬崖边上。",
+   "note": "倭人受制于郑家的真相",
+   "pos": 0.875
+  }
+ ]
+}

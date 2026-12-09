@@ -1,0 +1,91 @@
+{
+ "v": 1,
+ "n": 284,
+ "fp": "f83194a2bbe7",
+ "at": "2026-12-10 04:29",
+ "model": "gemini/gemini-3.1-flash-lite",
+ "dropped": 0,
+ "total": 9,
+ "time": [],
+ "people": [
+  {
+   "name": "陆兴汉",
+   "present": true,
+   "status": "活",
+   "title": "行军副总管",
+   "title_change": "无",
+   "quote": "大唐行军副总管陆兴汉，奉旨受降。",
+   "pos": 0.106
+  },
+  {
+   "name": "李勣",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "李勣按着腰间佩刀，冷哼了一声。",
+   "pos": 0.182
+  },
+  {
+   "name": "孝德天皇",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "孝德天皇身躯微颤，向前挪了半步。",
+   "pos": 0.135
+  },
+  {
+   "name": "中大兄皇子",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "中大兄皇子跨前一步，挡在孝德天皇身前。",
+   "pos": 0.161
+  },
+  {
+   "name": "薛仁贵",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "薛仁贵的声音冷冽如霜。",
+   "pos": 0.345
+  }
+ ],
+ "troops": [
+  {
+   "commander": "薛仁贵",
+   "count": 12,
+   "scope": "分队",
+   "reason": "无",
+   "quote": "昨夜登城的有十二人，守受降台的三十人，请您务必上报兵部。",
+   "pos": 0.512
+  },
+  {
+   "commander": "薛仁贵",
+   "count": 30,
+   "scope": "分队",
+   "reason": "无",
+   "quote": "昨夜登城的有十二人，守受降台的三十人，请您务必上报兵部。",
+   "pos": 0.512
+  }
+ ],
+ "events": [
+  {
+   "kind": "受降",
+   "target": "难波长柄丰碕宫",
+   "now": true,
+   "quote": "随着盟约签署，难波港的关税、盐铁专营权及海路管辖权，悉数归于大唐都督府名下。",
+   "pos": 0.486
+  }
+ ],
+ "foreshadow": [
+  {
+   "quote": "这封急令，比他预想中早到了整整五天。",
+   "note": "长安送来敕令，比预想的早",
+   "pos": 0.981
+  }
+ ]
+}

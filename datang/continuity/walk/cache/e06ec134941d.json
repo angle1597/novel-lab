@@ -1,0 +1,66 @@
+{
+ "v": 1,
+ "n": 55,
+ "fp": "e06ec134941d",
+ "at": "2026-12-10 04:22",
+ "model": "gemini#2/gemini-3.1-flash-lite",
+ "dropped": 0,
+ "total": 6,
+ "time": [],
+ "people": [
+  {
+   "name": "陆兴汉",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "陆兴汉慢慢站起身，伸手按住了那封被摔得有些皱巴的奏疏，目光平静地看向李勣。",
+   "pos": 0.115
+  },
+  {
+   "name": "李勣",
+   "present": true,
+   "status": "活",
+   "title": "行军大总管",
+   "title_change": "无",
+   "quote": "李勣没有立刻说话。他坐在虎皮交椅上，手指在案几上敲击，发出笃笃声。",
+   "pos": 0.251
+  },
+  {
+   "name": "亲卫百夫长",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "一个满身积雪、脸色煞白的亲卫百夫长冲了进来，他一路跑得踉踉跄跄，靴子里的雪水甩了一地",
+   "pos": 0.405
+  },
+  {
+   "name": "薛礼",
+   "present": false,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "薛礼带人去后山，把那个还没修好的投石机给我抬出来",
+   "pos": 0.598
+  }
+ ],
+ "troops": [
+  {
+   "commander": "李勣",
+   "count": 20000,
+   "scope": "全军",
+   "reason": "无",
+   "quote": "这黑烟若是顺着通风口灌进来，咱们这几万人在这一百多丈的营地里，谁来挡？",
+   "pos": 0.506
+  }
+ ],
+ "events": [],
+ "foreshadow": [
+  {
+   "quote": "陆兴汉……在空白处重重写下两个大字：攻心。",
+   "note": "陆兴汉对策",
+   "pos": 0.91
+  }
+ ]
+}

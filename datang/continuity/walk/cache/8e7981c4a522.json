@@ -1,0 +1,92 @@
+{
+ "v": 1,
+ "n": 98,
+ "fp": "8e7981c4a522",
+ "at": "2026-12-10 04:27",
+ "model": "gemini/gemini-3.1-flash-lite",
+ "dropped": 0,
+ "total": 9,
+ "time": [],
+ "people": [
+  {
+   "name": "陆兴汉",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "陆兴汉站在一丈高的土台子上，手里那块靛蓝粗布包着的册子已经被汗浸透了",
+   "pos": 0.023
+  },
+  {
+   "name": "牛黑子",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "底下的工匠营里，牛黑子正挥着大锤，对着一根粗大的橡木绞盘敲打",
+   "pos": 0.061
+  },
+  {
+   "name": "薛仁贵",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "陆兴汉回头，看见薛仁贵正把一面白旗插在地上，然后从腰间拔出长戟",
+   "pos": 0.107
+  },
+  {
+   "name": "老秦头",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "老秦头正蹲在一旁，手里拿着一个卷尺，似乎在测量石弹的落点",
+   "pos": 0.459
+  },
+  {
+   "name": "崔砚",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "崔砚跟在后面，手里拿着那张蓝皮账本，一边跑一边在飞快地记录着什么",
+   "pos": 0.756
+  },
+  {
+   "name": "阿史那莫贺",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "阿史那莫贺带着两百突厥骑兵紧随其后",
+   "pos": 0.829
+  }
+ ],
+ "troops": [
+  {
+   "commander": "阿史那莫贺",
+   "count": 200,
+   "scope": "分队",
+   "reason": "无",
+   "quote": "阿史那莫贺带着两百突厥骑兵紧随其后",
+   "pos": 0.829
+  }
+ ],
+ "events": [
+  {
+   "kind": "攻占",
+   "target": "乌骨城",
+   "now": true,
+   "quote": "随着一阵令人心悸的金属撕裂声，城门的一角彻底塌陷了下去，露出里面黑洞洞的通道",
+   "pos": 0.708
+  }
+ ],
+ "foreshadow": [
+  {
+   "quote": "他是莫离支！他在后山！",
+   "note": "渊盖苏文的行踪",
+   "pos": 0.912
+  }
+ ]
+}

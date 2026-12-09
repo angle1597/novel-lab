@@ -1,0 +1,106 @@
+{
+ "v": 1,
+ "n": 241,
+ "fp": "14c8bc039265",
+ "at": "2026-12-10 04:19",
+ "model": "gemini/gemini-3.5-flash-lite",
+ "dropped": 0,
+ "total": 11,
+ "time": [
+  {
+   "quote": "冬日的寒风卷着碎雪，刮过泗沘港口的栈桥。",
+   "reign": "",
+   "year": 0,
+   "month": 0,
+   "now": true,
+   "pos": 0.005
+  }
+ ],
+ "people": [
+  {
+   "name": "陆兴汉",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "陆兴汉把手揣在羊皮袖筒里，盯着面前那本用粗麻纸订成的册子。",
+   "pos": 0.013
+  },
+  {
+   "name": "崔砚",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "崔砚缩着脖子，手里捧着个油纸包，脸冻得通红。",
+   "pos": 0.059
+  },
+  {
+   "name": "刘仁轨",
+   "present": true,
+   "status": "活",
+   "title": "水军大将",
+   "title_change": "无",
+   "quote": "水军大将刘仁轨脸色铁青，手里攥着一份文书，冲进帐里就把文书往案上一拍。",
+   "pos": 0.331
+  },
+  {
+   "name": "李勣",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "李勣走了过来，身上披着厚重的玄色大氅，手里拿着个令旗。",
+   "pos": 0.501
+  },
+  {
+   "name": "牛黑子",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "牛黑子摸了过来，手里拎着个酒葫芦，脸上红扑扑的。",
+   "pos": 0.62
+  },
+  {
+   "name": "老秦头",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "老秦头走了过来，手里拿着一把斧头，脸上满是烟灰。",
+   "pos": 0.809
+  }
+ ],
+ "troops": [
+  {
+   "commander": "",
+   "count": 300,
+   "scope": "分队",
+   "reason": "无",
+   "quote": "港口上停着三百多艘战船，吃水线被冬日的海风压得很低。",
+   "pos": 0.039
+  },
+  {
+   "commander": "刘仁轨",
+   "count": 30000,
+   "scope": "全军",
+   "reason": "无",
+   "quote": "咱们要的是给三万大军填饱肚子的粮食，不需要给您这贡米送终的祭品。",
+   "pos": 0.214
+  }
+ ],
+ "events": [],
+ "foreshadow": [
+  {
+   "quote": "按照现在的航速，我们要去对马岛得走三天。但在逆风的情况下，可能要走四天。",
+   "note": "去对马岛需四天",
+   "pos": 0.713
+  },
+  {
+   "quote": "在这之上的扶桑，一个名为苏我赤狛的阴影正在等待大唐的到来。",
+   "note": "苏我赤狛在扶桑等待",
+   "pos": 1.0
+  }
+ ]
+}

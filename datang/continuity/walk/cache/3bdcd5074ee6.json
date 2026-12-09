@@ -1,0 +1,102 @@
+{
+ "v": 1,
+ "n": 12,
+ "fp": "3bdcd5074ee6",
+ "at": "2026-12-10 04:20",
+ "model": "gemini#2/gemini-3.1-flash-lite",
+ "dropped": 0,
+ "total": 10,
+ "time": [
+  {
+   "quote": "七月辽东的闷热天像蒸笼，雨水一停，太阳刚露头，营地里的死老鼠味和伤员伤口流脓的恶臭就混在一块儿。",
+   "reign": "贞观",
+   "year": 19,
+   "month": 7,
+   "now": true,
+   "pos": 0.199
+  }
+ ],
+ "people": [
+  {
+   "name": "陆兴汉",
+   "present": true,
+   "status": "活",
+   "title": "旅帅",
+   "title_change": "无",
+   "quote": "陆兴汉没看那新兵一眼，蹲在马桩旁用半截炭条划拉着蓝皮账本。",
+   "pos": 0.048
+  },
+  {
+   "name": "牛黑子",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "牛黑子拎着新兵伍长的领子，直接将人掼翻在泥水里。",
+   "pos": 0.007
+  },
+  {
+   "name": "崔砚",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "崔砚正蹲在角落里用树枝刮鞋底的烂泥，听到喊声连忙小跑过来",
+   "pos": 0.219
+  },
+  {
+   "name": "老秦头",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "老秦头扔了铁锹，蹲下身用手去刨泥。",
+   "pos": 0.499
+  },
+  {
+   "name": "李勣",
+   "present": true,
+   "status": "活",
+   "title": "大总管",
+   "title_change": "无",
+   "quote": "李勣骑着一匹青鬃马，带着两个亲兵冒雨巡营。",
+   "pos": 0.653
+  },
+  {
+   "name": "陆承业",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "陆承业正从中军大帐方向过来，听到这话，嘴角立刻扯出一个冷笑",
+   "pos": 0.797
+  },
+  {
+   "name": "裴蘅",
+   "present": true,
+   "status": "活",
+   "title": "医官",
+   "title_change": "无",
+   "quote": "裴蘅满手是血冲出营帐，脸颊沾泥，神色慌乱。",
+   "pos": 0.987
+  }
+ ],
+ "troops": [
+  {
+   "commander": "陆兴汉",
+   "count": 100,
+   "scope": "全军",
+   "reason": "无",
+   "quote": "皇帝大笔一挥扔过来一个满编一百人的旅",
+   "pos": 0.124
+  }
+ ],
+ "events": [],
+ "foreshadow": [
+  {
+   "quote": "裴蘅满手是血冲出营帐，脸颊沾泥，神色慌乱。“止血散用光了！伤员的血根本止不住，快去拿醋和白布来！”",
+   "note": "军医署止血物资耗尽",
+   "pos": 1.0
+  }
+ ]
+}

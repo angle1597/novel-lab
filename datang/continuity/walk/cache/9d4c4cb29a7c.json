@@ -1,0 +1,88 @@
+{
+ "v": 1,
+ "n": 170,
+ "fp": "9d4c4cb29a7c",
+ "at": "2026-12-10 04:19",
+ "model": "gemini#2/gemini-3.1-flash-lite",
+ "dropped": 0,
+ "total": 9,
+ "time": [
+  {
+   "quote": "这一日是贞观二十年三月初五，海风还冷。",
+   "reign": "贞观",
+   "year": 20,
+   "month": 3,
+   "now": true,
+   "pos": 0.449
+  }
+ ],
+ "people": [
+  {
+   "name": "李勣",
+   "present": true,
+   "status": "活",
+   "title": "大总管",
+   "title_change": "无",
+   "quote": "李勣手里捏着那只缺了口的粗瓷茶碗，手腕悬在半空",
+   "pos": 0.023
+  },
+  {
+   "name": "陆兴汉",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "陆兴汉坐在他对面，膝盖上摊着那本靛蓝粗布包着的蓝皮账本。",
+   "pos": 0.042
+  },
+  {
+   "name": "崔砚",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "崔砚缩在角落里的小马扎上，手里捧着算筹。",
+   "pos": 0.136
+  },
+  {
+   "name": "金春秋",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "一个身穿白衣的老人跪在门槛上，怀里抱着一把古琴。",
+   "pos": 0.646
+  }
+ ],
+ "troops": [
+  {
+   "commander": "李勣",
+   "count": 30000,
+   "scope": "全军",
+   "reason": "无",
+   "quote": "咱们有三万步骑，外加民夫两万。",
+   "pos": 0.109
+  },
+  {
+   "commander": "民夫",
+   "count": 20000,
+   "scope": "全军",
+   "reason": "无",
+   "quote": "咱们有三万步骑，外加民夫两万。",
+   "pos": 0.109
+  }
+ ],
+ "events": [],
+ "foreshadow": [
+  {
+   "quote": "陆兴汉私吞军饷，拥兵自重，意图谋反",
+   "note": "郑景隆弹劾陆兴汉",
+   "pos": 0.417
+  },
+  {
+   "quote": "金春秋……看着陆兴汉，眼神低沉。唐将军说得对。新罗确实是大唐的藩属。",
+   "note": "金春秋对新罗处境绝望",
+   "pos": 0.715
+  }
+ ]
+}

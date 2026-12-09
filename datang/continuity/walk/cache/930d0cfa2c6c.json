@@ -1,0 +1,88 @@
+{
+ "v": 1,
+ "n": 68,
+ "fp": "930d0cfa2c6c",
+ "at": "2026-12-10 04:25",
+ "model": "gemini/gemini-3.1-flash-lite-preview",
+ "dropped": 0,
+ "total": 9,
+ "time": [
+  {
+   "quote": "贞观二十年二月，内应出卖，粮仓受潮。损失：约四千石。",
+   "reign": "贞观",
+   "year": 20,
+   "month": 2,
+   "now": true,
+   "pos": 0.644
+  }
+ ],
+ "people": [
+  {
+   "name": "陆兴汉",
+   "present": true,
+   "status": "活",
+   "title": "都尉",
+   "title_change": "无",
+   "quote": "陆兴汉没看他，低头在蓝皮账本上写着。",
+   "pos": 0.025
+  },
+  {
+   "name": "老刘",
+   "present": true,
+   "status": "活",
+   "title": "粮仓主管",
+   "title_change": "无",
+   "quote": "正是粮仓主管老刘。他跪在地上，身体打颤，哀求道：“都尉！都尉救我！",
+   "pos": 0.25
+  },
+  {
+   "name": "牛黑子",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "牛黑子在旁边早就气疯了，他抡起一把沉重的铁锹，对着老刘的后脑勺就劈了下去。",
+   "pos": 0.388
+  },
+  {
+   "name": "崔砚",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "他转过头，看向崔砚。",
+   "pos": 0.448
+  }
+ ],
+ "troops": [
+  {
+   "commander": "陆兴汉",
+   "count": 100000,
+   "scope": "全军",
+   "reason": "无",
+   "quote": "按照目前十万大军的口粮标准，除去损耗，刚好能撑到明年三月。",
+   "pos": 0.047
+  }
+ ],
+ "events": [
+  {
+   "kind": "其他",
+   "target": "粮仓",
+   "now": true,
+   "quote": "老兵吐掉米粒，脸色难看地看向陆兴汉：“都尉，底层的米全烂了。我看这情况，起码损了三四千石。”",
+   "pos": 0.541
+  }
+ ],
+ "foreshadow": [
+  {
+   "quote": "除了他，粮仓里还有多少暗桩，死士在地道里又留了多少后手？",
+   "note": "粮仓仍存内应暗桩",
+   "pos": 0.445
+  },
+  {
+   "quote": "抢修粮仓需要三天，这正是肃清营内所有内鬼的最佳时机。",
+   "note": "三天内肃清内鬼",
+   "pos": 0.962
+  }
+ ]
+}

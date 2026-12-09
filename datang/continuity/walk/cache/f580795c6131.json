@@ -1,0 +1,80 @@
+{
+ "v": 1,
+ "n": 165,
+ "fp": "f580795c6131",
+ "at": "2026-12-10 04:19",
+ "model": "gemini/gemini-3.1-flash-lite",
+ "dropped": 0,
+ "total": 8,
+ "time": [],
+ "people": [
+  {
+   "name": "陆兴汉",
+   "present": true,
+   "status": "活",
+   "title": "长史",
+   "title_change": "无",
+   "quote": "陆兴汉没动，他解开腰间系带，抽出一截黑乎乎的木棍。",
+   "pos": 0.043
+  },
+  {
+   "name": "金春秋",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "金春秋穿着一身簇新的紫袍，端着酒樽往上首位置凑，脸上挂着不动声色的笑意。",
+   "pos": 0.028
+  },
+  {
+   "name": "金庾信",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "他身后，金庾信手按刀柄，目光死死盯着陆兴汉这一桌。",
+   "pos": 0.035
+  },
+  {
+   "name": "牛黑子",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "等到两人的脚步声消失在门外，牛黑子才从柱子后面探出头，脸上带着得意的笑。",
+   "pos": 0.741
+  },
+  {
+   "name": "崔砚",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "大殿的角落里，崔砚坐在末席，手里握着一截短小的毛笔，笔尖悬在纸上，迟迟落不下去。",
+   "pos": 0.933
+  }
+ ],
+ "troops": [
+  {
+   "commander": "金春秋",
+   "count": 500,
+   "scope": "分队",
+   "reason": "无",
+   "quote": "我还可以私下输送五百匹上好的西域血统战马，直接入您的私人账目。",
+   "pos": 0.539
+  }
+ ],
+ "events": [],
+ "foreshadow": [
+  {
+   "quote": "那边的火怕是已经烧起来了。我们要是不走，指不定被卷进去，变成那堆灰。",
+   "note": "北境战乱即将来临",
+   "pos": 0.885
+  },
+  {
+   "quote": "我至少看清了一件事。这个大唐比我们想象的还要危险，那家伙不是在算粮，是在算命。",
+   "note": "陆兴汉战略野心暴露",
+   "pos": 0.907
+  }
+ ]
+}

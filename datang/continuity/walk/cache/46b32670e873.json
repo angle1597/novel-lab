@@ -1,0 +1,89 @@
+{
+ "v": 1,
+ "n": 208,
+ "fp": "46b32670e873",
+ "at": "2026-12-10 04:19",
+ "model": "gemini#2/gemini-3.1-flash-lite",
+ "dropped": 0,
+ "total": 9,
+ "time": [],
+ "people": [
+  {
+   "name": "陆兴汉",
+   "present": true,
+   "status": "活",
+   "title": "副总管",
+   "title_change": "无",
+   "quote": "陆兴汉站在定远号的甲板上，手里攥着那根削尖的炭条。",
+   "pos": 0.035
+  },
+  {
+   "name": "崔砚",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "崔砚缩在陆兴汉身边，声音打着颤，指着远处那座云山。",
+   "pos": 0.087
+  },
+  {
+   "name": "刘仁轨",
+   "present": true,
+   "status": "活",
+   "title": "刘大将",
+   "title_change": "无",
+   "quote": "陆兴汉侧过头，看向站在舵轮旁的刘仁轨。",
+   "pos": 0.145
+  },
+  {
+   "name": "阿史那莫贺",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "阿史那莫贺快步走上前来，他的皮靴上还沾着海水的盐渍。",
+   "pos": 0.209
+  },
+  {
+   "name": "牛黑子",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "“第一波浪头到了！”牛黑子在甲板上大吼一声，死死抓着栏杆。",
+   "pos": 0.369
+  },
+  {
+   "name": "薛仁贵",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "薛仁贵被绑在横梁旁，正用身体顶住一块脱落的甲板木板。",
+   "pos": 0.708
+  }
+ ],
+ "troops": [
+  {
+   "commander": "陆兴汉",
+   "count": 200,
+   "scope": "分队",
+   "reason": "无",
+   "quote": "两百多个精锐的白衣营士兵，一个个用绳子把自己和船体绑得死死的。",
+   "pos": 0.547
+  }
+ ],
+ "events": [],
+ "foreshadow": [
+  {
+   "quote": "“电火花现，天崩地裂！这是最顶级风暴的信号！”",
+   "note": "顶级风暴即将来临",
+   "pos": 0.624
+  },
+  {
+   "quote": "巨大的浪墙像一张闭合的巨口，最终将定远号彻底吞没。",
+   "note": "定远号遭遇巨浪",
+   "pos": 1.0
+  }
+ ]
+}

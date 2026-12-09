@@ -1,0 +1,97 @@
+{
+ "v": 1,
+ "n": 37,
+ "fp": "f5782e30e4ae",
+ "at": "2026-12-10 04:27",
+ "model": "gemini#2/gemini-3.1-flash-lite",
+ "dropped": 0,
+ "total": 10,
+ "time": [],
+ "people": [
+  {
+   "name": "陆兴汉",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "陆兴汉蹲在案台边，把那块刚裂开的水晶废料拿起来对着烛火看。",
+   "pos": 0.098
+  },
+  {
+   "name": "老秦头",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "老秦头坐在作坊最里间的火盆旁，那张布满深壑的脸被火光映得通红。",
+   "pos": 0.011
+  },
+  {
+   "name": "崔砚",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "崔砚在旁边拨弄着算筹，他最近迷上了写字，把军营里发的行军册边角都写满了密密麻麻的墨迹。",
+   "pos": 0.187
+  },
+  {
+   "name": "契苾何力",
+   "present": true,
+   "status": "活",
+   "title": "大将",
+   "title_change": "无",
+   "quote": "契苾何力带着几个亲兵从白岩城方向绕了回来。",
+   "pos": 0.415
+  },
+  {
+   "name": "阿史那莫贺",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "陆兴汉侧过脸，朝着身后的阿史那莫贺使了个眼色。",
+   "pos": 0.588
+  },
+  {
+   "name": "温简",
+   "present": true,
+   "status": "活",
+   "title": "细作头子",
+   "title_change": "无",
+   "quote": "一个汉人模样的消瘦中年人悄无声息地走出雪幕，那人正是消失已久的细作头子温简。",
+   "pos": 0.964
+  }
+ ],
+ "troops": [
+  {
+   "commander": "阿史那莫贺",
+   "count": 30,
+   "scope": "分队",
+   "reason": "无",
+   "quote": "莫贺心领神会，翻身上马，带着三十个精骑抄小路疾驰而出。",
+   "pos": 0.603
+  }
+ ],
+ "events": [
+  {
+   "kind": "其他",
+   "target": "雪狼死士",
+   "now": true,
+   "quote": "雪狼死士还没反应过来，就被这群突然出现的精骑杀得七零八落。",
+   "pos": 0.632
+  }
+ ],
+ "foreshadow": [
+  {
+   "quote": "最后那块料子中间，有一滴流动的水珠。它不像是在流动，更像是在这寒冬里有节奏地跳动",
+   "note": "水晶内有异动",
+   "pos": 0.899
+  },
+  {
+   "quote": "唐军那里，似乎有了什么不该有的东西。",
+   "note": "温简发现千里眼",
+   "pos": 0.97
+  }
+ ]
+}

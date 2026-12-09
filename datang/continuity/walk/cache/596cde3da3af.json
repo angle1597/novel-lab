@@ -1,0 +1,97 @@
+{
+ "v": 1,
+ "n": 188,
+ "fp": "596cde3da3af",
+ "at": "2026-12-10 04:28",
+ "model": "gemini#2/gemini-3.1-flash-lite",
+ "dropped": 0,
+ "total": 10,
+ "time": [
+  {
+   "quote": "贞观二十二年三月。",
+   "reign": "贞观",
+   "year": 22,
+   "month": 3,
+   "now": true,
+   "pos": 0.003
+  }
+ ],
+ "people": [
+  {
+   "name": "陆兴汉",
+   "present": true,
+   "status": "活",
+   "title": "长史",
+   "title_change": "无",
+   "quote": "陆兴汉坐在案几后，手里捏着一截削尖的炭条",
+   "pos": 0.014
+  },
+  {
+   "name": "金庾信",
+   "present": true,
+   "status": "活",
+   "title": "新罗大将",
+   "title_change": "无",
+   "quote": "会客厅中央，新罗大将金庾信端着一只粗瓷茶碗。",
+   "pos": 0.046
+  },
+  {
+   "name": "崔砚",
+   "present": true,
+   "status": "活",
+   "title": "书记官",
+   "title_change": "无",
+   "quote": "站在一旁的崔砚翻了个白眼，手里握着一支刚蘸了墨的毛笔",
+   "pos": 0.147
+  },
+  {
+   "name": "阿史那莫贺",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "阿史那莫贺一把掀起毡帘，风雪裹挟着咸腥的气味灌了进来。",
+   "pos": 0.272
+  },
+  {
+   "name": "牛黑子",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "“牛黑子，把人都叫上，用绞车把新罗的船给老子硬生生拖进来！”",
+   "pos": 0.517
+  }
+ ],
+ "troops": [
+  {
+   "commander": "金庾信",
+   "count": 3000,
+   "scope": "分队",
+   "reason": "无",
+   "quote": "如果不马上砍断缆索引导他们退入内港，半个时辰内，船上的三千名新罗兵和成百上千石军粮",
+   "pos": 0.39
+  },
+  {
+   "commander": "陆兴汉",
+   "count": 200,
+   "scope": "分队",
+   "reason": "无",
+   "quote": "传我将令，点齐白衣营两百精锐，调拨中型盖船十艘",
+   "pos": 0.99
+  }
+ ],
+ "events": [],
+ "foreshadow": [
+  {
+   "quote": "那些倭寇想趁着风浪掩护潜入南线，现在反倒会被海流困在礁石区里。",
+   "note": "倭寇将困于礁石区",
+   "pos": 0.86
+  },
+  {
+   "quote": "他今日展露出的气象推演之术，怕是已经让他坐立难安了。",
+   "note": "金庾信忌惮陆兴汉",
+   "pos": 0.926
+  }
+ ]
+}

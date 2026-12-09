@@ -1,0 +1,91 @@
+{
+ "v": 1,
+ "n": 187,
+ "fp": "61285d746dc7",
+ "at": "2026-12-10 04:28",
+ "model": "gemini#2/gemini-3.1-flash-lite",
+ "dropped": 0,
+ "total": 9,
+ "time": [
+  {
+   "quote": "泗沘港的清晨带着一股浓重的咸腥气。",
+   "reign": "贞观",
+   "year": 19,
+   "month": 0,
+   "now": true,
+   "pos": 0.005
+  }
+ ],
+ "people": [
+  {
+   "name": "陆兴汉",
+   "present": true,
+   "status": "活",
+   "title": "长史",
+   "title_change": "无",
+   "quote": "陆兴汉蹲在一堆散落的松木板前，手里捏着一根削得尖细的炭条",
+   "pos": 0.036
+  },
+  {
+   "name": "崔砚",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "崔砚手里捧着一把尺子快步走过来",
+   "pos": 0.057
+  },
+  {
+   "name": "刘仁轨",
+   "present": true,
+   "status": "活",
+   "title": "大将军",
+   "title_change": "无",
+   "quote": "一旁的刘仁轨穿着湿透的明光铠，双手叉腰盯着那堆生铁。",
+   "pos": 0.09
+  },
+  {
+   "name": "老秦头",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "独臂的老秦头用一根木棍撑着身子，脸色煞白地挪到门口",
+   "pos": 0.173
+  }
+ ],
+ "troops": [
+  {
+   "commander": "刘仁轨",
+   "count": 20,
+   "scope": "分队",
+   "reason": "无",
+   "quote": "港里目前能用的战船不过二十几艘",
+   "pos": 0.511
+  },
+  {
+   "commander": "倭国武士",
+   "count": 40,
+   "scope": "分队",
+   "reason": "无",
+   "quote": "我们在对马海峡外围发现了一批倭国的平底快船。足足有四十多艘",
+   "pos": 0.434
+  }
+ ],
+ "events": [
+  {
+   "kind": "其他",
+   "target": "进入战备状态",
+   "now": true,
+   "quote": "传令下去，全港进入二级战备。",
+   "pos": 0.962
+  }
+ ],
+ "foreshadow": [
+  {
+   "quote": "我们的船，终究要开到海的那一边去。",
+   "note": "陆兴汉志在远征扶桑",
+   "pos": 1.0
+  }
+ ]
+}

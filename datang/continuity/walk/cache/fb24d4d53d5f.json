@@ -1,0 +1,110 @@
+{
+ "v": 1,
+ "n": 27,
+ "fp": "fb24d4d53d5f",
+ "at": "2026-12-10 04:24",
+ "model": "gemini/gemini-3.1-flash-lite",
+ "dropped": 0,
+ "total": 11,
+ "time": [],
+ "people": [
+  {
+   "name": "陆兴汉",
+   "present": true,
+   "status": "活",
+   "title": "队正",
+   "title_change": "无",
+   "quote": "陆兴汉盯着那缕青烟，心里盘算着剩余的石弹数量。",
+   "pos": 0.802
+  },
+  {
+   "name": "老秦头",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "老秦头惨叫一声，被崩飞的木楔砸中了额角，鲜血迷住了眼睛。",
+   "pos": 0.544
+  },
+  {
+   "name": "崔砚",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "陆兴汉眼皮狂跳，一把拽过崔砚，就地滚进旁边的土沟里。",
+   "pos": 0.893
+  },
+  {
+   "name": "牛黑子",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "牛黑子红着眼睛，抱起一包生牛皮就往火堆里冲，被溅出的油花烫得皮开肉绽",
+   "pos": 0.941
+  },
+  {
+   "name": "阿史那莫贺",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "阿史那莫贺说话腔调别扭，手里转着一把磨得雪亮的剔骨尖刀",
+   "pos": 0.329
+  },
+  {
+   "name": "杨万春",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "杨万春站在残破的角楼后，脸庞扭曲。他挥舞长剑，厉声大吼。",
+   "pos": 0.856
+  },
+  {
+   "name": "李靖",
+   "present": true,
+   "status": "活",
+   "title": "监军",
+   "title_change": "无",
+   "quote": "远处的监军帐篷前，李靖冷冷地看着这一幕。",
+   "pos": 0.827
+  },
+  {
+   "name": "未名工匠",
+   "present": true,
+   "status": "死",
+   "title": "",
+   "title_change": "无",
+   "quote": "两名在轴心下方检查绳索的工匠根本没反应过来，直接被倾倒的横梁压在身下",
+   "pos": 0.529
+  }
+ ],
+ "troops": [
+  {
+   "commander": "陆兴汉",
+   "count": 20,
+   "scope": "分队",
+   "reason": "无",
+   "quote": "二十个赤膊的壮丁推着巨大的木质绞盘，沉重的绞索发出令人牙酸的吱呀声。",
+   "pos": 0.36
+  },
+  {
+   "commander": "陆兴汉",
+   "count": 100,
+   "scope": "分队",
+   "reason": "无",
+   "quote": "他带领百名随军木匠，在暴风雪中不眠不休地抢修。",
+   "pos": 0.629
+  }
+ ],
+ "events": [],
+ "foreshadow": [
+  {
+   "quote": "每具石机顶多发射五十次，通过替换轴瓦，或许还能再撑一阵。",
+   "note": "石机寿命有限",
+   "pos": 0.795
+  }
+ ]
+}

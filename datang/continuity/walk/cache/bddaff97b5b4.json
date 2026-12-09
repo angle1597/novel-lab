@@ -1,0 +1,53 @@
+{
+ "v": 1,
+ "n": 122,
+ "fp": "bddaff97b5b4",
+ "at": "2026-12-10 04:19",
+ "model": "gemini#2/gemini-3.5-flash-lite",
+ "dropped": 1,
+ "total": 6,
+ "time": [],
+ "people": [
+  {
+   "name": "陆兴汉",
+   "present": true,
+   "status": "活",
+   "title": "行军副总管",
+   "title_change": "无",
+   "quote": "陆兴汉把脸贴在冰凉的水晶棱镜边缘。",
+   "pos": 0.012
+  },
+  {
+   "name": "薛仁贵",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "薛仁贵就站在他侧后方。",
+   "pos": 0.084
+  },
+  {
+   "name": "高延寿",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "站在一旁的高延寿，身子猛地一颤。",
+   "pos": 0.301
+  }
+ ],
+ "troops": [],
+ "events": [],
+ "foreshadow": [
+  {
+   "quote": "今晚，咱们走西门。",
+   "note": "今晚夜袭西门",
+   "pos": 0.534
+  },
+  {
+   "note": "二更天突袭平壤西门",
+   "quote": "如果是二更，城头的更夫换岗最是敷衍。",
+   "pos": 0.922
+  }
+ ]
+}

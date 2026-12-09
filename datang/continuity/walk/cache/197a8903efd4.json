@@ -1,0 +1,111 @@
+{
+ "v": 1,
+ "n": 10,
+ "fp": "197a8903efd4",
+ "at": "2026-12-10 04:20",
+ "model": "gemini#2/gemini-3.1-flash-lite",
+ "dropped": 0,
+ "total": 12,
+ "time": [],
+ "people": [
+  {
+   "name": "陆兴汉",
+   "present": true,
+   "status": "活",
+   "title": "队正",
+   "title_change": "无",
+   "quote": "“队正，这沟渠里全是死鱼和烂草，咱们真能从这儿爬上去？”",
+   "pos": 0.13
+  },
+  {
+   "name": "崔砚",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "他回头看了一眼崔砚，对方正把那本用靛蓝粗布包着的蓝皮账本死死贴在胸口",
+   "pos": 0.101
+  },
+  {
+   "name": "牛黑子",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "牛黑子像头蛮牛一样，用肩膀顶开挡路的碎石，一边低吼着一边把后面的士兵往上推。",
+   "pos": 0.217
+  },
+  {
+   "name": "李道宗",
+   "present": true,
+   "status": "活",
+   "title": "江夏王",
+   "title_change": "无",
+   "quote": "江夏王指着土山残桩这边，盔缨上的红毛湿漉漉地贴在腮帮子上。",
+   "pos": 0.365
+  },
+  {
+   "name": "阿史那莫贺",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "“阿史那莫贺！把你那破长矛横在沟口！”",
+   "pos": 0.376
+  },
+  {
+   "name": "老秦头",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "老秦头瘸着一条腿从后头跟上来，手里拖着半筐碎砖瓦",
+   "pos": 0.412
+  },
+  {
+   "name": "李世民",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "不远处的帅帐前，李世民正拄着马鞭，隔着漫天雨雾冷冷地望着土山方向。",
+   "pos": 0.966
+  }
+ ],
+ "troops": [
+  {
+   "commander": "陆兴汉",
+   "count": 30,
+   "scope": "全军",
+   "reason": "无",
+   "quote": "在他身后，三十几个精挑细选的夜袭队士兵像一群潜行的水兽",
+   "pos": 0.039
+  }
+ ],
+ "events": [
+  {
+   "kind": "攻占",
+   "target": "土山顶",
+   "now": true,
+   "quote": "他们终于站到了那片被血水染红的夯土包上。",
+   "pos": 0.856
+  }
+ ],
+ "foreshadow": [
+  {
+   "quote": "这破山顶一共才多大地方，丢了咱谁也别想回洛阳吃汤饼！",
+   "note": "若守不住土山则全军覆没",
+   "pos": 0.338
+  },
+  {
+   "quote": "如果天黑前安市城里再涌出一批生力军，他们这三十几个人连个囫囵骨头都剩不下",
+   "note": "暗示后续仍有苦战",
+   "pos": 0.482
+  },
+  {
+   "quote": "“刚才带头爬上去的那个队正，叫什么名字？”",
+   "note": "陆兴汉即将被李世民关注",
+   "pos": 1.0
+  }
+ ]
+}

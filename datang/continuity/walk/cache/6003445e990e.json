@@ -1,0 +1,80 @@
+{
+ "v": 1,
+ "n": 44,
+ "fp": "6003445e990e",
+ "at": "2026-12-10 04:19",
+ "model": "gemini#2/gemini-3.1-flash-lite",
+ "dropped": 0,
+ "total": 8,
+ "time": [],
+ "people": [
+  {
+   "name": "裴蘅",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "裴蘅站在药案前，手里端着个陶罐，手指冻得通红。",
+   "pos": 0.061
+  },
+  {
+   "name": "程大石",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "他叫程大石，是府兵里出了名的老油条，仗着资历老，平日里连旅帅的话都敢顶撞。",
+   "pos": 0.155
+  },
+  {
+   "name": "陆兴汉",
+   "present": true,
+   "status": "活",
+   "title": "都尉",
+   "title_change": "无",
+   "quote": "陆兴汉黑着脸走进来，腰间挂着横刀，皮鞘上还沾着辎重营的黑灰。",
+   "pos": 0.351
+  },
+  {
+   "name": "牛黑子",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "牛黑子跟在后头，蒲扇大的巴掌按在刀柄上，满脸杀气。",
+   "pos": 0.359
+  },
+  {
+   "name": "裴济",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "这种粗暴且直接的隔离方式，让习惯了传统行医的裴济感到诧异。",
+   "pos": 0.835
+  }
+ ],
+ "troops": [
+  {
+   "commander": "陆兴汉",
+   "count": 2000,
+   "scope": "分队",
+   "reason": "无",
+   "quote": "营里都病倒几十个了，再不祭拜山神，这几千号人全得撂在这辽东。",
+   "pos": 0.4
+  }
+ ],
+ "events": [],
+ "foreshadow": [
+  {
+   "quote": "三天内若不能控制热症，整个营地运转会慢三成，后勤补给线会出现大缺口。",
+   "note": "若热症不控将导致后勤崩坏",
+   "pos": 0.865
+  },
+  {
+   "quote": "裴蘅低声说道。子安，这布条不多了，你得去后勤再给我想法子。",
+   "note": "医疗物资告急，陆兴汉需筹备",
+   "pos": 1.0
+  }
+ ]
+}

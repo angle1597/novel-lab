@@ -1,0 +1,87 @@
+{
+ "v": 1,
+ "n": 319,
+ "fp": "59f0691532d0",
+ "at": "2026-12-10 04:24",
+ "model": "gemini#2/gemini-3.1-flash-lite",
+ "dropped": 0,
+ "total": 9,
+ "time": [
+  {
+   "quote": "贞观二十年秋，该仓以‘霉烂’为由核销了一万两千石麦谷",
+   "reign": "贞观",
+   "year": 20,
+   "month": 0,
+   "now": false,
+   "pos": 0.137
+  },
+  {
+   "quote": "辽东中转仓，贞观二十一年冬，你批拨豆料八千石",
+   "reign": "贞观",
+   "year": 21,
+   "month": 0,
+   "now": false,
+   "pos": 0.195
+  }
+ ],
+ "people": [
+  {
+   "name": "陆兴汉",
+   "present": true,
+   "status": "活",
+   "title": "镇东大都护",
+   "title_change": "无",
+   "quote": "陆兴汉怀里揣着那本蓝皮账本。",
+   "pos": 0.049
+  },
+  {
+   "name": "李治",
+   "present": true,
+   "status": "活",
+   "title": "皇帝",
+   "title_change": "无",
+   "quote": "殿内香炉燃着安息香，烟雾缭绕中，李治端坐在御座之上，神情肃穆。",
+   "pos": 0.024
+  },
+  {
+   "name": "郑景隆",
+   "present": true,
+   "status": "被俘",
+   "title": "兵部侍郎",
+   "title_change": "贬",
+   "quote": "台下，郑景隆被两名魁梧的禁卫死死按在青砖地上。",
+   "pos": 0.031
+  },
+  {
+   "name": "李勣",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "李勣站在武官首位，眼神如电，冷冷地盯着地上的郑景隆。",
+   "pos": 0.235
+  }
+ ],
+ "troops": [],
+ "events": [
+  {
+   "kind": "其他",
+   "target": "郑景隆",
+   "now": true,
+   "quote": "即刻剥夺郑景隆一切官职与爵位，摘去冠服，由大理寺即刻下入死狱！",
+   "pos": 0.453
+  }
+ ],
+ "foreshadow": [
+  {
+   "quote": "信中提及了一个地点，以及一个在此时应该已经不在长安的姓名。",
+   "note": "信中涉及未离长安之人",
+   "pos": 0.898
+  },
+  {
+   "quote": "禁卫犹豫了一下，低声说道：“他说，账本里少算了一笔，那是关于当年安市城粮草的秘密。”",
+   "note": "账本还有未算清的账",
+   "pos": 1.0
+  }
+ ]
+}

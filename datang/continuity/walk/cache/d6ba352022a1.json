@@ -1,0 +1,76 @@
+{
+ "v": 1,
+ "n": 218,
+ "fp": "d6ba352022a1",
+ "at": "2026-12-10 04:21",
+ "model": "gemini#2/gemini-3.1-flash-lite",
+ "dropped": 0,
+ "total": 8,
+ "time": [],
+ "people": [
+  {
+   "name": "陆兴汉",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "陆兴汉站起身，拍了拍膝盖上的灰。",
+   "pos": 0.175
+  },
+  {
+   "name": "牛黑子",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "牛黑子凑过来，鼻翼翕动，海风混着硝烟味钻进鼻孔。",
+   "pos": 0.033
+  },
+  {
+   "name": "崔砚",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "崔砚捧着那个蓝皮账本，手有些抖。",
+   "pos": 0.197
+  },
+  {
+   "name": "刘仁轨",
+   "present": true,
+   "status": "活",
+   "title": "将军",
+   "title_change": "无",
+   "quote": "他回头看向正在指挥搬运物资的刘仁轨。",
+   "pos": 0.372
+  }
+ ],
+ "troops": [
+  {
+   "commander": "陆兴汉",
+   "count": 42,
+   "scope": "分队",
+   "reason": "战损",
+   "quote": "战损：白衣营阵亡四十二，重伤七十三，轻伤一百一十。",
+   "pos": 0.241
+  }
+ ],
+ "events": [],
+ "foreshadow": [
+  {
+   "quote": "这上面写的啥？‘对马’？‘壹岐’？陆兴汉的手指抚过那个墨迹。这是通往倭国本土的路。",
+   "note": "获取了倭国海图",
+   "pos": 0.611
+  },
+  {
+   "quote": "兵部正在核查咱们在半岛的各项开支，甚至怀疑咱们有虚报冒领之嫌。",
+   "note": "兵部郑侍郎针对主角",
+   "pos": 0.827
+  },
+  {
+   "quote": "我们要拿着这些数字，去长安砸碎郑景隆的嘴。",
+   "note": "拟在朝堂反击兵部",
+   "pos": 1.0
+  }
+ ]
+}

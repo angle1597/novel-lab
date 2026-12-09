@@ -1,0 +1,62 @@
+{
+ "v": 1,
+ "n": 161,
+ "fp": "2611c9712b9b",
+ "at": "2026-12-10 04:19",
+ "model": "gemini/gemini-3.5-flash-lite",
+ "dropped": 0,
+ "total": 6,
+ "time": [],
+ "people": [
+  {
+   "name": "陆兴汉",
+   "present": true,
+   "status": "活",
+   "title": "长史",
+   "title_change": "无",
+   "quote": "陆兴汉伸手抹掉封皮上的碎冰，又翻开账本核对了一遍库存。",
+   "pos": 0.033
+  },
+  {
+   "name": "裴蘅",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "裴蘅正守在炉边，用粗瓷小药罐给一个冻疮严重的小卒涂抹猪胰脂。",
+   "pos": 0.057
+  },
+  {
+   "name": "李勣",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "李勣披着一件厚重的明光铠外罩，肩头全是雪屑，神色凝重地踏入医馆。",
+   "pos": 0.222
+  },
+  {
+   "name": "崔砚",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "门被轻轻推开，崔砚带着一身未散尽的寒气走了进来。",
+   "pos": 0.553
+  }
+ ],
+ "troops": [],
+ "events": [],
+ "foreshadow": [
+  {
+   "quote": "朝中有流言，说你在海东蓄养私兵，意图不轨。",
+   "note": "朝中流言陆兴汉蓄养私兵",
+   "pos": 0.358
+  },
+  {
+   "quote": "上面详细记录了三个日期，以及鸭绿水畔一处名为“断崖谷”的隐秘接头地点。",
+   "note": "郑氏族人勾结高句丽残部",
+   "pos": 0.781
+  }
+ ]
+}

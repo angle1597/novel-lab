@@ -1,0 +1,83 @@
+{
+ "v": 1,
+ "n": 272,
+ "fp": "982e4a47625c",
+ "at": "2026-12-10 04:24",
+ "model": "gemini/gemini-3.1-flash-lite",
+ "dropped": 0,
+ "total": 8,
+ "time": [
+  {
+   "quote": "大唐扶桑都督府今日落成，旨在为诸位立规矩，而非断绝生路。",
+   "reign": "贞观",
+   "year": 19,
+   "month": 0,
+   "now": true,
+   "pos": 0.444
+  }
+ ],
+ "people": [
+  {
+   "name": "陆兴汉",
+   "present": true,
+   "status": "活",
+   "title": "扶桑都督府副总管",
+   "title_change": "无",
+   "quote": "陆兴汉站在堂前，伸手擦掉衣袖上蹭到的木屑。",
+   "pos": 0.036
+  },
+  {
+   "name": "崔砚",
+   "present": true,
+   "status": "活",
+   "title": "录事参军",
+   "title_change": "新授",
+   "quote": "我已经向李总管呈报，保举你为扶桑都督府录事参军，正八品下。",
+   "pos": 0.198
+  },
+  {
+   "name": "薛仁贵",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "薛仁贵按着横刀站在陆兴汉身旁，一身明光铠在堂内闪光，杀气逼人。",
+   "pos": 0.432
+  },
+  {
+   "name": "老秦头",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "老秦头瘸着一条腿，衣襟上沾满了黄白相间的霉斑，神色慌张地冲了进来。",
+   "pos": 0.594
+  }
+ ],
+ "troops": [
+  {
+   "commander": "陆兴汉",
+   "count": 3000,
+   "scope": "分队",
+   "reason": "战损",
+   "quote": "三千两百石精垦大米，足够三千精锐唐军吃上两个月。",
+   "pos": 0.719
+  }
+ ],
+ "events": [
+  {
+   "kind": "其他",
+   "target": "扶桑都督府",
+   "now": true,
+   "quote": "大唐扶桑都督府今日落成，旨在为诸位立规矩，而非断绝生路。",
+   "pos": 0.444
+  }
+ ],
+ "foreshadow": [
+  {
+   "quote": "大唐战船运抵难波港的兵粮底账，竟比起航时凭空少了整整八千石大米。",
+   "note": "疑似有内鬼或粮草遭窃",
+   "pos": 1.0
+  }
+ ]
+}

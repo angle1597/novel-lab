@@ -1,0 +1,83 @@
+{
+ "v": 1,
+ "n": 58,
+ "fp": "306c93162832",
+ "at": "2026-12-10 04:22",
+ "model": "gemini#2/gemini-3.1-flash-lite-preview",
+ "dropped": 0,
+ "total": 8,
+ "time": [],
+ "people": [
+  {
+   "name": "陆兴汉",
+   "present": true,
+   "status": "活",
+   "title": "都尉",
+   "title_change": "无",
+   "quote": "陆兴汉站起身，披上那件紫貂大氅。",
+   "pos": 0.356
+  },
+  {
+   "name": "崔砚",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "崔砚端着个缺了口的陶碗走进来，声音压得很低：“九郎，喝口热汤吧。”",
+   "pos": 0.103
+  },
+  {
+   "name": "莫贺",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "莫贺从侧方贴了上来，声音低得几乎被风声掩盖：“都尉，前面就是那片破窑洞了。”",
+   "pos": 0.481
+  },
+  {
+   "name": "牛黑子",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "牛黑子大吼一声：“给我上！”",
+   "pos": 0.732
+  },
+  {
+   "name": "薛仁贵",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "薛仁贵像一尊沉默的雕塑般立在雪地里。",
+   "pos": 0.591
+  }
+ ],
+ "troops": [
+  {
+   "commander": "陆兴汉",
+   "count": 20,
+   "scope": "分队",
+   "reason": "调走",
+   "quote": "另外，让牛黑子带两个火的精锐，守在城东破窑洞的上风口。",
+   "pos": 0.412
+  }
+ ],
+ "events": [
+  {
+   "kind": "其他",
+   "target": "城东破窑洞",
+   "now": true,
+   "quote": "牛黑子队伍还没冲上去，那几个黑影便迅速从怀里掏出东西，动作整齐划一。",
+   "pos": 0.651
+  }
+ ],
+ "foreshadow": [
+  {
+   "quote": "温简，你这条尾巴藏得够深，今天终于露出来了。",
+   "note": "暗示温简是幕后黑手",
+   "pos": 0.97
+  }
+ ]
+}

@@ -1,0 +1,96 @@
+{
+ "v": 1,
+ "n": 255,
+ "fp": "988e59cdc139",
+ "at": "2026-12-10 04:22",
+ "model": "gemini/gemini-3.1-flash-lite",
+ "dropped": 0,
+ "total": 10,
+ "time": [],
+ "people": [
+  {
+   "name": "陆兴汉",
+   "present": true,
+   "status": "活",
+   "title": "副总管",
+   "title_change": "无",
+   "quote": "报！副总管！在清理俘虏时，抓到了苏我赤狛的一名亲信",
+   "pos": 0.736
+  },
+  {
+   "name": "金庾信",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "领头的是金庾信。他身披一件淡青色的轻甲，手中长枪在空中划出一道寒芒",
+   "pos": 0.087
+  },
+  {
+   "name": "牛黑子",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "牛黑子嘿嘿一笑，满脸泥浆，“嘿哟”一声，带着几个壮汉用肩扛的方式",
+   "pos": 0.258
+  },
+  {
+   "name": "莫贺",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "莫贺此时正带着几名精锐在林间穿梭，听到命令，他立刻心领神会",
+   "pos": 0.434
+  },
+  {
+   "name": "李勣",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "等待他们的是已经在那里埋伏好的、由李勣亲自指挥的重甲步兵阵列。",
+   "pos": 0.484
+  }
+ ],
+ "troops": [
+  {
+   "commander": "陆兴汉",
+   "count": 12,
+   "scope": "分队",
+   "reason": "战损",
+   "quote": "敢死队折损了十二人",
+   "pos": 0.541
+  },
+  {
+   "commander": "金庾信",
+   "count": 8,
+   "scope": "分队",
+   "reason": "战损",
+   "quote": "新罗骑兵损马八匹",
+   "pos": 0.544
+  }
+ ],
+ "events": [
+  {
+   "kind": "攻占",
+   "target": "东面低洼地",
+   "now": true,
+   "quote": "当倭军绝望地冲出丛林，踏入那片低洼地的一刻，等待他们的是已经在那里埋伏好的",
+   "pos": 0.48
+  }
+ ],
+ "foreshadow": [
+  {
+   "quote": "对方在信中提到，长安那边有关于您的急报已经发出了。",
+   "note": "长安发来关于陆兴汉急报",
+   "pos": 0.755
+  },
+  {
+   "quote": "如果不能尽快拿下出路，这个缺口会在三天后变成一个巨大的漏洞。",
+   "note": "三天后军粮缺口危机",
+   "pos": 0.713
+  }
+ ]
+}

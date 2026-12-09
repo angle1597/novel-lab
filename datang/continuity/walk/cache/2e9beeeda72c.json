@@ -1,0 +1,74 @@
+{
+ "v": 1,
+ "n": 280,
+ "fp": "2e9beeeda72c",
+ "at": "2026-12-10 04:27",
+ "model": "gemini/gemma-4-31b-it",
+ "dropped": 0,
+ "total": 7,
+ "time": [
+  {
+   "quote": "贞观二十三年三月，难波宫。",
+   "reign": "贞观",
+   "year": 23,
+   "month": 3,
+   "now": true,
+   "pos": 0.003
+  }
+ ],
+ "people": [
+  {
+   "name": "陆兴汉",
+   "present": true,
+   "status": "活",
+   "title": "副总管",
+   "title_change": "无",
+   "quote": "陆兴汉坐在案后，靛蓝粗布包皮的账本摊开在面前",
+   "pos": 0.016
+  },
+  {
+   "name": "金春秋",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "金春秋那身新罗丝袍的下摆已经染了些海边的潮湿",
+   "pos": 0.037
+  },
+  {
+   "name": "崔砚",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "崔砚抱着一叠厚厚的公文进来时，步子还有些不稳",
+   "pos": 0.212
+  },
+  {
+   "name": "郑子明",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "余光瞥了一眼金春秋身后站着的郑子明，那人满脸阴郁",
+   "pos": 0.223
+  }
+ ],
+ "troops": [],
+ "events": [
+  {
+   "kind": "其他",
+   "target": "新罗",
+   "now": true,
+   "quote": "金春秋在文书上按印，神色凝重。最后一角红泥印记落下",
+   "pos": 0.247
+  }
+ ],
+ "foreshadow": [
+  {
+   "quote": "户部郑氏门生，扣留了海东粮道的三成报销...意在清算。",
+   "note": "户部郑氏图谋清算陆兴汉",
+   "pos": 0.348
+  }
+ ]
+}

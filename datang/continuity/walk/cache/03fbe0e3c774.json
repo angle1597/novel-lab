@@ -1,0 +1,44 @@
+{
+ "v": 1,
+ "n": 135,
+ "fp": "03fbe0e3c774",
+ "at": "2026-12-10 04:26",
+ "model": "gemini#2/gemini-3.1-flash-lite",
+ "dropped": 0,
+ "total": 4,
+ "time": [],
+ "people": [
+  {
+   "name": "陆兴汉",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "陆兴汉裹紧玄色大氅，布鞋踩在冻硬的泥地上，咯吱作响。",
+   "pos": 0.029
+  },
+  {
+   "name": "裴蘅",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "裴蘅走在他身侧，步子极轻。她披着一件厚实的素色斗篷，边缘滚着一圈白狐毛。",
+   "pos": 0.048
+  }
+ ],
+ "troops": [],
+ "events": [],
+ "foreshadow": [
+  {
+   "quote": "“回了长安，我们就……”他停顿片刻，最后吐出几个字。“完婚。”",
+   "note": "两人约定回长安后完婚",
+   "pos": 0.561
+  },
+  {
+   "quote": "“回了长安，我想给你盖一座院子。”陆兴汉突然说道，语气变得郑重。",
+   "note": "陆兴汉规划长安置产",
+   "pos": 0.698
+  }
+ ]
+}

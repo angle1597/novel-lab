@@ -1,0 +1,61 @@
+{
+ "v": 1,
+ "n": 140,
+ "fp": "b03fa3767c0b",
+ "at": "2026-12-10 04:26",
+ "model": "gemini/gemini-3.1-flash-lite",
+ "dropped": 0,
+ "total": 6,
+ "time": [],
+ "people": [
+  {
+   "name": "陆兴汉",
+   "present": true,
+   "status": "活",
+   "title": "长史",
+   "title_change": "无",
+   "quote": "陆兴汉缩在都护府的书房里",
+   "pos": 0.01
+  },
+  {
+   "name": "崔砚",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "崔砚在旁观陆兴汉的脸色，心中突生慌意。",
+   "pos": 0.312
+  },
+  {
+   "name": "裴蘅",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "裴蘅端着青瓷碗走入，碗中盛温热醒酒汤，漂浮几片干姜。",
+   "pos": 0.476
+  }
+ ],
+ "troops": [],
+ "events": [
+  {
+   "kind": "攻占",
+   "target": "乌骨城",
+   "now": true,
+   "quote": "乌骨城今日终于被攻破，守将开了城门，跪地出降。",
+   "pos": 0.453
+  }
+ ],
+ "foreshadow": [
+  {
+   "quote": "郑景隆这次出手很狠，而且时机选得极准。圣驾刚刚班师，李勣回京，他现在处于权力的真空期。",
+   "note": "陆兴汉面临政敌弹劾",
+   "pos": 0.286
+  },
+  {
+   "quote": "有个自称是高句丽旧贵族的人在营门前，说是有件关于渊盖苏文遗留的私产清单",
+   "note": "神秘人带来的潜在陷阱",
+   "pos": 0.951
+  }
+ ]
+}

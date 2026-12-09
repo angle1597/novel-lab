@@ -1,0 +1,53 @@
+{
+ "v": 1,
+ "n": 148,
+ "fp": "98f6a7ad7db4",
+ "at": "2026-12-10 04:30",
+ "model": "gemini/gemini-3.1-flash-lite",
+ "dropped": 1,
+ "total": 6,
+ "time": [],
+ "people": [
+  {
+   "name": "陆兴汉",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "陆兴汉每走一步，靴帮里就灌进去半斤半斤的烂泥。",
+   "pos": 0.014
+  },
+  {
+   "name": "陆承业",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "身后传来陆承业的声音。",
+   "pos": 0.05
+  }
+ ],
+ "troops": [
+  {
+   "commander": "陆兴汉",
+   "count": 100,
+   "scope": "全军",
+   "reason": "无",
+   "quote": "现在屯田营一百多号人，都在这荒地里刨食。",
+   "pos": 0.232
+  }
+ ],
+ "events": [],
+ "foreshadow": [
+  {
+   "quote": "这玩意儿耐寒，耐旱，长得比麦子快。",
+   "note": "利用耐寒野草作为军马替代饲料",
+   "pos": 0.764
+  },
+  {
+   "quote": "得把这些情况记下来，明天一早呈给李勣大总管。",
+   "note": "将屯田与新发现呈报李勣",
+   "pos": 0.976
+  }
+ ]
+}

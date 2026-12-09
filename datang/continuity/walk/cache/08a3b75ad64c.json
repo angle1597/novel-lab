@@ -1,0 +1,88 @@
+{
+ "v": 1,
+ "n": 244,
+ "fp": "08a3b75ad64c",
+ "at": "2026-12-10 04:19",
+ "model": "gemini/gemini-3.1-flash-lite",
+ "dropped": 0,
+ "total": 9,
+ "time": [
+  {
+   "quote": "黎明前的浓雾遮蔽了对马岛嶙峋的海岸，像一层厚厚的白纱覆盖在海面上。",
+   "reign": "贞观",
+   "year": 19,
+   "month": 0,
+   "now": true,
+   "pos": 0.01
+  }
+ ],
+ "people": [
+  {
+   "name": "陆兴汉",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "陆兴汉站在旗舰的船舷边，手里握着那本靛蓝粗布封皮的账本。",
+   "pos": 0.033
+  },
+  {
+   "name": "崔砚",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "“九郎，风向稳住了。”崔砚凑过来，压低声音道。",
+   "pos": 0.063
+  },
+  {
+   "name": "薛仁贵",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "“薛仁贵那边已经摸进去了，没听见哨兵的惨叫，看来没惊动人。”",
+   "pos": 0.072
+  },
+  {
+   "name": "牛黑子",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "牛黑子应了一声，带着身后的工兵队势不可挡地撞向滩头。",
+   "pos": 0.235
+  }
+ ],
+ "troops": [
+  {
+   "commander": "牛黑子",
+   "count": 100,
+   "scope": "分队",
+   "reason": "分兵",
+   "quote": "“牛黑子，带一百人去把那三口水井围起来，四周插上鹿柴，任何人靠近，格杀勿论。”",
+   "pos": 0.367
+  }
+ ],
+ "events": [
+  {
+   "kind": "攻占",
+   "target": "对马岛滩头",
+   "now": true,
+   "quote": "“九郎，滩头肃清了。”崔砚长出一口气，背后的冷汗已经浸透了单衣。",
+   "pos": 0.315
+  }
+ ],
+ "foreshadow": [
+  {
+   "quote": "信尾那个古拙、歪斜的“赤狛”二字，却格外刺眼。",
+   "note": "出现关键人物苏我赤狛",
+   "pos": 0.551
+  },
+  {
+   "quote": "“苏我赤狛，终于露头了。”",
+   "note": "陆兴汉锁定反派苏我赤狛",
+   "pos": 1.0
+  }
+ ]
+}

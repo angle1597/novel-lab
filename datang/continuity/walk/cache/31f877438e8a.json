@@ -1,0 +1,124 @@
+{
+ "v": 1,
+ "n": 23,
+ "fp": "31f877438e8a",
+ "at": "2026-12-10 04:23",
+ "model": "gemini/gemini-3.1-flash-lite",
+ "dropped": 0,
+ "total": 13,
+ "time": [
+  {
+   "quote": "辽泽那边的泥沼，彻底封冻了。",
+   "reign": "贞观",
+   "year": 19,
+   "month": 0,
+   "now": true,
+   "pos": 0.992
+  }
+ ],
+ "people": [
+  {
+   "name": "陆兴汉",
+   "present": true,
+   "status": "活",
+   "title": "果毅都尉",
+   "title_change": "新授",
+   "quote": "朕今日升你为果毅都尉，掌管折冲府从五品下职衔。",
+   "pos": 0.496
+  },
+  {
+   "name": "傅伏爱",
+   "present": false,
+   "status": "死",
+   "title": "",
+   "title_change": "无",
+   "quote": "傅伏爱的头颅滚落在带霜的泥地里。",
+   "pos": 0.011
+  },
+  {
+   "name": "李道宗",
+   "present": true,
+   "status": "活",
+   "title": "江夏王",
+   "title_change": "无",
+   "quote": "江夏王李道宗脱去明光铠，赤着上身跪在泥地里。",
+   "pos": 0.074
+  },
+  {
+   "name": "李世民",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "李世民端坐在白马背上，脸色阴沉。",
+   "pos": 0.09
+  },
+  {
+   "name": "崔砚",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "崔砚手里攥着个靛蓝粗布包着的麻纸账本。",
+   "pos": 0.042
+  },
+  {
+   "name": "牛黑子",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "牛黑子伸出粗糙的大手，把卷了刃的横刀往皮腰带上一插。",
+   "pos": 0.03
+  },
+  {
+   "name": "长孙无忌",
+   "present": true,
+   "status": "活",
+   "title": "宰相",
+   "title_change": "无",
+   "quote": "长孙无忌从旁边缓缓踱步过来。",
+   "pos": 0.6
+  },
+  {
+   "name": "李勣",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "李勣缓缓走到陆兴汉面前。",
+   "pos": 0.774
+  }
+ ],
+ "troops": [
+  {
+   "commander": "陆兴汉",
+   "count": 1000,
+   "scope": "全军",
+   "reason": "收编",
+   "quote": "原先傅伏爱手下溃散的兵马，全划给你。",
+   "pos": 0.502
+  }
+ ],
+ "events": [
+  {
+   "kind": "其他",
+   "target": "果毅都尉",
+   "now": true,
+   "quote": "朕今日升你为果毅都尉，掌管折冲府从五品下职衔。",
+   "pos": 0.496
+  }
+ ],
+ "foreshadow": [
+  {
+   "quote": "三日之内，把土山给朕夺回来。",
+   "note": "三日夺土山之限",
+   "pos": 0.55
+  },
+  {
+   "quote": "大营的糙米，就剩最后十一日的口粮了。",
+   "note": "粮草短缺危机",
+   "pos": 1.0
+  }
+ ]
+}

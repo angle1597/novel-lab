@@ -1,0 +1,101 @@
+{
+ "v": 1,
+ "n": 306,
+ "fp": "22d642522b89",
+ "at": "2026-12-10 04:22",
+ "model": "gemini#2/gemini-3.1-flash-lite",
+ "dropped": 0,
+ "total": 10,
+ "time": [
+  {
+   "quote": "八月的中午，渭水码头上的空气潮得像块沾了汤汁的湿抹布。",
+   "reign": "无",
+   "year": 0,
+   "month": 8,
+   "now": true,
+   "pos": 0.008
+  }
+ ],
+ "people": [
+  {
+   "name": "陆兴汉",
+   "present": true,
+   "status": "活",
+   "title": "陆都护",
+   "title_change": "无",
+   "quote": "陆兴汉站在木栈桥的偏角处，腰间挂着横刀，怀里按着靛蓝粗布包皮的蓝皮账本。",
+   "pos": 0.029
+  },
+  {
+   "name": "李治",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "新帝李治穿着一身月白绫罗常服，站在水榭的遮阳廊柱下。",
+   "pos": 0.051
+  },
+  {
+   "name": "张大德",
+   "present": true,
+   "status": "活",
+   "title": "工部造船督造署的主事",
+   "title_change": "无",
+   "quote": "工部造船督造署的主事张大德和两名后勤看粮吏员缩在后头",
+   "pos": 0.059
+  },
+  {
+   "name": "薛仁贵",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "陆兴汉转过头，朝站在岸边的薛仁贵挥了下衣袖。",
+   "pos": 0.288
+  },
+  {
+   "name": "裴蘅",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "裴蘅提着药箱从岸边走过来，裙角沾满了黄泥。",
+   "pos": 0.663
+  },
+  {
+   "name": "崔砚",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "崔砚立刻从后头的木棚里小跑过来",
+   "pos": 0.835
+  }
+ ],
+ "troops": [
+  {
+   "commander": "陆兴汉",
+   "count": 10,
+   "scope": "分队",
+   "reason": "战损",
+   "quote": "老秦头和薛仁贵已经带着十几名白衣营水性好的兵卒冲入水中。",
+   "pos": 0.494
+  }
+ ],
+ "events": [
+  {
+   "kind": "其他",
+   "target": "平底测风船",
+   "now": true,
+   "quote": "单薄的木板在巨力撞击下如碎纸般爆裂开来，断木飞溅，河水疯狂地冲入舱内。",
+   "pos": 0.442
+  }
+ ],
+ "foreshadow": [
+  {
+   "quote": "跟着李治来的那两个御史台眼线，怕是早就把消息传给郑景隆了。",
+   "note": "郑景隆已知晓技术泄密",
+   "pos": 0.976
+  }
+ ]
+}

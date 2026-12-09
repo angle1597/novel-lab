@@ -1,0 +1,70 @@
+{
+ "v": 1,
+ "n": 198,
+ "fp": "5e3020952ea0",
+ "at": "2026-12-10 04:30",
+ "model": "gemini/gemini-3.1-flash-lite",
+ "dropped": 0,
+ "total": 7,
+ "time": [
+  {
+   "quote": "泗沘城的雨下了半个月还没停。",
+   "reign": "贞观",
+   "year": 19,
+   "month": 0,
+   "now": true,
+   "pos": 0.004
+  }
+ ],
+ "people": [
+  {
+   "name": "陆兴汉",
+   "present": true,
+   "status": "活",
+   "title": "长史",
+   "title_change": "无",
+   "quote": "陆兴汉坐在案后，手里拿着一根削平头的炭条，在蓝皮账本上划掉了一笔报废的生石灰。",
+   "pos": 0.025
+  },
+  {
+   "name": "崔砚",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "崔砚靴子上溅满了黑色的泥浆，小跑着冲进前厅。",
+   "pos": 0.085
+  },
+  {
+   "name": "牛黑子",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "牛黑子穿着湿透的皮甲，身上带着雨水和泥土混合的气味。",
+   "pos": 0.77
+  }
+ ],
+ "troops": [],
+ "events": [
+  {
+   "kind": "其他",
+   "target": "泗沘全港进入战时状态",
+   "now": true,
+   "quote": "从明天起，泗沘全港进入战时状态。",
+   "pos": 0.599
+  }
+ ],
+ "foreshadow": [
+  {
+   "quote": "若是拓海成了自然万事大吉，可若是耗费了无数钱粮却一无所获，长安那些御史弹劾起来，这便宜行事的名头，就是把你放在火上烤。",
+   "note": "失败后会被当作替罪羊",
+   "pos": 0.397
+  },
+  {
+   "quote": "一旦踏出这一步，就再也没有回头路。",
+   "note": "远征开启意味着绝境",
+   "pos": 0.994
+  }
+ ]
+}

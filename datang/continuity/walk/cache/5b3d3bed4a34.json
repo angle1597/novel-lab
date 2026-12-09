@@ -1,0 +1,115 @@
+{
+ "v": 1,
+ "n": 25,
+ "fp": "5b3d3bed4a34",
+ "at": "2026-12-10 04:24",
+ "model": "gemini/gemini-3.1-flash-lite",
+ "dropped": 0,
+ "total": 12,
+ "time": [
+  {
+   "quote": "霜降已过，此时士兵们疲惫，班师最是妥帖。",
+   "reign": "贞观",
+   "year": 19,
+   "month": 9,
+   "now": true,
+   "pos": 0.833
+  }
+ ],
+ "people": [
+  {
+   "name": "李世民",
+   "present": true,
+   "status": "活",
+   "title": "陛下",
+   "title_change": "无",
+   "quote": "李世民手中的紫毫笔悬在盖有玉玺的黄绫诏书上方",
+   "pos": 0.007
+  },
+  {
+   "name": "长孙无忌",
+   "present": true,
+   "status": "活",
+   "title": "宰辅重臣",
+   "title_change": "无",
+   "quote": "长孙无忌率先出列，身上的貂裘蹭着行军案几发出沙沙的轻响",
+   "pos": 0.035
+  },
+  {
+   "name": "李勣",
+   "present": true,
+   "status": "活",
+   "title": "行军大总管",
+   "title_change": "无",
+   "quote": "李勣坐在靠门的老位子上，手里盘着两枚带血的铁环",
+   "pos": 0.067
+  },
+  {
+   "name": "陆兴汉",
+   "present": true,
+   "status": "活",
+   "title": "果毅都尉",
+   "title_change": "无",
+   "quote": "陆兴汉满脸硝烟，靴子上厚厚一层冻得梆硬的红泥，跌跌撞撞地闯了进来。",
+   "pos": 0.188
+  },
+  {
+   "name": "张俭",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "张俭和几个随征老将各自低头看着靴子上的泥点子",
+   "pos": 0.076
+  },
+  {
+   "name": "牛黑子",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "御帐外，牛黑子正蹲在火盆边烤着冻得发紫的双手",
+   "pos": 0.528
+  },
+  {
+   "name": "薛仁贵",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "薛仁贵提着铁枪大步迎上来，呼出的白气在眉毛上结了霜。",
+   "pos": 0.719
+  }
+ ],
+ "troops": [
+  {
+   "commander": "李世民",
+   "count": 100000,
+   "scope": "全军",
+   "reason": "无",
+   "quote": "再不走，这十万大军就要陷死在安市城下。",
+   "pos": 0.055
+  }
+ ],
+ "events": [
+  {
+   "kind": "其他",
+   "target": "安市城攻防战",
+   "now": true,
+   "quote": "休言班师！十日之内，朕与尔等共猎于安市城中！",
+   "pos": 1.0
+  }
+ ],
+ "foreshadow": [
+  {
+   "quote": "只要用配重投石机轰塌东南角，再用火药罐子炸开水门，十天！",
+   "note": "陆兴汉计划破城之法",
+   "pos": 0.441
+  },
+  {
+   "quote": "十日后安市城若不破，臣跟这小子一块上断头台！",
+   "note": "李勣为陆兴汉立军令状",
+   "pos": 0.662
+  }
+ ]
+}

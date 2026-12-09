@@ -1,0 +1,79 @@
+{
+ "v": 1,
+ "n": 223,
+ "fp": "a3fc44ed09e6",
+ "at": "2026-12-10 04:22",
+ "model": "gemini#2/gemini-3.1-flash-lite",
+ "dropped": 0,
+ "total": 8,
+ "time": [
+  {
+   "quote": "辽东秋天总是比中原来得更早。",
+   "reign": "贞观",
+   "year": 19,
+   "month": 0,
+   "now": true,
+   "pos": 0.019
+  }
+ ],
+ "people": [
+  {
+   "name": "陆兴汉",
+   "present": true,
+   "status": "活",
+   "title": "行军副总管",
+   "title_change": "无",
+   "quote": "陆兴汉勒住缰绳，身后十几名亲随放慢速度。",
+   "pos": 0.025
+  },
+  {
+   "name": "阿史那莫贺",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "阿史那莫贺骑马靠过来。",
+   "pos": 0.062
+  },
+  {
+   "name": "牛黑子",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "牛黑子在后头嚼干粮，冷不丁插话",
+   "pos": 0.112
+  }
+ ],
+ "troops": [
+  {
+   "commander": "陆兴汉",
+   "count": 16,
+   "scope": "分队",
+   "reason": "无",
+   "quote": "我方亲随十六人，对方四十人，地利在手。",
+   "pos": 0.655
+  }
+ ],
+ "events": [
+  {
+   "kind": "其他",
+   "target": "土堡伏击战",
+   "now": true,
+   "quote": "黑烟越来越浓。远处天边传来了沉闷的马蹄声，那是成规模推进的骑兵动静。黑衣首领脸色一变，哨声一转，黑衣人不再恋战，转头钻进林子。",
+   "pos": 0.853
+  }
+ ],
+ "foreshadow": [
+  {
+   "quote": "把他们那块并州弩箭留下。回长安，我要拿这支箭跟郑侍郎算一笔总账。",
+   "note": "回京后对付郑景隆",
+   "pos": 0.948
+  },
+  {
+   "quote": "明天起，不要再走官道，绕小路，去安市城。",
+   "note": "避开官道防暗算",
+   "pos": 1.0
+  }
+ ]
+}

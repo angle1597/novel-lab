@@ -1,0 +1,129 @@
+{
+ "v": 1,
+ "n": 21,
+ "fp": "0f877e720128",
+ "at": "2026-12-10 04:23",
+ "model": "gemini/gemini-3.1-flash-lite",
+ "dropped": 0,
+ "total": 14,
+ "time": [
+  {
+   "quote": "九月初二，辽东的头场霜冻得极透。",
+   "reign": "贞观",
+   "year": 19,
+   "month": 9,
+   "now": true,
+   "pos": 0.036
+  }
+ ],
+ "people": [
+  {
+   "name": "陆兴汉",
+   "present": true,
+   "status": "活",
+   "title": "旅帅",
+   "title_change": "无",
+   "quote": "陆兴汉蹲在土山下段的一块背风石后，手里捏着几根磨得发亮的竹算筹。",
+   "pos": 0.123
+  },
+  {
+   "name": "老秦头",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "老秦头一锸凿进地里，没铲出泥，反倒崩断了锸尖",
+   "pos": 0.007
+  },
+  {
+   "name": "李道宗",
+   "present": true,
+   "status": "活",
+   "title": "江夏王",
+   "title_change": "无",
+   "quote": "江夏王李道宗督造的土山已经拔高到六丈。",
+   "pos": 0.045
+  },
+  {
+   "name": "傅伏爱",
+   "present": true,
+   "status": "活",
+   "title": "果毅都尉",
+   "title_change": "无",
+   "quote": "中军临时搭建的帐篷里，果毅都尉傅伏爱盘腿坐在毡垫上",
+   "pos": 0.238
+  },
+  {
+   "name": "牛黑子",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "“这活儿没法收场。”牛黑子蹲在旁边，拿破布条裹着自己裂开口子的脚后跟",
+   "pos": 0.198
+  },
+  {
+   "name": "崔砚",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "崔砚抱着一捆干草跑过来，气喘吁吁地问。",
+   "pos": 0.484
+  },
+  {
+   "name": "李世民",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "远处的李世民骑着那匹白马，望着城头高高飘扬的金顶大纛",
+   "pos": 0.932
+  },
+  {
+   "name": "李勣",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "李勣铁青着脸站在台前，手里攥着的马鞭几乎要被捏断",
+   "pos": 0.941
+  }
+ ],
+ "troops": [
+  {
+   "commander": "傅伏爱",
+   "count": 1000,
+   "scope": "分队",
+   "reason": "无",
+   "quote": "近千名民夫和果毅都毅傅伏爱的部众挤在陡峭的土坡上",
+   "pos": 0.084
+  },
+  {
+   "commander": "陆兴汉",
+   "count": 100,
+   "scope": "全军",
+   "reason": "无",
+   "quote": "整个下午，陆兴汉带着本部百余个残兵，在嘈杂的土山脚下像蚂蚁搬家一样忙活。",
+   "pos": 0.574
+  }
+ ],
+ "events": [],
+ "foreshadow": [
+  {
+   "quote": "照这个运土法子堆到十丈高，内部承重一超，整个土山会如朽木崩塌一样轰然往东南方向倾泻。",
+   "note": "土山将发生严重崩塌",
+   "pos": 0.179
+  },
+  {
+   "quote": "陆兴汉随手将陶猪扔进蓝皮账本的夹层里，没让其他人注意到这个怪东西。",
+   "note": "获得神秘黑陶猪",
+   "pos": 0.563
+  },
+  {
+   "quote": "但在那根木桩的深处，在冰冷的冻土层下方，传出了一阵极细微、极沉闷的咯吱声。",
+   "note": "土山内部出现裂痕",
+   "pos": 0.993
+  }
+ ]
+}

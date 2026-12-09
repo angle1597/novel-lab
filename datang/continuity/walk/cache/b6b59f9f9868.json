@@ -1,0 +1,57 @@
+{
+ "v": 1,
+ "n": 167,
+ "fp": "b6b59f9f9868",
+ "at": "2026-12-10 04:19",
+ "model": "gemini/gemini-3.1-flash-lite",
+ "dropped": 0,
+ "total": 5,
+ "time": [],
+ "people": [
+  {
+   "name": "裴济",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "裴济皱着眉，用小银匙把一罐黄连粉刮得干干净净。",
+   "pos": 0.013
+  },
+  {
+   "name": "裴蘅",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "裴蘅正蹲在药柜前，用软毛刷扫去架子深处的灰尘。",
+   "pos": 0.039
+  },
+  {
+   "name": "陆兴汉",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "陆兴汉走进医馆时，整个人都在往下滴水。",
+   "pos": 0.109
+  }
+ ],
+ "troops": [
+  {
+   "commander": "陆兴汉",
+   "count": 20000,
+   "scope": "全军",
+   "reason": "无",
+   "quote": "您看账。咱们平壤这几万大军，每天处理伤口耗费多少熟皮？",
+   "pos": 0.235
+  }
+ ],
+ "events": [],
+ "foreshadow": [
+  {
+   "quote": "按照这个速度，再过三天，北境哨站就得全军覆没，到时候长安都得震动。",
+   "note": "北境哨站面临全军覆没危机",
+   "pos": 0.786
+  }
+ ]
+}

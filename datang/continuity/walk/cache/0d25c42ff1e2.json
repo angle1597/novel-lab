@@ -1,0 +1,66 @@
+{
+ "v": 1,
+ "n": 142,
+ "fp": "0d25c42ff1e2",
+ "at": "2026-12-10 04:27",
+ "model": "gemini/gemini-3.1-flash-lite-preview",
+ "dropped": 0,
+ "total": 6,
+ "time": [
+  {
+   "quote": "这是贞观二十一年正月的高句丽荒原，寒风刮过枯草发出沙沙的声响。",
+   "reign": "贞观",
+   "year": 21,
+   "month": 1,
+   "now": true,
+   "pos": 0.047
+  }
+ ],
+ "people": [
+  {
+   "name": "陆兴汉",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "陆兴汉没抬头，他蹲在田边的一棵枯树根上，手里捏着根炭条，正盯着脚下一块黑土。",
+   "pos": 0.037
+  },
+  {
+   "name": "陆承业",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "陆承业站在冻得发硬的黑土地上，看着远处的一群士兵正对着一把破旧的犁具发愁。",
+   "pos": 0.012
+  },
+  {
+   "name": "牛黑子",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "牛黑子从队伍里挤出来，缩着脖子，那双铜铃般的眼睛此刻没了神采。",
+   "pos": 0.135
+  }
+ ],
+ "troops": [
+  {
+   "commander": "陆兴汉",
+   "count": 1000,
+   "scope": "全军",
+   "reason": "无",
+   "quote": "两人打了个赌，赌这片地能在今年秋天养活一千名驻军，且每年都有结余。",
+   "pos": 0.623
+  }
+ ],
+ "events": [],
+ "foreshadow": [
+  {
+   "quote": "只要这地种出粮，郑景隆在长安写多少封奏折都没用。",
+   "note": "暗示朝中政敌会对陆兴汉不利",
+   "pos": 1.0
+  }
+ ]
+}

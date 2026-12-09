@@ -1,0 +1,78 @@
+{
+ "v": 1,
+ "n": 94,
+ "fp": "f7fee3197079",
+ "at": "2026-12-10 04:20",
+ "model": "gemini#2/gemini-3.1-flash-lite-preview",
+ "dropped": 0,
+ "total": 8,
+ "time": [],
+ "people": [
+  {
+   "name": "陆兴汉",
+   "present": true,
+   "status": "活",
+   "title": "都尉",
+   "title_change": "无",
+   "quote": "陆兴汉手里攥着一根削尖的炭条，脊背挺得笔直，眼睛盯着面前那本蓝皮账本。",
+   "pos": 0.025
+  },
+  {
+   "name": "崔砚",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "崔砚蹲在旁边，手里捧着一个漆木的小方盘。",
+   "pos": 0.201
+  },
+  {
+   "name": "陆承业",
+   "present": true,
+   "status": "活",
+   "title": "辎重校尉",
+   "title_change": "无",
+   "quote": "站在一旁的陆承业开口了。他穿着一身深色便服，脸上的疲惫比陆兴汉更重。",
+   "pos": 0.332
+  }
+ ],
+ "troops": [
+  {
+   "commander": "陆兴汉",
+   "count": 20000,
+   "scope": "分队",
+   "reason": "无",
+   "quote": "箭矢，日耗三千五百支，现有库存两万三千支。",
+   "pos": 0.087
+  },
+  {
+   "commander": "陆兴汉",
+   "count": 4000,
+   "scope": "分队",
+   "reason": "无",
+   "quote": "精米，日耗四百石，现有库存四千石。",
+   "pos": 0.097
+  },
+  {
+   "commander": "陆兴汉",
+   "count": 7700,
+   "scope": "分队",
+   "reason": "无",
+   "quote": "粗豆，日耗二百石，现有库存七千七百石。",
+   "pos": 0.102
+  }
+ ],
+ "events": [],
+ "foreshadow": [
+  {
+   "quote": "长安兵部侍郎郑景隆在那五万石麦豆里掺了沙子。这在陆兴汉看来是埋在军中的雷。",
+   "note": "粮食中掺沙导致战斗力下降",
+   "pos": 0.169
+  },
+  {
+   "quote": "他只需要在粮食耗尽之前，用这些颗粒在城墙上撕开一个足以让薛仁贵冲进去的口子。",
+   "note": "使用黑火药炸开城墙",
+   "pos": 0.625
+  }
+ ]
+}

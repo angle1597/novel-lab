@@ -1,0 +1,85 @@
+{
+ "v": 1,
+ "n": 224,
+ "fp": "4ada84d2057b",
+ "at": "2026-12-10 04:22",
+ "model": "gemini#2/gemini-3.1-flash-lite",
+ "dropped": 0,
+ "total": 9,
+ "time": [
+  {
+   "quote": "贞观二十二年八月，秋风已从辽东的旷野里卷着寒意吹来",
+   "reign": "贞观",
+   "year": 22,
+   "month": 8,
+   "now": true,
+   "pos": 0.008
+  }
+ ],
+ "people": [
+  {
+   "name": "陆兴汉",
+   "present": true,
+   "status": "活",
+   "title": "副总管",
+   "title_change": "无",
+   "quote": "陆兴汉勒住缰绳，身后的三十多名亲随也纷纷减速。",
+   "pos": 0.02
+  },
+  {
+   "name": "牛黑子",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "牛黑子翻身下马，粗重的鼻息喷在秋凉的空气里",
+   "pos": 0.058
+  },
+  {
+   "name": "秦五斤",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "秦五斤抬起头，那张布满风霜的脸上写满了错愕",
+   "pos": 0.157
+  },
+  {
+   "name": "阿史那莫贺",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "阿史那莫贺的声音从远处传来，语气急促",
+   "pos": 0.572
+  }
+ ],
+ "troops": [
+  {
+   "commander": "陆兴汉",
+   "count": 30,
+   "scope": "分队",
+   "reason": "无",
+   "quote": "陆兴汉勒住缰绳，身后的三十多名亲随也纷纷减速。",
+   "pos": 0.02
+  }
+ ],
+ "events": [],
+ "foreshadow": [
+  {
+   "quote": "从平壤送来的加急信，说是关于白岩城那边……有些不对劲。",
+   "note": "白岩城恐生变故",
+   "pos": 0.58
+  },
+  {
+   "quote": "长安的那场政治清算正在等着他",
+   "note": "主角入京将受清算",
+   "pos": 0.625
+  },
+  {
+   "quote": "郑景隆在兵部大堂上见到这支箭矢时，定会一脸惊愕。",
+   "note": "陆兴汉掌握郑景隆罪证",
+   "pos": 0.861
+  }
+ ]
+}

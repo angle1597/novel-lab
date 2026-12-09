@@ -1,0 +1,75 @@
+{
+ "v": 1,
+ "n": 53,
+ "fp": "8d67c142d41c",
+ "at": "2026-12-10 04:22",
+ "model": "gemini#2/gemma-4-31b-it",
+ "dropped": 0,
+ "total": 7,
+ "time": [
+  {
+   "quote": "贞观二十年一月初三，安市城外的风雪刮了整整半宿。",
+   "reign": "贞观",
+   "year": 20,
+   "month": 1,
+   "now": true,
+   "pos": 0.007
+  }
+ ],
+ "people": [
+  {
+   "name": "陆兴汉",
+   "present": true,
+   "status": "活",
+   "title": "安市州粮料使",
+   "title_change": "无",
+   "quote": "“安市州粮料使陆大人！长安尚书省兵部急件！”",
+   "pos": 0.85
+  },
+  {
+   "name": "崔砚",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "崔砚抱着胳膊闪进帐内。他头上戴着皮帽",
+   "pos": 0.096
+  },
+  {
+   "name": "裴蘅",
+   "present": true,
+   "status": "活",
+   "title": "军医官",
+   "title_change": "无",
+   "quote": "她穿着一件深青色的军医官棉袍，腰间系着麻绳",
+   "pos": 0.43
+  },
+  {
+   "name": "驿卒",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "一名背着红旗的急递驿卒走了进来",
+   "pos": 0.833
+  }
+ ],
+ "troops": [
+  {
+   "commander": "陆兴汉",
+   "count": 6000,
+   "scope": "全军",
+   "reason": "无",
+   "quote": "他正在算安市州冬营这六千兵马每日的口粮开销",
+   "pos": 0.049
+  }
+ ],
+ "events": [],
+ "foreshadow": [
+  {
+   "quote": "划拨给辽东东征军后营的跨年补给一律暂缓拨付...就地自筹三万石粮草补缺",
+   "note": "后方断粮，朝堂门阀打压",
+   "pos": 0.899
+  }
+ ]
+}

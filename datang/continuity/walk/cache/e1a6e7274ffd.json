@@ -1,0 +1,106 @@
+{
+ "v": 1,
+ "n": 160,
+ "fp": "e1a6e7274ffd",
+ "at": "2026-12-10 04:32",
+ "model": "gemini/gemini-3.1-flash-lite-preview",
+ "dropped": 0,
+ "total": 11,
+ "time": [
+  {
+   "quote": "丑时三刻，平壤城西的夜色浓得化不开。",
+   "reign": "贞观",
+   "year": 19,
+   "month": 0,
+   "now": true,
+   "pos": 0.426
+  }
+ ],
+ "people": [
+  {
+   "name": "陆兴汉",
+   "present": true,
+   "status": "活",
+   "title": "长史",
+   "title_change": "无",
+   "quote": "陆兴汉走到他面前三步远的地方停下。",
+   "pos": 0.588
+  },
+  {
+   "name": "崔砚",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "崔砚抱着一叠刚从各坊收上来的度支底账，挪到案前。",
+   "pos": 0.062
+  },
+  {
+   "name": "薛仁贵",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "薛仁贵站起身，把水甩在地上，对着陆兴汉喊道。",
+   "pos": 0.331
+  },
+  {
+   "name": "郑元轨",
+   "present": true,
+   "status": "活",
+   "title": "钦差",
+   "title_change": "无",
+   "quote": "郑元轨指着走过来的陆兴汉，声音抖得像筛糠。",
+   "pos": 0.579
+  },
+  {
+   "name": "渊成",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "他被牛黑子用两根粗麻绳反绑着双手，像条死狗一样按倒在陆兴汉脚下。",
+   "pos": 0.683
+  },
+  {
+   "name": "刘仁轨",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "刘仁轨和薛仁贵已经等在码头边。",
+   "pos": 0.923
+  }
+ ],
+ "troops": [
+  {
+   "commander": "薛仁贵",
+   "count": 50,
+   "scope": "分队",
+   "reason": "无",
+   "quote": "五十个弟兄按你的法子，把驿馆后院的三个墙洞全堵了死死的。",
+   "pos": 0.342
+  }
+ ],
+ "events": [
+  {
+   "kind": "受降",
+   "target": "渊成",
+   "now": true,
+   "quote": "他被牛黑子用两根粗麻绳反绑着双手，像条死狗一样按倒在陆兴汉脚下。",
+   "pos": 0.683
+  }
+ ],
+ "foreshadow": [
+  {
+   "quote": "百济早就成了过眼云烟，至于倭国……那是后话。",
+   "note": "目标指向倭国",
+   "pos": 0.712
+  },
+  {
+   "quote": "大唐的边境线，将从这片海开始，向南推进三千里。",
+   "note": "陆兴汉下一步军事扩张计划",
+   "pos": 1.0
+  }
+ ]
+}

@@ -1,0 +1,79 @@
+{
+ "v": 1,
+ "n": 123,
+ "fp": "cfa66ccc7279",
+ "at": "2026-12-10 04:19",
+ "model": "gemini/gemini-3.5-flash-lite",
+ "dropped": 0,
+ "total": 8,
+ "time": [],
+ "people": [
+  {
+   "name": "陆兴汉",
+   "present": true,
+   "status": "活",
+   "title": "游击将军",
+   "title_change": "无",
+   "quote": "自家这位年轻的游击将军，白天算起粮米来像个雁过拔毛的老账房",
+   "pos": 0.107
+  },
+  {
+   "name": "牛黑子",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "牛黑子紧紧捂住胸口，感觉里面那颗老心脏快要从嗓子眼里蹦出来。",
+   "pos": 0.013
+  },
+  {
+   "name": "薛仁贵",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "就在不久前，薛仁贵率领一支小队，悄悄绕行到了下游两里处的回水湾。",
+   "pos": 0.19
+  },
+  {
+   "name": "郑景隆",
+   "present": true,
+   "status": "活",
+   "title": "兵部侍郎",
+   "title_change": "无",
+   "quote": "兵部侍郎郑景隆坐在案几后，脸色阴沉。",
+   "pos": 0.779
+  }
+ ],
+ "troops": [
+  {
+   "commander": "薛仁贵",
+   "count": 200,
+   "scope": "分队",
+   "reason": "战损",
+   "quote": "两百名白衣先锋队散开成一条细线，像一团没有形迹的轻烟，贴着护城河的荒草慢慢往前挪",
+   "pos": 0.265
+  }
+ ],
+ "events": [
+  {
+   "kind": "攻占",
+   "target": "平壤城西门",
+   "now": true,
+   "quote": "薛仁贵抓住这转瞬即逝的契机，带着残存的精锐迅速冲向西门。",
+   "pos": 0.577
+  }
+ ],
+ "foreshadow": [
+  {
+   "quote": "而且在那边发现了高延寿之前提到的密信，是对方内部某个豪族在给城外递消息！",
+   "note": "城内豪族勾结递密信",
+   "pos": 0.982
+  },
+  {
+   "quote": "上面历数了陆兴汉拥兵自重、违抗兵部旧制的数条大罪。",
+   "note": "朝中郑景隆将弹劾陆兴汉",
+   "pos": 0.897
+  }
+ ]
+}

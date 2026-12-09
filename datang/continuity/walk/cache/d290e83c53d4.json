@@ -1,0 +1,111 @@
+{
+ "v": 1,
+ "n": 32,
+ "fp": "d290e83c53d4",
+ "at": "2026-12-10 04:25",
+ "model": "gemini/gemini-3.1-flash-lite-preview",
+ "dropped": 0,
+ "total": 12,
+ "time": [
+  {
+   "quote": "海运还有十五天。",
+   "reign": "贞观",
+   "year": 19,
+   "month": 0,
+   "now": true,
+   "pos": 0.156
+  }
+ ],
+ "people": [
+  {
+   "name": "陆兴汉",
+   "present": true,
+   "status": "活",
+   "title": "安市州粮料使",
+   "title_change": "新授",
+   "quote": "你兼领安市州粮料使。",
+   "pos": 0.223
+  },
+  {
+   "name": "长孙无忌",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "长孙无忌坐在太师椅上，眉头拧成了个疙瘩。",
+   "pos": 0.122
+  },
+  {
+   "name": "李勣",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "李勣撩起眼皮，目光在陆兴汉那张青白交加的脸上停了一瞬。",
+   "pos": 0.208
+  },
+  {
+   "name": "崔砚",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "崔砚在衙署门口候着，手里抱着那本靛蓝粗布封皮的册子。",
+   "pos": 0.256
+  },
+  {
+   "name": "牛黑子",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "没过多久，牛黑子骂骂咧咧地进来了，身上还带着刺骨的寒霜。",
+   "pos": 0.328
+  },
+  {
+   "name": "裴蘅",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "回到衙署，裴蘅正蹲在炉子旁煮药。",
+   "pos": 0.638
+  }
+ ],
+ "troops": [
+  {
+   "commander": "陆兴汉",
+   "count": 100000,
+   "scope": "全军",
+   "reason": "无",
+   "quote": "只要咱们这十万人缩进这三座城，就不需要那么长的补给线",
+   "pos": 0.188
+  }
+ ],
+ "events": [
+  {
+   "kind": "其他",
+   "target": "海路",
+   "now": true,
+   "quote": "张亮大总管的船队在卑沙城外海域遇到了罕见的风暴。领头的两艘载盐大船触礁沉了",
+   "pos": 0.419
+  }
+ ],
+ "foreshadow": [
+  {
+   "quote": "每一棵枯树的树干上，都被刻着触目惊心的字迹。“冬尽人亡。”",
+   "note": "出现神秘威胁",
+   "pos": 0.519
+  },
+  {
+   "quote": "这简直像是熊瞎子直立行走留下的，可这深度太沉了。",
+   "note": "出现不明生物",
+   "pos": 0.568
+  },
+  {
+   "quote": "城北砍柴林附近发现大规模高句丽骑兵踪迹",
+   "note": "敌军逼近",
+   "pos": 0.993
+  }
+ ]
+}

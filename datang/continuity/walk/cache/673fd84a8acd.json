@@ -1,0 +1,94 @@
+{
+ "v": 1,
+ "n": 13,
+ "fp": "673fd84a8acd",
+ "at": "2026-12-10 04:20",
+ "model": "gemini#2/gemini-3.1-flash-lite",
+ "dropped": 1,
+ "total": 11,
+ "time": [],
+ "people": [
+  {
+   "name": "陆兴汉",
+   "present": true,
+   "status": "活",
+   "title": "百人旅帅",
+   "title_change": "无",
+   "quote": "你一个刚升上来的百人旅帅，懂个屁军医署的规矩！",
+   "pos": 0.184
+  },
+  {
+   "name": "裴济",
+   "present": true,
+   "status": "活",
+   "title": "军医署医官",
+   "title_change": "无",
+   "quote": "裴济赤红着双眼转过头，胡子剧烈抖动。",
+   "pos": 0.171
+  },
+  {
+   "name": "裴蘅",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "裴蘅从里间快步走出来。",
+   "pos": 0.269
+  },
+  {
+   "name": "温简",
+   "present": true,
+   "status": "活",
+   "title": "典事",
+   "title_change": "无",
+   "quote": "温简站在门口，手里捧着一卷发黄的文书",
+   "pos": 0.865
+  },
+  {
+   "name": "牛黑子",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "牛黑子在旁边直犯嘀咕，嫌这味儿比并州猪圈还冲。",
+   "pos": 0.034
+  },
+  {
+   "name": "陆承业",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "陆承业不知什么时候又从旁边转了出来，双手抱胸",
+   "pos": 0.93
+  }
+ ],
+ "troops": [
+  {
+   "commander": "陆兴汉",
+   "count": 70,
+   "scope": "分队",
+   "reason": "补充",
+   "quote": "整整七十个重伤员，除了一个底子太差在头天夜里没挺过去，其余六十九人奇迹般地止住了脓热。",
+   "pos": 0.635
+  }
+ ],
+ "events": [],
+ "foreshadow": [
+  {
+   "quote": "这汉子靠在草捆上，端着一碗粗粟米粥，大口大口地往下咽。他额头上缠着的白布干净整洁，没有渗血，体温已经彻底退了下来。",
+   "note": "重伤员奇迹康复",
+   "pos": 0.621
+  },
+  {
+   "quote": "他背对着陆兴汉，嘴里哼唧着极流利的新罗土话。",
+   "note": "老兵身份存疑",
+   "pos": 0.686
+  },
+  {
+   "quote": "温典事，你这账上写着调了六百包粗盐，怎么运到医署的，全变成了辽泽里的硝碱土？",
+   "note": "温简贪污军资",
+   "pos": 1.0
+  }
+ ]
+}

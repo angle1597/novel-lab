@@ -1,0 +1,85 @@
+{
+ "v": 1,
+ "n": 247,
+ "fp": "6ad9b07c1c1b",
+ "at": "2026-12-10 04:19",
+ "model": "gemini/gemini-3.1-flash-lite-preview",
+ "dropped": 0,
+ "total": 9,
+ "time": [],
+ "people": [
+  {
+   "name": "陆兴汉",
+   "present": true,
+   "status": "活",
+   "title": "行军副总管",
+   "title_change": "无",
+   "quote": "这是行军副总管的腰牌。以后，你的船，必须跟着我的舰队走。",
+   "pos": 0.49
+  },
+  {
+   "name": "金春秋",
+   "present": true,
+   "status": "活",
+   "title": "新罗相",
+   "title_change": "无",
+   "quote": "在下金春秋，代我王，向大唐远征军致意。",
+   "pos": 0.149
+  },
+  {
+   "name": "李勣",
+   "present": true,
+   "status": "活",
+   "title": "大总管",
+   "title_change": "无",
+   "quote": "说话的人是李勣。他一直站在定远号的高台上观察，此时才缓步走下阶梯。",
+   "pos": 0.576
+  },
+  {
+   "name": "金庾信",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "说话的人是金庾信。他站在金春秋身后，手里提着一根横刀",
+   "pos": 0.641
+  },
+  {
+   "name": "崔砚",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "崔砚站在旗舰“定远号”的船头，手里捧着那个被磨得发亮的铜管望远镜",
+   "pos": 0.039
+  }
+ ],
+ "troops": [
+  {
+   "commander": "陆兴汉",
+   "count": 30000,
+   "scope": "全军",
+   "reason": "无",
+   "quote": "咱们大唐远征，带的是三十万人的性命，还有三千匹战马。",
+   "pos": 0.377
+  }
+ ],
+ "events": [],
+ "foreshadow": [
+  {
+   "quote": "但在这种雾天，逆风航行，硬帆只能发挥六成用处。",
+   "note": "硬帆逆风性能受限",
+   "pos": 0.312
+  },
+  {
+   "quote": "苏我赤狛只是个权臣，但此人在此地的根基深得惊人。",
+   "note": "苏我赤狛实力强劲",
+   "pos": 0.83
+  },
+  {
+   "quote": "等到了难波，尝到了大唐商品的甜头，那头狼就会露出獠牙。",
+   "note": "金春秋日后必反",
+   "pos": 0.911
+  }
+ ]
+}

@@ -1,0 +1,89 @@
+{
+ "v": 1,
+ "n": 5,
+ "fp": "336de7ffd1c2",
+ "at": "2026-12-10 04:19",
+ "model": "gemini#2/gemini-3.5-flash-lite",
+ "dropped": 0,
+ "total": 9,
+ "time": [
+  {
+   "quote": "那是大业八年，还是十一月。",
+   "reign": "大业",
+   "year": 8,
+   "month": 11,
+   "now": false,
+   "pos": 0.19
+  }
+ ],
+ "people": [
+  {
+   "name": "陆兴汉",
+   "present": true,
+   "status": "活",
+   "title": "队正",
+   "title_change": "无",
+   "quote": "“陆队正，”温简慢条斯理地开口，“这便是你算出来的妙法？”",
+   "pos": 0.98
+  },
+  {
+   "name": "老秦头",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "老秦头没接话，把黑布包往火盆边上一搁，整个人像是一截干枯的木头，顺着门框滑坐到地上。",
+   "pos": 0.132
+  },
+  {
+   "name": "裴蘅",
+   "present": true,
+   "status": "活",
+   "title": "医官",
+   "title_change": "无",
+   "quote": "裴蘅站在门口，身上披着件蓑衣，雨水顺着她的发梢往下滴，在领口汇聚成一道道水流。",
+   "pos": 0.553
+  },
+  {
+   "name": "崔砚",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "崔砚也来了，他帮着搬运工具，偶尔在纸上帮陆兴汉记录材料的损耗。",
+   "pos": 0.78
+  },
+  {
+   "name": "温简",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "温简不知什么时候走了出来，站在斜刺里的柳树下，手里摇着把破扇子。",
+   "pos": 0.966
+  }
+ ],
+ "troops": [
+  {
+   "commander": "陆兴汉",
+   "count": 500,
+   "scope": "全军",
+   "reason": "无",
+   "quote": "“秦叔，咱们这一仗，能不能打好，全看这五百车粮草。",
+   "pos": 0.466
+  }
+ ],
+ "events": [],
+ "foreshadow": [
+  {
+   "quote": "温简那双老鼠眼背后，肯定藏着见不得光的东西。",
+   "note": "温简暗藏阴谋",
+   "pos": 0.085
+  },
+  {
+   "quote": "温简那孙子要是敢动这五百车粮草的道儿，咱们就得跟他拼了。",
+   "note": "粮草将遭破坏",
+   "pos": 0.475
+  }
+ ]
+}

@@ -1,0 +1,94 @@
+{
+ "v": 1,
+ "n": 14,
+ "fp": "59150daabb94",
+ "at": "2026-12-10 04:22",
+ "model": "gemini#2/gemma-4-31b-it",
+ "dropped": 0,
+ "total": 10,
+ "time": [],
+ "people": [
+  {
+   "name": "陆兴汉",
+   "present": true,
+   "status": "活",
+   "title": "队正",
+   "title_change": "无",
+   "quote": "陆兴汉率众在西营的暗窖中搜查",
+   "pos": 0.76
+  },
+  {
+   "name": "牛黑子",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "牛黑子抱着折冲府配发的大铁锤蹲在门口",
+   "pos": 0.041
+  },
+  {
+   "name": "老秦头",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "老秦头坐在角落里，手里握着把生了锈的挫刀",
+   "pos": 0.06
+  },
+  {
+   "name": "阿史那莫贺",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "阿史那莫贺从阴影里跨步进来",
+   "pos": 0.18
+  },
+  {
+   "name": "崔砚",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "崔砚坐在旁边的小木凳上，手里握着个秃了毫的狼毫笔",
+   "pos": 0.244
+  },
+  {
+   "name": "温简贴身账房",
+   "present": true,
+   "status": "死",
+   "title": "",
+   "title_change": "无",
+   "quote": "正是温简手下那个贴身账房。那厮脖子上缠着一条麻绳",
+   "pos": 0.483
+  }
+ ],
+ "troops": [
+  {
+   "commander": "陆兴汉",
+   "count": 20,
+   "scope": "分队",
+   "reason": "无",
+   "quote": "二十个并州老兵哗啦拉栓上刀，跟着陆兴汉直奔西营",
+   "pos": 0.304
+  }
+ ],
+ "events": [],
+ "foreshadow": [
+  {
+   "quote": "这是个盘踞在唐军大营里最深处的细作头子",
+   "note": "温简是高句丽细作头子",
+   "pos": 0.579
+  },
+  {
+   "quote": "此物若交与薛礼，恐招祸端",
+   "note": "高句丽金牌可能招祸",
+   "pos": 0.741
+  },
+  {
+   "quote": "狼牙巨箭穿透夜空，带着尖啸刺破风声，直直钉穿了粮仓正门",
+   "note": "安市城发动袭击或警告",
+   "pos": 0.989
+  }
+ ]
+}

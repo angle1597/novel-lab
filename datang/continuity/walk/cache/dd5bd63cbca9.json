@@ -1,0 +1,70 @@
+{
+ "v": 1,
+ "n": 107,
+ "fp": "dd5bd63cbca9",
+ "at": "2026-12-10 04:29",
+ "model": "gemini/gemini-3.1-flash-lite",
+ "dropped": 0,
+ "total": 7,
+ "time": [],
+ "people": [
+  {
+   "name": "陆兴汉",
+   "present": true,
+   "status": "重伤",
+   "title": "都尉",
+   "title_change": "无",
+   "quote": "陆兴汉骑在马上，右肩的伤口被裴蘅用厚厚的麻布扎得死紧",
+   "pos": 0.059
+  },
+  {
+   "name": "薛仁贵",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "薛仁贵纵马疾驰而过，长戟上还滴着暗红的血",
+   "pos": 0.084
+  },
+  {
+   "name": "牛黑子",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "牛黑子正带着几个兵在路边搬运缴获的皮甲",
+   "pos": 0.248
+  }
+ ],
+ "troops": [
+  {
+   "commander": "陆兴汉",
+   "count": 50000,
+   "scope": "全军",
+   "reason": "无",
+   "quote": "他在算筹上拨动，计算着五万大军在休整期间的口粮缺口",
+   "pos": 0.708
+  }
+ ],
+ "events": [
+  {
+   "kind": "攻占",
+   "target": "乌骨城",
+   "now": true,
+   "quote": "城门外的缺口处，唐军主力汹汹涌入。",
+   "pos": 0.039
+  }
+ ],
+ "foreshadow": [
+  {
+   "quote": "渊盖苏文绝不会在这种时候彻底放弃，乌骨城虽然破了，但这场战争的真正重心正在向南偏移。",
+   "note": "暗示渊盖苏文将有反扑",
+   "pos": 0.602
+  },
+  {
+   "quote": "传令下去，休整一日，我们的目标在南方。",
+   "note": "预告下一阶段南下目标",
+   "pos": 1.0
+  }
+ ]
+}

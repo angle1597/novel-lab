@@ -1,0 +1,79 @@
+{
+ "v": 1,
+ "n": 156,
+ "fp": "dce45906572d",
+ "at": "2026-12-10 04:32",
+ "model": "gemini/gemini-3.1-flash-lite-preview",
+ "dropped": 0,
+ "total": 8,
+ "time": [
+  {
+   "quote": "正月初八的平壤都护府议事厅内，炭盆里的松柴烧得噼啪作响。",
+   "reign": "贞观",
+   "year": 19,
+   "month": 1,
+   "now": true,
+   "pos": 0.009
+  }
+ ],
+ "people": [
+  {
+   "name": "陆兴汉",
+   "present": true,
+   "status": "活",
+   "title": "长史",
+   "title_change": "无",
+   "quote": "陆长史，海东百姓尚有反意，你却要免他们的税，是要饿死我们吗？",
+   "pos": 0.036
+  },
+  {
+   "name": "崔砚",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "崔砚一直站在阴影里，手中攥着刚刚整理好的账册。",
+   "pos": 0.552
+  },
+  {
+   "name": "薛仁贵",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "传我军令，点齐白衣先锋营五十人，由薛仁贵带队。",
+   "pos": 0.926
+  }
+ ],
+ "troops": [
+  {
+   "commander": "老校尉",
+   "count": 2000,
+   "scope": "分队",
+   "reason": "调走",
+   "quote": "末将本部那两千人，明日就开拔去北境换防。",
+   "pos": 0.503
+  },
+  {
+   "commander": "薛仁贵",
+   "count": 50,
+   "scope": "分队",
+   "reason": "无",
+   "quote": "传我军令，点齐白衣先锋营五十人，由薛仁贵带队。",
+   "pos": 0.926
+  }
+ ],
+ "events": [],
+ "foreshadow": [
+  {
+   "quote": "属下想去试一次吏部的选官。",
+   "note": "崔砚打算去长安参加吏部选官",
+   "pos": 0.669
+  },
+  {
+   "quote": "今年的海东度支账册，由你亲自带去长安。",
+   "note": "崔砚将带账册前往长安作为考验",
+   "pos": 0.85
+  }
+ ]
+}

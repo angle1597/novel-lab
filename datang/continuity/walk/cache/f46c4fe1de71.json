@@ -1,0 +1,84 @@
+{
+ "v": 1,
+ "n": 178,
+ "fp": "f46c4fe1de71",
+ "at": "2026-12-10 04:27",
+ "model": "gemini/gemini-3.1-flash-lite",
+ "dropped": 0,
+ "total": 8,
+ "time": [
+  {
+   "quote": "贞观二十一年十二月，百济泗沘城外三十里的老林子里。",
+   "reign": "贞观",
+   "year": 21,
+   "month": 12,
+   "now": true,
+   "pos": 0.007
+  }
+ ],
+ "people": [
+  {
+   "name": "陆兴汉",
+   "present": true,
+   "status": "活",
+   "title": "长史",
+   "title_change": "无",
+   "quote": "陆兴汉蹲在一棵枯树底下，手里捏着一截削尖的炭条，正借着微弱的雪光往蓝皮账本上划拉着。",
+   "pos": 0.026
+  },
+  {
+   "name": "牛黑子",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "牛黑子提着横刀从树影里转出来，身上的棉甲挂满冰渣。",
+   "pos": 0.055
+  },
+  {
+   "name": "阿史那莫贺",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "阿史那莫贺从后面跟上来，突厥汉子脸上有一道新添的血口子，是被短刀划破的。",
+   "pos": 0.095
+  },
+  {
+   "name": "赵长贵",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "赵长贵上前一步，拱手道：“粮草我已清点过了，够大军吃半个月。”",
+   "pos": 0.402
+  },
+  {
+   "name": "薛仁贵",
+   "present": false,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "上回从辽东带过来的颗粒火药，薛仁贵那边还存着两大箱。",
+   "pos": 0.733
+  }
+ ],
+ "troops": [
+  {
+   "commander": "牛黑子",
+   "count": 50,
+   "scope": "分队",
+   "reason": "无",
+   "quote": "南门水门那边，因为天冷结冰，木桩松动，只留了不到五十个人守着！",
+   "pos": 0.372
+  }
+ ],
+ "events": [],
+ "foreshadow": [
+  {
+   "quote": "告诉薛仁贵，正月破城，我们在泗沘王宫里过年！",
+   "note": "计划正月突袭破城",
+   "pos": 1.0
+  }
+ ]
+}

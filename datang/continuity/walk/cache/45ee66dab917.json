@@ -1,0 +1,62 @@
+{
+ "v": 1,
+ "n": 202,
+ "fp": "45ee66dab917",
+ "at": "2026-12-10 04:19",
+ "model": "gemini#2/gemini-3.5-flash-lite",
+ "dropped": 0,
+ "total": 6,
+ "time": [],
+ "people": [
+  {
+   "name": "牛黑子",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "牛黑子手里攥着一根粗麻绳，整个人吊在旗杆半腰，双脚蹬着桅杆底部的横木。",
+   "pos": 0.023
+  },
+  {
+   "name": "陆兴汉",
+   "present": true,
+   "status": "活",
+   "title": "军侯",
+   "title_change": "无",
+   "quote": "陆兴汉趴在舱门口，看着那道几乎垂直的倾斜角。",
+   "pos": 0.05
+  },
+  {
+   "name": "刘仁轨",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "刘仁轨披着件油布披风，手里提着一盏马灯，从舱内快步走出来。",
+   "pos": 0.199
+  },
+  {
+   "name": "老秦头",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "老秦头左臂缺失，空荡荡的袖筒垂在身侧，他用右手紧紧攥着把凿子，单脚跨出舱门。",
+   "pos": 0.254
+  }
+ ],
+ "troops": [],
+ "events": [],
+ "foreshadow": [
+  {
+   "note": "干粮霉变超预期",
+   "quote": "原本预计的霉变数量是三成。但现在，看着这密密麻麻的数字，他发现霉变的比例远远超过了这个数。",
+   "pos": 0.772
+  },
+  {
+   "note": "寻找浅滩补给",
+   "quote": "在正东方，大概还有三天的航程，有一片浅滩。",
+   "pos": 0.914
+  }
+ ]
+}

@@ -1,0 +1,94 @@
+{
+ "v": 1,
+ "n": 214,
+ "fp": "f5728e64f703",
+ "at": "2026-12-10 04:21",
+ "model": "gemini#2/gemini-3.1-flash-lite",
+ "dropped": 0,
+ "total": 10,
+ "time": [],
+ "people": [
+  {
+   "name": "陆兴汉",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "陆兴汉蹲在甲板一角，手里捏着半截削尖的炭条，在蓝皮账本上画了个圆圈。",
+   "pos": 0.043
+  },
+  {
+   "name": "老秦头",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "老秦头光着脊梁，背上满是海盐粒磨出的红印，那张脸像风干的橘皮。",
+   "pos": 0.022
+  },
+  {
+   "name": "薛仁贵",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "薛仁贵停下动作，翻身跳下马背，大步流星走过来。",
+   "pos": 0.29
+  },
+  {
+   "name": "刘仁轨",
+   "present": true,
+   "status": "活",
+   "title": "大将军",
+   "title_change": "无",
+   "quote": "刘仁轨立在甲板高处，黑甲在灯火下泛着冷光。",
+   "pos": 0.944
+  },
+  {
+   "name": "牛黑子",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "一个铁塔般的汉子闻声奔来，满脸憨厚，还带着些许惶恐。",
+   "pos": 0.571
+  },
+  {
+   "name": "崔砚",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "崔砚正趴在桌案前，面前摆着几堆算筹和凌乱的麻纸。",
+   "pos": 0.701
+  }
+ ],
+ "troops": [
+  {
+   "commander": "陆兴汉",
+   "count": 30000,
+   "scope": "全军",
+   "reason": "无",
+   "quote": "这次远征大唐只出动了三万人，剩下的多是新罗辅兵。",
+   "pos": 0.467
+  }
+ ],
+ "events": [],
+ "foreshadow": [
+  {
+   "quote": "顺风的话，申时一刻必到。",
+   "note": "预计明日决战时间",
+   "pos": 0.747
+  },
+  {
+   "quote": "明日正午之前，咱们要杀进白江口中心！",
+   "note": "进军时间节点",
+   "pos": 0.975
+  },
+  {
+   "quote": "远方的海平线上，几十艘挂着异样旗帜的倭船残影正在迷雾中缓缓移动",
+   "note": "敌军开始包围",
+   "pos": 0.996
+  }
+ ]
+}

@@ -1,0 +1,76 @@
+{
+ "v": 1,
+ "n": 189,
+ "fp": "680a1b742f6d",
+ "at": "2026-12-10 04:29",
+ "model": "gemini/gemini-3.1-flash-lite-preview",
+ "dropped": 0,
+ "total": 8,
+ "time": [
+  {
+   "quote": "贞观二十二年三月，夜深了。",
+   "reign": "贞观",
+   "year": 22,
+   "month": 3,
+   "now": true,
+   "pos": 0.004
+  }
+ ],
+ "people": [
+  {
+   "name": "陆兴汉",
+   "present": true,
+   "status": "活",
+   "title": "海东都护府长史",
+   "title_change": "无",
+   "quote": "陆兴汉坐在案后，手里捏着根炭条，在那本磨得毛边的蓝皮账本上勾画。",
+   "pos": 0.031
+  },
+  {
+   "name": "崔砚",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "崔砚站在一旁，手里捧着一份厚厚的卷宗，脸色有些发白。",
+   "pos": 0.09
+  },
+  {
+   "name": "阿史那莫贺",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "阿史那莫贺掀开厚重的毡帘，带进一阵咸腥的海风。",
+   "pos": 0.451
+  }
+ ],
+ "troops": [
+  {
+   "commander": "陆兴汉",
+   "count": 30000,
+   "scope": "全军",
+   "reason": "无",
+   "quote": "现有的屯田产量足以支撑三万精锐的粮草供给。",
+   "pos": 0.669
+  }
+ ],
+ "events": [],
+ "foreshadow": [
+  {
+   "quote": "我就许他们一个考绩优等。若交不上，哪怕他是清河崔氏的嫡脉，我一样按军法处置。",
+   "note": "门阀子弟入局及可能引发的冲突",
+   "pos": 0.377
+  },
+  {
+   "quote": "这群倭人，倒是比预想中还要贪心。",
+   "note": "倭国势力在对马海峡走私生铁备战",
+   "pos": 0.539
+  },
+  {
+   "quote": "下一局，我们打向大海深处！",
+   "note": "将开辟新的海上扩张战线",
+   "pos": 1.0
+  }
+ ]
+}

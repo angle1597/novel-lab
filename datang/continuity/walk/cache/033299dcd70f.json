@@ -1,0 +1,65 @@
+{
+ "v": 1,
+ "n": 112,
+ "fp": "033299dcd70f",
+ "at": "2026-12-10 04:30",
+ "model": "gemini/gemini-3.1-flash-lite-preview",
+ "dropped": 1,
+ "total": 7,
+ "time": [],
+ "people": [
+  {
+   "name": "陆兴汉",
+   "present": true,
+   "status": "活",
+   "title": "游击将军",
+   "title_change": "无",
+   "quote": "游击将军……长安……六百里加急，刚从卑沙城码头换马送到的。",
+   "pos": 0.106
+  },
+  {
+   "name": "崔砚",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "崔砚此时端着一盆温水走进书房，见陆兴汉脸色铁青，放慢了脚步。",
+   "pos": 0.345
+  },
+  {
+   "name": "突厥斥候",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "房门被撞开，一名突厥斥候满头大汗地进来。",
+   "pos": 0.066
+  }
+ ],
+ "troops": [
+  {
+   "commander": "陆兴汉",
+   "count": 51700,
+   "scope": "全军",
+   "reason": "无",
+   "quote": "咱们夺下的乌骨城粮仓，麦豆五万一千七百石",
+   "pos": 0.373
+  },
+  {
+   "commander": "陆兴汉",
+   "count": 3532,
+   "scope": "全军",
+   "reason": "无",
+   "quote": "马匹三千五百三十二匹",
+   "pos": 0.378
+  }
+ ],
+ "events": [],
+ "foreshadow": [
+  {
+   "quote": "这一笔，等老子进了平壤，再回长安找你清算。",
+   "note": "平壤战后清算郑景隆",
+   "pos": 0.828
+  }
+ ]
+}

@@ -1,0 +1,71 @@
+{
+ "v": 1,
+ "n": 213,
+ "fp": "1df992252ec6",
+ "at": "2026-12-10 04:21",
+ "model": "gemini#2/gemini-3.1-flash-lite",
+ "dropped": 0,
+ "total": 7,
+ "time": [
+  {
+   "quote": "贞观十九年，他为了安抚高句丽，花了多少银子，又是多少粮草？",
+   "reign": "贞观",
+   "year": 19,
+   "month": 0,
+   "now": false,
+   "pos": 0.691
+  }
+ ],
+ "people": [
+  {
+   "name": "李世民",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "李世民漫不经心地用茶盖撇着茶沫子。",
+   "pos": 0.143
+  },
+  {
+   "name": "赵御史",
+   "present": true,
+   "status": "活",
+   "title": "御史中丞",
+   "title_change": "无",
+   "quote": "御史中丞的声音在空旷的大殿里回荡，字字如刀。",
+   "pos": 0.028
+  },
+  {
+   "name": "郑景隆",
+   "present": true,
+   "status": "活",
+   "title": "兵部侍郎",
+   "title_change": "无",
+   "quote": "兵部侍郎郑景隆站了起来。",
+   "pos": 0.2
+  },
+  {
+   "name": "长孙无忌",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "长孙无忌这时站了出来。",
+   "pos": 0.582
+  }
+ ],
+ "troops": [],
+ "events": [],
+ "foreshadow": [
+  {
+   "quote": "只要断了这批补给，陆兴汉那小子，别说打扶桑，就是连船上的淡水喝完，都得困死在海里。",
+   "note": "郑景隆计划切断陆兴汉补给",
+   "pos": 0.895
+  },
+  {
+   "quote": "长安城内杀招已布，远在海上的陆兴汉还在征战。",
+   "note": "长安针对陆兴汉的后续阴谋",
+   "pos": 1.0
+  }
+ ]
+}

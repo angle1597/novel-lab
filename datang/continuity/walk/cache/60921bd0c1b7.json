@@ -1,0 +1,48 @@
+{
+ "v": 1,
+ "n": 43,
+ "fp": "60921bd0c1b7",
+ "at": "2026-12-10 04:19",
+ "model": "gemini#2/gemini-3.5-flash-lite",
+ "dropped": 0,
+ "total": 4,
+ "time": [],
+ "people": [
+  {
+   "name": "陆兴汉",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "陆兴汉站在地窨口，掀起沉重的草帘向外望去，碎冰随风钻进地窖，险些吹灭那盏摇曳的牛油灯。",
+   "pos": 0.024
+  },
+  {
+   "name": "牛黑子",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "陆兴汉大声呼唤牛黑子，后者此时正蹲在火堆旁嚼着干草根，眉头微皱地看向他。",
+   "pos": 0.147
+  },
+  {
+   "name": "薛仁贵",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "薛仁贵牵着一匹瘦马踏雪而至，马蹄上裹着厚实的麻布以防打滑。",
+   "pos": 0.209
+  }
+ ],
+ "troops": [],
+ "events": [],
+ "foreshadow": [
+  {
+   "quote": "长安的门阀算计鬼盯着他的账本，他必须活着回去完成核算。",
+   "note": "长安门阀算计粮草账本",
+   "pos": 0.97
+  }
+ ]
+}

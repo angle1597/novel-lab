@@ -1,0 +1,71 @@
+{
+ "v": 1,
+ "n": 295,
+ "fp": "c6218e7d55c1",
+ "at": "2026-12-10 04:21",
+ "model": "gemini#2/gemma-4-31b-it",
+ "dropped": 0,
+ "total": 7,
+ "time": [
+  {
+   "quote": "第一页是贞观十九年的记事，纸张泛黄",
+   "reign": "贞观",
+   "year": 19,
+   "month": 0,
+   "now": false,
+   "pos": 0.485
+  }
+ ],
+ "people": [
+  {
+   "name": "陆兴汉",
+   "present": true,
+   "status": "重伤",
+   "title": "扶桑都督",
+   "title_change": "无",
+   "quote": "肋骨在太极殿那一撞后彻底裂开，稍微一动就疼得钻心。",
+   "pos": 0.031
+  },
+  {
+   "name": "裴蘅",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "裴蘅端着个青花瓷碗进来，碗里盛着黑乎乎的药汁。",
+   "pos": 0.042
+  },
+  {
+   "name": "牛黑子",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "牛黑子在外面守着，没带兵刃。",
+   "pos": 0.078
+  },
+  {
+   "name": "郑景隆",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "郑景隆坐在红木太师椅上，手里把玩着一枚温润的玉蝉。",
+   "pos": 0.386
+  }
+ ],
+ "troops": [],
+ "events": [],
+ "foreshadow": [
+  {
+   "quote": "明天早上，我要去尚书省",
+   "note": "陆兴汉将去尚书省反击",
+   "pos": 0.895
+  },
+  {
+   "quote": "至于那些房产和地契，就留在府里，作为你们这些后辈的基业",
+   "note": "郑景隆企图侵吞陆兴汉私产",
+   "pos": 0.454
+  }
+ ]
+}

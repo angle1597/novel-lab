@@ -1,0 +1,94 @@
+{
+ "v": 1,
+ "n": 139,
+ "fp": "6fa4f6916b22",
+ "at": "2026-12-10 04:26",
+ "model": "gemini#2/gemini-3.1-flash-lite",
+ "dropped": 0,
+ "total": 10,
+ "time": [
+  {
+   "quote": "从这里到长安，水路接陆路，快则两个月，慢则三个月。",
+   "reign": "贞观",
+   "year": 19,
+   "month": 0,
+   "now": true,
+   "pos": 0.088
+  }
+ ],
+ "people": [
+  {
+   "name": "陆兴汉",
+   "present": true,
+   "status": "活",
+   "title": "游击将军",
+   "title_change": "新授",
+   "quote": "从今日起，授予你安东都护府长史之权。",
+   "pos": 0.369
+  },
+  {
+   "name": "李世民",
+   "present": true,
+   "status": "活",
+   "title": "皇帝",
+   "title_change": "无",
+   "quote": "李世民走下了船。",
+   "pos": 0.215
+  },
+  {
+   "name": "李勣",
+   "present": true,
+   "status": "活",
+   "title": "行军大总管",
+   "title_change": "无",
+   "quote": "李勣不知什么时候走到了他身边。",
+   "pos": 0.147
+  },
+  {
+   "name": "薛仁贵",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "一直沉默地伫立在侧的薛仁贵迅速反应过来",
+   "pos": 0.518
+  },
+  {
+   "name": "崔砚",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "然后，他转过身，看向正在等待命令的崔砚。",
+   "pos": 0.986
+  }
+ ],
+ "troops": [
+  {
+   "commander": "白衣队",
+   "count": 200,
+   "scope": "分队",
+   "reason": "无",
+   "quote": "两百名精锐在雾中迅速散开，他们不需要复杂的口令",
+   "pos": 0.579
+  }
+ ],
+ "events": [],
+ "foreshadow": [
+  {
+   "quote": "在刚才的触碰中，薛仁贵却看到了一个在寒冬中渐渐熄灭的余烬。",
+   "note": "李世民身体状况极差",
+   "pos": 0.706
+  },
+  {
+   "quote": "圣驾班师，预示着终结。战争止息，时代落幕。",
+   "note": "暗示贞观时期即将结束",
+   "pos": 0.712
+  },
+  {
+   "quote": "他转过身，看向正在等待命令的崔砚。",
+   "note": "陆兴汉开启权谋布局",
+   "pos": 0.986
+  }
+ ]
+}

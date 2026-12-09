@@ -1,0 +1,62 @@
+{
+ "v": 1,
+ "n": 85,
+ "fp": "925a07a269d8",
+ "at": "2026-12-10 04:19",
+ "model": "gemini/gemini-3.1-flash-lite",
+ "dropped": 0,
+ "total": 6,
+ "time": [
+  {
+   "quote": "四月的辽东，春寒还未散尽",
+   "reign": "贞观",
+   "year": 19,
+   "month": 4,
+   "now": true,
+   "pos": 0.037
+  }
+ ],
+ "people": [
+  {
+   "name": "陆兴汉",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "陆兴汉站在河滩的乱石堆上，脚下的皮靴被冰冷的江水浸透了。",
+   "pos": 0.033
+  },
+  {
+   "name": "刘仁轨",
+   "present": true,
+   "status": "活",
+   "title": "陈仓县令",
+   "title_change": "无",
+   "quote": "此时暂任陈仓县令的刘仁轨依旧穿着一身洗得发白的官服",
+   "pos": 0.067
+  },
+  {
+   "name": "高延寿",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "旁边一直沉默的高延寿突然开口了。",
+   "pos": 0.247
+  }
+ ],
+ "troops": [],
+ "events": [],
+ "foreshadow": [
+  {
+   "quote": "既然他说有暗流，我们就得当成有。咱们把渡河时间推迟两个时辰",
+   "note": "避开暗流推迟渡河时间",
+   "pos": 0.374
+  },
+  {
+   "quote": "咱们得用错位编队。先派四五艘加固了厚木板的平底船带头",
+   "note": "采用错位编队渡河方案",
+   "pos": 0.723
+  }
+ ]
+}

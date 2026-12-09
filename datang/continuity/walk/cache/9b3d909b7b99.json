@@ -1,0 +1,62 @@
+{
+ "v": 1,
+ "n": 287,
+ "fp": "9b3d909b7b99",
+ "at": "2026-12-10 04:19",
+ "model": "gemini#2/gemini-3.5-flash-lite",
+ "dropped": 0,
+ "total": 6,
+ "time": [],
+ "people": [
+  {
+   "name": "陆兴汉",
+   "present": true,
+   "status": "活",
+   "title": "长史",
+   "title_change": "无",
+   "quote": "陆兴汉手里的炭条断了一截。",
+   "pos": 0.021
+  },
+  {
+   "name": "薛仁贵",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "薛仁贵带着一身寒气挤了进来。",
+   "pos": 0.225
+  },
+  {
+   "name": "老秦头",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "老秦头不知什么时候从后舱钻了出来，手里拎着个铁皮水壶。",
+   "pos": 0.467
+  }
+ ],
+ "troops": [
+  {
+   "commander": "薛仁贵",
+   "count": 20,
+   "scope": "分队",
+   "reason": "补充",
+   "quote": "薛礼，你带二十个人，去后舱把所有的水都舀出来。",
+   "pos": 0.519
+  }
+ ],
+ "events": [],
+ "foreshadow": [
+  {
+   "quote": "父皇风疾加剧，神识恍惚，昨夜已入昏迷。",
+   "note": "唐皇重病昏迷",
+   "pos": 0.143
+  },
+  {
+   "quote": "登州港口没有点灯，所有的接引灯火全部熄灭了！",
+   "note": "登州港异常无灯",
+   "pos": 1.0
+  }
+ ]
+}

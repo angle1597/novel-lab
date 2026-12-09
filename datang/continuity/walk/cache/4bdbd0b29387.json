@@ -1,0 +1,83 @@
+{
+ "v": 1,
+ "n": 286,
+ "fp": "4bdbd0b29387",
+ "at": "2026-12-10 04:19",
+ "model": "gemini#2/gemini-3.5-flash-lite",
+ "dropped": 0,
+ "total": 8,
+ "time": [
+  {
+   "quote": "此时正值五月，季风最为狂暴。",
+   "reign": "贞观",
+   "year": 23,
+   "month": 5,
+   "now": true,
+   "pos": 0.01
+  },
+  {
+   "quote": "贞观二十三年五月中旬……如果能在两日内踩上登州的土地，换上快马，昼夜兼程，八日内就能赶到长安。",
+   "reign": "贞观",
+   "year": 23,
+   "month": 5,
+   "now": true,
+   "pos": 0.861
+  }
+ ],
+ "people": [
+  {
+   "name": "陆兴汉",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "陆兴汉一手死死攥着舷梯旁的铁环，另一手扣在怀里的蓝皮账本上。",
+   "pos": 0.048
+  },
+  {
+   "name": "薛仁贵",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "薛仁贵一身湿透的白甲，粗壮胳膊死死抱住主桅杆下方的缆绳桩。",
+   "pos": 0.084
+  },
+  {
+   "name": "老秦头",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "老秦头死死绑在几十米高的桅顶小平台上。",
+   "pos": 0.336
+  },
+  {
+   "name": "牛黑子",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "牛黑子像一头熊一样趴在甲板上，那只习惯了砍肉抓骨头的巨掌一把揪住了水手的后领子。",
+   "pos": 0.492
+  }
+ ],
+ "troops": [
+  {
+   "commander": "陆兴汉",
+   "count": 3000,
+   "scope": "全军",
+   "reason": "无",
+   "quote": "现在跟随他回程的，是这三千精锐组成的先遣舰队。",
+   "pos": 0.139
+  }
+ ],
+ "events": [],
+ "foreshadow": [
+  {
+   "quote": "在大唐北方陆地的边缘，一道深紫色、犹如庞大巨兽缓缓张开血盆大口的雷暴云墙，横亘在舰队前方。",
+   "note": "前方遭遇恐怖雷暴云墙",
+   "pos": 0.887
+  }
+ ]
+}

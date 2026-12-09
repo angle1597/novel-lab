@@ -1,0 +1,80 @@
+{
+ "v": 1,
+ "n": 4,
+ "fp": "d0cff9f769b8",
+ "at": "2026-12-10 04:19",
+ "model": "gemini/gemini-3.5-flash-lite",
+ "dropped": 0,
+ "total": 8,
+ "time": [],
+ "people": [
+  {
+   "name": "陆兴汉",
+   "present": true,
+   "status": "活",
+   "title": "队正",
+   "title_change": "无",
+   "quote": "陆兴汉蹲在一车半粟米袋子旁，膝盖上的草药泥巴烘干成了硬壳，动一下就抽着扯肉疼。",
+   "pos": 0.028
+  },
+  {
+   "name": "牛黑子",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "牛黑子凑过来，满鞋帮子泥，“额昨晚梦见那牛会说话，开口就是并州土话。”",
+   "pos": 0.086
+  },
+  {
+   "name": "崔砚",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "崔砚捧着个破口粗瓷碗缩在柱子后头，里面的杂粮饭稀得见底。",
+   "pos": 0.251
+  },
+  {
+   "name": "温简",
+   "present": true,
+   "status": "活",
+   "title": "行军仓曹的小吏",
+   "title_change": "无",
+   "quote": "温简正用湿布擦拭案几，身前摊着几本厚重账册。",
+   "pos": 0.371
+  },
+  {
+   "name": "老秦头",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "老秦头掀开帘子走进来，端着一碗黑漆漆的汤药。",
+   "pos": 0.647
+  }
+ ],
+ "troops": [
+  {
+   "commander": "陆兴汉",
+   "count": 300,
+   "scope": "全军",
+   "reason": "补充",
+   "quote": "五十人的小队，眼下算上杂役凑了三百人。他这个擅自后撤保粮道的队正，被发配来蹚泥坑。",
+   "pos": 0.131
+  }
+ ],
+ "events": [],
+ "foreshadow": [
+  {
+   "quote": "进库时还在，今晨清点少了一头。绳子断得齐整，地上没牛脚印。它还能飞上天去？",
+   "note": "运粮牛离奇失踪",
+   "pos": 0.111
+  },
+  {
+   "quote": "单单用朱砂压了一行小字。账算得太细，会死。",
+   "note": "神秘警告信威胁",
+   "pos": 0.755
+  }
+ ]
+}

@@ -1,0 +1,84 @@
+{
+ "v": 1,
+ "n": 83,
+ "fp": "2f6f2a1b5145",
+ "at": "2026-12-10 04:19",
+ "model": "gemini#2/gemini-3.5-flash-lite",
+ "dropped": 0,
+ "total": 8,
+ "time": [
+  {
+   "quote": "贞观二十年的三月，辽东的残雪刚化净，地上的泥水就没过了靴面。",
+   "reign": "贞观",
+   "year": 20,
+   "month": 3,
+   "now": true,
+   "pos": 0.03
+  }
+ ],
+ "people": [
+  {
+   "name": "李勣",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "李勣持节而立，手中权杖猛然挥下，这声响彻云霄的号令在安市冬营迅速传开。",
+   "pos": 0.011
+  },
+  {
+   "name": "陆兴汉",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "陆兴汉站在校场边缘，双手拢在宽大的袖子里。",
+   "pos": 0.062
+  },
+  {
+   "name": "崔砚",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "崔砚快步走上前来，手里攥着一张被雨水浸透的薄纸",
+   "pos": 0.101
+  },
+  {
+   "name": "薛仁贵",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "薛仁贵掀开帐帘走了进来，身上还披着没来得及卸下的甲胄",
+   "pos": 0.302
+  },
+  {
+   "name": "老秦头",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "工匠营的营地里，老秦头正领着人围着一截焦黑的木料发愁。",
+   "pos": 0.491
+  }
+ ],
+ "troops": [
+  {
+   "commander": "薛仁贵",
+   "count": 3000,
+   "scope": "分队",
+   "reason": "无",
+   "quote": "先锋营三千人，你得给我压住阵脚。",
+   "pos": 0.41
+  }
+ ],
+ "events": [],
+ "foreshadow": [
+  {
+   "quote": "在那遥远的长安，一道加盖了兵部大印的文书，正由快马加鞭地送往这里。",
+   "note": "长安兵部文书将至",
+   "pos": 1.0
+  }
+ ]
+}

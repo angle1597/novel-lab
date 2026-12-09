@@ -1,0 +1,71 @@
+{
+ "v": 1,
+ "n": 47,
+ "fp": "4be19064eea4",
+ "at": "2026-12-10 04:20",
+ "model": "gemini/gemini-3.1-flash-lite",
+ "dropped": 0,
+ "total": 7,
+ "time": [
+  {
+   "quote": "那声音又闷又响，在这寒彻骨头的冬夜里显得格外刺耳。",
+   "reign": "贞观",
+   "year": 19,
+   "month": 0,
+   "now": true,
+   "pos": 0.017
+  }
+ ],
+ "people": [
+  {
+   "name": "陆兴汉",
+   "present": true,
+   "status": "活",
+   "title": "队正",
+   "title_change": "无",
+   "quote": "陆兴汉正盯着烛火出神。",
+   "pos": 0.021
+  },
+  {
+   "name": "崔砚",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "崔砚抱着一叠公文钻进帐内。",
+   "pos": 0.262
+  },
+  {
+   "name": "牛黑子",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "牛黑子在带着亲卫查夜，靴子踩在雪地上发出咯吱咯吱的声响。",
+   "pos": 0.755
+  }
+ ],
+ "troops": [
+  {
+   "commander": "陆兴汉",
+   "count": 20000,
+   "scope": "全军",
+   "reason": "无",
+   "quote": "还有两万斤。省着点用，至少够全营熬过二月的大雪封山。",
+   "pos": 0.042
+  }
+ ],
+ "events": [],
+ "foreshadow": [
+  {
+   "quote": "陆承业比他更懂得怎么去拆那根支柱。",
+   "note": "利用陆承业拆解陆家支柱",
+   "pos": 0.807
+  },
+  {
+   "quote": "如果在春之前没能解决此事，他就要亲自回一趟洛阳。",
+   "note": "春季前若未解决将返洛阳",
+   "pos": 0.736
+  }
+ ]
+}

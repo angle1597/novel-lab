@@ -1,0 +1,71 @@
+{
+ "v": 1,
+ "n": 56,
+ "fp": "7fa0fad8ffe5",
+ "at": "2026-12-10 04:22",
+ "model": "gemini#2/gemini-3.1-flash-lite",
+ "dropped": 0,
+ "total": 7,
+ "time": [
+  {
+   "quote": "贞观二十年一月十八，丑时。",
+   "reign": "贞观",
+   "year": 20,
+   "month": 1,
+   "now": true,
+   "pos": 0.004
+  }
+ ],
+ "people": [
+  {
+   "name": "崔砚",
+   "present": true,
+   "status": "活",
+   "title": "书记官",
+   "title_change": "无",
+   "quote": "崔砚揉了揉酸胀的眼睛。",
+   "pos": 0.024
+  },
+  {
+   "name": "陆兴汉",
+   "present": true,
+   "status": "活",
+   "title": "都尉",
+   "title_change": "无",
+   "quote": "陆兴汉的身影出现在门口，身上裹着李勣赏赐的紫貂大氅",
+   "pos": 0.191
+  },
+  {
+   "name": "赵长贵",
+   "present": true,
+   "status": "活",
+   "title": "仓副使",
+   "title_change": "无",
+   "quote": "正是负责那批麦豆转运的仓副使，赵长贵。",
+   "pos": 0.8
+  }
+ ],
+ "troops": [
+  {
+   "commander": "牛黑子",
+   "count": 0,
+   "scope": "分队",
+   "reason": "无",
+   "quote": "传令下去，让牛黑子带人，把负责十月转运的所有仓官、马夫、对账员，全部给我扣在粮仓门口",
+   "pos": 0.593
+  }
+ ],
+ "events": [],
+ "foreshadow": [
+  {
+   "quote": "损耗率高得这么离谱，而且刚好是在温简失踪后的那个季节……",
+   "note": "贪墨与温简失踪有关",
+   "pos": 0.543
+  },
+  {
+   "quote": "他抬起头，望向营地更深处的那片黑暗。那里，似乎正有一双眼睛，从阴影里注视着这一切。",
+   "note": "营地内有暗中监视者",
+   "pos": 1.0
+  }
+ ]
+}

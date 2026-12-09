@@ -1,0 +1,51 @@
+{
+ "v": 1,
+ "n": 100,
+ "fp": "ba3e59ae3a92",
+ "at": "2026-12-10 04:27",
+ "model": "gemini/gemini-3.1-flash-lite-preview",
+ "dropped": 1,
+ "total": 5,
+ "time": [],
+ "people": [
+  {
+   "name": "陆兴汉",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "陆兴汉没穿甲，只穿了一身半旧的软甲，手里拎着那本蓝皮账本。",
+   "pos": 0.027
+  },
+  {
+   "name": "老秦头",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "老秦头跟在后面，缺了左臂的袖管空荡荡地晃荡，走起路来一瘸一拐，像头老了的山羊。",
+   "pos": 0.039
+  },
+  {
+   "name": "裴蘅",
+   "present": true,
+   "status": "活",
+   "title": "医官",
+   "title_change": "无",
+   "quote": "裴蘅背对着门口，正低头摆弄着一只羊肠线针。",
+   "pos": 0.055
+  },
+  {
+   "name": "刘仁轨",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "刘仁轨勒了勒缰绳，手里提着灯，大步向这边走来。",
+   "pos": 0.599
+  }
+ ],
+ "troops": [],
+ "events": [],
+ "foreshadow": []
+}

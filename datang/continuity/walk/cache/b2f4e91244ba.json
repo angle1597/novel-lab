@@ -1,0 +1,71 @@
+{
+ "v": 1,
+ "n": 246,
+ "fp": "b2f4e91244ba",
+ "at": "2026-12-10 04:19",
+ "model": "gemini/gemini-3.1-flash-lite",
+ "dropped": 0,
+ "total": 7,
+ "time": [],
+ "people": [
+  {
+   "name": "陆兴汉",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "陆兴汉站在一个临时搭建的木台上。",
+   "pos": 0.06
+  },
+  {
+   "name": "刘仁轨",
+   "present": true,
+   "status": "活",
+   "title": "水军大将",
+   "title_change": "无",
+   "quote": "刘仁轨走上木台。",
+   "pos": 0.173
+  },
+  {
+   "name": "牛黑子",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "在木台周围，牛黑子带着几个白衣营的士兵。",
+   "pos": 0.082
+  },
+  {
+   "name": "崔砚",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "十六岁的崔砚赶紧凑上来，手里抱着一叠裁切好的麻纸。",
+   "pos": 0.382
+  }
+ ],
+ "troops": [
+  {
+   "commander": "陆兴汉",
+   "count": 800,
+   "scope": "分队",
+   "reason": "无",
+   "quote": "他带出来的物资里，绫罗五百匹，蜀锦三百匹，青瓷五箱。",
+   "pos": 0.346
+  }
+ ],
+ "events": [],
+ "foreshadow": [
+  {
+   "quote": "苏我赤狛在筑紫北岸有一个私人港口，那里停泊着他最精锐的私人水师",
+   "note": "筑紫北岸有敌军精锐水师",
+   "pos": 0.96
+  },
+  {
+   "quote": "他在那里储存了大量的火油，准备在你们进入水道时，一次性全部点燃。",
+   "note": "水道设有火油陷阱",
+   "pos": 0.972
+  }
+ ]
+}

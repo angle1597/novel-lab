@@ -1,0 +1,65 @@
+{
+ "v": 1,
+ "n": 133,
+ "fp": "5bd5cffbc2a8",
+ "at": "2026-12-10 04:20",
+ "model": "gemini/gemini-flash-lite-latest",
+ "dropped": 0,
+ "total": 6,
+ "time": [
+  {
+   "quote": "十二月的平壤，风像剔骨的小刀，顺着城墙缝隙钻进骨头里。",
+   "reign": "贞观",
+   "year": 19,
+   "month": 12,
+   "now": true,
+   "pos": 0.008
+  }
+ ],
+ "people": [
+  {
+   "name": "李勣",
+   "present": true,
+   "status": "活",
+   "title": "大总管",
+   "title_change": "无",
+   "quote": "李勣披着玄色厚氅站在城头，领口的狐裘被寒风吹得乱舞。",
+   "pos": 0.016
+  },
+  {
+   "name": "陆兴汉",
+   "present": true,
+   "status": "活",
+   "title": "将军",
+   "title_change": "无",
+   "quote": "陆兴汉站在李勣侧后方三步，手里攥着蓝皮账本。",
+   "pos": 0.097
+  },
+  {
+   "name": "裴蘅",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "裴蘅穿着简单青色长衫，头发用木簪子简单绾在脑后。",
+   "pos": 0.522
+  }
+ ],
+ "troops": [],
+ "events": [
+  {
+   "kind": "其他",
+   "target": "安东都护府",
+   "now": true,
+   "quote": "今高句丽之乱已平，特设立安东都护府于平壤，以此为治所。",
+   "pos": 0.052
+  }
+ ],
+ "foreshadow": [
+  {
+   "note": "新罗使者金春秋欲商议边界划分",
+   "quote": "来自新罗的使者到了，对方说金春秋大人在路途中遇到风雪，但仍坚持要立刻与都护府商议关于海东边界的重新划分！",
+   "pos": 0.922
+  }
+ ]
+}

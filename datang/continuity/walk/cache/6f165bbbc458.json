@@ -1,0 +1,89 @@
+{
+ "v": 1,
+ "n": 114,
+ "fp": "6f165bbbc458",
+ "at": "2026-12-10 04:30",
+ "model": "gemini/gemini-3.1-flash-lite-preview",
+ "dropped": 0,
+ "total": 9,
+ "time": [
+  {
+   "quote": "可现在是八月，陆某这里的入库记录显示，从新罗海路运抵鸭绿水的粮草，拢共只有八千四百石。",
+   "reign": "贞观",
+   "year": 19,
+   "month": 8,
+   "now": true,
+   "pos": 0.275
+  }
+ ],
+ "people": [
+  {
+   "name": "陆兴汉",
+   "present": true,
+   "status": "活",
+   "title": "都尉",
+   "title_change": "无",
+   "quote": "陆兴汉坐在主位上，屁股底下是一张垫了生羊皮的胡床。",
+   "pos": 0.069
+  },
+  {
+   "name": "金文颖",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "他自称金文颖，是新罗使臣金春秋的远房从侄，受了嘱托，从积城那边连夜赶过来。",
+   "pos": 0.025
+  },
+  {
+   "name": "刘仁轨",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "刘仁轨坐在侧位，手里不动声色地把玩着一枚铜质算筹。",
+   "pos": 0.135
+  },
+  {
+   "name": "裴蘅",
+   "present": true,
+   "status": "活",
+   "title": "医官",
+   "title_change": "无",
+   "quote": "裴蘅端着一个木盘走了进来。她今天没穿医官的长袍，换了一件靛青色的短打",
+   "pos": 0.692
+  },
+  {
+   "name": "崔砚",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "一直在廊下候着的崔砚快步走入室内。",
+   "pos": 0.806
+  }
+ ],
+ "troops": [
+  {
+   "commander": "陆兴汉",
+   "count": 3400,
+   "scope": "全军",
+   "reason": "无",
+   "quote": "乌骨城里的三千四百石存粮，要喂饱城里城外几万张嘴，还要分出一部分去赈济流民。",
+   "pos": 0.368
+  }
+ ],
+ "events": [],
+ "foreshadow": [
+  {
+   "quote": "尤其是那些装药材的匣子，每一寸都给我摸清楚了。",
+   "note": "使者礼品可能有猫腻",
+   "pos": 0.836
+  },
+  {
+   "quote": "郑景隆在长安卡我的粮道，新罗人在海东扣我的军资，中间还夹着个不知生死的温简留下的余孽。",
+   "note": "各方势力暗中联手挖坑",
+   "pos": 0.868
+  }
+ ]
+}

@@ -1,0 +1,97 @@
+{
+ "v": 1,
+ "n": 1,
+ "fp": "474a5a146442",
+ "at": "2026-12-10 04:19",
+ "model": "gemini/gemini-3.5-flash-lite",
+ "dropped": 0,
+ "total": 10,
+ "time": [
+  {
+   "quote": "下一秒就躺在贞观十九年的辽东前线。",
+   "reign": "贞观",
+   "year": 19,
+   "month": 0,
+   "now": true,
+   "pos": 0.111
+  },
+  {
+   "quote": "“今儿是六月二十，雨下个不停。",
+   "reign": "贞观",
+   "year": 19,
+   "month": 6,
+   "now": true,
+   "pos": 0.297
+  }
+ ],
+ "people": [
+  {
+   "name": "陆兴汉",
+   "present": true,
+   "status": "活",
+   "title": "队正",
+   "title_change": "无",
+   "quote": "他是陆兴汉。洛阳陆氏旁支的庶子，十九岁。如今是折冲府的一个队正。",
+   "pos": 0.1
+  },
+  {
+   "name": "崔砚",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "崔砚蹲在草窝里缩着，声音尖细。",
+   "pos": 0.134
+  },
+  {
+   "name": "牛黑子",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "“队正，咋整啊？”牛黑子从后头挪过来。",
+   "pos": 0.277
+  },
+  {
+   "name": "九郎",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "“旅帅……”九郎在草窠里瞄见那人，吓得牙齿打颤。",
+   "pos": 0.627
+  },
+  {
+   "name": "陆承业",
+   "present": true,
+   "status": "活",
+   "title": "旅帅",
+   "title_change": "无",
+   "quote": "陆承业。他的嫡兄，这支前锋营的旅帅。",
+   "pos": 0.62
+  }
+ ],
+ "troops": [
+  {
+   "commander": "陆兴汉",
+   "count": 31,
+   "scope": "全军",
+   "reason": "战损",
+   "quote": "清点下来，一共三十一人。大唐折冲府满编一队五十人。现在折了一半多。",
+   "pos": 0.26
+  }
+ ],
+ "events": [],
+ "foreshadow": [
+  {
+   "quote": "驻跸山。高延寿的大军正压过来。现在前线消息断了。",
+   "note": "高延寿大军将至前线失联",
+   "pos": 0.704
+  },
+  {
+   "quote": "陆承业策马立在暴雨中。他听着斥候俯身低语。他的脸上没有血色，阴沉得像冻土。",
+   "note": "陆承业意图拿主角队当诱饵",
+   "pos": 0.651
+  }
+ ]
+}

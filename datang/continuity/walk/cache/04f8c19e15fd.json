@@ -1,0 +1,66 @@
+{
+ "v": 1,
+ "n": 227,
+ "fp": "04f8c19e15fd",
+ "at": "2026-12-10 04:24",
+ "model": "gemini#2/gemma-4-31b-it",
+ "dropped": 0,
+ "total": 6,
+ "time": [],
+ "people": [
+  {
+   "name": "陆兴汉",
+   "present": true,
+   "status": "活",
+   "title": "行军副总管",
+   "title_change": "无",
+   "quote": "陆副总管，你越过兵部军器监擅改战船规格，这笔账，今日朝廷得同你好好算上一算！",
+   "pos": 0.03
+  },
+  {
+   "name": "郑景隆",
+   "present": true,
+   "status": "活",
+   "title": "兵部右侍郎",
+   "title_change": "无",
+   "quote": "郑景隆高坐在兵部右侍郎的案几后头。他身上穿着一件崭新的绯色官服",
+   "pos": 0.102
+  },
+  {
+   "name": "崔砚",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "崔砚怀里死死抱着包有残余文书的粗布包，亦步亦趋地跟在陆兴汉身后",
+   "pos": 0.07
+  },
+  {
+   "name": "牛黑子",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "牛黑子领着两名按刀的老卒守在堂外廊下，高大的身躯像铁塔似的",
+   "pos": 0.085
+  }
+ ],
+ "troops": [
+  {
+   "commander": "陆兴汉",
+   "count": 3,
+   "scope": "分队",
+   "reason": "战损",
+   "quote": "三名水手淹死，几万石账目全烂进了泥水里",
+   "pos": 0.167
+  }
+ ],
+ "events": [],
+ "foreshadow": [
+  {
+   "quote": "郑大人既然想算这笔账，那我们就从第一枚钉子的价格开始算起。",
+   "note": "将以账目细则反击郑景隆",
+   "pos": 1.0
+  }
+ ]
+}

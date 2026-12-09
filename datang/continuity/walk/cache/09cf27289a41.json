@@ -1,0 +1,50 @@
+{
+ "v": 1,
+ "n": 144,
+ "fp": "09cf27289a41",
+ "at": "2026-12-10 04:30",
+ "model": "gemini#2/gemma-4-31b-it",
+ "dropped": 0,
+ "total": 4,
+ "time": [],
+ "people": [
+  {
+   "name": "陆兴汉",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "陆兴汉没抬头，手里正削着一根粗短的炭条。",
+   "pos": 0.045
+  },
+  {
+   "name": "裴蘅",
+   "present": true,
+   "status": "活",
+   "title": "医官",
+   "title_change": "无",
+   "quote": "裴蘅在医署里走了三圈。她的软底靴踩在粗糙的泥地上",
+   "pos": 0.009
+  },
+  {
+   "name": "老王头",
+   "present": true,
+   "status": "活",
+   "title": "百夫长",
+   "title_change": "无",
+   "quote": "老王头是个百夫长，半年前大腿中箭，本来快好了",
+   "pos": 0.383
+  }
+ ],
+ "troops": [],
+ "events": [
+  {
+   "kind": "攻占",
+   "target": "平壤城",
+   "now": false,
+   "quote": "平壤城陷了半个多月，城墙根下埋了多少尸体？",
+   "pos": 0.244
+  }
+ ],
+ "foreshadow": []
+}

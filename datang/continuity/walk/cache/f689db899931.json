@@ -1,0 +1,74 @@
+{
+ "v": 1,
+ "n": 215,
+ "fp": "f689db899931",
+ "at": "2026-12-10 04:21",
+ "model": "gemini#2/gemini-3.1-flash-lite",
+ "dropped": 0,
+ "total": 7,
+ "time": [],
+ "people": [
+  {
+   "name": "陆兴汉",
+   "present": true,
+   "status": "活",
+   "title": "副总管",
+   "title_change": "无",
+   "quote": "陆兴汉站在“定远”号的船头，双手撑着被风帆绷得笔直的麻绳。",
+   "pos": 0.036
+  },
+  {
+   "name": "薛仁贵",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "薛仁贵的声音从侧后方传来。他今天没穿那身显眼的白衣，改了玄色的鱼鳞甲",
+   "pos": 0.129
+  },
+  {
+   "name": "刘仁轨",
+   "present": true,
+   "status": "活",
+   "title": "大将军",
+   "title_change": "无",
+   "quote": "刘仁轨的声音不大，但在嘈杂的风声和海浪声中，却像是钉子钉进了木头里。",
+   "pos": 0.258
+  },
+  {
+   "name": "牛黑子",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "牛黑子走了过来，手里提着一把鬼头刀，刀刃上沾着血迹",
+   "pos": 0.353
+  }
+ ],
+ "troops": [
+  {
+   "commander": "刘仁轨",
+   "count": 12,
+   "scope": "全军",
+   "reason": "无",
+   "quote": "狭窄的水道只有三里宽，能并排走的只有十二艘楼船。",
+   "pos": 0.287
+  }
+ ],
+ "events": [
+  {
+   "kind": "其他",
+   "target": "倭国船队",
+   "now": true,
+   "quote": "倭国人是在试探，试图寻找唐军阵型的弱点，寻找能一次性撕开缺口的机会。",
+   "pos": 0.709
+  }
+ ],
+ "foreshadow": [
+  {
+   "quote": "对方已不打算撤退。那些半圆形的小船里，极可能装满了浓缩火油",
+   "note": "倭军发动自杀式火攻",
+   "pos": 0.827
+  }
+ ]
+}

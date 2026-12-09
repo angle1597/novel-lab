@@ -1,0 +1,76 @@
+{
+ "v": 1,
+ "n": 212,
+ "fp": "145023fce0c6",
+ "at": "2026-12-10 04:21",
+ "model": "gemini/gemini-3.5-flash-lite",
+ "dropped": 0,
+ "total": 8,
+ "time": [],
+ "people": [
+  {
+   "name": "陆兴汉",
+   "present": true,
+   "status": "活",
+   "title": "行军副总管",
+   "title_change": "无",
+   "quote": "“副总管，这两个人身上没搜出武器，但有这个。”",
+   "pos": 0.399
+  },
+  {
+   "name": "莫贺",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "“抓住了。”莫贺松开手，将那个发白的竹筒递给陆兴汉。",
+   "pos": 0.175
+  },
+  {
+   "name": "崔砚",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "崔砚点头，招呼士兵将俘虏拖走。",
+   "pos": 0.258
+  },
+  {
+   "name": "牛黑子",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "他转过身，对着随行的亲卫牛黑子低声命令道。",
+   "pos": 0.827
+  }
+ ],
+ "troops": [
+  {
+   "commander": "陆兴汉",
+   "count": 20000,
+   "scope": "全军",
+   "reason": "无",
+   "quote": "如果不报，他就是在用数千名士兵的性命在赌博。",
+   "pos": 0.393
+  }
+ ],
+ "events": [],
+ "foreshadow": [
+  {
+   "quote": "大唐舰队进入白江口后，会在某个时辰遭遇伏击。",
+   "note": "白江口将遭伏击",
+   "pos": 0.327
+  },
+  {
+   "quote": "只要唐军截获信件并产生反应，后方的内应就能通过观察军阵的异动，确认大唐已经察觉。",
+   "note": "内部有敌方内应",
+   "pos": 0.54
+  },
+  {
+   "quote": "这种样式在倭国少见，更像是百济旧豪族的印记。",
+   "note": "百济豪族安插眼线",
+   "pos": 0.449
+  }
+ ]
+}

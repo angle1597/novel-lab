@@ -1,0 +1,106 @@
+{
+ "v": 1,
+ "n": 28,
+ "fp": "430f7f265503",
+ "at": "2026-12-10 04:24",
+ "model": "gemini/gemini-3.1-flash-lite",
+ "dropped": 0,
+ "total": 11,
+ "time": [
+  {
+   "quote": "天边露出鱼肚白，安市城的城头上终于没了火罐扔下来。",
+   "reign": "贞观",
+   "year": 19,
+   "month": 0,
+   "now": true,
+   "pos": 0.592
+  }
+ ],
+ "people": [
+  {
+   "name": "陆兴汉",
+   "present": true,
+   "status": "活",
+   "title": "队正",
+   "title_change": "无",
+   "quote": "陆兴汉死死捏着蓝皮账本，靛蓝粗布在掌心磨得生疼。",
+   "pos": 0.095
+  },
+  {
+   "name": "王铁柱",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "王铁柱正跟一个沉重粮袋较劲。",
+   "pos": 0.125
+  },
+  {
+   "name": "牛黑子",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "牛黑子正扛着一袋沙土往火里冲，那袋子临时缝的，里头的沙子渗出不少。",
+   "pos": 0.178
+  },
+  {
+   "name": "薛仁贵",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "薛仁贵穿着一身染血的白袍，胯下战马疾驰如龙。",
+   "pos": 0.245
+  },
+  {
+   "name": "阿史那莫贺",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "阿史那莫贺从雪堆里翻出来，大腿被敌人的短矛扎了个对穿。",
+   "pos": 0.433
+  },
+  {
+   "name": "老秦头",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "老秦头颤巍巍地走过来，脚下的靴子踩在焦黑的木炭上，发出咯吱咯吱的响声。",
+   "pos": 0.69
+  }
+ ],
+ "troops": [
+  {
+   "commander": "陆兴汉",
+   "count": 5,
+   "scope": "分队",
+   "reason": "战损",
+   "quote": "右翼那五个负责观察火情的小兵，还没来得及发出示警，就被那群悍不畏死的敢死队抹了脖子。",
+   "pos": 0.152
+  }
+ ],
+ "events": [
+  {
+   "kind": "其他",
+   "target": "配重石机",
+   "now": true,
+   "quote": "整台机器眼瞅着就要变成一堆劈柴。",
+   "pos": 0.039
+  }
+ ],
+ "foreshadow": [
+  {
+   "quote": "没了备用料，他现在的处境就像个独臂战士，只能靠着最后一件兵器死撑。",
+   "note": "石机损毁严重，后续补给断绝",
+   "pos": 0.68
+  },
+  {
+   "quote": "明日拂晓，某为你打头阵，咱们直接把那城墙给撕开。",
+   "note": "预告明日有进攻行动",
+   "pos": 0.844
+  }
+ ]
+}

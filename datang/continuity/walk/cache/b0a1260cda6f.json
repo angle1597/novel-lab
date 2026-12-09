@@ -1,0 +1,79 @@
+{
+ "v": 1,
+ "n": 182,
+ "fp": "b0a1260cda6f",
+ "at": "2026-12-10 04:27",
+ "model": "gemini/gemini-3.1-flash-lite",
+ "dropped": 0,
+ "total": 8,
+ "time": [
+  {
+   "quote": "贞观二十二年二月，风雪裹挟着湿冷的江气，横扫过百济故地的平原。",
+   "reign": "贞观",
+   "year": 22,
+   "month": 2,
+   "now": true,
+   "pos": 0.01
+  }
+ ],
+ "people": [
+  {
+   "name": "陆兴汉",
+   "present": true,
+   "status": "活",
+   "title": "长史",
+   "title_change": "无",
+   "quote": "陆兴汉站在城外两百步的一处背风坡上，身上的皮袍结了一层细细的白霜。",
+   "pos": 0.058
+  },
+  {
+   "name": "薛仁贵",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "薛仁贵大步走过来，身上披挂的明光铠在雪光下泛着凛冽的冷色。",
+   "pos": 0.089
+  },
+  {
+   "name": "陆承业",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "陆承业正带人在那里抢着往外搬运粮草。",
+   "pos": 0.289
+  },
+  {
+   "name": "牛黑子",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "其中一名贵族试图向陆兴汉跪地求饶，却被牛黑子的一只大脚踹回了雪地里。",
+   "pos": 0.633
+  }
+ ],
+ "troops": [],
+ "events": [
+  {
+   "kind": "攻占",
+   "target": "周留城",
+   "now": true,
+   "quote": "战斗结束得迅速，没到日落时分，这座百济残部的巢穴便已易手。",
+   "pos": 0.412
+  }
+ ],
+ "foreshadow": [
+  {
+   "quote": "如果来，我就把这泗沘城到周留城的界碑，直接插到他们金城的家门口。",
+   "note": "威胁新罗金春秋",
+   "pos": 0.56
+  },
+  {
+   "quote": "俘虏那头交代，他们私藏的铁器大部分都运往了白江口方向的码头。",
+   "note": "指向白江口",
+   "pos": 0.75
+  }
+ ]
+}

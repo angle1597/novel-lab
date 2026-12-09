@@ -1,0 +1,62 @@
+{
+ "v": 1,
+ "n": 245,
+ "fp": "999317e4867d",
+ "at": "2026-12-10 04:19",
+ "model": "gemini/gemini-3.1-flash-lite",
+ "dropped": 0,
+ "total": 6,
+ "time": [],
+ "people": [
+  {
+   "name": "陆兴汉",
+   "present": true,
+   "status": "活",
+   "title": "行军副总管",
+   "title_change": "无",
+   "quote": "陆兴汉走下高岗，脚步踩在碎石上，发出细碎的声响。",
+   "pos": 0.012
+  },
+  {
+   "name": "李勣",
+   "present": true,
+   "status": "活",
+   "title": "辽东道行军大总管",
+   "title_change": "无",
+   "quote": "陆兴汉回头，看见李勣已经走到了跟前。",
+   "pos": 0.421
+  },
+  {
+   "name": "阿史那莫贺",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "在他身侧，阿史那莫贺如灰色石雕般伫立。",
+   "pos": 0.59
+  }
+ ],
+ "troops": [
+  {
+   "commander": "刘仁轨",
+   "count": 3000,
+   "scope": "全军",
+   "reason": "无",
+   "quote": "三千名精锐，没有一个是来作客的。",
+   "pos": 0.194
+  }
+ ],
+ "events": [],
+ "foreshadow": [
+  {
+   "quote": "在筑紫的几个关键港口，他埋了大量的火油桶和水下桩。",
+   "note": "筑紫港口埋设陷阱",
+   "pos": 0.344
+  },
+  {
+   "quote": "在账本上标注旁写下两个字：诱敌。",
+   "note": "计划反向诱导苏我赤狛",
+   "pos": 0.901
+  }
+ ]
+}

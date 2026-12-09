@@ -1,0 +1,101 @@
+{
+ "v": 1,
+ "n": 270,
+ "fp": "f1c01093a2d1",
+ "at": "2026-12-10 04:24",
+ "model": "gemini/gemini-3.1-flash-lite",
+ "dropped": 0,
+ "total": 10,
+ "time": [
+  {
+   "quote": "从贞观十九年安市城下的泥泞，到如今贞观二十三年正月的难波宫正殿",
+   "reign": "贞观",
+   "year": 23,
+   "month": 1,
+   "now": true,
+   "pos": 0.942
+  }
+ ],
+ "people": [
+  {
+   "name": "陆兴汉",
+   "present": true,
+   "status": "活",
+   "title": "行军副总管",
+   "title_change": "无",
+   "quote": "陆兴汉跨过门槛，踩着泥泞走到广场正中。",
+   "pos": 0.146
+  },
+  {
+   "name": "薛仁贵",
+   "present": true,
+   "status": "活",
+   "title": "无",
+   "title_change": "无",
+   "quote": "薛仁贵一身白甲被烟尘熏得发乌。",
+   "pos": 0.051
+  },
+  {
+   "name": "中大兄皇子",
+   "present": true,
+   "status": "活",
+   "title": "皇太子",
+   "title_change": "无",
+   "quote": "中大兄皇子在数十名穿白袍的豪族簇拥下，忙不迭地从正殿内迎了出来。",
+   "pos": 0.169
+  },
+  {
+   "name": "中臣镰足",
+   "present": true,
+   "status": "活",
+   "title": "无",
+   "title_change": "无",
+   "quote": "中臣镰足紧跟在侧，手中高捧着代表朝廷的降表，双腿发颤。",
+   "pos": 0.177
+  },
+  {
+   "name": "李勣",
+   "present": true,
+   "status": "活",
+   "title": "辽东道行军大总管",
+   "title_change": "无",
+   "quote": "身披紫袍的辽东道行军大总管李勣持节而入。",
+   "pos": 0.45
+  },
+  {
+   "name": "崔砚",
+   "present": true,
+   "status": "活",
+   "title": "无",
+   "title_change": "无",
+   "quote": "崔砚一手拨动着算筹，一手翻着账本，指尖抖得厉害。",
+   "pos": 0.341
+  }
+ ],
+ "troops": [
+  {
+   "commander": "白衣营",
+   "count": 100,
+   "scope": "分队",
+   "reason": "无",
+   "quote": "白衣营百余名精锐排成整齐的矛阵，踏着沉重的步子直奔正殿广场。",
+   "pos": 0.061
+  }
+ ],
+ "events": [
+  {
+   "kind": "攻占",
+   "target": "难波宫",
+   "now": true,
+   "quote": "苏我氏背叛朝廷，私藏兵刃粮草，阻挠大唐天威。如今罪魁伏诛，大唐只认难波宫的正统。",
+   "pos": 0.229
+  }
+ ],
+ "foreshadow": [
+  {
+   "quote": "刀锋抽出大半，却卡在鞘口冻结的硬冰上，发出咔哒一声脆响。",
+   "note": "暗示后续行动可能受阻",
+   "pos": 1.0
+  }
+ ]
+}

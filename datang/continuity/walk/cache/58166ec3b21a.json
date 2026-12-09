@@ -1,0 +1,44 @@
+{
+ "v": 1,
+ "n": 97,
+ "fp": "58166ec3b21a",
+ "at": "2026-12-10 04:27",
+ "model": "gemini#2/gemma-4-31b-it",
+ "dropped": 1,
+ "total": 5,
+ "time": [],
+ "people": [
+  {
+   "name": "陆兴汉",
+   "present": true,
+   "status": "活",
+   "title": "都尉",
+   "title_change": "无",
+   "quote": "陆兴汉手里的炭条在蓝皮账本上顿了一下",
+   "pos": 0.015
+  },
+  {
+   "name": "高延寿",
+   "present": true,
+   "status": "活",
+   "title": "鸿胪卿",
+   "title_change": "新授",
+   "quote": "“鸿胪卿……高延寿。”他的声音在发颤。",
+   "pos": 0.412
+  }
+ ],
+ "troops": [],
+ "events": [],
+ "foreshadow": [
+  {
+   "quote": "我要把水断掉一部分，留个口子，让城里的人知道",
+   "note": "控制水源诱敌投降",
+   "pos": 0.742
+  },
+  {
+   "quote": "莫离支之子与当地豪族积怨已久。渊盖苏文虽然强权",
+   "note": "利用乌骨城内部矛盾",
+   "pos": 0.77
+  }
+ ]
+}

@@ -1,0 +1,92 @@
+{
+ "v": 1,
+ "n": 273,
+ "fp": "3d7114b42a67",
+ "at": "2026-12-10 04:24",
+ "model": "gemini/gemini-3.1-flash-lite",
+ "dropped": 0,
+ "total": 9,
+ "time": [
+  {
+   "quote": "明光铠上的熟铁甲片在二月的冷日下泛着幽光。",
+   "reign": "贞观",
+   "year": 19,
+   "month": 2,
+   "now": true,
+   "pos": 0.037
+  }
+ ],
+ "people": [
+  {
+   "name": "陆兴汉",
+   "present": true,
+   "status": "活",
+   "title": "大唐扶桑都督府副总管",
+   "title_change": "无",
+   "quote": "陆兴汉立于李勣身侧半步的位置。",
+   "pos": 0.087
+  },
+  {
+   "name": "李勣",
+   "present": true,
+   "status": "活",
+   "title": "大唐辽东道行军大总管",
+   "title_change": "无",
+   "quote": "殿阶下方，孝德天皇身着素色长袍，领着皇太子中大兄、中臣镰足以及三十多位西国豪族首领，毕恭毕敬地跪伏在青石板上。",
+   "pos": 0.073
+  },
+  {
+   "name": "孝德天皇",
+   "present": true,
+   "status": "活",
+   "title": "扶桑国王",
+   "title_change": "新授",
+   "quote": "孝德天皇双手高举过顶，身体在微微打颤，接过了大唐授与的藩王印信与紫绶。",
+   "pos": 0.208
+  },
+  {
+   "name": "中大兄皇子",
+   "present": true,
+   "status": "活",
+   "title": "皇太子",
+   "title_change": "无",
+   "quote": "中大兄皇子率先扣头，伸出手在文契的朱砂红印旁盖下了自己的私印。",
+   "pos": 0.367
+  },
+  {
+   "name": "崔砚",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "崔砚抱着一叠刚盖完印的文契迎面走来。",
+   "pos": 0.407
+  }
+ ],
+ "troops": [
+  {
+   "commander": "薛仁贵",
+   "count": 108,
+   "scope": "分队",
+   "reason": "无",
+   "quote": "薛仁贵手提方天画戟，领着一百零八名白衣营士卒列阵于台阶两侧",
+   "pos": 0.03
+  }
+ ],
+ "events": [
+  {
+   "kind": "受降",
+   "target": "扶桑诸郡",
+   "now": true,
+   "quote": "孝德顺天应人，率众归顺。今特册封孝德为扶桑国王，赐紫绶金印，永为大唐藩翼",
+   "pos": 0.12
+  }
+ ],
+ "foreshadow": [
+  {
+   "quote": "户部已指派一名郑氏门生担任度支巡官，即将率队前往海东核账。",
+   "note": "反派派人查账，引发危机",
+   "pos": 0.615
+  }
+ ]
+}

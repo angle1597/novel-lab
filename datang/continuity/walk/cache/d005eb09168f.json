@@ -1,0 +1,66 @@
+{
+ "v": 1,
+ "n": 197,
+ "fp": "d005eb09168f",
+ "at": "2026-12-10 04:30",
+ "model": "gemini/gemini-3.1-flash-lite",
+ "dropped": 0,
+ "total": 6,
+ "time": [],
+ "people": [
+  {
+   "name": "陆兴汉",
+   "present": true,
+   "status": "活",
+   "title": "长史",
+   "title_change": "无",
+   "quote": "陆兴汉没抬头，手里正用削尖的炭条在一张粗糙的皮纸上勾画粮道损耗。",
+   "pos": 0.032
+  },
+  {
+   "name": "金春秋",
+   "present": true,
+   "status": "活",
+   "title": "相国",
+   "title_change": "无",
+   "quote": "金春秋踏出大殿时，脚步微微一顿，回过头。",
+   "pos": 0.006
+  },
+  {
+   "name": "牛黑子",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "牛黑子光着膀子从一艘大船的跳板上跑下来，手里抓着一封被海水泡烂的信笺，大喊着。",
+   "pos": 0.783
+  },
+  {
+   "name": "崔砚",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "崔砚抱着一叠刚盘完的账册从侧殿走出来。",
+   "pos": 0.81
+  }
+ ],
+ "troops": [
+  {
+   "commander": "陆兴汉",
+   "count": 20000,
+   "scope": "全军",
+   "reason": "无",
+   "quote": "若无新罗在旁帮衬安抚，单凭大唐几万驻军，恐怕难以弹压。",
+   "pos": 0.586
+  }
+ ],
+ "events": [],
+ "foreshadow": [
+  {
+   "quote": "只要名额足够，金城的那些贵族就会为了抢一个出海指标而打得不可开交。",
+   "note": "利用利益分化新罗贵族",
+   "pos": 0.899
+  }
+ ]
+}

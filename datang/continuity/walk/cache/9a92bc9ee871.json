@@ -1,0 +1,66 @@
+{
+ "v": 1,
+ "n": 190,
+ "fp": "9a92bc9ee871",
+ "at": "2026-12-10 04:29",
+ "model": "gemini/gemini-3.1-flash-lite",
+ "dropped": 0,
+ "total": 6,
+ "time": [
+  {
+   "quote": "春风吹化了泗沘城外的薄冰，泥土里泛着一股潮湿的腥气。",
+   "reign": "贞观",
+   "year": 19,
+   "month": 0,
+   "now": true,
+   "pos": 0.008
+  }
+ ],
+ "people": [
+  {
+   "name": "陆兴汉",
+   "present": true,
+   "status": "活",
+   "title": "副总管",
+   "title_change": "无",
+   "quote": "陆兴汉骑在一匹口外马背上，右手攥着那本磨得发亮的蓝皮账本。",
+   "pos": 0.033
+  },
+  {
+   "name": "薛仁贵",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "身旁的薛仁贵勒住马缰，目光如电，盯着远处村落的边缘。",
+   "pos": 0.074
+  },
+  {
+   "name": "崔砚",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "崔砚抱着一捆竹简快步跟上来，低声用百济话翻译。",
+   "pos": 0.136
+  },
+  {
+   "name": "牛黑子",
+   "present": true,
+   "status": "活",
+   "title": "火长",
+   "title_change": "无",
+   "quote": "牛黑子刚想上前阻拦，被陆兴汉摆手推开。",
+   "pos": 0.11
+  }
+ ],
+ "troops": [],
+ "events": [],
+ "foreshadow": [
+  {
+   "quote": "木匣表面漆皮剥落，上面刻着几个模糊的倭文，透着一股不寻常的油漆味。",
+   "note": "疑似倭人相关线索",
+   "pos": 0.956
+  }
+ ]
+}

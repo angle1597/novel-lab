@@ -1,0 +1,53 @@
+{
+ "v": 1,
+ "n": 256,
+ "fp": "423bce824666",
+ "at": "2026-12-10 04:22",
+ "model": "gemini/gemini-3.1-flash-lite",
+ "dropped": 0,
+ "total": 5,
+ "time": [],
+ "people": [
+  {
+   "name": "陆兴汉",
+   "present": true,
+   "status": "活",
+   "title": "行军副总管",
+   "title_change": "无",
+   "quote": "这个年轻的行军副总管，此时此刻站在炭火旁，影子被拉得很长。",
+   "pos": 0.612
+  },
+  {
+   "name": "李勣",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "李勣坐在侧方的矮榻上，身体微微后倾，目光深沉地看着陆兴汉。",
+   "pos": 0.076
+  },
+  {
+   "name": "金春秋",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "金春秋的声音从帐帘外传来，语气急促。",
+   "pos": 0.093
+  }
+ ],
+ "troops": [],
+ "events": [],
+ "foreshadow": [
+  {
+   "quote": "另外，那人随身带着一封信，信里说长安那边已经发出了给您的急报！",
+   "note": "长安发来紧急情报",
+   "pos": 0.862
+  },
+  {
+   "quote": "只要在唐军离开后，以救援之名接管北岸，新罗就能在海东之争中占据主动",
+   "note": "新罗可能背刺唐军",
+   "pos": 0.751
+  }
+ ]
+}

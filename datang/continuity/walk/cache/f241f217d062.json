@@ -1,0 +1,65 @@
+{
+ "v": 1,
+ "n": 38,
+ "fp": "f241f217d062",
+ "at": "2026-12-10 04:27",
+ "model": "gemini/gemini-3.1-flash-lite-preview",
+ "dropped": 0,
+ "total": 6,
+ "time": [],
+ "people": [
+  {
+   "name": "陆兴汉",
+   "present": true,
+   "status": "活",
+   "title": "队正",
+   "title_change": "无",
+   "quote": "帐门口传来一阵细碎的脚步声，陆兴汉踩着满地泥泞跨进门。",
+   "pos": 0.102
+  },
+  {
+   "name": "裴蘅",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "裴蘅没理他，只是将手里的布钳子往木桶边上一架，清冷的目光扫过那几个躺在铺位上奄奄一息的伤兵。",
+   "pos": 0.08
+  },
+  {
+   "name": "牛黑子",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "帐篷外，牛黑子正蹲在水桶旁跟几个伙夫抢那点最后剩下的冻肉。",
+   "pos": 0.381
+  },
+  {
+   "name": "裴济",
+   "present": true,
+   "status": "活",
+   "title": "首席医官",
+   "title_change": "无",
+   "quote": "连首席医官裴济也在半夜溜到陆兴汉营棚门口，拿着账本压低声音问",
+   "pos": 0.482
+  }
+ ],
+ "troops": [],
+ "events": [
+  {
+   "kind": "其他",
+   "target": "张亮总管的前哨粮仓",
+   "now": true,
+   "quote": "远处的海滩方向，红色的火光将半边天都烧成了血色。",
+   "pos": 0.968
+  }
+ ],
+ "foreshadow": [
+  {
+   "quote": "在医官署收集脓血的一只大木桶里，不知是谁扔进去了一块废弃的烂肉。夜里冰雪纷飞，寒气逼人，那桶里的水结了一层薄冰。可在那块烂肉边上，密密麻麻地爬着一种黑色的细虫",
+   "note": "出现嗜腐怪虫",
+   "pos": 0.584
+  }
+ ]
+}

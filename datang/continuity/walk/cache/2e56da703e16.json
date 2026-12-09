@@ -1,0 +1,75 @@
+{
+ "v": 1,
+ "n": 301,
+ "fp": "2e56da703e16",
+ "at": "2026-12-10 04:21",
+ "model": "gemini#2/gemini-3.1-flash-lite",
+ "dropped": 0,
+ "total": 7,
+ "time": [
+  {
+   "quote": "贞观年间七月，长安的天气闷热得要滴出水来。",
+   "reign": "贞观",
+   "year": 19,
+   "month": 7,
+   "now": true,
+   "pos": 0.006
+  }
+ ],
+ "people": [
+  {
+   "name": "陆兴汉",
+   "present": true,
+   "status": "活",
+   "title": "海东都护",
+   "title_change": "无",
+   "quote": "陆兴汉站在殿中，厚底皮靴踩在冰凉的青砖上。",
+   "pos": 0.026
+  },
+  {
+   "name": "郑景隆",
+   "present": true,
+   "status": "活",
+   "title": "兵部侍郎",
+   "title_change": "无",
+   "quote": "兵部侍郎郑景隆面色阴鸷，手里紧紧捏着一份户部刚下的审计单",
+   "pos": 0.049
+  },
+  {
+   "name": "李治",
+   "present": true,
+   "status": "活",
+   "title": "皇帝",
+   "title_change": "无",
+   "quote": "李治在高位上身体前倾，目光如利刃般刺向郑景隆。",
+   "pos": 0.39
+  },
+  {
+   "name": "长孙无忌",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "长孙无忌坐在不远处，眼皮低垂，指尖在膝上的玉带上轻轻摩挲",
+   "pos": 0.088
+  },
+  {
+   "name": "赵恒",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "站在队列末尾的一名年轻小吏突然瘫倒在地，他叫赵恒",
+   "pos": 0.404
+  }
+ ],
+ "troops": [],
+ "events": [],
+ "foreshadow": [
+  {
+   "quote": "那底簿原本留了三份，我私藏了一份，就埋在城南义庄的底座下！",
+   "note": "赵恒藏匿了兵部贪腐证据",
+   "pos": 0.436
+  }
+ ]
+}

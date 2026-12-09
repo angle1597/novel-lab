@@ -1,0 +1,71 @@
+{
+ "v": 1,
+ "n": 205,
+ "fp": "e9867885ee1f",
+ "at": "2026-12-10 04:19",
+ "model": "gemini#2/gemini-3.1-flash-lite",
+ "dropped": 0,
+ "total": 7,
+ "time": [],
+ "people": [
+  {
+   "name": "陆兴汉",
+   "present": true,
+   "status": "活",
+   "title": "副总管",
+   "title_change": "无",
+   "quote": "陆兴汉蹲在定远号的甲板上，手里捏着一块红色的矿石粉末。",
+   "pos": 0.009
+  },
+  {
+   "name": "老秦头",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "老秦头凑过来，独眼死死盯着那道红线，眉头拧紧了疙瘩。",
+   "pos": 0.035
+  },
+  {
+   "name": "崔砚",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "崔砚在岸边拿着一块刻有刻度的木板，死死盯着船身的移动轨迹。",
+   "pos": 0.478
+  },
+  {
+   "name": "牛黑子",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "牛黑子坐在横梁上，用一把锋利的剔骨刀，一点点把米团挑起来塞进嘴里。",
+   "pos": 0.385
+  }
+ ],
+ "troops": [
+  {
+   "commander": "陆兴汉",
+   "count": 2000,
+   "scope": "全军",
+   "reason": "无",
+   "quote": "用三百斤木头的重量，买全船两千人的命。",
+   "pos": 0.201
+  }
+ ],
+ "events": [],
+ "foreshadow": [
+  {
+   "quote": "报！侦察兵回报，倭国水军在海域东侧有异常集结，规模远超预期，且有大批运粮船随行！",
+   "note": "倭国水军集结",
+   "pos": 1.0
+  },
+  {
+   "quote": "当年莫离支在北部海岸线秘密造了几艘大船，用来运输特种物资。那些船的底部也有类似的格挡",
+   "note": "高句丽也掌握水密隔舱",
+   "pos": 0.694
+  }
+ ]
+}

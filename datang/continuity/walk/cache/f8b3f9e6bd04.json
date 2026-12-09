@@ -1,0 +1,48 @@
+{
+ "v": 1,
+ "n": 235,
+ "fp": "f8b3f9e6bd04",
+ "at": "2026-12-10 04:24",
+ "model": "gemini/gemini-3.1-flash-lite",
+ "dropped": 0,
+ "total": 4,
+ "time": [],
+ "people": [
+  {
+   "name": "陆兴汉",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "陆兴汉坐在案头，指尖捻着一根削尖的炭条。",
+   "pos": 0.046
+  },
+  {
+   "name": "崔砚",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "崔砚拿着毛笔，在纸上飞快地誊录。",
+   "pos": 0.246
+  },
+  {
+   "name": "阿史那莫贺",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "就在这时，厢房门被推开，阿史那莫贺一身寒气地闯了进来。",
+   "pos": 0.344
+  }
+ ],
+ "troops": [],
+ "events": [],
+ "foreshadow": [
+  {
+   "quote": "他想起陆承业在信中提到的江南木料供给问题，郑家在那边也有小动作。",
+   "note": "郑家在江南的动作",
+   "pos": 0.823
+  }
+ ]
+}

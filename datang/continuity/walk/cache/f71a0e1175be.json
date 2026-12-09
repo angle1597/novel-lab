@@ -1,0 +1,114 @@
+{
+ "v": 1,
+ "n": 180,
+ "fp": "f71a0e1175be",
+ "at": "2026-12-10 04:27",
+ "model": "gemini/gemini-3.1-flash-lite",
+ "dropped": 0,
+ "total": 12,
+ "time": [
+  {
+   "quote": "这一仗还没算完。",
+   "reign": "贞观",
+   "year": 19,
+   "month": 0,
+   "now": true,
+   "pos": 0.836
+  }
+ ],
+ "people": [
+  {
+   "name": "陆兴汉",
+   "present": true,
+   "status": "活",
+   "title": "长史",
+   "title_change": "无",
+   "quote": "陆兴汉迈过门槛，明光铠的铁片在殿内发出清脆的撞击声。",
+   "pos": 0.04
+  },
+  {
+   "name": "百济义慈王",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "百济义慈王缩在王座一侧的暗影里。",
+   "pos": 0.086
+  },
+  {
+   "name": "薛仁贵",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "薛仁贵一身白衣早已被溅上的鲜血染得斑驳，他拎着方天画戟，大步走进殿中。",
+   "pos": 0.151
+  },
+  {
+   "name": "牛黑子",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "大殿外传来沉重的脚步声，牛黑子手里提着一把还在滴血的长刀，满头大汗地跑进来。",
+   "pos": 0.204
+  },
+  {
+   "name": "崔砚",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "崔砚领着几个书记官，捧着几大摞竹简和麻纸走进殿内。",
+   "pos": 0.353
+  },
+  {
+   "name": "阿史那莫贺",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "不仅如此，阿史那莫贺刚从后宫侧门抓到几个漏网之鱼，审问之下，这些人招认有百余名百济顽固贵族半个时辰前，趁乱带着家眷和私产，往周留城的方向逃了。",
+   "pos": 0.43
+  }
+ ],
+ "troops": [
+  {
+   "commander": "牛黑子",
+   "count": 0,
+   "scope": "分队",
+   "reason": "无",
+   "quote": "周边的禁军已经弃械，牛黑子带着人在王宫四周设了防。",
+   "pos": 0.183
+  },
+  {
+   "commander": "薛仁贵",
+   "count": 0,
+   "scope": "分队",
+   "reason": "无",
+   "quote": "薛礼，你现在带白衣营去整顿。",
+   "pos": 0.773
+  }
+ ],
+ "events": [
+  {
+   "kind": "攻占",
+   "target": "泗沘城",
+   "now": true,
+   "quote": "这一仗打得确实快。我原以为还要在城下磨上几天，没想到这火药罐子一炸，连百济的胆都炸碎了。",
+   "pos": 0.328
+  }
+ ],
+ "foreshadow": [
+  {
+   "quote": "如果让他们跑了，后续在海面上的补给线又要被搅得不得安宁。",
+   "note": "周留城贵族逃脱的威胁",
+   "pos": 0.46
+  },
+  {
+   "quote": "三日后，全军往周留城推进。",
+   "note": "下一步军事行动目标",
+   "pos": 0.875
+  }
+ ]
+}

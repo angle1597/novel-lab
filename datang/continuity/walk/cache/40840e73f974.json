@@ -1,0 +1,89 @@
+{
+ "v": 1,
+ "n": 312,
+ "fp": "40840e73f974",
+ "at": "2026-12-10 04:23",
+ "model": "gemini#2/gemini-3.1-flash-lite",
+ "dropped": 0,
+ "total": 9,
+ "time": [
+  {
+   "quote": "冬日北郊校场，寒风掠过平阔的夯土堆，卷起一层薄薄冰霜。",
+   "reign": "贞观",
+   "year": 19,
+   "month": 0,
+   "now": true,
+   "pos": 0.008
+  }
+ ],
+ "people": [
+  {
+   "name": "陆兴汉",
+   "present": true,
+   "status": "活",
+   "title": "大都护",
+   "title_change": "无",
+   "quote": "陆兴汉披着件灰色棉袍，腰间勒着革带。",
+   "pos": 0.064
+  },
+  {
+   "name": "薛仁贵",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "薛仁贵站在他身侧，明光铠映着晨光，透着森然气息。",
+   "pos": 0.086
+  },
+  {
+   "name": "牛黑子",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "牛黑子扯着嗓子吼了一声。",
+   "pos": 0.135
+  },
+  {
+   "name": "王勇",
+   "present": true,
+   "status": "活",
+   "title": "校尉",
+   "title_change": "无",
+   "quote": "一个身形魁梧的新兵校尉站了出来，他叫王勇",
+   "pos": 0.218
+  },
+  {
+   "name": "崔砚",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "陆兴汉对身边的崔砚说",
+   "pos": 0.622
+  }
+ ],
+ "troops": [
+  {
+   "commander": "陆兴汉",
+   "count": 5000,
+   "scope": "全军",
+   "reason": "无",
+   "quote": "五千名白衣营将士已然列阵完毕，黑压压的一片",
+   "pos": 0.022
+  }
+ ],
+ "events": [],
+ "foreshadow": [
+  {
+   "quote": "郑景隆那边的反应速度比预想的要快。",
+   "note": "郑景隆后续可能针对",
+   "pos": 0.792
+  },
+  {
+   "quote": "陆兴汉盯着地面上一个被马蹄踩陷了一半的物件，那是刚才那个骑士掉落的一枚铜钱。",
+   "note": "那枚铜钱有古怪",
+   "pos": 0.99
+  }
+ ]
+}

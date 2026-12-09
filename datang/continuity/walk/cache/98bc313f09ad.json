@@ -1,0 +1,114 @@
+{
+ "v": 1,
+ "n": 126,
+ "fp": "98bc313f09ad",
+ "at": "2026-12-10 04:19",
+ "model": "gemini#2/gemini-3.1-flash-lite",
+ "dropped": 0,
+ "total": 12,
+ "time": [],
+ "people": [
+  {
+   "name": "裴蘅",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "裴蘅手里捧着个粗陶碗，里面的水浑浊得像泥浆，水面上漂着两只死掉的灰老鼠。",
+   "pos": 0.011
+  },
+  {
+   "name": "陆兴汉",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "陆兴汉走到裴蘅身边，看到桌上的药方被揉得不成样子。",
+   "pos": 0.053
+  },
+  {
+   "name": "刘仁轨",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "刘仁轨站在乱石滩上，手里攥着把黄铜水尺，衣摆被风扯得猎猎作响。",
+   "pos": 0.322
+  },
+  {
+   "name": "崔砚",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "崔砚怀揣着蓝皮账本跑过来，额头上全是汗珠。",
+   "pos": 0.445
+  },
+  {
+   "name": "薛仁贵",
+   "present": true,
+   "status": "活",
+   "title": "校尉",
+   "title_change": "无",
+   "quote": "校尉薛仁贵上前一步，抱拳听令。",
+   "pos": 0.449
+  },
+  {
+   "name": "牛黑子",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "牛黑子在旁边插嘴。",
+   "pos": 0.504
+  },
+  {
+   "name": "李勣",
+   "present": true,
+   "status": "活",
+   "title": "大总管",
+   "title_change": "无",
+   "quote": "李勣的大旗在晨雾中若隐若现，他策马走来，身后跟着一队亲兵。",
+   "pos": 0.893
+  }
+ ],
+ "troops": [
+  {
+   "commander": "陆兴汉",
+   "count": 100000,
+   "scope": "全军",
+   "reason": "无",
+   "quote": "他盯着江面，在心中盘算着城内十万人的饮水额度。",
+   "pos": 0.375
+  },
+  {
+   "commander": "陆兴汉",
+   "count": 2000,
+   "scope": "分队",
+   "reason": "无",
+   "quote": "现在只有两千个水囊，分给十万人根本不可能。",
+   "pos": 0.51
+  }
+ ],
+ "events": [
+  {
+   "kind": "其他",
+   "target": "平壤城",
+   "now": true,
+   "quote": "陆兴汉决定不强攻，改为绝水围困。他要把平壤城变成一座巨大的囚笼",
+   "pos": 0.106
+  }
+ ],
+ "foreshadow": [
+  {
+   "quote": "等这江水结冰，他们就只能爬过来送死。",
+   "note": "江水结冰后将出现战机",
+   "pos": 0.386
+  },
+  {
+   "quote": "昨天夜里，我看见城里有火光，那是他们在挖井。",
+   "note": "高句丽守军试图寻找水源",
+   "pos": 0.928
+  }
+ ]
+}

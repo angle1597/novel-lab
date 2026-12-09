@@ -1,0 +1,93 @@
+{
+ "v": 1,
+ "n": 200,
+ "fp": "c283786f7651",
+ "at": "2026-12-10 04:31",
+ "model": "gemini/gemini-3.1-flash-lite",
+ "dropped": 0,
+ "total": 10,
+ "time": [],
+ "people": [
+  {
+   "name": "陆兴汉",
+   "present": true,
+   "status": "活",
+   "title": "长史",
+   "title_change": "无",
+   "quote": "陆兴汉坐在城楼下搭起的粗木案几旁，面前堆着满满一盘竹质算筹。",
+   "pos": 0.02
+  },
+  {
+   "name": "金春秋",
+   "present": true,
+   "status": "活",
+   "title": "新罗相国",
+   "title_change": "无",
+   "quote": "新罗相国金春秋垂着头坐在对面，藏在宽大袖袍里的双手在发颤。",
+   "pos": 0.046
+  },
+  {
+   "name": "金庾信",
+   "present": true,
+   "status": "活",
+   "title": "将军",
+   "title_change": "无",
+   "quote": "金庾信披着重甲站在金春秋身侧，按在佩刀刀柄上的指节因为用力而发白。",
+   "pos": 0.057
+  },
+  {
+   "name": "牛黑子",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "牛黑子抱着横刀站在门廊阴影里，冷笑了一声，手里的刀鞘往青砖上一顿",
+   "pos": 0.305
+  },
+  {
+   "name": "崔砚",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "崔砚双手捧着牛皮筒，额头上渗出一层细密的汗珠。",
+   "pos": 0.449
+  }
+ ],
+ "troops": [
+  {
+   "commander": "刘仁轨",
+   "count": 2000,
+   "scope": "分队",
+   "reason": "无",
+   "quote": "你们出那三千兵马在泗沘城外转了一圈，粮草还是从我大唐的军械库里借的。",
+   "pos": 0.287
+  }
+ ],
+ "events": [
+  {
+   "kind": "受降",
+   "target": "新罗",
+   "now": true,
+   "quote": "金春秋重重地将印章盖在了那份执行细则的末尾。",
+   "pos": 0.397
+  }
+ ],
+ "foreshadow": [
+  {
+   "quote": "若是朝廷的钦差赶在咱们彻底控制对马海峡前到了登州……",
+   "note": "朝廷钦差即将到来",
+   "pos": 0.48
+  },
+  {
+   "quote": "筑紫岛那边的倭人豪族可不是百济降兵，他们手里有成批的生铁弯刀",
+   "note": "将进攻筑紫岛的阻碍",
+   "pos": 0.578
+  },
+  {
+   "quote": "报！刘仁轨将军请长史前往旗舰，先行指航！",
+   "note": "陆兴汉将亲赴前线",
+   "pos": 1.0
+  }
+ ]
+}

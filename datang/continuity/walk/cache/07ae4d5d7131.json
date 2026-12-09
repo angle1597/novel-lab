@@ -1,0 +1,83 @@
+{
+ "v": 1,
+ "n": 308,
+ "fp": "07ae4d5d7131",
+ "at": "2026-12-10 04:22",
+ "model": "gemini/gemini-3.1-flash-lite-preview",
+ "dropped": 0,
+ "total": 8,
+ "time": [
+  {
+   "quote": "八月初九清晨，西市和通利坊附近的几家茶肆里",
+   "reign": "贞观",
+   "year": 19,
+   "month": 8,
+   "now": true,
+   "pos": 0.012
+  }
+ ],
+ "people": [
+  {
+   "name": "陆兴汉",
+   "present": true,
+   "status": "活",
+   "title": "陆都护",
+   "title_change": "无",
+   "quote": "陆兴汉穿着洗得发白的圆领麻袍，手里端着一只边缘磕掉釉皮的粗陶茶碗。",
+   "pos": 0.108
+  },
+  {
+   "name": "牛黑子",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "牛黑子正赤着上身，蹲在一块青石板上，用力地磨着佩刀。",
+   "pos": 0.313
+  },
+  {
+   "name": "薛仁贵",
+   "present": true,
+   "status": "活",
+   "title": "薛将军",
+   "title_change": "无",
+   "quote": "薛将军在后营挑练马队呢。",
+   "pos": 0.638
+  },
+  {
+   "name": "老秦头",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "老秦头正蹲在墙角，用一把小铁锉修整着一块熟铜齿轮。",
+   "pos": 0.81
+  }
+ ],
+ "troops": [
+  {
+   "commander": "陆兴汉",
+   "count": 1000,
+   "scope": "全军",
+   "reason": "无",
+   "quote": "一千名随他回京的白衣营精锐和后勤老兵，就盘踞在这座砖石斑驳的营寨里。",
+   "pos": 0.273
+  },
+  {
+   "commander": "陆兴汉",
+   "count": 30,
+   "scope": "分队",
+   "reason": "无",
+   "quote": "拿我的令箭，去后营调三十名白衣营最可靠的精锐。",
+   "pos": 0.959
+  }
+ ],
+ "events": [],
+ "foreshadow": [
+  {
+   "quote": "今夜子时，我要亲自去趟通利坊十七号仓。",
+   "note": "陆兴汉夜袭仓库窃取账本",
+   "pos": 0.984
+  }
+ ]
+}

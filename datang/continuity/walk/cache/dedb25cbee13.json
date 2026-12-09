@@ -1,0 +1,85 @@
+{
+ "v": 1,
+ "n": 132,
+ "fp": "dedb25cbee13",
+ "at": "2026-12-10 04:20",
+ "model": "gemini/gemini-3.1-flash-lite-preview",
+ "dropped": 0,
+ "total": 9,
+ "time": [],
+ "people": [
+  {
+   "name": "陆兴汉",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "陆兴汉声音哑得像吞了把沙子。",
+   "pos": 0.061
+  },
+  {
+   "name": "崔砚",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "崔砚把厚厚一叠账册摆在案几上，揉着发酸的脖子。",
+   "pos": 0.015
+  },
+  {
+   "name": "老李头",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "老李头把横刀重重拍在桌上。",
+   "pos": 0.092
+  },
+  {
+   "name": "牛黑子",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "牛黑子从一旁的竹简堆里翻找，把一份用炭条写就的记录递了过来。",
+   "pos": 0.168
+  },
+  {
+   "name": "李勣",
+   "present": true,
+   "status": "活",
+   "title": "大总管",
+   "title_change": "无",
+   "quote": "李勣披着厚重的貂裘走了进来。",
+   "pos": 0.398
+  }
+ ],
+ "troops": [
+  {
+   "commander": "陆兴汉",
+   "count": 100000,
+   "scope": "全军",
+   "reason": "无",
+   "quote": "从辽东到平壤，十万大军，消耗粮草四十五万石。",
+   "pos": 0.374
+  }
+ ],
+ "events": [],
+ "foreshadow": [
+  {
+   "quote": "帐外风声呼啸，像是有无数冤魂在哭嚎。",
+   "note": "暗示后续战事艰苦惨烈",
+   "pos": 0.621
+  },
+  {
+   "quote": "郑景隆那边也会越心慌。",
+   "note": "与文官集团矛盾激化",
+   "pos": 0.71
+  },
+  {
+   "quote": "他重新削好了一根新的炭条，在指尖转了一圈。那炭条尖尖的，像是一把匕首。",
+   "note": "陆兴汉反击文官的决心",
+   "pos": 0.909
+  }
+ ]
+}

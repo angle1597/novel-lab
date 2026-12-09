@@ -1,0 +1,39 @@
+{
+ "v": 1,
+ "n": 134,
+ "fp": "afe84a778e8f",
+ "at": "2026-12-10 04:25",
+ "model": "gemini#2/gemma-4-31b-it",
+ "dropped": 0,
+ "total": 3,
+ "time": [],
+ "people": [
+  {
+   "name": "陆兴汉",
+   "present": true,
+   "status": "活",
+   "title": "游击将军",
+   "title_change": "无",
+   "quote": "这种感觉比拿到游击将军的印信，让他心跳得更快",
+   "pos": 0.984
+  },
+  {
+   "name": "裴蘅",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "裴蘅走了进来。她穿着深青色圆领袍，腰间系着简单布带",
+   "pos": 0.192
+  }
+ ],
+ "troops": [],
+ "events": [],
+ "foreshadow": [
+  {
+   "quote": "一定要让父亲裴济想办法帮他转岗。哪怕去京师医署当个管账的",
+   "note": "裴蘅计划帮陆兴汉转岗",
+   "pos": 0.554
+  }
+ ]
+}

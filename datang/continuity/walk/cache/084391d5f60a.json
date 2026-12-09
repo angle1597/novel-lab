@@ -1,0 +1,62 @@
+{
+ "v": 1,
+ "n": 95,
+ "fp": "084391d5f60a",
+ "at": "2026-12-10 04:20",
+ "model": "gemini#2/gemini-3.1-flash-lite-preview",
+ "dropped": 0,
+ "total": 6,
+ "time": [],
+ "people": [
+  {
+   "name": "陆兴汉",
+   "present": true,
+   "status": "活",
+   "title": "都尉",
+   "title_change": "无",
+   "quote": "末将陆兴汉，参见大总管。",
+   "pos": 0.133
+  },
+  {
+   "name": "李勣",
+   "present": true,
+   "status": "活",
+   "title": "大总管",
+   "title_change": "无",
+   "quote": "李勣就坐在火盆后面。",
+   "pos": 0.086
+  },
+  {
+   "name": "刘仁轨",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "那人身形清瘦，眼神中透着一股文官特有的审慎与机敏，正是刚刚抵达乌骨城前线的刘仁轨。",
+   "pos": 0.121
+  }
+ ],
+ "troops": [
+  {
+   "commander": "刘仁轨",
+   "count": 50,
+   "scope": "分队",
+   "reason": "补充",
+   "quote": "我可以调拨五十名水手，由我亲自担保，协助你搬运火药进入攻城阵地。",
+   "pos": 0.651
+  }
+ ],
+ "events": [],
+ "foreshadow": [
+  {
+   "quote": "从现在起，准许你成立一支独立工兵突击队。人数不限，由你自行挑选，直接听命于我",
+   "note": "成立独立工兵突击队",
+   "pos": 0.704
+  },
+  {
+   "quote": "子安，其实我更想知道，除了炸石头，那东西还能用来做什么。",
+   "note": "刘仁轨怀疑火药用途",
+   "pos": 1.0
+  }
+ ]
+}

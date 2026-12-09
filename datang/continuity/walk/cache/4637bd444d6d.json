@@ -1,0 +1,124 @@
+{
+ "v": 1,
+ "n": 199,
+ "fp": "4637bd444d6d",
+ "at": "2026-12-10 04:31",
+ "model": "gemini/gemini-3.1-flash-lite",
+ "dropped": 0,
+ "total": 13,
+ "time": [
+  {
+   "quote": "泗沘港口的晨雾还没散透，一声低沉的号角便从码头木栅楼上直窜出来。",
+   "reign": "贞观",
+   "year": 19,
+   "month": 0,
+   "now": true,
+   "pos": 0.01
+  }
+ ],
+ "people": [
+  {
+   "name": "陆兴汉",
+   "present": true,
+   "status": "活",
+   "title": "长史",
+   "title_change": "无",
+   "quote": "陆兴汉站在码头栈桥的一截圆木上，手里攥着炭条刚削尖的麻纸卷，眉头拧成个疙瘩。",
+   "pos": 0.067
+  },
+  {
+   "name": "牛黑子",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "牛黑子光着膀子，手里拎着根胳膊粗的藤条，在队列前头来回踱步。",
+   "pos": 0.085
+  },
+  {
+   "name": "崔砚",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "崔砚抱着厚厚一叠呈报文书从船坞那边小跑过来，脚底踩在泥地里发出噗嗤噗嗤的声响。",
+   "pos": 0.214
+  },
+  {
+   "name": "老秦头",
+   "present": true,
+   "status": "活",
+   "title": "总造船监",
+   "title_change": "新授",
+   "quote": "老秦头扯着嘶哑的嗓子喊道：“长史！您要的铁钉，老头子我一粒不少全砸进龙骨里了！”",
+   "pos": 0.319
+  },
+  {
+   "name": "薛仁贵",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "薛仁贵穿着一身雪白的明光铠从海防大营那边大步走来。",
+   "pos": 0.412
+  },
+  {
+   "name": "刘仁轨",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "刘仁轨不知何时已经登上了旗舰“远安号”的甲板。",
+   "pos": 0.664
+  }
+ ],
+ "troops": [
+  {
+   "commander": "陆兴汉",
+   "count": 30000,
+   "scope": "全军",
+   "reason": "无",
+   "quote": "三万名折冲府府兵和赶来的劳役已经黑压压地站满了湿冷的滩涂",
+   "pos": 0.026
+  },
+  {
+   "commander": "陆兴汉",
+   "count": 28000,
+   "scope": "分队",
+   "reason": "分兵",
+   "quote": "其余两万八千人马早已按计划分驻在泗沘周边要塞",
+   "pos": 0.039
+  },
+  {
+   "commander": "薛仁贵",
+   "count": 200,
+   "scope": "分队",
+   "reason": "无",
+   "quote": "身后的白衣营两百名精锐个个身背复合弓，腰插短刃。",
+   "pos": 0.421
+  }
+ ],
+ "events": [
+  {
+   "kind": "其他",
+   "target": "处决百济细作",
+   "now": true,
+   "quote": "片刻之后，远处传来一声沉闷的刀锋入肉声。",
+   "pos": 0.645
+  },
+  {
+   "kind": "其他",
+   "target": "大唐船队起航",
+   "now": true,
+   "quote": "陆兴汉将手里的炭条狠狠掷入翻滚的浪涛中。他沉声下令：“起帆！”",
+   "pos": 1.0
+  }
+ ],
+ "foreshadow": [
+  {
+   "quote": "长安那边郑景隆的折子听说已经递到御前了，若是咱们这一去迟迟不回",
+   "note": "朝廷将弹劾陆兴汉",
+   "pos": 0.926
+  }
+ ]
+}

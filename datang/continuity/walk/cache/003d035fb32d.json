@@ -1,0 +1,65 @@
+{
+ "v": 1,
+ "n": 88,
+ "fp": "003d035fb32d",
+ "at": "2026-12-10 04:19",
+ "model": "gemini/gemini-3.1-flash-lite",
+ "dropped": 0,
+ "total": 6,
+ "time": [],
+ "people": [
+  {
+   "name": "陆兴汉",
+   "present": true,
+   "status": "活",
+   "title": "都尉",
+   "title_change": "无",
+   "quote": "陆兴汉蹲在土坡后面，手里攥着半截炭条。",
+   "pos": 0.018
+  },
+  {
+   "name": "牛黑子",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "牛黑子抱着脑袋缩在盾牌后面，嗓门都在抖。",
+   "pos": 0.069
+  },
+  {
+   "name": "老秦头",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "他是个独臂老头，左袖管空荡荡地垂着。手里拎着个磨得发亮的木尺，那是他的宝贝。",
+   "pos": 0.143
+  },
+  {
+   "name": "崔砚",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "崔砚跑了过来，手里拿着一卷草图。",
+   "pos": 0.513
+  }
+ ],
+ "troops": [],
+ "events": [
+  {
+   "kind": "其他",
+   "target": "修筑战壕防御设施",
+   "now": true,
+   "quote": "夜幕降临的时候，战壕终于修好了。一道厚实的土墙横亘在阵前，墙后是整齐的战壕和掩体。",
+   "pos": 0.848
+  }
+ ],
+ "foreshadow": [
+  {
+   "quote": "“都尉，那边的风向变了。”崔砚走过来，低声说道。“敌人好像在调集兵力。”",
+   "note": "敌人准备新一轮攻势",
+   "pos": 1.0
+  }
+ ]
+}

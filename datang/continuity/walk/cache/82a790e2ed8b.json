@@ -1,0 +1,79 @@
+{
+ "v": 1,
+ "n": 33,
+ "fp": "82a790e2ed8b",
+ "at": "2026-12-10 04:25",
+ "model": "gemini#2/gemini-3.1-flash-lite-preview",
+ "dropped": 0,
+ "total": 8,
+ "time": [],
+ "people": [
+  {
+   "name": "裴蘅",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "裴蘅从死卒喉咙里拔出那根细长银针。",
+   "pos": 0.005
+  },
+  {
+   "name": "陆兴汉",
+   "present": true,
+   "status": "活",
+   "title": "都尉",
+   "title_change": "无",
+   "quote": "陆兴汉没吭声，整个人蹲在堆满杂物的长桌边。",
+   "pos": 0.045
+  },
+  {
+   "name": "牛黑子",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "他一把拽住正蹲在地上磨刀的牛黑子。",
+   "pos": 0.108
+  },
+  {
+   "name": "阿史那莫贺",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "阿史那莫贺像个影子似的从墙头落下。",
+   "pos": 0.242
+  },
+  {
+   "name": "李勣",
+   "present": true,
+   "status": "活",
+   "title": "大总管",
+   "title_change": "无",
+   "quote": "大总管李勣正背对着他，手里拿着一块雪白的丝绸，正仔细擦拭着一把短刀上的血迹",
+   "pos": 0.831
+  }
+ ],
+ "troops": [],
+ "events": [
+  {
+   "kind": "其他",
+   "target": "深水井",
+   "now": true,
+   "quote": "那口全城唯一没受污染的深水井塌了，砖石碎块堆成了个冒着黑烟的小包。",
+   "pos": 0.598
+  }
+ ],
+ "foreshadow": [
+  {
+   "quote": "这封油纸密信就在那里，左卫粮料署的红印印在纸上，此刻像块灼热的烙铁。",
+   "note": "粮料署暗通敌军，内部腐败。",
+   "pos": 0.883
+  },
+  {
+   "quote": "有些人跟这帮人混在了一起。他低下头，显得局促不安",
+   "note": "部分突厥人与内鬼勾结。",
+   "pos": 0.69
+  }
+ ]
+}

@@ -1,0 +1,107 @@
+{
+ "v": 1,
+ "n": 310,
+ "fp": "5c6349bcafc2",
+ "at": "2026-12-10 04:22",
+ "model": "gemini#2/gemini-flash-lite-latest",
+ "dropped": 0,
+ "total": 11,
+ "time": [
+  {
+   "quote": "贞观二十三年八月，长安，太极殿。",
+   "reign": "贞观",
+   "year": 23,
+   "month": 8,
+   "now": true,
+   "pos": 0.004
+  }
+ ],
+ "people": [
+  {
+   "name": "陆兴汉",
+   "present": true,
+   "status": "活",
+   "title": "镇东大都护府一个长史",
+   "title_change": "无",
+   "quote": "陆兴汉站在文武百官末尾，身上那件紫色官服是临行前赐的",
+   "pos": 0.03
+  },
+  {
+   "name": "郑景隆",
+   "present": true,
+   "status": "活",
+   "title": "兵部侍郎",
+   "title_change": "无",
+   "quote": "在他前方不远处，兵部侍郎郑景隆微微垂着眼睑",
+   "pos": 0.052
+  },
+  {
+   "name": "李治",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "李治坐在高位上，声音清亮却透着疲惫。",
+   "pos": 0.076
+  },
+  {
+   "name": "王大人",
+   "present": true,
+   "status": "活",
+   "title": "御史中丞",
+   "title_change": "无",
+   "quote": "御史中丞王大人跨步而出，在案几上用力拍击。",
+   "pos": 0.179
+  },
+  {
+   "name": "牛黑子",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "牛黑子抱着蓝皮账本蹲在台阶下，见陆兴汉出来赶紧迎上去。",
+   "pos": 0.608
+  },
+  {
+   "name": "薛仁贵",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "薛仁贵不知何时走了过去，眉头紧锁。",
+   "pos": 0.633
+  },
+  {
+   "name": "崔砚",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "崔砚正整理着从西市传回的字条。",
+   "pos": 0.745
+  },
+  {
+   "name": "老秦头",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "老秦头一瘸一拐冲进院子，手里拎着泥水糊满的包裹。",
+   "pos": 0.878
+  }
+ ],
+ "troops": [],
+ "events": [],
+ "foreshadow": [
+  {
+   "note": "郑家设局暗害",
+   "quote": "我要让陆兴汉算准这笔钱，更要让陛下看清楚，一个比皇帝还了解国库的人，是留不得的。",
+   "pos": 0.739
+  },
+  {
+   "note": "算筹断裂留血迹",
+   "quote": "包裹散开，里面是一块被砸断的算筹。算筹是熟铜做的，上面刻着陆兴汉的名字，中间被利刃齐刷刷切断，断口处残留着干涸血迹。",
+   "pos": 0.912
+  }
+ ]
+}

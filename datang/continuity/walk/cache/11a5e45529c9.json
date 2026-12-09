@@ -1,0 +1,88 @@
+{
+ "v": 1,
+ "n": 99,
+ "fp": "11a5e45529c9",
+ "at": "2026-12-10 04:27",
+ "model": "gemini/gemini-3.1-flash-lite",
+ "dropped": 0,
+ "total": 9,
+ "time": [
+  {
+   "quote": "此时是六月的深夜",
+   "reign": "无",
+   "year": 0,
+   "month": 6,
+   "now": true,
+   "pos": 0.02
+  }
+ ],
+ "people": [
+  {
+   "name": "陆兴汉",
+   "present": true,
+   "status": "活",
+   "title": "折冲都尉",
+   "title_change": "无",
+   "quote": "现在他作为折冲都尉，管着先锋营的粮秣和后勤",
+   "pos": 0.121
+  },
+  {
+   "name": "陆承业",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "负责辎重营的陆承业此时正蜷在不远处的行军床上打盹",
+   "pos": 0.16
+  },
+  {
+   "name": "老秦头",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "老秦头正靠在简易木架上打呼噜",
+   "pos": 0.252
+  },
+  {
+   "name": "裴蘅",
+   "present": true,
+   "status": "活",
+   "title": "医官",
+   "title_change": "无",
+   "quote": "裴蘅正气冲冲地跑过来",
+   "pos": 0.541
+  }
+ ],
+ "troops": [
+  {
+   "commander": "陆兴汉",
+   "count": 0,
+   "scope": "分队",
+   "reason": "无",
+   "quote": "陆兴汉带着陆承业和几个精干士兵回到震动最剧烈的地方",
+   "pos": 0.311
+  }
+ ],
+ "events": [
+  {
+   "kind": "其他",
+   "target": "高句丽地道兵",
+   "now": true,
+   "quote": "那些试图偷袭大营的高句丽地道兵，没能看到大唐士兵的一件甲胄，就被埋在了自己挖掘的坟墓里",
+   "pos": 0.482
+  }
+ ],
+ "foreshadow": [
+  {
+   "quote": "那么在这个营地周围，是否还存在其他的地道？",
+   "note": "营地周围可能还有地道",
+   "pos": 0.924
+  },
+  {
+   "quote": "这帮高句丽人还真是不死心，看来得加快总攻的节奏了。",
+   "note": "将加快总攻节奏",
+   "pos": 1.0
+  }
+ ]
+}

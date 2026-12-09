@@ -1,0 +1,62 @@
+{
+ "v": 1,
+ "n": 140,
+ "fp": "fb28308472ed",
+ "at": "2026-12-10 04:27",
+ "model": "gemini/gemini-3.1-flash-lite",
+ "dropped": 0,
+ "total": 6,
+ "time": [
+  {
+   "quote": "平壤的正月，风像钢针一样往骨缝里钻。",
+   "reign": "贞观",
+   "year": 19,
+   "month": 1,
+   "now": true,
+   "pos": 0.006
+  }
+ ],
+ "people": [
+  {
+   "name": "陆兴汉",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "陆兴汉缩在都护府的书房里，脚边的青铜火盆里劈着干枯的松木",
+   "pos": 0.016
+  },
+  {
+   "name": "崔砚",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "崔砚在旁观陆兴汉的脸色，心中突生慌意。",
+   "pos": 0.314
+  },
+  {
+   "name": "裴蘅",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "裴蘅端着青瓷碗走入，碗中盛温热醒酒汤，漂浮几片干姜。",
+   "pos": 0.472
+  }
+ ],
+ "troops": [],
+ "events": [],
+ "foreshadow": [
+  {
+   "quote": "他转过头，看向正在誊抄的崔砚。“九郎，停止誊抄。现在立刻去把平壤大仓的入库名册拿过来",
+   "note": "陆兴汉准备以账目反击弹劾",
+   "pos": 0.606
+  },
+  {
+   "quote": "“将军！有个自称是高句丽旧贵族的人在营门前，说是有件关于渊盖苏文遗留的私产清单",
+   "note": "疑似敌方诱敌或陷阱",
+   "pos": 0.951
+  }
+ ]
+}

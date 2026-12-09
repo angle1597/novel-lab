@@ -1,0 +1,65 @@
+{
+ "v": 1,
+ "n": 129,
+ "fp": "93d5c60426b8",
+ "at": "2026-12-10 04:20",
+ "model": "gemini#2/gemini-3.1-flash-lite",
+ "dropped": 1,
+ "total": 7,
+ "time": [],
+ "people": [
+  {
+   "name": "陆兴汉",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "陆兴汉率部趁乱冲破了那道残破的城门。",
+   "pos": 0.011
+  },
+  {
+   "name": "薛仁贵",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "薛仁贵正处于这台战争机器最尖锐的齿轮上。",
+   "pos": 0.244
+  },
+  {
+   "name": "崔砚",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "崔砚的声音在旁边响起。",
+   "pos": 0.98
+  }
+ ],
+ "troops": [
+  {
+   "commander": "陆兴汉",
+   "count": 100,
+   "scope": "分队",
+   "reason": "无",
+   "quote": "他带着这百余号人，在漫天硝烟中一头撞进了平壤城的内城。",
+   "pos": 0.023
+  }
+ ],
+ "events": [
+  {
+   "kind": "其他",
+   "target": "平壤城内城",
+   "now": true,
+   "quote": "陆兴汉率部趁乱冲破了那道残破的城门。",
+   "pos": 0.011
+  }
+ ],
+ "foreshadow": [
+  {
+   "quote": "陆兴汉合上账本。……“那个男人在最后时刻没有反抗。”",
+   "note": "渊盖苏文并未完全战败",
+   "pos": 0.969
+  }
+ ]
+}

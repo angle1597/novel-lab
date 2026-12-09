@@ -1,0 +1,71 @@
+{
+ "v": 1,
+ "n": 46,
+ "fp": "2b6c064d2eab",
+ "at": "2026-12-10 04:19",
+ "model": "gemini/gemini-3.1-flash-lite",
+ "dropped": 0,
+ "total": 7,
+ "time": [],
+ "people": [
+  {
+   "name": "陆兴汉",
+   "present": true,
+   "status": "活",
+   "title": "果毅都尉",
+   "title_change": "无",
+   "quote": "陆兴汉从帐中走出来，手里拎着一根细长的马鞭。",
+   "pos": 0.087
+  },
+  {
+   "name": "周正",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "一个穿着锦缎衬里长袍的男人快步走上前来。他是御史台派来监军的周正",
+   "pos": 0.316
+  },
+  {
+   "name": "李勣",
+   "present": true,
+   "status": "活",
+   "title": "大总管",
+   "title_change": "无",
+   "quote": "李勣穿着一件深褐色的行军甲，脸上带着阴沉。",
+   "pos": 0.553
+  },
+  {
+   "name": "裴蘅",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "裴蘅就站在医官署的门廊下，远远地看着这一切。",
+   "pos": 0.836
+  }
+ ],
+ "troops": [
+  {
+   "commander": "陆兴汉",
+   "count": 10000,
+   "scope": "全军",
+   "reason": "无",
+   "quote": "疫病一旦爆发，十万大军变死军，到时候您是打算用这卷文书去挡高句丽人的刀",
+   "pos": 0.478
+  }
+ ],
+ "events": [],
+ "foreshadow": [
+  {
+   "quote": "这次要是没挺过去，咱俩连同这营里的上万人，都得成冰雕了。",
+   "note": "营地可能爆发大规模疫病",
+   "pos": 0.958
+  },
+  {
+   "quote": "那些黑虫，那些诡异的死亡征兆，以及那个被撕碎的弹劾文书。",
+   "note": "军中存在未知的致命疫源",
+   "pos": 0.938
+  }
+ ]
+}

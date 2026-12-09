@@ -1,0 +1,66 @@
+{
+ "v": 1,
+ "n": 215,
+ "fp": "dff41465e73e",
+ "at": "2026-12-10 04:21",
+ "model": "gemini#2/gemini-3.1-flash-lite",
+ "dropped": 0,
+ "total": 6,
+ "time": [],
+ "people": [
+  {
+   "name": "陆兴汉",
+   "present": true,
+   "status": "活",
+   "title": "副总管",
+   "title_change": "无",
+   "quote": "陆兴汉站在“定远”号的船头，双手撑着被风帆绷得笔直的麻绳。",
+   "pos": 0.036
+  },
+  {
+   "name": "薛仁贵",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "薛仁贵的声音从侧后方传来。他今天没穿那身显眼的白衣",
+   "pos": 0.127
+  },
+  {
+   "name": "刘仁轨",
+   "present": true,
+   "status": "活",
+   "title": "大将军",
+   "title_change": "无",
+   "quote": "刘仁轨的声音不大，但在嘈杂的风声和海浪声中，却像是钉子钉进了木头里。",
+   "pos": 0.26
+  },
+  {
+   "name": "牛黑子",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "牛黑子走了过来，手里提着一把鬼头刀，刀刃上沾着血迹，干涸成了暗红色。",
+   "pos": 0.358
+  }
+ ],
+ "troops": [
+  {
+   "commander": "刘仁轨",
+   "count": 12,
+   "scope": "全军",
+   "reason": "无",
+   "quote": "狭窄的水道只有三里宽，能并排走的只有十二艘楼船。",
+   "pos": 0.288
+  }
+ ],
+ "events": [],
+ "foreshadow": [
+  {
+   "quote": "那是倭国在面对绝对劣势时，才会使用的绝死信号。“自杀式火攻。”",
+   "note": "敌方将发动自杀式火攻",
+   "pos": 0.812
+  }
+ ]
+}

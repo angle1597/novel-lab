@@ -1,0 +1,83 @@
+{
+ "v": 1,
+ "n": 90,
+ "fp": "8e1e23d62efb",
+ "at": "2026-12-10 04:19",
+ "model": "gemini#2/gemini-3.1-flash-lite",
+ "dropped": 0,
+ "total": 8,
+ "time": [
+  {
+   "quote": "贞观二十年五月，乌骨城郊。",
+   "reign": "贞观",
+   "year": 20,
+   "month": 5,
+   "now": true,
+   "pos": 0.004
+  }
+ ],
+ "people": [
+  {
+   "name": "陆兴汉",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "陆兴汉刚把那袋发霉的麦豆扔进火盆，指尖还残留着豆壳碎裂后的粗糙感。",
+   "pos": 0.034
+  },
+  {
+   "name": "崔砚",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "崔砚缩在帐角，手里攥着半截快要熄灭的蜡烛，声音在打颤。",
+   "pos": 0.094
+  },
+  {
+   "name": "阿史那莫贺",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "阿史那莫贺的声音从侧后方的草坡上传来。这位突厥骑兵队长正策马在营寨边缘巡逻",
+   "pos": 0.227
+  },
+  {
+   "name": "薛仁贵",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "薛仁贵带着他的先锋营，正从东南方向疾驰而来。",
+   "pos": 0.505
+  }
+ ],
+ "troops": [
+  {
+   "commander": "阿史那莫贺",
+   "count": 200,
+   "scope": "分队",
+   "reason": "无",
+   "quote": "这位突厥骑兵队长正策马在营寨边缘巡逻，此刻正带着他那两百名精锐，在雨幕中快速集结。",
+   "pos": 0.234
+  }
+ ],
+ "events": [
+  {
+   "kind": "其他",
+   "target": "辎重营保卫战",
+   "now": true,
+   "quote": "高句丽的轻骑兵趁着雨夜，像一群从泥沼里钻出来的饿狼，正围着那一排排笨重的粮车疯狂冲撞。",
+   "pos": 0.183
+  }
+ ],
+ "foreshadow": [
+  {
+   "quote": "郑景隆在长安送来的那些烂药和掺沙的麦豆，本就是从这些泥水里一点点抠出来的。",
+   "note": "长安后勤物资作假",
+   "pos": 0.969
+  }
+ ]
+}

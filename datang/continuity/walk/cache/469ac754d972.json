@@ -1,0 +1,106 @@
+{
+ "v": 1,
+ "n": 26,
+ "fp": "469ac754d972",
+ "at": "2026-12-10 04:24",
+ "model": "gemini/gemini-3.1-flash-lite",
+ "dropped": 0,
+ "total": 11,
+ "time": [
+  {
+   "quote": "十天之内，安市城不倒，咱们一起上刑场。",
+   "reign": "贞观",
+   "year": 19,
+   "month": 0,
+   "now": true,
+   "pos": 0.289
+  }
+ ],
+ "people": [
+  {
+   "name": "陆兴汉",
+   "present": true,
+   "status": "活",
+   "title": "都尉",
+   "title_change": "无",
+   "quote": "陆兴汉没搭腔。他弯腰把掉在脚边的半截镇纸捡起来，搁回御案上。",
+   "pos": 0.04
+  },
+  {
+   "name": "崔砚",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "崔砚握着毛笔的手剧烈颤抖，浓墨滴在刚抄好的军令状上，洇出一个黑窟窿。",
+   "pos": 0.012
+  },
+  {
+   "name": "牛黑子",
+   "present": true,
+   "status": "活",
+   "title": "火长",
+   "title_change": "无",
+   "quote": "牛黑子在外头听着动静，掀开帐帘一步跨了进来。",
+   "pos": 0.102
+  },
+  {
+   "name": "老秦头",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "营角的一处避风棚下，老秦头正趴在一张矮木榻上。",
+   "pos": 0.378
+  },
+  {
+   "name": "陆承业",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "嫡兄路过陆兴汉身边时，脚步微微一顿，斜着眼冷笑了一声。",
+   "pos": 0.622
+  },
+  {
+   "name": "阿史那莫贺",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "阿史那莫贺从阴影里钻出来，突厥汉子咧着嘴，露出一口白牙说：“在呢，队正。”",
+   "pos": 0.715
+  }
+ ],
+ "troops": [
+  {
+   "commander": "陆兴汉",
+   "count": 30,
+   "scope": "分队",
+   "reason": "无",
+   "quote": "三十多个残兵蜂拥而上，抢着在麻布上留下红色的痕迹。",
+   "pos": 0.366
+  },
+  {
+   "commander": "阿史那莫贺",
+   "count": 20,
+   "scope": "分队",
+   "reason": "分兵",
+   "quote": "带上二十个力气大的突厥降户，套三辆大车，去后山老窑沟。",
+   "pos": 0.724
+  }
+ ],
+ "events": [],
+ "foreshadow": [
+  {
+   "quote": "后山老窑沟，废铁矿。",
+   "note": "获取制作投石机材料",
+   "pos": 0.682
+  },
+  {
+   "quote": "这玩意儿填进土罐里，点着了比啥都灵，上次在废弃地堡缴获的那些火药试验过",
+   "note": "使用火药攻城",
+   "pos": 0.818
+  }
+ ]
+}

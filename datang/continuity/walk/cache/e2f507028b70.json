@@ -1,0 +1,97 @@
+{
+ "v": 1,
+ "n": 30,
+ "fp": "e2f507028b70",
+ "at": "2026-12-10 04:24",
+ "model": "gemini#2/gemini-3.1-flash-lite",
+ "dropped": 0,
+ "total": 10,
+ "time": [
+  {
+   "quote": "贞观十九年九月廿八清晨，安市城头缓缓降下了那面高句丽人的大旗。",
+   "reign": "贞观",
+   "year": 19,
+   "month": 9,
+   "now": true,
+   "pos": 0.932
+  }
+ ],
+ "people": [
+  {
+   "name": "陆兴汉",
+   "present": true,
+   "status": "重伤",
+   "title": "折冲都尉",
+   "title_change": "新授",
+   "quote": "陆兴汉在安市之战中克敌制胜，且能顾全大局，朕封他为折冲府折冲都尉",
+   "pos": 0.734
+  },
+  {
+   "name": "李世民",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "李世民正站在残破的阁楼下，一身明光铠上染着泥点，手里提着剑",
+   "pos": 0.477
+  },
+  {
+   "name": "牛黑子",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "牛黑子此时正好从后头跑上来，他看见这一幕，大步走上前",
+   "pos": 0.433
+  },
+  {
+   "name": "崔砚",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "崔砚跑过来，袖子上的血糊得硬邦梆的。",
+   "pos": 0.176
+  },
+  {
+   "name": "杨城主",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "杨城主自缚双手，一步一步走了出来。",
+   "pos": 0.846
+  }
+ ],
+ "troops": [
+  {
+   "commander": "陆兴汉",
+   "count": 32000,
+   "scope": "全军",
+   "reason": "战损",
+   "quote": "箭矢，三万两千支；重步兵战损，八百零六人。",
+   "pos": 0.099
+  }
+ ],
+ "events": [
+  {
+   "kind": "攻占",
+   "target": "安市城",
+   "now": true,
+   "quote": "贞观十九年九月廿八清晨，安市城头缓缓降下了那面高句丽人的大旗。",
+   "pos": 0.932
+  }
+ ],
+ "foreshadow": [
+  {
+   "quote": "那口枯井被挖开了。里头整齐码放着三十具早已化为白骨的僧侣尸骸",
+   "note": "枯井下的僧侣白骨与银针",
+   "pos": 0.91
+  },
+  {
+   "quote": "他摸了摸胸口的桃木牌，牌子上有一角缺了口，像是个咬痕。",
+   "note": "桃木牌上的咬痕秘密",
+   "pos": 0.988
+  }
+ ]
+}

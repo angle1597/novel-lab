@@ -1,0 +1,110 @@
+{
+ "v": 1,
+ "n": 275,
+ "fp": "88ec31026917",
+ "at": "2026-12-10 04:24",
+ "model": "gemini/gemini-3.1-flash-lite",
+ "dropped": 0,
+ "total": 12,
+ "time": [
+  {
+   "quote": "贞观二十三年二月，难波宫清算。",
+   "reign": "贞观",
+   "year": 23,
+   "month": 2,
+   "now": true,
+   "pos": 0.748
+  }
+ ],
+ "people": [
+  {
+   "name": "陆兴汉",
+   "present": true,
+   "status": "活",
+   "title": "副总管",
+   "title_change": "无",
+   "quote": "陆兴汉弯腰走进库门，靴底踏在青砖上发出沉闷的撞击声。",
+   "pos": 0.022
+  },
+  {
+   "name": "崔砚",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "崔砚应了一声，从怀里取出那本包着靛蓝粗布的账册。",
+   "pos": 0.045
+  },
+  {
+   "name": "老秦头",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "老秦头则带着两个工匠，肩上扛着撬棍和斧头。",
+   "pos": 0.03
+  },
+  {
+   "name": "牛黑子",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "那管事发出绝望的嚎叫，试图冲上来阻拦，却被牛黑子一只大脚直接踹回了墙角。",
+   "pos": 0.29
+  },
+  {
+   "name": "薛仁贵",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "一队白衣营的精锐校尉在薛仁贵的率领下，如同一道白色的洪流切入了小院。",
+   "pos": 0.382
+  }
+ ],
+ "troops": [
+  {
+   "commander": "薛仁贵",
+   "count": 100,
+   "scope": "分队",
+   "reason": "调走",
+   "quote": "薛礼，带上一百名白衣营，明天跟我去西国的矿山。",
+   "pos": 0.844
+  },
+  {
+   "commander": "金春秋",
+   "count": 3000,
+   "scope": "全军",
+   "reason": "无",
+   "quote": "新罗使者金春秋，带着三千精兵，已经到了难波宫南面五十里的葛城。",
+   "pos": 0.872
+  }
+ ],
+ "events": [
+  {
+   "kind": "其他",
+   "target": "难波宫财库",
+   "now": true,
+   "quote": "沉重的宫廷财库铁锁被砸开，金银铜臭气顺着阴冷的穿堂风迎面扑来。",
+   "pos": 0.007
+  }
+ ],
+ "foreshadow": [
+  {
+   "quote": "新罗使者金春秋，带着三千精兵，已经到了难波宫南面五十里的葛城。",
+   "note": "金春秋带兵前来",
+   "pos": 0.872
+  },
+  {
+   "quote": "那个巡官叫郑子明，是郑景隆的堂侄。",
+   "note": "郑氏派人干扰",
+   "pos": 0.959
+  },
+  {
+   "quote": "告诉兄弟们，把刀磨快点。接下来的账，算筹可能用不上了，得用横刀来算。",
+   "note": "即将发生武力冲突",
+   "pos": 0.989
+  }
+ ]
+}

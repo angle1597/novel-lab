@@ -1,0 +1,93 @@
+{
+ "v": 1,
+ "n": 238,
+ "fp": "8de542c068e3",
+ "at": "2026-12-10 04:25",
+ "model": "gemini#2/gemini-3.1-flash-lite-preview",
+ "dropped": 0,
+ "total": 10,
+ "time": [
+  {
+   "quote": "贞观二十二年十月，清晨的长安空气冷冽。",
+   "reign": "贞观",
+   "year": 22,
+   "month": 10,
+   "now": true,
+   "pos": 0.017
+  }
+ ],
+ "people": [
+  {
+   "name": "陆兴汉",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "陆兴汉站在文武百官的队列末尾，官靴踩在冰冷的石板上",
+   "pos": 0.033
+  },
+  {
+   "name": "郑景隆",
+   "present": true,
+   "status": "活",
+   "title": "兵部侍郎",
+   "title_change": "贬",
+   "quote": "兵部侍郎郑景隆，贪赃枉法，玩忽职守，即刻罢免实职，降一级，罚俸三年。",
+   "pos": 0.303
+  },
+  {
+   "name": "李世民",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "李世民坐于龙椅之上，眉宇间带着倦意。",
+   "pos": 0.09
+  },
+  {
+   "name": "王珪",
+   "present": true,
+   "status": "活",
+   "title": "御史大夫",
+   "title_change": "无",
+   "quote": "御史大夫王珪步出队列，手中捧着那一叠厚厚的卷宗。",
+   "pos": 0.106
+  },
+  {
+   "name": "崔砚",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "两人进了屋，崔砚将一份最新的海东密信摊开。",
+   "pos": 0.46
+  }
+ ],
+ "troops": [],
+ "events": [
+  {
+   "kind": "其他",
+   "target": "郑景隆罢免",
+   "now": true,
+   "quote": "兵部侍郎郑景隆，贪赃枉法，玩忽职守，即刻罢免实职，降一级，罚俸三年。",
+   "pos": 0.303
+  }
+ ],
+ "foreshadow": [
+  {
+   "quote": "陆兴汉，没了木料，我看你在海东怎么造出那艨艟大舰！",
+   "note": "造船木料被郑家控制",
+   "pos": 0.354
+  },
+  {
+   "quote": "在他看来，陆兴汉展现出的这种剥离对手皮肉的狠劲，比那些贪腐的官员更令他忌惮。",
+   "note": "李世民忌惮陆兴汉",
+   "pos": 0.402
+  },
+  {
+   "quote": "在海上。若十日内找不到替代源头，后续的远征计划就得瘫痪。",
+   "note": "十日内必须解决木料",
+   "pos": 0.972
+  }
+ ]
+}

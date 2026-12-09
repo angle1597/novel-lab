@@ -1,0 +1,53 @@
+{
+ "v": 1,
+ "n": 172,
+ "fp": "e0dd0e4ba787",
+ "at": "2026-12-10 04:20",
+ "model": "gemini#2/gemini-3.1-flash-lite",
+ "dropped": 0,
+ "total": 5,
+ "time": [],
+ "people": [
+  {
+   "name": "陆兴汉",
+   "present": true,
+   "status": "活",
+   "title": "长史",
+   "title_change": "无",
+   "quote": "陆兴汉没接刨子，蹲在案几前。",
+   "pos": 0.09
+  },
+  {
+   "name": "老秦头",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "老秦头用仅存的右臂用力砸了一下砧板",
+   "pos": 0.03
+  },
+  {
+   "name": "崔砚",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "崔砚满头大汗地跑进来，手里攥着几根算筹",
+   "pos": 0.232
+  }
+ ],
+ "troops": [],
+ "events": [],
+ "foreshadow": [
+  {
+   "quote": "这批投石机要是砸不开泗沘城，我拿你的旱烟袋抵债。",
+   "note": "投石机攻城成败",
+   "pos": 0.627
+  },
+  {
+   "quote": "若是遇到雨天，这车怕是动不了。",
+   "note": "木材受潮影响战车",
+   "pos": 0.896
+  }
+ ]
+}

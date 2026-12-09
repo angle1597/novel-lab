@@ -1,0 +1,80 @@
+{
+ "v": 1,
+ "n": 158,
+ "fp": "7e8ded70607b",
+ "at": "2026-12-10 04:32",
+ "model": "gemini/gemini-3.1-flash-lite-preview",
+ "dropped": 0,
+ "total": 8,
+ "time": [],
+ "people": [
+  {
+   "name": "陆兴汉",
+   "present": true,
+   "status": "活",
+   "title": "长史",
+   "title_change": "无",
+   "quote": "陆兴汉盯着那卷用麻绳扎着的官文，指节因为用力而泛着青白。",
+   "pos": 0.026
+  },
+  {
+   "name": "崔砚",
+   "present": true,
+   "status": "活",
+   "title": "长史",
+   "title_change": "无",
+   "quote": "崔砚把新核准的度支账册用麻绳打结，见陆兴汉半天没吭声，凑过来低声问了一句。",
+   "pos": 0.039
+  },
+  {
+   "name": "老秦头",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "老秦头提着个敲打得坑坑洼洼的铁锤走了进来。",
+   "pos": 0.116
+  },
+  {
+   "name": "牛黑子",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "牛黑子搓着粗大的手掌，挑亮了油灯。",
+   "pos": 0.011
+  },
+  {
+   "name": "郑元轨",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "郑元轨穿着一身崭新的绯色官袍，腰悬长剑，大步流星地走了进来。",
+   "pos": 0.513
+  }
+ ],
+ "troops": [
+  {
+   "commander": "郑元轨",
+   "count": 50,
+   "scope": "分队",
+   "reason": "无",
+   "quote": "回崔长史的话，足足有五十多骑，全穿着长安带来的明光铠",
+   "pos": 0.428
+  }
+ ],
+ "events": [],
+ "foreshadow": [
+  {
+   "quote": "真正的狠手，不在平壤，而在长安。",
+   "note": "陆兴汉要反攻荥阳郑氏",
+   "pos": 0.914
+  },
+  {
+   "quote": "想把我拉下水？那我们就一起沉到海里去。",
+   "note": "陆兴汉筹谋应对世家",
+   "pos": 1.0
+  }
+ ]
+}

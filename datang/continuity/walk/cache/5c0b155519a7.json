@@ -1,0 +1,80 @@
+{
+ "v": 1,
+ "n": 250,
+ "fp": "5c0b155519a7",
+ "at": "2026-12-10 04:21",
+ "model": "gemini/gemini-3.1-flash-lite",
+ "dropped": 0,
+ "total": 8,
+ "time": [
+  {
+   "quote": "陆兴汉在沙滩上站了整整三个时辰。最后一份修正后的时间表出炉时，天边已现极淡的鱼肚白。",
+   "reign": "无",
+   "year": 0,
+   "month": 0,
+   "now": true,
+   "pos": 0.639
+  }
+ ],
+ "people": [
+  {
+   "name": "陆兴汉",
+   "present": true,
+   "status": "活",
+   "title": "队正",
+   "title_change": "无",
+   "quote": "陆兴汉蹲在湿漉漉的沙地上。",
+   "pos": 0.01
+  },
+  {
+   "name": "崔砚",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "崔砚蹲在旁边。",
+   "pos": 0.032
+  },
+  {
+   "name": "薛仁贵",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "薛仁贵不知何时站在身后，他穿着一身洗得发白的白衣，腰间的横刀在月色下泛着冷光。",
+   "pos": 0.296
+  },
+  {
+   "name": "牛黑子",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "牛黑子从海边跑了回来，脚上沾满了黑色的烂泥。",
+   "pos": 0.404
+  }
+ ],
+ "troops": [
+  {
+   "commander": "陆兴汉",
+   "count": 2000,
+   "scope": "全军",
+   "reason": "无",
+   "quote": "直觉能让你一个人砍翻一百个人，但不能让两千个人在箭雨中安全登陆。",
+   "pos": 0.366
+  }
+ ],
+ "events": [],
+ "foreshadow": [
+  {
+   "quote": "让掩护部队的推进速度放慢，延长他们吸引火力的时间，从四十五息延长到七十五息。",
+   "note": "掩护部队伤亡将增加",
+   "pos": 0.55
+  },
+  {
+   "quote": "由莫贺的情报兵先行潜入，每隔五步插一面小红旗，标出铁蒺藜的密集区。",
+   "note": "部署先遣探路环节",
+   "pos": 0.512
+  }
+ ]
+}

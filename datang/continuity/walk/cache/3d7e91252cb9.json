@@ -1,0 +1,88 @@
+{
+ "v": 1,
+ "n": 62,
+ "fp": "3d7e91252cb9",
+ "at": "2026-12-10 04:24",
+ "model": "gemini#2/gemini-3.1-flash-lite",
+ "dropped": 0,
+ "total": 9,
+ "time": [],
+ "people": [
+  {
+   "name": "陆兴汉",
+   "present": true,
+   "status": "活",
+   "title": "都尉",
+   "title_change": "无",
+   "quote": "陆兴汉站在监斩台的高处，脚下是几块被冻得发青的青砖。",
+   "pos": 0.037
+  },
+  {
+   "name": "牛黑子",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "他带着牛黑子和崔砚，在凛冽的寒风中匆匆赶往营地中央的空地。",
+   "pos": 0.014
+  },
+  {
+   "name": "崔砚",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "他身侧，崔砚抱着那本蓝皮账本，指尖冻得通红。",
+   "pos": 0.049
+  },
+  {
+   "name": "张长贵",
+   "present": true,
+   "status": "死",
+   "title": "安市州粮秣司主簿",
+   "title_change": "无",
+   "quote": "数柄雪亮的横刀同时挥起，在灰蒙蒙的天空下划过一道冰冷的弧线。噗嗤。落地的人头在雪地上溅起点点殷红。",
+   "pos": 0.163
+  },
+  {
+   "name": "薛仁贵",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "薛仁贵站在一旁，按着剑柄，目光如炬。",
+   "pos": 0.402
+  }
+ ],
+ "troops": [
+  {
+   "commander": "陆兴汉",
+   "count": 23200,
+   "scope": "全军",
+   "reason": "无",
+   "quote": "他重新拿起炭条，在账本的最后一页写下一个数字。二万三千二百石。",
+   "pos": 0.854
+  }
+ ],
+ "events": [
+  {
+   "kind": "其他",
+   "target": "安市州粮道审批",
+   "now": true,
+   "quote": "陆兴汉正式将安市州的粮道审批权全部收拢到手中。",
+   "pos": 0.792
+  }
+ ],
+ "foreshadow": [
+  {
+   "quote": "渊盖苏文的死士已经快到了，他们会把安市变成一座巨大的坟墓！",
+   "note": "高句丽死士即将来袭",
+   "pos": 0.224
+  },
+  {
+   "quote": "如果未来出现了严重的后勤失误，他将成为唯一的背锅侠。",
+   "note": "粮权集中带来的风险",
+   "pos": 0.815
+  }
+ ]
+}

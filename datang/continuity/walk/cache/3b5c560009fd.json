@@ -1,0 +1,92 @@
+{
+ "v": 1,
+ "n": 281,
+ "fp": "3b5c560009fd",
+ "at": "2026-12-10 04:27",
+ "model": "gemini/gemini-3.1-flash-lite-preview",
+ "dropped": 0,
+ "total": 9,
+ "time": [
+  {
+   "quote": "四月的难波湾，春雨细得像针，密密麻麻地往甲板上扎。",
+   "reign": "",
+   "year": 0,
+   "month": 4,
+   "now": true,
+   "pos": 0.015
+  }
+ ],
+ "people": [
+  {
+   "name": "陆兴汉",
+   "present": true,
+   "status": "活",
+   "title": "副总管",
+   "title_change": "无",
+   "quote": "陆兴汉将信函揣入怀中，快步走出议事厅，直奔港口栈桥。",
+   "pos": 0.008
+  },
+  {
+   "name": "刘仁轨",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "“副总管，这是昨夜突袭的。”刘仁轨沉着脸走来，甲胄上布满干涸的盐渍。",
+   "pos": 0.069
+  },
+  {
+   "name": "中臣镰足",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "议事厅内，中臣镰足正坐在一张矮几后，面前放着一盏冒着热气的清茶。",
+   "pos": 0.302
+  },
+  {
+   "name": "孝德天皇",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "孝德天皇坐在主位上，神色局促，双手紧紧按在膝盖上，眼神飘忽不定。",
+   "pos": 0.32
+  },
+  {
+   "name": "崔砚",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "崔砚快步上前，将誊抄好的契书铺展在陆兴汉面前。",
+   "pos": 0.517
+  }
+ ],
+ "troops": [
+  {
+   "commander": "陆兴汉",
+   "count": 3,
+   "scope": "分队",
+   "reason": "战损",
+   "quote": "“死的是三个负责押运的弟兄，脖颈上一刀毙命，连反抗的机会都没给。”",
+   "pos": 0.095
+  }
+ ],
+ "events": [
+  {
+   "kind": "其他",
+   "target": "签署水道相关让利契书",
+   "now": true,
+   "quote": "陆兴汉接过毛笔，在契书末尾签下了自己的名字。",
+   "pos": 0.523
+  }
+ ],
+ "foreshadow": [
+  {
+   "quote": "“副总管，港口那边刚传回信儿，第一批解封的货物开始卸载了，但里面有三箱丝绸被人给替换了！”",
+   "note": "解封货物被掉包",
+   "pos": 0.992
+  }
+ ]
+}

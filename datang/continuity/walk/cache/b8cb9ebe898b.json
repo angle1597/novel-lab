@@ -1,0 +1,97 @@
+{
+ "v": 1,
+ "n": 104,
+ "fp": "b8cb9ebe898b",
+ "at": "2026-12-10 04:28",
+ "model": "gemini#2/gemini-3.1-flash-lite-preview",
+ "dropped": 0,
+ "total": 10,
+ "time": [
+  {
+   "quote": "现在正是七月，山风一吹，枯枝败叶哗啦啦响。",
+   "reign": "null",
+   "year": 0,
+   "month": 7,
+   "now": true,
+   "pos": 0.054
+  }
+ ],
+ "people": [
+  {
+   "name": "陆承业",
+   "present": true,
+   "status": "活",
+   "title": "辎重校尉",
+   "title_change": "无",
+   "quote": "他现在是辎重校尉，这趟是去前线送箭矢的。",
+   "pos": 0.069
+  },
+  {
+   "name": "牛黑子",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "后面跟着牛黑子带着三十个步卒和三十个民夫",
+   "pos": 0.082
+  },
+  {
+   "name": "阿莫拔",
+   "present": true,
+   "status": "重伤",
+   "title": "",
+   "title_change": "无",
+   "quote": "阿莫拔捂着肩膀惨叫一声，倒在地上。",
+   "pos": 0.437
+  },
+  {
+   "name": "高延寿",
+   "present": true,
+   "status": "重伤",
+   "title": "",
+   "title_change": "无",
+   "quote": "高延寿被后面射来的一支流矢射中了脖子。",
+   "pos": 0.573
+  },
+  {
+   "name": "薛仁贵",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "只见一个穿着白衣的身影，正从烟雾里冲出来。是薛仁贵。",
+   "pos": 0.74
+  }
+ ],
+ "troops": [
+  {
+   "commander": "牛黑子",
+   "count": 60,
+   "scope": "分队",
+   "reason": "无",
+   "quote": "后面跟着牛黑子带着三十个步卒和三十个民夫",
+   "pos": 0.082
+  },
+  {
+   "commander": "阿莫拔",
+   "count": 300,
+   "scope": "分队",
+   "reason": "无",
+   "quote": "陆承业看了一眼，至少有三百人。",
+   "pos": 0.273
+  }
+ ],
+ "events": [],
+ "foreshadow": [
+  {
+   "quote": "这些车都裹了湿布。",
+   "note": "陆兴汉早有防备",
+   "pos": 0.796
+  },
+  {
+   "quote": "只要你陆承业敢停，我们就敢点。",
+   "note": "高句丽旧部针对辎重队",
+   "pos": 0.492
+  }
+ ]
+}

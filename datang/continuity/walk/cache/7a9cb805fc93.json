@@ -1,0 +1,89 @@
+{
+ "v": 1,
+ "n": 234,
+ "fp": "7a9cb805fc93",
+ "at": "2026-12-10 04:24",
+ "model": "gemini/gemini-3.1-flash-lite",
+ "dropped": 0,
+ "total": 9,
+ "time": [
+  {
+   "quote": "长街上的更漏敲过三响。",
+   "reign": "",
+   "year": 0,
+   "month": 0,
+   "now": true,
+   "pos": 0.003
+  }
+ ],
+ "people": [
+  {
+   "name": "陆兴汉",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "陆兴汉胯下的黑马喷吐着白气，马蹄踩在积了一层薄霜的青石板上",
+   "pos": 0.016
+  },
+  {
+   "name": "牛黑子",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "牛黑子跟得紧，那张并州汉子特有的阔脸在夜色里显得阴沉。",
+   "pos": 0.049
+  },
+  {
+   "name": "老秦头",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "老秦头骑着一头老驴，慢悠悠地跟在后头。",
+   "pos": 0.055
+  },
+  {
+   "name": "郑元则",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "来人是个披着锦缎披风、骑白马的年轻人。这人面白无须，神情阴狠",
+   "pos": 0.694
+  },
+  {
+   "name": "崔砚",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "只是对身后的崔砚低声吩咐",
+   "pos": 0.924
+  }
+ ],
+ "troops": [
+  {
+   "commander": "郑元则",
+   "count": 20,
+   "scope": "全军",
+   "reason": "无",
+   "quote": "急促的马蹄声由远及近，少说也有二十来骑。",
+   "pos": 0.678
+  }
+ ],
+ "events": [],
+ "foreshadow": [
+  {
+   "quote": "郑家在汴仓藏的那万把石粮食，今晚开始，就该发霉了。",
+   "note": "将针对郑家汴仓储粮",
+   "pos": 0.937
+  },
+  {
+   "quote": "霸水演武，那是立了生死状的。你有钱买命，没命去花！",
+   "note": "后续将进行霸水演武",
+   "pos": 0.882
+  }
+ ]
+}

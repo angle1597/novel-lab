@@ -1,0 +1,66 @@
+{
+ "v": 1,
+ "n": 164,
+ "fp": "8122fddd1601",
+ "at": "2026-12-10 04:19",
+ "model": "gemini/gemini-3.1-flash-lite",
+ "dropped": 0,
+ "total": 6,
+ "time": [],
+ "people": [
+  {
+   "name": "陆兴汉",
+   "present": true,
+   "status": "活",
+   "title": "长史",
+   "title_change": "无",
+   "quote": "陆兴汉坐在下首，手指轻轻敲了敲桌面上的蓝皮账本。",
+   "pos": 0.031
+  },
+  {
+   "name": "金春秋",
+   "present": true,
+   "status": "活",
+   "title": "新罗相",
+   "title_change": "无",
+   "quote": "金春秋走进大殿时，在门槛前顿了顿脚。",
+   "pos": 0.006
+  },
+  {
+   "name": "金庾信",
+   "present": true,
+   "status": "活",
+   "title": "上大等",
+   "title_change": "无",
+   "quote": "金庾信则站得笔直，目光如鹰隼般在陆兴汉脸上扫了一圈。",
+   "pos": 0.119
+  },
+  {
+   "name": "李勣",
+   "present": true,
+   "status": "活",
+   "title": "英公",
+   "title_change": "无",
+   "quote": "李勣坐在上位，手里捧着个紫砂茶盏，眼皮都没抬一下。",
+   "pos": 0.101
+  },
+  {
+   "name": "牛黑子",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "牛黑子才从柱子后面探出头，脸上带着得意的笑。",
+   "pos": 0.732
+  }
+ ],
+ "troops": [],
+ "events": [],
+ "foreshadow": [
+  {
+   "quote": "报长史！北门方向有一骑快马，貌似是受了重伤的斥候，正往这边冲！",
+   "note": "北门出现受重伤斥候",
+   "pos": 1.0
+  }
+ ]
+}

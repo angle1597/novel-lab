@@ -1,0 +1,71 @@
+{
+ "v": 1,
+ "n": 209,
+ "fp": "c93157a47741",
+ "at": "2026-12-10 04:19",
+ "model": "gemini#2/gemini-3.1-flash-lite",
+ "dropped": 0,
+ "total": 7,
+ "time": [],
+ "people": [
+  {
+   "name": "陆兴汉",
+   "present": true,
+   "status": "活",
+   "title": "副总管",
+   "title_change": "无",
+   "quote": "陆兴汉大脑剧痛，像被巨锤重击，天旋地转。",
+   "pos": 0.01
+  },
+  {
+   "name": "牛黑子",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "牛黑子发出一声暴吼。他粗壮的双臂死死横在两根支撑梁之间",
+   "pos": 0.088
+  },
+  {
+   "name": "刘仁轨",
+   "present": true,
+   "status": "活",
+   "title": "水军大将",
+   "title_change": "无",
+   "quote": "刘仁轨在舵轮旁狂吼，声音被海风撕得破碎，面色惨白。",
+   "pos": 0.149
+  },
+  {
+   "name": "薛仁贵",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "薛仁贵用身体顶住一块脱落的横梁，鲜血混着雨水从额头流下。",
+   "pos": 0.306
+  }
+ ],
+ "troops": [
+  {
+   "commander": "陆兴汉",
+   "count": 3000,
+   "scope": "分队",
+   "reason": "战损",
+   "quote": "三千张强弩，两百桶硫磺，账本上代表武力的数字变成了海中泡沫。",
+   "pos": 0.803
+  }
+ ],
+ "events": [],
+ "foreshadow": [
+  {
+   "quote": "底舱里装的是远征军最核心的战略物资。三千余张强弩大弓，以及两百桶精炼硫磺。",
+   "note": "重要战争物资损毁",
+   "pos": 0.262
+  },
+  {
+   "quote": "“不确定，但旗语是新罗的密语，对方在等我们。”",
+   "note": "新罗人在海上埋伏",
+   "pos": 0.998
+  }
+ ]
+}

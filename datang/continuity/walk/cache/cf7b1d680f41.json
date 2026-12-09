@@ -1,0 +1,57 @@
+{
+ "v": 1,
+ "n": 206,
+ "fp": "cf7b1d680f41",
+ "at": "2026-12-10 04:19",
+ "model": "gemini#2/gemini-3.1-flash-lite",
+ "dropped": 0,
+ "total": 5,
+ "time": [
+  {
+   "quote": "长安的夕阳正沉下去。",
+   "reign": "贞观",
+   "year": 19,
+   "month": 0,
+   "now": true,
+   "pos": 0.232
+  }
+ ],
+ "people": [
+  {
+   "name": "郑景隆",
+   "present": true,
+   "status": "活",
+   "title": "兵部官吏",
+   "title_change": "无",
+   "quote": "郑景隆靠在宽大的椅背上，手指有节奏地敲击着红木桌面",
+   "pos": 0.044
+  },
+  {
+   "name": "赵诚",
+   "present": true,
+   "status": "活",
+   "title": "兵部门下主事",
+   "title_change": "无",
+   "quote": "坐在对面的幕僚赵诚缩了缩脖子。",
+   "pos": 0.069
+  },
+  {
+   "name": "陆兴汉",
+   "present": true,
+   "status": "活",
+   "title": "队正",
+   "title_change": "无",
+   "quote": "陆兴汉坐在桌前，手里拿着一截削好的炭条，在包着靛蓝粗布的蓝皮账本上记录着。",
+   "pos": 0.951
+  }
+ ],
+ "troops": [],
+ "events": [],
+ "foreshadow": [
+  {
+   "quote": "明日早朝前，准备好所有的清册。",
+   "note": "兵部将弹劾陆兴汉",
+   "pos": 1.0
+  }
+ ]
+}

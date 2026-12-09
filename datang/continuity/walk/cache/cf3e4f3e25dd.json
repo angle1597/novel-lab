@@ -1,0 +1,88 @@
+{
+ "v": 1,
+ "n": 39,
+ "fp": "cf3e4f3e25dd",
+ "at": "2026-12-10 04:27",
+ "model": "gemini/gemini-3.1-flash-lite-preview",
+ "dropped": 0,
+ "total": 9,
+ "time": [
+  {
+   "quote": "十月廿五的辽东，北风像钝刀子在皮肉上刮。",
+   "reign": "贞观",
+   "year": 19,
+   "month": 10,
+   "now": true,
+   "pos": 0.006
+  }
+ ],
+ "people": [
+  {
+   "name": "陆承业",
+   "present": true,
+   "status": "活",
+   "title": "队正",
+   "title_change": "无",
+   "quote": "陆承业缩在翻倒的粮车后，指节冻得发紫，手里紧握着半截断裂的横刀。",
+   "pos": 0.016
+  },
+  {
+   "name": "陆兴汉",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "陆兴汉骑在马上，半张脸被冻出的雪水糊住，他抹了一把，转头看向身侧的薛仁贵。",
+   "pos": 0.207
+  },
+  {
+   "name": "薛仁贵",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "薛仁贵一身白袍，手中方天画戟在寒风里嗡嗡作响。",
+   "pos": 0.216
+  },
+  {
+   "name": "牛黑子",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "牛黑子扛着大盾横冲直撞。",
+   "pos": 0.246
+  }
+ ],
+ "troops": [
+  {
+   "commander": "陆兴汉",
+   "count": 500,
+   "scope": "全军",
+   "reason": "无",
+   "quote": "剩下的五百名唐军骑兵像一把烧红的烙铁，迅速切入高句丽军的腹地。",
+   "pos": 0.265
+  }
+ ],
+ "events": [
+  {
+   "kind": "攻占",
+   "target": "峡谷",
+   "now": true,
+   "quote": "半个时辰后，山谷重归死寂。满地都是残肢和冻僵的马尸，血气透着浓重的腥味。",
+   "pos": 0.276
+  }
+ ],
+ "foreshadow": [
+  {
+   "quote": "图上清晰画着一条从乌骨城通往安市州城内的隐秘暗道，那是地图上从未标注过的死角。",
+   "note": "存在一条通往城内的暗道",
+   "pos": 0.533
+  },
+  {
+   "quote": "信里写着，嫡母在洛阳老宅闹得不可开交，正借口生母旧疾复发，要将她发配往江南的庄园。",
+   "note": "陆兴汉生母处境危急",
+   "pos": 0.457
+  }
+ ]
+}

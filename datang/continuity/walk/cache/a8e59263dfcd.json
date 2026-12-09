@@ -1,0 +1,75 @@
+{
+ "v": 1,
+ "n": 143,
+ "fp": "a8e59263dfcd",
+ "at": "2026-12-10 04:27",
+ "model": "gemini#2/gemini-flash-lite-latest",
+ "dropped": 0,
+ "total": 7,
+ "time": [
+  {
+   "quote": "第四批运粮船在正月十四日靠岸。",
+   "reign": "",
+   "year": 0,
+   "month": 1,
+   "now": true,
+   "pos": 0.336
+  }
+ ],
+ "people": [
+  {
+   "name": "刘仁轨",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "刘仁轨将一份揉皱的文书递给陆兴汉，眉头锁得死紧。",
+   "pos": 0.008
+  },
+  {
+   "name": "陆兴汉",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "陆兴汉正蹲在案几旁，面前铺着那本靛蓝粗布封皮的蓝皮账本。",
+   "pos": 0.029
+  },
+  {
+   "name": "崔砚",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "他让崔砚把这封信原样封好，贴上封泥。",
+   "pos": 0.415
+  },
+  {
+   "name": "赵德",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "那文书叫赵德，是水军里一个不起眼的记录员，平时话不多，总是低着头在账册上写写画画。",
+   "pos": 0.373
+  },
+  {
+   "name": "牛黑子",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "陆兴汉带着牛黑子和几名白衣队精锐，像幽灵一样伏在渠边。",
+   "pos": 0.502
+  }
+ ],
+ "troops": [],
+ "events": [],
+ "foreshadow": [
+  {
+   "quote": "水路得洗干净，因为我们要去的地方，比平壤远得多。",
+   "note": "暗示即将继续远征",
+   "pos": 1.0
+  }
+ ]
+}

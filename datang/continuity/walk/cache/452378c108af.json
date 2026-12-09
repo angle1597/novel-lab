@@ -1,0 +1,93 @@
+{
+ "v": 1,
+ "n": 302,
+ "fp": "452378c108af",
+ "at": "2026-12-10 04:22",
+ "model": "gemini#2/gemini-3.1-flash-lite",
+ "dropped": 0,
+ "total": 10,
+ "time": [
+  {
+   "quote": "深秋的寒意开始渗进作坊的缝隙里。",
+   "reign": "无",
+   "year": 0,
+   "month": 0,
+   "now": true,
+   "pos": 0.713
+  }
+ ],
+ "people": [
+  {
+   "name": "郑景隆",
+   "present": true,
+   "status": "活",
+   "title": "侍郎",
+   "title_change": "无",
+   "quote": "郑景隆站在臣僚之中，手中把玩着一把精巧的折扇",
+   "pos": 0.019
+  },
+  {
+   "name": "陆兴汉",
+   "present": true,
+   "status": "活",
+   "title": "都护",
+   "title_change": "无",
+   "quote": "陆兴汉站在大殿中央，怀里紧紧抱着那本包着靛蓝粗布的账册。",
+   "pos": 0.033
+  },
+  {
+   "name": "李治",
+   "present": true,
+   "status": "活",
+   "title": "皇帝",
+   "title_change": "无",
+   "quote": "李治坐在龙椅上，眉头微蹙，目光在账册和郑景隆之间来回移动。",
+   "pos": 0.096
+  },
+  {
+   "name": "郑元寿",
+   "present": true,
+   "status": "活",
+   "title": "郑氏族长",
+   "title_change": "无",
+   "quote": "郑氏族长郑元寿此时正坐在家中书房，面对着几名族中长老。",
+   "pos": 0.423
+  },
+  {
+   "name": "莫贺",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "莫贺正带着几个士兵在训练场上挥汗如雨。",
+   "pos": 0.885
+  }
+ ],
+ "troops": [],
+ "events": [
+  {
+   "kind": "其他",
+   "target": "专项审计",
+   "now": true,
+   "quote": "专项审计暂缓。陆爱卿先回府休整，此事交给兵部内部复核，结果报给朕即可。",
+   "pos": 0.356
+  }
+ ],
+ "foreshadow": [
+  {
+   "quote": "他需要在下一次早朝之前，找到能够让李治无法忽视的铁证。",
+   "note": "寻找人证以翻案",
+   "pos": 0.845
+  },
+  {
+   "quote": "他转身走向白衣营的驻地。他需要莫贺那些悍勇的突厥兵",
+   "note": "启用白衣营私下抓人",
+   "pos": 0.862
+  },
+  {
+   "quote": "将其中一个名字圈了起来。那是一个在兵部干了二十年却始终没有升迁的底层主簿",
+   "note": "策反兵部小吏",
+   "pos": 0.787
+  }
+ ]
+}

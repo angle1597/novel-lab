@@ -1,0 +1,71 @@
+{
+ "v": 1,
+ "n": 59,
+ "fp": "5cccac935baf",
+ "at": "2026-12-10 04:22",
+ "model": "gemini#2/gemini-3.1-flash-lite-preview",
+ "dropped": 0,
+ "total": 7,
+ "time": [],
+ "people": [
+  {
+   "name": "陆兴汉",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "陆兴汉蹲在帐内的矮凳上，面前那盏豆大的油灯被挡在厚厚的牛皮纸后，光线昏暗且摇晃。",
+   "pos": 0.058
+  },
+  {
+   "name": "牛黑子",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "帐帘被掀开一条缝，牛黑子低头走了进来。",
+   "pos": 0.192
+  },
+  {
+   "name": "薛仁贵",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "半个时辰后，薛仁贵站在营地北侧高地上，手里攥着磨亮的强弓。",
+   "pos": 0.4
+  },
+  {
+   "name": "莫贺",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "身后传来气息，是莫贺。突厥斥候动作极轻，像是一道阴影融入了雪中。",
+   "pos": 0.434
+  },
+  {
+   "name": "崔砚",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "他亲自带着崔砚，守在关键的十字路口，观察着整体的推进情况。",
+   "pos": 0.559
+  }
+ ],
+ "troops": [],
+ "events": [],
+ "foreshadow": [
+  {
+   "quote": "温简不是在找机会撤，他是在找机会把咱们烧死在雪地里。",
+   "note": "温简欲纵火烧营",
+   "pos": 0.283
+  },
+  {
+   "quote": "他们用的是硫磺和猪油调的，这种东西在雪地里点不着，但要是进了粮仓，能烧出一整座火海。",
+   "note": "细作使用特殊火油",
+   "pos": 0.262
+  }
+ ]
+}

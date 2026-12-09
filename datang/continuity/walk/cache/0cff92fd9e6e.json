@@ -1,0 +1,92 @@
+{
+ "v": 1,
+ "n": 181,
+ "fp": "0cff92fd9e6e",
+ "at": "2026-12-10 04:27",
+ "model": "gemini/gemini-3.1-flash-lite",
+ "dropped": 0,
+ "total": 9,
+ "time": [
+  {
+   "quote": "贞观二十二年二月，泗沘城的风雪刚停。",
+   "reign": "贞观",
+   "year": 22,
+   "month": 2,
+   "now": true,
+   "pos": 0.005
+  }
+ ],
+ "people": [
+  {
+   "name": "陆兴汉",
+   "present": true,
+   "status": "活",
+   "title": "长史",
+   "title_change": "无",
+   "quote": "陆兴汉坐在案前，身上那件旧皮袍领口磨得发亮。",
+   "pos": 0.038
+  },
+  {
+   "name": "崔砚",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "崔砚跪坐在侧，手里握着一杆羊毫笔，身旁摆着一个缺了角的陶碗，里面盛着温热的淘米水。",
+   "pos": 0.058
+  },
+  {
+   "name": "高延寿",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "高延寿站在案对面，身上披着甲，那是当初在驻跸山投降后唐军配发的明光铠，擦得锃亮。",
+   "pos": 0.094
+  },
+  {
+   "name": "牛黑子",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "府衙外，牛黑子推门走进来，身上带进一阵冷风。",
+   "pos": 0.359
+  },
+  {
+   "name": "薛仁贵",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "薛礼，把这里挖开。陆兴汉指向那个塌陷点。薛仁贵原本有些不以为意，但看到陆兴汉眼神中的笃定，立刻挥手示意工兵上前。",
+   "pos": 0.674
+  }
+ ],
+ "troops": [
+  {
+   "commander": "陆兴汉",
+   "count": 0,
+   "scope": "全军",
+   "reason": "无",
+   "quote": "薛礼，把所有屯田兵叫来。陆兴汉语气低沉，却透着一股不容违抗的肃杀。",
+   "pos": 0.778
+  }
+ ],
+ "events": [
+  {
+   "kind": "其他",
+   "target": "南岑庄园",
+   "now": true,
+   "quote": "下方竟然是一个深约三丈的地下暗窖，规模之大，足以容纳数百石粮食。",
+   "pos": 0.709
+  }
+ ],
+ "foreshadow": [
+  {
+   "quote": "三日后我们直接带兵压向周留城。",
+   "note": "计划攻打周留城",
+   "pos": 0.954
+  }
+ ]
+}

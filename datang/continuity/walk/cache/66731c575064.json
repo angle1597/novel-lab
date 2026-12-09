@@ -1,0 +1,84 @@
+{
+ "v": 1,
+ "n": 313,
+ "fp": "66731c575064",
+ "at": "2026-12-10 04:24",
+ "model": "gemini#2/gemini-3.1-flash-lite",
+ "dropped": 0,
+ "total": 8,
+ "time": [
+  {
+   "quote": "贞观二十三年十二月，洛阳城外。",
+   "reign": "贞观",
+   "year": 23,
+   "month": 12,
+   "now": true,
+   "pos": 0.004
+  }
+ ],
+ "people": [
+  {
+   "name": "陆兴汉",
+   "present": true,
+   "status": "活",
+   "title": "大都护",
+   "title_change": "无",
+   "quote": "当年的庶子，如今穿着正三品大都护的官袍。",
+   "pos": 0.137
+  },
+  {
+   "name": "陆承业",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "嫡兄陆承业换了身崭新的直裰，脸色苍白，眼神躲闪。",
+   "pos": 0.108
+  },
+  {
+   "name": "裴蘅",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "裴蘅正守在一张屏风旁。",
+   "pos": 0.149
+  },
+  {
+   "name": "文氏",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "文氏坐在屏风后的榻上，正用手帕抹着眼角。",
+   "pos": 0.155
+  },
+  {
+   "name": "崔砚",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "崔砚的身影在门外闪过，他快步走进来，手里攥着一封刚从长安加急送来的文书",
+   "pos": 0.455
+  }
+ ],
+ "troops": [
+  {
+   "commander": "陆兴汉",
+   "count": 0,
+   "scope": "分队",
+   "reason": "调走",
+   "quote": "传令白衣营，明日一早出城。",
+   "pos": 0.949
+  }
+ ],
+ "events": [],
+ "foreshadow": [
+  {
+   "quote": "他盘算着如何在进入长安的五日内，将郑氏在关内的所有粮库周转账册全部翻出来。",
+   "note": "计划回长安清算郑氏粮库账目",
+   "pos": 0.991
+  }
+ ]
+}

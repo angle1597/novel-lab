@@ -1,0 +1,97 @@
+{
+ "v": 1,
+ "n": 174,
+ "fp": "9f1c606cbf74",
+ "at": "2026-12-10 04:20",
+ "model": "gemini#2/gemini-3.1-flash-lite-preview",
+ "dropped": 0,
+ "total": 10,
+ "time": [
+  {
+   "quote": "汉水的秋水泛着粼粼波光，江面宽阔足有数里之遥。",
+   "reign": "贞观",
+   "year": 19,
+   "month": 0,
+   "now": true,
+   "pos": 0.008
+  }
+ ],
+ "people": [
+  {
+   "name": "陆兴汉",
+   "present": true,
+   "status": "活",
+   "title": "长史",
+   "title_change": "无",
+   "quote": "陆兴汉站在高岗上，手里捏着一根削尖的炭条。",
+   "pos": 0.033
+  },
+  {
+   "name": "崔砚",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "身后传来脚步声。崔砚站在那里，手里抱着一摞刚从后勤营领回来的竹编斗笠。",
+   "pos": 0.084
+  },
+  {
+   "name": "金庾信",
+   "present": true,
+   "status": "活",
+   "title": "新罗将军",
+   "title_change": "无",
+   "quote": "旗帜是绿色的，绣着一只衔着草茎的喜鹊。金庾信骑在马上，盔甲上沾着泥土",
+   "pos": 0.169
+  },
+  {
+   "name": "薛仁贵",
+   "present": true,
+   "status": "活",
+   "title": "白衣先锋营先锋",
+   "title_change": "无",
+   "quote": "薛仁贵身披白色重甲，跨骑白马，手中长枪倒提。",
+   "pos": 0.278
+  },
+  {
+   "name": "牛黑子",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "陆兴汉把铁片扔给旁边的牛黑子。",
+   "pos": 0.59
+  }
+ ],
+ "troops": [
+  {
+   "commander": "陆兴汉",
+   "count": 30000,
+   "scope": "全军",
+   "reason": "无",
+   "quote": "圈内是列阵待发的三万唐军。",
+   "pos": 0.045
+  },
+  {
+   "commander": "金庾信",
+   "count": 300,
+   "scope": "分队",
+   "reason": "无",
+   "quote": "我扫了一眼新罗军的阵列。三百人一列",
+   "pos": 0.196
+  }
+ ],
+ "events": [],
+ "foreshadow": [
+  {
+   "quote": "今晚三更，全军打造木筏。从他们意想不到的下风口强渡！",
+   "note": "三更天突袭强渡",
+   "pos": 0.674
+  },
+  {
+   "quote": "信中金庾信建议，在渡江作战时应由大唐军队承担主攻之责，新罗军队则在侧翼另辟蹊径",
+   "note": "新罗军企图避战藏私",
+   "pos": 0.805
+  }
+ ]
+}

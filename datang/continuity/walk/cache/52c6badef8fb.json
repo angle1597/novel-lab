@@ -1,0 +1,71 @@
+{
+ "v": 1,
+ "n": 193,
+ "fp": "52c6badef8fb",
+ "at": "2026-12-10 04:29",
+ "model": "gemini/gemini-3.1-flash-lite",
+ "dropped": 0,
+ "total": 7,
+ "time": [
+  {
+   "quote": "贞观二十二年三月，东海上的风带着湿冷的腥气，平壤码头一片混乱。",
+   "reign": "贞观",
+   "year": 22,
+   "month": 3,
+   "now": true,
+   "pos": 0.009
+  }
+ ],
+ "people": [
+  {
+   "name": "陆兴汉",
+   "present": true,
+   "status": "活",
+   "title": "长史",
+   "title_change": "无",
+   "quote": "陆兴汉站在栈桥边缘，看着远处几艘挂着医署旗帜的小船正顶着风浪靠岸。",
+   "pos": 0.019
+  },
+  {
+   "name": "崔砚",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "崔砚把蓝皮账本抱在怀里，封皮上的靛蓝粗布被海风吹得翻卷。",
+   "pos": 0.038
+  },
+  {
+   "name": "牛黑子",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "牛黑子扛起沉重的药箱，大步走向仓库。",
+   "pos": 0.377
+  }
+ ],
+ "troops": [
+  {
+   "commander": "牛黑子",
+   "count": 20,
+   "scope": "分队",
+   "reason": "无",
+   "quote": "牛黑子领着二十个精壮的辅兵，将一个接一个铁皮包裹的草药箱搬下船。",
+   "pos": 0.444
+  }
+ ],
+ "events": [],
+ "foreshadow": [
+  {
+   "quote": "他需要在三天内，把这几批药材的药性与海船的通风条件结合，重新排出一份远航补给表。",
+   "note": "三日内制定远航补给表",
+   "pos": 0.748
+  },
+  {
+   "quote": "要去那个遥远的地方，不仅需要坚船利炮，更需要一套能抵御海风瘟疫的药方。",
+   "note": "为远征扶桑做准备",
+   "pos": 0.996
+  }
+ ]
+}

@@ -1,0 +1,79 @@
+{
+ "v": 1,
+ "n": 249,
+ "fp": "d8664947dc50",
+ "at": "2026-12-10 04:21",
+ "model": "gemini/gemini-3.1-flash-lite",
+ "dropped": 0,
+ "total": 8,
+ "time": [],
+ "people": [
+  {
+   "name": "陆兴汉",
+   "present": true,
+   "status": "活",
+   "title": "行军大总管",
+   "title_change": "无",
+   "quote": "陆兴汉没去捡。他看着手指上沾满的黑色碳粉，指甲缝里嵌着一道洗不掉的划痕。",
+   "pos": 0.026
+  },
+  {
+   "name": "阿史那莫贺",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "阿史那莫贺站在阴影里，手里攥着一张用油纸裹严实的小物件。",
+   "pos": 0.059
+  },
+  {
+   "name": "崔砚",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "崔砚凑过来，手里拿着新算好的阵型图。",
+   "pos": 0.653
+  },
+  {
+   "name": "刘仁轨",
+   "present": false,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "告诉刘仁轨，调整航向，把主力船队调到侧翼，我要在那片泥滩登陆。",
+   "pos": 0.425
+  }
+ ],
+ "troops": [
+  {
+   "commander": "陆兴汉",
+   "count": 2000,
+   "scope": "全军",
+   "reason": "无",
+   "quote": "三日内，两千人登陆，五千人后勤，算上侧翼登陆的风险，伤亡率大概在一成五。",
+   "pos": 0.612
+  }
+ ],
+ "events": [
+  {
+   "kind": "其他",
+   "target": "补给船",
+   "now": true,
+   "quote": "在旗舰后方，一艘载满货物的补给船突然倾斜，重重拍在浪尖上，发出令人牙酸的断裂声，海面上翻起白色浪花。",
+   "pos": 0.876
+  }
+ ],
+ "foreshadow": [
+  {
+   "quote": "若要过泥滩，得带草垫。那老渔民有办法，能把几十斤重的石头铺在泥上。",
+   "note": "过泥滩的策略",
+   "pos": 0.633
+  },
+  {
+   "quote": "三日内，必须拿下筑紫港！违令者斩！",
+   "note": "限定三日内攻下",
+   "pos": 0.538
+  }
+ ]
+}

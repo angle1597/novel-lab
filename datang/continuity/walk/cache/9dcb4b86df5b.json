@@ -1,0 +1,70 @@
+{
+ "v": 1,
+ "n": 196,
+ "fp": "9dcb4b86df5b",
+ "at": "2026-12-10 04:30",
+ "model": "gemini/gemini-3.1-flash-lite",
+ "dropped": 0,
+ "total": 7,
+ "time": [],
+ "people": [
+  {
+   "name": "陆兴汉",
+   "present": true,
+   "status": "活",
+   "title": "长史",
+   "title_change": "无",
+   "quote": "陆兴汉站在最高处，脚下的皮靴踩着半碎的瓦砾。",
+   "pos": 0.022
+  },
+  {
+   "name": "薛仁贵",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "薛仁贵大步流星地走上台阶，手里提着个黑陶坛子。",
+   "pos": 0.067
+  },
+  {
+   "name": "刘仁轨",
+   "present": true,
+   "status": "活",
+   "title": "水军大将",
+   "title_change": "无",
+   "quote": "正说着，刘仁轨从石阶下踏步上来。",
+   "pos": 0.2
+  }
+ ],
+ "troops": [
+  {
+   "commander": "薛仁贵",
+   "count": 2000,
+   "scope": "分队",
+   "reason": "无",
+   "quote": "陆兴汉说：“薛仁贵，你盯着的那两千个刀手，水性练得怎么样了？”",
+   "pos": 0.165
+  },
+  {
+   "commander": "陆兴汉",
+   "count": 50,
+   "scope": "分队",
+   "reason": "无",
+   "quote": "陆兴汉说：“牛黑子带五十个亲卫守住码头大门”",
+   "pos": 0.975
+  }
+ ],
+ "events": [],
+ "foreshadow": [
+  {
+   "quote": "朝中兵部那帮人最近对咱们在泗沘私自扣留的税粮有些微词",
+   "note": "朝廷文官打算弹劾",
+   "pos": 0.406
+  },
+  {
+   "quote": "今夜三更，水师前营随刘仁轨出海试航",
+   "note": "夜间将进行航海测试",
+   "pos": 0.952
+  }
+ ]
+}

@@ -1,0 +1,79 @@
+{
+ "v": 1,
+ "n": 248,
+ "fp": "bf94c778e989",
+ "at": "2026-12-10 04:21",
+ "model": "gemini/gemini-3.1-flash-lite",
+ "dropped": 0,
+ "total": 8,
+ "time": [],
+ "people": [
+  {
+   "name": "陆兴汉",
+   "present": true,
+   "status": "活",
+   "title": "行军副总管",
+   "title_change": "无",
+   "quote": "陆兴汉死死撑在定远号的甲板上，脚下的木板在剧烈的颠簸中发出吱呀声。",
+   "pos": 0.024
+  },
+  {
+   "name": "老秦头",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "老秦头正蹲在一个木质隔板前。他那只残缺的袖管在风雨中晃荡。",
+   "pos": 0.176
+  },
+  {
+   "name": "牛黑子",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "牛黑子正把一个士兵死死拽在桅杆旁，防止他被甩出去。",
+   "pos": 0.294
+  },
+  {
+   "name": "崔砚",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "崔砚在一旁惊恐地喊道。将军，船快翻了！",
+   "pos": 0.392
+  }
+ ],
+ "troops": [
+  {
+   "commander": "陆兴汉",
+   "count": 0,
+   "scope": "全军",
+   "reason": "无",
+   "quote": "传我的令，全舰队立即采取阶梯阵型！大船在迎风面，小船在背风面！",
+   "pos": 0.304
+  }
+ ],
+ "events": [
+  {
+   "kind": "其他",
+   "target": "风暴",
+   "now": true,
+   "quote": "风暴在持续了近半日后，终于有了减弱的迹象。",
+   "pos": 0.536
+  }
+ ],
+ "foreshadow": [
+  {
+   "quote": "那红光在灰蓝色的海面上显得格外刺眼，像是一只在黑暗中睁开的血色眼睛。",
+   "note": "扶桑敌方发出烽火信号",
+   "pos": 0.722
+  },
+  {
+   "quote": "三短一长，这是典型的约定信号。对方在告知接应部队，我们的位置已经暴露",
+   "note": "敌人知晓我军方位",
+   "pos": 0.851
+  }
+ ]
+}

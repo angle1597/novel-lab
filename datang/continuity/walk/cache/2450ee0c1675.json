@@ -1,0 +1,57 @@
+{
+ "v": 1,
+ "n": 73,
+ "fp": "2450ee0c1675",
+ "at": "2026-12-10 04:26",
+ "model": "gemini/gemini-3.1-flash-lite",
+ "dropped": 0,
+ "total": 5,
+ "time": [],
+ "people": [
+  {
+   "name": "裴蘅",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "裴蘅正盯着一名士兵的腿伤，她的手指在烈酒中浸泡得发白",
+   "pos": 0.057
+  },
+  {
+   "name": "陆兴汉",
+   "present": true,
+   "status": "活",
+   "title": "都尉",
+   "title_change": "无",
+   "quote": "陆兴汉蹲在铺位旁边，手里拿着那本蓝皮账本",
+   "pos": 0.094
+  },
+  {
+   "name": "崔砚",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "崔砚在旁边小提醒：医官署那边说，剩下的药材是预留给各级将领的",
+   "pos": 0.329
+  },
+  {
+   "name": "牛黑子",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "牛黑子穿着一件巨大的皮袍，怀里抱着一个巨大的药箱",
+   "pos": 0.514
+  }
+ ],
+ "troops": [],
+ "events": [],
+ "foreshadow": [
+  {
+   "quote": "其中一名掌握城防密道的将领正计划在春季到来前，通过某种方式与大唐接触。",
+   "note": "高句丽内部密道信息",
+   "pos": 0.965
+  }
+ ]
+}

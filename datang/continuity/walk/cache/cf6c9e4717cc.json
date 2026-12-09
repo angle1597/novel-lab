@@ -1,0 +1,57 @@
+{
+ "v": 1,
+ "n": 236,
+ "fp": "cf6c9e4717cc",
+ "at": "2026-12-10 04:24",
+ "model": "gemini/gemini-3.1-flash-lite",
+ "dropped": 0,
+ "total": 5,
+ "time": [
+  {
+   "quote": "贞观二十二年十月，长安城被一层薄雾笼罩。",
+   "reign": "贞观",
+   "year": 22,
+   "month": 10,
+   "now": true,
+   "pos": 0.005
+  }
+ ],
+ "people": [
+  {
+   "name": "陆兴汉",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "陆兴汉坐在昏暗的屋内，案头点着一盏豆大的油灯。",
+   "pos": 0.011
+  },
+  {
+   "name": "崔砚",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "崔砚接过账本，指尖触碰到粗布的质感。",
+   "pos": 0.065
+  },
+  {
+   "name": "中丞",
+   "present": true,
+   "status": "活",
+   "title": "御史中丞",
+   "title_change": "无",
+   "quote": "御史中丞穿着一件深绯色的官袍，正对着一叠发黄的文书皱眉。",
+   "pos": 0.134
+  }
+ ],
+ "troops": [],
+ "events": [],
+ "foreshadow": [
+  {
+   "quote": "他拿起那截炭条，在地图上的西市位置画了一个小小的叉。",
+   "note": "陆兴汉针对西市有动作",
+   "pos": 1.0
+  }
+ ]
+}

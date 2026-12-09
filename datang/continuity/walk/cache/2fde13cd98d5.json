@@ -1,0 +1,96 @@
+{
+ "v": 1,
+ "n": 157,
+ "fp": "2fde13cd98d5",
+ "at": "2026-12-10 04:32",
+ "model": "gemini/gemini-3.1-flash-lite-preview",
+ "dropped": 0,
+ "total": 10,
+ "time": [],
+ "people": [
+  {
+   "name": "陆兴汉",
+   "present": true,
+   "status": "活",
+   "title": "长史",
+   "title_change": "无",
+   "quote": "陆兴汉坐在太师椅上，手里盘着两枚油亮的核桃。",
+   "pos": 0.049
+  },
+  {
+   "name": "王嗣源",
+   "present": true,
+   "status": "活",
+   "title": "监军御史",
+   "title_change": "无",
+   "quote": "监军御史王嗣源阴测测地按住那份水文表。",
+   "pos": 0.015
+  },
+  {
+   "name": "阿史那莫贺",
+   "present": true,
+   "status": "活",
+   "title": "将军",
+   "title_change": "无",
+   "quote": "阿史那莫贺连通报都没通报，一把掀起粗布棉帘子大步闯了进来。",
+   "pos": 0.204
+  },
+  {
+   "name": "刘仁轨",
+   "present": true,
+   "status": "活",
+   "title": "无",
+   "title_change": "无",
+   "quote": "刘仁轨披着一件沾了水汽的蓑衣，快步走进后堂。",
+   "pos": 0.673
+  },
+  {
+   "name": "薛仁贵",
+   "present": true,
+   "status": "活",
+   "title": "无",
+   "title_change": "无",
+   "quote": "薛仁贵披着一身寒气挑帘而入，手里提着一柄沾了泥雪的横刀。",
+   "pos": 0.778
+  }
+ ],
+ "troops": [
+  {
+   "commander": "阿史那莫贺",
+   "count": 0,
+   "scope": "分队",
+   "reason": "无",
+   "quote": "老子的斥候队就要炸营了！",
+   "pos": 0.233
+  },
+  {
+   "commander": "刘仁轨",
+   "count": 40,
+   "scope": "分队",
+   "reason": "无",
+   "quote": "刘仁轨新整编的四十条平底战船正排成一字长蛇阵，顺着水流进行编队演练。",
+   "pos": 0.616
+  }
+ ],
+ "events": [
+  {
+   "kind": "其他",
+   "target": "水文表",
+   "now": true,
+   "quote": "既然陆长史肯识大体，这图……本官就先带回行馆‘甄别’。",
+   "pos": 0.491
+  }
+ ],
+ "foreshadow": [
+  {
+   "quote": "他若真敢照着那图去海里行船，保准让刘仁轨的战船在沙洲上撞个头破血流。",
+   "note": "王嗣源拿的是假图",
+   "pos": 0.547
+  },
+  {
+   "quote": "崔家既然对那张水文图感兴趣，咱们不妨让他们看得更清楚些。",
+   "note": "陆兴汉欲设局坑崔家",
+   "pos": 0.98
+  }
+ ]
+}

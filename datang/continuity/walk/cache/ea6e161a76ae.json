@@ -1,0 +1,71 @@
+{
+ "v": 1,
+ "n": 141,
+ "fp": "ea6e161a76ae",
+ "at": "2026-12-10 04:27",
+ "model": "gemini/gemini-3.1-flash-lite",
+ "dropped": 0,
+ "total": 7,
+ "time": [
+  {
+   "quote": "这批霉变粮食，共计三千石。入库时间是贞观十九年十月。",
+   "reign": "贞观",
+   "year": 19,
+   "month": 10,
+   "now": false,
+   "pos": 0.64
+  }
+ ],
+ "people": [
+  {
+   "name": "陆兴汉",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "陆兴汉没抬头，手里正剥开一个麻袋口。",
+   "pos": 0.074
+  },
+  {
+   "name": "崔砚",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "崔砚裹紧了身上的羊皮袄，抱着那本蓝皮账本站在门口",
+   "pos": 0.032
+  },
+  {
+   "name": "高仇",
+   "present": false,
+   "status": "死",
+   "title": "",
+   "title_change": "无",
+   "quote": "他死的时候，这批粮就烂在下面。",
+   "pos": 0.677
+  }
+ ],
+ "troops": [
+  {
+   "commander": "火长A",
+   "count": 50,
+   "scope": "分队",
+   "reason": "无",
+   "quote": "火长A，一队，五十人，食量……损耗率……库存……陈粮比例……",
+   "pos": 0.374
+  }
+ ],
+ "events": [],
+ "foreshadow": [
+  {
+   "quote": "这份清单一旦发往长安，就会变成一把钝刀，一点点割开郑景隆的遮羞布。",
+   "note": "将揭发郑景隆",
+   "pos": 0.97
+  },
+  {
+   "quote": "他决定在最恰当的时机，把这个秘密像炸弹一样扔到郑景隆的脸上。",
+   "note": "将利用霉粮反击",
+   "pos": 0.985
+  }
+ ]
+}

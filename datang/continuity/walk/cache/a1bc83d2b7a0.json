@@ -1,0 +1,97 @@
+{
+ "v": 1,
+ "n": 118,
+ "fp": "a1bc83d2b7a0",
+ "at": "2026-12-10 04:32",
+ "model": "gemini/gemini-3.1-flash-lite-preview",
+ "dropped": 0,
+ "total": 10,
+ "time": [],
+ "people": [
+  {
+   "name": "陆兴汉",
+   "present": true,
+   "status": "活",
+   "title": "都尉",
+   "title_change": "无",
+   "quote": "陆兴汉被震得后退两步，脚下的黄土在他靴底地打转。",
+   "pos": 0.042
+  },
+  {
+   "name": "牛黑子",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "牛黑子拎着两桶水冲过来，在陆兴汉身边停下，喘着粗气。",
+   "pos": 0.125
+  },
+  {
+   "name": "裴蘅",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "裴蘅带着医护营的人赶到了，迅速接管了伤员。",
+   "pos": 0.24
+  },
+  {
+   "name": "李勣",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "李勣带着几名将领走过来时，脸色阴沉。",
+   "pos": 0.258
+  },
+  {
+   "name": "老秦头",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "老秦头在不远处清理废墟，他手里拿着一张发黄的旧账单，对着陆兴汉感叹。",
+   "pos": 0.579
+  },
+  {
+   "name": "崔砚",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "傍晚，崔砚捧着几卷账册走进营帐。",
+   "pos": 0.615
+  }
+ ],
+ "troops": [
+  {
+   "commander": "陆兴汉",
+   "count": 5,
+   "scope": "分队",
+   "reason": "战损",
+   "quote": "至少有五六架投石机短期内无法投入使用。",
+   "pos": 0.213
+  }
+ ],
+ "events": [
+  {
+   "kind": "其他",
+   "target": "火药仓殉爆事故",
+   "now": true,
+   "quote": "一声沉闷的巨响撕裂了乌骨城的午后。",
+   "pos": 0.006
+  }
+ ],
+ "foreshadow": [
+  {
+   "quote": "我核对了并州安化仓和辽东中转仓的波动。安化仓在三个月前，莫名亏空了小麦一万两千石",
+   "note": "辽东后勤物资大规模贪腐",
+   "pos": 0.719
+  },
+  {
+   "quote": "他拿起炭条，在那页名单中找到“郑景隆”的名字。他没有写字，重重地画了一个圈。",
+   "note": "郑景隆是幕后黑手",
+   "pos": 0.991
+  }
+ ]
+}

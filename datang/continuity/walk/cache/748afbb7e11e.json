@@ -1,0 +1,83 @@
+{
+ "v": 1,
+ "n": 121,
+ "fp": "748afbb7e11e",
+ "at": "2026-12-10 04:19",
+ "model": "gemini#2/gemini-3.5-flash-lite",
+ "dropped": 0,
+ "total": 8,
+ "time": [],
+ "people": [
+  {
+   "name": "崔砚",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "崔砚掀开帘子冲进来，靴子上沾满了红泥。",
+   "pos": 0.01
+  },
+  {
+   "name": "陆兴汉",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "陆兴汉坐在案几后头，手里削尖的炭条在湿润的麻纸上飞快地勾着数字。",
+   "pos": 0.034
+  },
+  {
+   "name": "李勣",
+   "present": true,
+   "status": "活",
+   "title": "大总管",
+   "title_change": "无",
+   "quote": "李勣脱下斗笠，大步走了进来。",
+   "pos": 0.174
+  },
+  {
+   "name": "薛仁贵",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "话音刚落，薛仁贵掀开帘子走进来。",
+   "pos": 0.321
+  },
+  {
+   "name": "牛黑子",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "牛黑子光着膀子，浑身肌肉虬结，嘴里骂骂咧咧地用肩膀死死顶着车辕。",
+   "pos": 0.46
+  }
+ ],
+ "troops": [
+  {
+   "commander": "陆兴汉",
+   "count": 100000,
+   "scope": "全军",
+   "reason": "无",
+   "quote": "牛车进不来，十万大军的张口嚼子拿什么填？",
+   "pos": 0.045
+  },
+  {
+   "commander": "薛仁贵",
+   "count": 3000,
+   "scope": "分队",
+   "reason": "无",
+   "quote": "老夫把薛礼的白衣先锋营交给你调遣。",
+   "pos": 0.293
+  }
+ ],
+ "events": [],
+ "foreshadow": [
+  {
+   "quote": "真要是饿着肚子到了平壤城下，不用渊盖苏文动手，咱们自己就得哗变。",
+   "note": "若粮绝恐致军中哗变",
+   "pos": 0.421
+  }
+ ]
+}

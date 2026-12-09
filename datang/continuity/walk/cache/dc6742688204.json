@@ -1,0 +1,120 @@
+{
+ "v": 1,
+ "n": 31,
+ "fp": "dc6742688204",
+ "at": "2026-12-10 04:24",
+ "model": "gemini/gemini-3.1-flash-lite-preview",
+ "dropped": 0,
+ "total": 13,
+ "time": [
+  {
+   "quote": "从十九日入城到现在。直属折冲府的一千弟兄，现在能站起来的不到六百。",
+   "reign": "贞观",
+   "year": 19,
+   "month": 0,
+   "now": true,
+   "pos": 0.219
+  }
+ ],
+ "people": [
+  {
+   "name": "陆兴汉",
+   "present": true,
+   "status": "重伤",
+   "title": "队正",
+   "title_change": "无",
+   "quote": "陆兴汉撑着身子想坐起来。伤口牵扯到了背上的肉，冷汗随之流了下来。",
+   "pos": 0.168
+  },
+  {
+   "name": "裴蘅",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "裴蘅的声音听起来有些沙哑。她正低头用银剪子修剪着烛芯。",
+   "pos": 0.052
+  },
+  {
+   "name": "牛黑子",
+   "present": true,
+   "status": "重伤",
+   "title": "",
+   "title_change": "无",
+   "quote": "牛黑子肋骨断了三根。他正蹲在门外那棵老槐树下。",
+   "pos": 0.237
+  },
+  {
+   "name": "老秦头",
+   "present": true,
+   "status": "重伤",
+   "title": "",
+   "title_change": "无",
+   "quote": "老秦头更惨。他的左臂被投石机带下来的碎石砸烂了。现在不得不截了肢。",
+   "pos": 0.265
+  },
+  {
+   "name": "李世民",
+   "present": true,
+   "status": "活",
+   "title": "陛下",
+   "title_change": "无",
+   "quote": "几个亲卫推门而入。李世民一身金色的明光铠走了进来。",
+   "pos": 0.306
+  },
+  {
+   "name": "李勣",
+   "present": true,
+   "status": "活",
+   "title": "大总管",
+   "title_change": "无",
+   "quote": "李勣跟在后面。他手里拿着一份安市州改制的行政文书。",
+   "pos": 0.321
+  },
+  {
+   "name": "长孙无忌",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "长孙无忌从李世民身后走上来。他的面色很凝重。",
+   "pos": 0.523
+  }
+ ],
+ "troops": [
+  {
+   "commander": "陆兴汉",
+   "count": 600,
+   "scope": "全军",
+   "reason": "战损",
+   "quote": "从十九日入城到现在。直属折冲府的一千弟兄，现在能站起来的不到六百。",
+   "pos": 0.219
+  }
+ ],
+ "events": [
+  {
+   "kind": "攻占",
+   "target": "安市城",
+   "now": true,
+   "quote": "这一仗，安市城虽然拿下来了。但代价极大。",
+   "pos": 0.208
+  }
+ ],
+ "foreshadow": [
+  {
+   "quote": "高句丽人在败退前把城内三口水井全都废了。里面扔了死马和脏秽。",
+   "note": "城内饮水中断隐患",
+   "pos": 0.548
+  },
+  {
+   "quote": "图上画着一个被圈红的矿坑。边上用汉字写着一行小篆。生铁。",
+   "note": "发现地下铁矿",
+   "pos": 0.791
+  },
+  {
+   "quote": "老秦头用那粗糙的手指，指着矿坑边缘一个不起眼的符号。",
+   "note": "矿坑藏有额外秘密",
+   "pos": 1.0
+  }
+ ]
+}

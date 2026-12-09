@@ -1,0 +1,79 @@
+{
+ "v": 1,
+ "n": 305,
+ "fp": "9f8de04243a9",
+ "at": "2026-12-10 04:22",
+ "model": "gemini#2/gemini-3.1-flash-lite",
+ "dropped": 0,
+ "total": 8,
+ "time": [
+  {
+   "quote": "时值贞观二十二年五月，难波的梅雨刚过。",
+   "reign": "贞观",
+   "year": 22,
+   "month": 5,
+   "now": true,
+   "pos": 0.433
+  }
+ ],
+ "people": [
+  {
+   "name": "陆兴汉",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "陆兴汉手里正握着削了一半的炭条，蓝皮账本摊在几案上。",
+   "pos": 0.04
+  },
+  {
+   "name": "崔砚",
+   "present": true,
+   "status": "活",
+   "title": "都督府参军",
+   "title_change": "无",
+   "quote": "崔砚跪在冰冷的青砖地上，手中的家族腰牌发出清脆的碎裂声。",
+   "pos": 0.014
+  },
+  {
+   "name": "裴蘅",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "裴蘅端着一只漆木托盘站在门口。",
+   "pos": 0.374
+  }
+ ],
+ "troops": [
+  {
+   "commander": "陆兴汉",
+   "count": 5000,
+   "scope": "全军",
+   "reason": "无",
+   "quote": "海东如今有唐军驻军及被收编的协作部队五千人，粮食盈余六万六千二百石。",
+   "pos": 0.793
+  },
+  {
+   "commander": "崔砚",
+   "count": 30,
+   "scope": "分队",
+   "reason": "无",
+   "quote": "莫贺在城外留了三十个骑卒，专门听你调遣。",
+   "pos": 0.856
+  }
+ ],
+ "events": [],
+ "foreshadow": [
+  {
+   "quote": "他们准备在下周的御前会议上，联合十七位言官，弹劾都护在海东擅立私税、隐匿战利品。",
+   "note": "清河崔氏计划在御前会议弹劾主角",
+   "pos": 0.611
+  },
+  {
+   "quote": "明天进宫见新帝，带上那件补好的战袍。有些伤痕留着，比擦干净更有分量。",
+   "note": "主角将带旧战袍觐见新帝",
+   "pos": 0.928
+  }
+ ]
+}

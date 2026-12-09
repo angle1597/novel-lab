@@ -1,0 +1,88 @@
+{
+ "v": 1,
+ "n": 200,
+ "fp": "0a2625d12fca",
+ "at": "2026-12-10 04:31",
+ "model": "gemini/gemini-3.1-flash-lite",
+ "dropped": 0,
+ "total": 9,
+ "time": [
+  {
+   "quote": "如今长安的圣驾虽然回了翠微宫，但辽东与海东的兵权实打实捏在这些杀伐果断的将领手里。",
+   "reign": "贞观",
+   "year": 19,
+   "month": 0,
+   "now": true,
+   "pos": 0.351
+  }
+ ],
+ "people": [
+  {
+   "name": "陆兴汉",
+   "present": true,
+   "status": "活",
+   "title": "长史",
+   "title_change": "无",
+   "quote": "陆兴汉坐在城楼下搭起的粗木案几旁，面前堆着满满一盘竹质算筹。",
+   "pos": 0.02
+  },
+  {
+   "name": "金春秋",
+   "present": true,
+   "status": "活",
+   "title": "新罗相国",
+   "title_change": "无",
+   "quote": "新罗相国金春秋垂着头坐在对面，藏在宽大袖袍里的双手在发颤。",
+   "pos": 0.047
+  },
+  {
+   "name": "金庾信",
+   "present": true,
+   "status": "活",
+   "title": "金将军",
+   "title_change": "无",
+   "quote": "金庾信披着重甲站在金春秋身侧，按在佩刀刀柄上的指节因为用力而发白。",
+   "pos": 0.057
+  },
+  {
+   "name": "牛黑子",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "牛黑子抱着横刀站在门廊阴影里，冷笑了一声，手里的刀鞘往青砖上一顿",
+   "pos": 0.307
+  },
+  {
+   "name": "崔砚",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "崔砚双手捧着牛皮筒，额头上渗出一层细密的汗珠。",
+   "pos": 0.446
+  }
+ ],
+ "troops": [],
+ "events": [
+  {
+   "kind": "受降",
+   "target": "新罗",
+   "now": true,
+   "quote": "金春秋重重地将印章盖在了那份执行细则的末尾。",
+   "pos": 0.399
+  }
+ ],
+ "foreshadow": [
+  {
+   "quote": "若是朝廷的钦差赶在咱们彻底控制对马海峡前到了登州……",
+   "note": "御史台弹劾威胁",
+   "pos": 0.478
+  },
+  {
+   "quote": "“长史，真要从这里直接打过去吗？”",
+   "note": "准备征讨倭国",
+   "pos": 0.561
+  }
+ ]
+}

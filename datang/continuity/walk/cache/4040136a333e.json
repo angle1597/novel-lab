@@ -1,0 +1,109 @@
+{
+ "v": 1,
+ "n": 257,
+ "fp": "4040136a333e",
+ "at": "2026-12-10 04:22",
+ "model": "gemini/gemini-3.1-flash-lite",
+ "dropped": 0,
+ "total": 11,
+ "time": [
+  {
+   "quote": "按照当地的地理环境和苏我赤狛的人数，对方的库存撑死只能撑五天。现在已经是第四天",
+   "reign": "无",
+   "year": 0,
+   "month": 0,
+   "now": true,
+   "pos": 0.176
+  }
+ ],
+ "people": [
+  {
+   "name": "陆兴汉",
+   "present": true,
+   "status": "活",
+   "title": "大将军",
+   "title_change": "无",
+   "quote": "陆兴汉没有看他。他正盯着案几上的那本蓝皮账本",
+   "pos": 0.029
+  },
+  {
+   "name": "岸边",
+   "present": true,
+   "status": "活",
+   "title": "无",
+   "title_change": "新授",
+   "quote": "卑职，岸边。这个男人是筑紫当地一个极小的豪族首领。",
+   "pos": 0.095
+  },
+  {
+   "name": "崔砚",
+   "present": true,
+   "status": "活",
+   "title": "副总管",
+   "title_change": "无",
+   "quote": "崔砚一直在一旁记录，此时他放下笔，有些疑惑地看着陆兴汉。",
+   "pos": 0.531
+  },
+  {
+   "name": "牛黑子",
+   "present": true,
+   "status": "活",
+   "title": "无",
+   "title_change": "无",
+   "quote": "命令刚出口，牛黑子便大吼一声“得嘞”，带着一股风冲出了军帐。",
+   "pos": 0.651
+  },
+  {
+   "name": "莫贺",
+   "present": true,
+   "status": "活",
+   "title": "无",
+   "title_change": "无",
+   "quote": "莫贺带着二十名精锐，像一群幽灵般潜入了密林。",
+   "pos": 0.681
+  },
+  {
+   "name": "薛仁贵",
+   "present": true,
+   "status": "活",
+   "title": "无",
+   "title_change": "无",
+   "quote": "薛仁贵手里紧握着长刀，目光死死盯着那道灰褐色的侧门。",
+   "pos": 0.709
+  }
+ ],
+ "troops": [
+  {
+   "commander": "陆兴汉",
+   "count": 20,
+   "scope": "分队",
+   "reason": "分兵",
+   "quote": "我需要从白衣营抽出二十个精锐，在明天申时之前，潜入北岸",
+   "pos": 0.369
+  },
+  {
+   "commander": "薛仁贵",
+   "count": 200,
+   "scope": "分队",
+   "reason": "分兵",
+   "quote": "让薛仁贵率领两百名步卒，在后山隐蔽处待命",
+   "pos": 0.64
+  }
+ ],
+ "events": [
+  {
+   "kind": "攻占",
+   "target": "北岸城镇侧门",
+   "now": true,
+   "quote": "一声令下，两百名步卒如洪水般涌入北岸城镇。",
+   "pos": 0.942
+  }
+ ],
+ "foreshadow": [
+  {
+   "quote": "城内乱了！苏我赤狛的亲信在集结，但有三个小豪族见状，正试图向我们投降！",
+   "note": "更多豪族准备投降",
+   "pos": 1.0
+  }
+ ]
+}

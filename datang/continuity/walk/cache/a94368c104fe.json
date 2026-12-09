@@ -1,0 +1,112 @@
+{
+ "v": 1,
+ "n": 159,
+ "fp": "a94368c104fe",
+ "at": "2026-12-10 04:32",
+ "model": "gemini/gemini-3.1-flash-lite-preview",
+ "dropped": 0,
+ "total": 12,
+ "time": [
+  {
+   "quote": "大同江上的冰面直到正月尽头才碎裂",
+   "reign": "贞观",
+   "year": 19,
+   "month": 1,
+   "now": true,
+   "pos": 0.008
+  }
+ ],
+ "people": [
+  {
+   "name": "薛仁贵",
+   "present": true,
+   "status": "活",
+   "title": "校尉",
+   "title_change": "无",
+   "quote": "薛仁贵披着半副残破的明光铠，手里倒提着方天画戟，大步流星地朝点将台走去。",
+   "pos": 0.038
+  },
+  {
+   "name": "郑元轨",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "点将台上的临时案几旁，郑元轨端着个粗瓷茶碗喝茶。",
+   "pos": 0.071
+  },
+  {
+   "name": "陆兴汉",
+   "present": true,
+   "status": "活",
+   "title": "长史",
+   "title_change": "无",
+   "quote": "陆兴汉手里捏着根削尖的炭条，在一册用靛蓝粗布包着封皮的麻纸册子上飞快地划着。",
+   "pos": 0.134
+  },
+  {
+   "name": "牛黑子",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "牛黑子将手中的横刀往地上一摔，铜铃大的眼睛死死盯着郑元轨",
+   "pos": 0.239
+  },
+  {
+   "name": "崔砚",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "崔砚应了一声，抱着一叠麻纸快步走过来。",
+   "pos": 0.346
+  },
+  {
+   "name": "裴蘅",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "裴蘅带着两名军医署的女医，提着装满烈酒和麻布的药箱走过来。",
+   "pos": 0.376
+  },
+  {
+   "name": "陆承业",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "远处跑来一匹快马，马背上坐着陆承业。",
+   "pos": 0.42
+  }
+ ],
+ "troops": [
+  {
+   "commander": "薛仁贵",
+   "count": 50,
+   "scope": "分队",
+   "reason": "无",
+   "quote": "他那张被刀风吹粗的脸上满是寒霜，身后的白衣先锋营五十名悍卒紧紧跟随",
+   "pos": 0.048
+  }
+ ],
+ "events": [],
+ "foreshadow": [
+  {
+   "quote": "郑家在洛阳的宅子这几日可不太平。",
+   "note": "郑家在洛阳势力动荡",
+   "pos": 0.512
+  },
+  {
+   "quote": "几艘未挂旗号的商船在码头频繁接头，疑似有敌方细作在潜伏",
+   "note": "疑似有敌方细作潜伏",
+   "pos": 0.96
+  },
+  {
+   "quote": "平壤，将成为他跳向大海的唯一跳板。",
+   "note": "陆兴汉将进军海上",
+   "pos": 1.0
+  }
+ ]
+}

@@ -1,0 +1,62 @@
+{
+ "v": 1,
+ "n": 111,
+ "fp": "cbe31ad39afc",
+ "at": "2026-12-10 04:30",
+ "model": "gemini/gemini-3.1-flash-lite-preview",
+ "dropped": 0,
+ "total": 6,
+ "time": [
+  {
+   "quote": "八月的辽东风里已经带上了明显的凉意。",
+   "reign": "贞观",
+   "year": 20,
+   "month": 8,
+   "now": true,
+   "pos": 0.338
+  }
+ ],
+ "people": [
+  {
+   "name": "陆兴汉",
+   "present": true,
+   "status": "活",
+   "title": "游击将军",
+   "title_change": "新授",
+   "quote": "圣上的旨意，因你在安市、乌骨城连续转输有功，破除粮道死局，特敕授你为正四品下游击将军",
+   "pos": 0.039
+  },
+  {
+   "name": "李勣",
+   "present": true,
+   "status": "活",
+   "title": "行军大总管",
+   "title_change": "无",
+   "quote": "李勣将一纸带有兵部大印的任命文书拍在桌案上，墨迹甚至还没完全干透",
+   "pos": 0.011
+  },
+  {
+   "name": "崔砚",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "崔砚早就在帐内等着。这小子的书桌上堆满了麻纸和算筹",
+   "pos": 0.374
+  }
+ ],
+ "troops": [],
+ "events": [],
+ "foreshadow": [
+  {
+   "quote": "郑景隆这是在试探我的底线，看我敢不敢接这个游击将军的差事。",
+   "note": "郑景隆试探陆兴汉",
+   "pos": 0.819
+  },
+  {
+   "quote": "长安的仗，等回了长安再打。眼下，谁也别想挡着老子打平壤。",
+   "note": "陆兴汉决心对抗朝廷审计",
+   "pos": 0.987
+  }
+ ]
+}

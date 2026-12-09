@@ -1,0 +1,97 @@
+{
+ "v": 1,
+ "n": 61,
+ "fp": "4db284473eaf",
+ "at": "2026-12-10 04:24",
+ "model": "gemini#2/gemma-4-31b-it",
+ "dropped": 0,
+ "total": 10,
+ "time": [
+  {
+   "quote": "贞观二十年一月十二日，粮秣司上报麦豆损耗三石",
+   "reign": "贞观",
+   "year": 20,
+   "month": 1,
+   "now": false,
+   "pos": 0.542
+  }
+ ],
+ "people": [
+  {
+   "name": "陆兴汉",
+   "present": true,
+   "status": "活",
+   "title": "都尉",
+   "title_change": "无",
+   "quote": "陆兴汉迈进库房，靴底踩在冻土上，发出咯吱咯吱的声响。",
+   "pos": 0.069
+  },
+  {
+   "name": "牛黑子",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "牛黑子一边骂着，一边抹了一把脸上的残雪",
+   "pos": 0.054
+  },
+  {
+   "name": "张长贵",
+   "present": true,
+   "status": "活",
+   "title": "账房小吏",
+   "title_change": "无",
+   "quote": "账房张长贵结结巴巴地解释着，眼神不住地往库房角落的暗格里瞥。",
+   "pos": 0.136
+  },
+  {
+   "name": "崔砚",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "崔砚紧随其后，手里紧紧抱着那本被兵们称为“蓝皮账本”的册子。",
+   "pos": 0.192
+  },
+  {
+   "name": "薛仁贵",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "薛仁贵不知何时已经站在了库房侧门，他甚至连甲胄的撞击声都没发出",
+   "pos": 0.435
+  },
+  {
+   "name": "年轻小吏",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "一个年轻小吏突然暴起。那人从怀里猛地抽出一把藏在暗格里的短刀",
+   "pos": 0.412
+  }
+ ],
+ "troops": [],
+ "events": [
+  {
+   "kind": "其他",
+   "target": "粮秣司",
+   "now": true,
+   "quote": "按军法，倒卖前线冬储军粮者，就地正法，不用等呈报长安了。",
+   "pos": 1.0
+  }
+ ],
+ "foreshadow": [
+  {
+   "quote": "如果现在进行大规模清洗，可能会影响到接下来的春季动员",
+   "note": "清洗内奸影响春季动员",
+   "pos": 0.731
+  },
+  {
+   "quote": "等到高句丽的援军真的压下来，这安市冬营的胃，就会变成敌人的陷阱。",
+   "note": "高句丽援军将至",
+   "pos": 0.749
+  }
+ ]
+}

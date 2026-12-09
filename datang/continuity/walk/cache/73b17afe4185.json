@@ -1,0 +1,80 @@
+{
+ "v": 1,
+ "n": 81,
+ "fp": "73b17afe4185",
+ "at": "2026-12-10 04:19",
+ "model": "gemini/gemini-3.5-flash-lite",
+ "dropped": 0,
+ "total": 8,
+ "time": [],
+ "people": [
+  {
+   "name": "陆兴汉",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "陆兴汉站在一旁，闻到了这股味道，下意识地屏住呼吸",
+   "pos": 0.041
+  },
+  {
+   "name": "李勣",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "李勣扯过黄麻纸，粗糙的老手在火把下抖了一下。",
+   "pos": 0.025
+  },
+  {
+   "name": "张亮",
+   "present": false,
+   "status": "死",
+   "title": "平壤道行军大总管",
+   "title_change": "无",
+   "quote": "平壤道行军大总管张亮，在长安以谋反罪伏诛。",
+   "pos": 0.064
+  },
+  {
+   "name": "郑景隆",
+   "present": false,
+   "status": "活",
+   "title": "兵部侍郎",
+   "title_change": "无",
+   "quote": "兵部侍郎郑景隆巴不得往辽东塞个不懂水战的草包",
+   "pos": 0.108
+  },
+  {
+   "name": "刘仁轨",
+   "present": true,
+   "status": "活",
+   "title": "行军水军副总管",
+   "title_change": "新授",
+   "quote": "着刘仁轨为行军水军副总管，即日接管登州水营。",
+   "pos": 0.4
+  },
+  {
+   "name": "崔砚",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "崔砚眼疾手快，一把扶住他的胳膊。",
+   "pos": 0.432
+  }
+ ],
+ "troops": [],
+ "events": [],
+ "foreshadow": [
+  {
+   "quote": "张亮一死，大唐水军的帅印就空了。",
+   "note": "水军帅印空缺",
+   "pos": 0.084
+  },
+  {
+   "quote": "陆兴汉，你带你的折冲府配合他，先把鸭绿水口的航道给老夫扫干净。",
+   "note": "配合扫清航道",
+   "pos": 0.41
+  }
+ ]
+}

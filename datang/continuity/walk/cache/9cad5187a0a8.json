@@ -1,0 +1,58 @@
+{
+ "v": 1,
+ "n": 239,
+ "fp": "9cad5187a0a8",
+ "at": "2026-12-10 04:25",
+ "model": "gemini#2/gemini-3.1-flash-lite-preview",
+ "dropped": 0,
+ "total": 6,
+ "time": [],
+ "people": [
+  {
+   "name": "陆兴汉",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "陆兴汉站在街角，靴底还沾着太极殿前的积泥。",
+   "pos": 0.024
+  },
+  {
+   "name": "裴蘅",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "他侧过头，看着身边的裴蘅。",
+   "pos": 0.028
+  },
+  {
+   "name": "崔砚",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "崔砚便急匆匆从巷子深处钻了出来。",
+   "pos": 0.2
+  }
+ ],
+ "troops": [],
+ "events": [],
+ "foreshadow": [
+  {
+   "quote": "我要的是药，是能让远征军在深海里活下来的药。",
+   "note": "建立独立医药补给线",
+   "pos": 0.447
+  },
+  {
+   "quote": "我就直接在海东寻找替代方案。虽然杂木不行，但海东有大量的坚硬杉木",
+   "note": "绕过兵部木材限制",
+   "pos": 0.663
+  },
+  {
+   "quote": "水密隔舱和硬帆这些技术，才是他真正的护身符。",
+   "note": "核心造船技术应用",
+   "pos": 0.693
+  }
+ ]
+}

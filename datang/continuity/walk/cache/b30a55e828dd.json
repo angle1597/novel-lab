@@ -1,0 +1,98 @@
+{
+ "v": 1,
+ "n": 271,
+ "fp": "b30a55e828dd",
+ "at": "2026-12-10 04:24",
+ "model": "gemini/gemini-3.1-flash-lite",
+ "dropped": 0,
+ "total": 10,
+ "time": [
+  {
+   "quote": "二月的难波港，海风里裹着没散透的寒气。",
+   "reign": "贞观",
+   "year": 22,
+   "month": 2,
+   "now": true,
+   "pos": 0.005
+  }
+ ],
+ "people": [
+  {
+   "name": "陆兴汉",
+   "present": true,
+   "status": "活",
+   "title": "行军副总管",
+   "title_change": "无",
+   "quote": "陆兴汉抬起头。他用手里那根刚削好的炭条在账本上划了一道，没有立刻接话。",
+   "pos": 0.116
+  },
+  {
+   "name": "金春秋",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "在他对面，新罗使者金春秋一身锦袍。他正用那双精明的眼睛，反复扫视着陆兴汉案头上那一堆凌乱的竹制算筹。",
+   "pos": 0.042
+  },
+  {
+   "name": "薛仁贵",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "薛仁贵按着横刀，像尊石像般立在陆兴汉身后，目光锐利。",
+   "pos": 0.052
+  },
+  {
+   "name": "李勣",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "李勣坐在主位，手里把玩着一只粗陶茶碗。他的眼神一直落在陆兴汉那本摊开的蓝皮账本上。",
+   "pos": 0.064
+  },
+  {
+   "name": "中大兄皇子",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "中大兄皇子跪坐在下首，脊背挺得笔直。",
+   "pos": 0.023
+  },
+  {
+   "name": "崔砚",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "崔砚坐在一旁，握着毛笔的手抖了一下，一滴墨汁洇在了公文上。",
+   "pos": 0.19
+  }
+ ],
+ "troops": [
+  {
+   "commander": "新罗",
+   "count": 30000,
+   "scope": "全军",
+   "reason": "无",
+   "quote": "“大唐天威降临扶桑，新罗身为属国，出兵三万协助截断海路，折损将士千余人。”",
+   "pos": 0.097
+  }
+ ],
+ "events": [],
+ "foreshadow": [
+  {
+   "quote": "金春秋要把这张牌送到长安，去冲击陆兴汉在朝中的名声。",
+   "note": "金春秋计划陷害陆兴汉",
+   "pos": 0.667
+  },
+  {
+   "quote": "如果清河崔氏能在这个时候通过他，在未来的海东贸易中分一杯羹",
+   "note": "崔氏意图染指海东贸易",
+   "pos": 0.847
+  }
+ ]
+}

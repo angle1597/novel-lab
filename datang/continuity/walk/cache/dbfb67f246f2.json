@@ -1,0 +1,79 @@
+{
+ "v": 1,
+ "n": 65,
+ "fp": "dbfb67f246f2",
+ "at": "2026-12-10 04:25",
+ "model": "gemini/gemini-3.1-flash-lite",
+ "dropped": 0,
+ "total": 8,
+ "time": [],
+ "people": [
+  {
+   "name": "陆兴汉",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "陆兴汉站在地窨子的边缘，目光冷冽。",
+   "pos": 0.159
+  },
+  {
+   "name": "牛黑子",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "牛黑子反应最快。他正拎着一柄沉重的铁匠大锤在掩体附近巡视",
+   "pos": 0.1
+  },
+  {
+   "name": "薛仁贵",
+   "present": false,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "快传给薛礼，让他率部封锁东南营外围的所有出入口",
+   "pos": 0.328
+  },
+  {
+   "name": "崔砚",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "陆兴汉回头看向掩体边缘的崔砚。崔砚抱着蓝皮账本",
+   "pos": 0.785
+  }
+ ],
+ "troops": [
+  {
+   "commander": "死士",
+   "count": 300,
+   "scope": "全军",
+   "reason": "无",
+   "quote": "对方派出的死士大约有三百人，目前已经破土而出的约有两百人。",
+   "pos": 0.496
+  }
+ ],
+ "events": [
+  {
+   "kind": "其他",
+   "target": "冬营地窨子",
+   "now": true,
+   "quote": "地下的死士像一群嗅到了血味的土拨鼠，成批地破土而出",
+   "pos": 0.077
+  }
+ ],
+ "foreshadow": [
+  {
+   "quote": "若从上游注入大量液体，液体会顺着坡度填满所有分支地道。",
+   "note": "利用水淹地道封锁死士",
+   "pos": 0.67
+  },
+  {
+   "quote": "只要能将敌人引导至预定区域，就能发挥防守反击的威力。",
+   "note": "计划利用地势进行反击",
+   "pos": 0.198
+  }
+ ]
+}

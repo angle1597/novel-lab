@@ -1,0 +1,85 @@
+{
+ "v": 1,
+ "n": 57,
+ "fp": "d667e10e45aa",
+ "at": "2026-12-10 04:22",
+ "model": "gemini/gemini-3.1-flash-lite",
+ "dropped": 0,
+ "total": 9,
+ "time": [
+  {
+   "quote": "十月转运麦豆损耗的那一页",
+   "reign": "贞观",
+   "year": 19,
+   "month": 10,
+   "now": false,
+   "pos": 0.561
+  }
+ ],
+ "people": [
+  {
+   "name": "陆兴汉",
+   "present": true,
+   "status": "活",
+   "title": "都尉",
+   "title_change": "无",
+   "quote": "陆兴汉正欲带人回营，忽听见东南角马厩方向传来一阵急促的惊鸣与低吼。",
+   "pos": 0.014
+  },
+  {
+   "name": "牛黑子",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "身后的牛黑子紧随其后，手已经按在了横刀的刀柄上。",
+   "pos": 0.052
+  },
+  {
+   "name": "莫贺",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "莫贺潜伏在暗处，身体紧贴着冰冷的木墙，像一头刚从雪原里钻出来的雪豹。",
+   "pos": 0.072
+  },
+  {
+   "name": "小吏",
+   "present": true,
+   "status": "死",
+   "title": "",
+   "title_change": "无",
+   "quote": "那人喉咙里发出“咕噜”一声，随后猛地呕出一口浓稠的黑血。",
+   "pos": 0.254
+  },
+  {
+   "name": "崔砚",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "身后跟着一脸惊愕的崔砚，以及满脸杀气的牛黑子。",
+   "pos": 0.337
+  }
+ ],
+ "troops": [],
+ "events": [],
+ "foreshadow": [
+  {
+   "quote": "额发现……有一些蹄印。不是马的，是那种很小、很轻的蹄印",
+   "note": "疑似有训练过的特种动物或斥候",
+   "pos": 0.698
+  },
+  {
+   "quote": "温简逃了，他留下的这些狗，今天一条也跑不掉。",
+   "note": "后续将清理温简余党",
+   "pos": 0.669
+  },
+  {
+   "quote": "今晚，天黑之后，带上人，把城东那窝老鼠一锅端了。",
+   "note": "陆兴汉计划清缴敌方潜伏据点",
+   "pos": 0.756
+  }
+ ]
+}

@@ -1,0 +1,92 @@
+{
+ "v": 1,
+ "n": 168,
+ "fp": "99486a59eee1",
+ "at": "2026-12-10 04:19",
+ "model": "gemini/gemini-3.1-flash-lite",
+ "dropped": 0,
+ "total": 9,
+ "time": [],
+ "people": [
+  {
+   "name": "陆兴汉",
+   "present": true,
+   "status": "活",
+   "title": "长史",
+   "title_change": "无",
+   "quote": "而在平壤的长史府里，陆兴汉正坐在桌边。",
+   "pos": 0.744
+  },
+  {
+   "name": "薛仁贵",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "薛仁贵单骑而出，他穿着一件纯白色的劲装，在深绿色的山林背景下显得格外刺眼。",
+   "pos": 0.209
+  },
+  {
+   "name": "阿史那莫贺",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "阿史那莫贺趴在半山腰的乱石堆后面，身上披着一件深褐色的破麻布披风",
+   "pos": 0.032
+  },
+  {
+   "name": "牛黑子",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "牛黑子率领的步兵合围队从侧翼的密林中杀了出来。",
+   "pos": 0.402
+  },
+  {
+   "name": "崔砚",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "崔砚快步走进来，手里拿着一份刚送到的快报。",
+   "pos": 0.758
+  },
+  {
+   "name": "裴蘅",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "这时，裴蘅端着一碗药汤走进房门。",
+   "pos": 0.848
+  }
+ ],
+ "troops": [
+  {
+   "commander": "高句丽残兵",
+   "count": 300,
+   "scope": "全军",
+   "reason": "战损",
+   "quote": "那是高句丽的残兵，大约三百来人。",
+   "pos": 0.054
+  }
+ ],
+ "events": [
+  {
+   "kind": "攻占",
+   "target": "高句丽残兵",
+   "now": true,
+   "quote": "残敌在绝望中被全歼。",
+   "pos": 0.642
+  }
+ ],
+ "foreshadow": [
+  {
+   "quote": "从现在起，到下个月十五号，我敢保证，我会把北境那些潜伏的冶炼场全部接管。",
+   "note": "接管长白山冶炼场",
+   "pos": 0.892
+  }
+ ]
+}

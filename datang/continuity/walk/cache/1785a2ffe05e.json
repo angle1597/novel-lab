@@ -1,0 +1,58 @@
+{
+ "v": 1,
+ "n": 261,
+ "fp": "1785a2ffe05e",
+ "at": "2026-12-10 04:22",
+ "model": "gemini/gemini-3.1-flash-lite",
+ "dropped": 0,
+ "total": 6,
+ "time": [],
+ "people": [
+  {
+   "name": "陆兴汉",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "陆兴汉勒住马，马蹄在冻土上刨了两下，才勉强站稳。",
+   "pos": 0.02
+  },
+  {
+   "name": "崔砚",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "崔砚骑马跟在侧后方，怀里抱着个硬纸壳的卷宗，不时低头在本子上记着什么。",
+   "pos": 0.062
+  },
+  {
+   "name": "金春秋",
+   "present": true,
+   "status": "活",
+   "title": "新罗相国",
+   "title_change": "无",
+   "quote": "金春秋策马走了过来。这位新罗的相国，脸上还挂着风尘",
+   "pos": 0.112
+  }
+ ],
+ "troops": [],
+ "events": [],
+ "foreshadow": [
+  {
+   "quote": "那上面密密麻麻的数字，像是一张血盆大口。",
+   "note": "账本带来的威胁",
+   "pos": 0.544
+  },
+  {
+   "quote": "等手拿开时，袖口上染了殷红。陆兴汉愣了一下。",
+   "note": "陆兴汉身体恶化",
+   "pos": 0.829
+  },
+  {
+   "quote": "这本账本算的不仅是粮食和钱财，还有自己的命。",
+   "note": "陆兴汉身体将垮",
+   "pos": 0.918
+  }
+ ]
+}

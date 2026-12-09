@@ -1,0 +1,76 @@
+{
+ "v": 1,
+ "n": 210,
+ "fp": "e897bb952796",
+ "at": "2026-12-10 04:19",
+ "model": "gemini/gemini-3.1-flash-lite-preview",
+ "dropped": 0,
+ "total": 8,
+ "time": [],
+ "people": [
+  {
+   "name": "陆兴汉",
+   "present": true,
+   "status": "活",
+   "title": "远征军副总管",
+   "title_change": "无",
+   "quote": "大唐远征军副总管，陆兴汉，见过金相公。",
+   "pos": 0.222
+  },
+  {
+   "name": "崔砚",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "崔砚的声音从后面传来。他手里拿着那个修补了一半的账本",
+   "pos": 0.07
+  },
+  {
+   "name": "金春秋",
+   "present": true,
+   "status": "活",
+   "title": "相公",
+   "title_change": "无",
+   "quote": "走在最前面的是个中年男人，身材微胖，穿着一身紫色的丝绸长袍。他手里拿着一把团扇",
+   "pos": 0.215
+  },
+  {
+   "name": "金庾信",
+   "present": true,
+   "status": "活",
+   "title": "将军",
+   "title_change": "无",
+   "quote": "他身后的一个年轻武将往前跨了一步。这人皮肤黝黑，满脸横肉，眼神阴鸷，正是新罗大将金庾信。",
+   "pos": 0.301
+  },
+  {
+   "name": "刘仁轨",
+   "present": true,
+   "status": "活",
+   "title": "副使",
+   "title_change": "无",
+   "quote": "刘仁轨走了过来。他穿着一身普通的鱼皮甲，没戴头盔",
+   "pos": 0.846
+  }
+ ],
+ "troops": [],
+ "events": [],
+ "foreshadow": [
+  {
+   "quote": "新罗觊觎我军战利品，意图不轨。",
+   "note": "新罗动机不纯",
+   "pos": 0.819
+  },
+  {
+   "quote": "告诉老秦头，把所有的铁钉都拿出来。我要给这艘船打上铁箍。",
+   "note": "强化战船结构",
+   "pos": 0.969
+  },
+  {
+   "quote": "等到了白江口，我会让他们见识一下，什么叫真正的喂鱼。",
+   "note": "计划对抗新罗",
+   "pos": 0.885
+  }
+ ]
+}

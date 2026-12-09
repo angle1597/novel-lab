@@ -1,0 +1,79 @@
+{
+ "v": 1,
+ "n": 149,
+ "fp": "de0e988b30f7",
+ "at": "2026-12-10 04:30",
+ "model": "gemini/gemini-3.1-flash-lite",
+ "dropped": 0,
+ "total": 8,
+ "time": [],
+ "people": [
+  {
+   "name": "陆兴汉",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "陆兴汉踏着没脚踝的积雪走进正门，靴底碾在冻硬的泥渣上，发出刺耳的咯吱声。",
+   "pos": 0.039
+  },
+  {
+   "name": "裴蘅",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "裴蘅正站在门边，手里捏着一截炭条，在粗糙的白麻纸上飞快勾画着什么。",
+   "pos": 0.07
+  },
+  {
+   "name": "牛黑子",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "牛黑子铜铃大的眼睛一瞪，蒲扇般的手掌按在腰间的横刀柄上。",
+   "pos": 0.362
+  },
+  {
+   "name": "高德柱",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "为首的一个胖子满脸横肉，头上戴着折顶幞头。",
+   "pos": 0.315
+  }
+ ],
+ "troops": [
+  {
+   "commander": "裴蘅",
+   "count": 30,
+   "scope": "分队",
+   "reason": "补充",
+   "quote": "这是我跟后营讨要的三十个精细伙夫。",
+   "pos": 0.288
+  },
+  {
+   "commander": "牛黑子",
+   "count": 10,
+   "scope": "分队",
+   "reason": "分兵",
+   "quote": "带十个人去城西高宅外头盯着。",
+   "pos": 0.585
+  }
+ ],
+ "events": [],
+ "foreshadow": [
+  {
+   "quote": "正月初五，高宅名下的三座粮仓一共上缴了陈米一百石。但在我的人去核实时，发现仓底垫的全是湿沙子。",
+   "note": "平壤豪族暗中欺瞒大唐",
+   "pos": 0.473
+  },
+  {
+   "quote": "那些名义上归降的高句丽豪族表面上恭顺，暗地里却串联不断。",
+   "note": "平壤城内潜在的叛乱风险",
+   "pos": 0.223
+  }
+ ]
+}

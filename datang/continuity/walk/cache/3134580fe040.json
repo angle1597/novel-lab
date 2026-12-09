@@ -1,0 +1,101 @@
+{
+ "v": 1,
+ "n": 18,
+ "fp": "3134580fe040",
+ "at": "2026-12-10 04:23",
+ "model": "gemini/gemini-3.1-flash-lite",
+ "dropped": 0,
+ "total": 10,
+ "time": [
+  {
+   "quote": "八月初的辽东，老天爷翻脸比翻书还快。",
+   "reign": "贞观",
+   "year": 19,
+   "month": 8,
+   "now": true,
+   "pos": 0.006
+  }
+ ],
+ "people": [
+  {
+   "name": "陆兴汉",
+   "present": true,
+   "status": "重伤",
+   "title": "队正",
+   "title_change": "无",
+   "quote": "陆兴汉拔出横刀，侧身避过迎面刺来的一刀，顺手一记肘击砸在对方耳根上",
+   "pos": 0.525
+  },
+  {
+   "name": "崔砚",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "崔砚把脑袋缩在斗笠底下，怀里死死搂着那个蓝皮账本",
+   "pos": 0.055
+  },
+  {
+   "name": "李道宗",
+   "present": true,
+   "status": "活",
+   "title": "江夏王",
+   "title_change": "无",
+   "quote": "坡顶上，江夏王李道宗正光着膀子指挥民夫扛麻袋。",
+   "pos": 0.095
+  },
+  {
+   "name": "牛黑子",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "牛黑子扛着两根粗木杠从旁边晃过去，嘴里还在嘟囔。",
+   "pos": 0.13
+  },
+  {
+   "name": "老秦头",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "老秦头拄着根铁铲挪过来，灰白的胡子贴在下巴上，满脸褶子里全是泥。",
+   "pos": 0.184
+  },
+  {
+   "name": "陆承业",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "陆承业带着一队顶盔贯甲的督战亲兵，踩着粘稠的烂泥，面色阴沉地围了过来。",
+   "pos": 0.781
+  }
+ ],
+ "troops": [
+  {
+   "commander": "牛黑子",
+   "count": 10,
+   "scope": "分队",
+   "reason": "无",
+   "quote": "牛黑子怒吼一声，十几个士兵在狭窄的沟渠里迅速排开。",
+   "pos": 0.438
+  }
+ ],
+ "events": [
+  {
+   "kind": "其他",
+   "target": "土山",
+   "now": true,
+   "quote": "土山东侧彻底塌方，足有百余丈宽的缺口横亘在眼前。",
+   "pos": 0.682
+  }
+ ],
+ "foreshadow": [
+  {
+   "quote": "在他冰冷的舌头底下，竟然死死含着一枚打磨得发亮的铜钱。",
+   "note": "神秘异族铜钱伏笔",
+   "pos": 0.98
+  }
+ ]
+}

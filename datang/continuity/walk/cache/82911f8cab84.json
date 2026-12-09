@@ -1,0 +1,85 @@
+{
+ "v": 1,
+ "n": 240,
+ "fp": "82911f8cab84",
+ "at": "2026-12-10 04:26",
+ "model": "gemini/gemini-3.1-flash-lite-preview",
+ "dropped": 0,
+ "total": 9,
+ "time": [
+  {
+   "quote": "那里用炭条记着七个名字，那是贞观十九年那一战里，他从泥浆里拖出来的兄弟",
+   "reign": "贞观",
+   "year": 19,
+   "month": 0,
+   "now": false,
+   "pos": 0.307
+  }
+ ],
+ "people": [
+  {
+   "name": "陆兴汉",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "陆兴汉站在长亭边，身上那件旧皮袍子沾了潮气。",
+   "pos": 0.023
+  },
+  {
+   "name": "裴蘅",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "裴蘅站在亭内，将一件厚实羊毛披风披在陆兴汉肩头。",
+   "pos": 0.052
+  },
+  {
+   "name": "薛仁贵",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "领头的是薛仁贵，那身新漆的甲胄在阴沉雨幕里格外扎眼。",
+   "pos": 0.115
+  },
+  {
+   "name": "牛黑子",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "牛黑子蹲在马车旁，嘴里骂骂咧咧，手里塞着半块干得发硬的胡饼。",
+   "pos": 0.168
+  },
+  {
+   "name": "崔砚",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "崔砚赶紧从一旁递过一根磨得极细的炭条。",
+   "pos": 0.367
+  }
+ ],
+ "troops": [],
+ "events": [],
+ "foreshadow": [
+  {
+   "quote": "既然长安的木料被卡，那我们就自己去林场里选材。",
+   "note": "绕过兵部直接获取木料",
+   "pos": 0.403
+  },
+  {
+   "quote": "等他们发现的时候，我们的船已经能把整个扶桑的海岸线围起来了。",
+   "note": "建立隐秘的海上造船力量",
+   "pos": 0.904
+  },
+  {
+   "quote": "前方不远处，驿站的旗帜在风雨中剧烈摆动，那旗角已被扯碎，露出几条暗红色的线头",
+   "note": "预示前路阻碍或变故",
+   "pos": 0.995
+  }
+ ]
+}

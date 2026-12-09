@@ -1,0 +1,62 @@
+{
+ "v": 1,
+ "n": 50,
+ "fp": "45a412df136b",
+ "at": "2026-12-10 04:20",
+ "model": "gemini#2/gemini-3.1-flash-lite-preview",
+ "dropped": 0,
+ "total": 6,
+ "time": [],
+ "people": [
+  {
+   "name": "莫贺",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "莫贺翻身下马，厚底皮靴踩在冰面上发出嘎吱的脆响。",
+   "pos": 0.047
+  },
+  {
+   "name": "陆兴汉",
+   "present": false,
+   "status": "活",
+   "title": "果毅都尉",
+   "title_change": "无",
+   "quote": "果毅都尉陆兴汉阵斩敌将，功在社稷",
+   "pos": 0.363
+  },
+  {
+   "name": "陆氏嫡母",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "陆氏嫡母扶着丫鬟的手，气势汹汹地走了出来。",
+   "pos": 0.272
+  }
+ ],
+ "troops": [
+  {
+   "commander": "莫贺",
+   "count": 15,
+   "scope": "分队",
+   "reason": "无",
+   "quote": "莫贺带来的十几个老兵散开，堵住各处要道。",
+   "pos": 0.397
+  }
+ ],
+ "events": [],
+ "foreshadow": [
+  {
+   "quote": "在这刑期未满之前，任何人不得私自将她带离府中，否则便是藐视陆氏宗法。",
+   "note": "嫡母设法囚禁陆母",
+   "pos": 0.945
+  },
+  {
+   "quote": "万一传到圣上耳朵里，说陆氏门风如此刻薄，怕是会影响到您那些诰命的头衔吧？",
+   "note": "圣旨可能干预陆家",
+   "pos": 0.885
+  }
+ ]
+}

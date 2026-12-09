@@ -1,0 +1,71 @@
+{
+ "v": 1,
+ "n": 92,
+ "fp": "473580af9dee",
+ "at": "2026-12-10 04:19",
+ "model": "gemini/gemini-3.1-flash-lite-preview",
+ "dropped": 0,
+ "total": 7,
+ "time": [],
+ "people": [
+  {
+   "name": "陆兴汉",
+   "present": true,
+   "status": "活",
+   "title": "都尉",
+   "title_change": "无",
+   "quote": "陆兴汉踩着厚重的布靴，每走一步，靴底都能带起粘稠的泥浆。",
+   "pos": 0.043
+  },
+  {
+   "name": "老秦头",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "老秦头连滚带爬地从窑口钻了出来，他那张布满褶皱的脸被黑灰和汗水糊得一塌糊涂",
+   "pos": 0.113
+  },
+  {
+   "name": "崔砚",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "崔砚蹲在一旁的石墩子上，手里攥着那本靛蓝布封的蓝皮账本",
+   "pos": 0.201
+  },
+  {
+   "name": "牛黑子",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "牛黑子挠了挠头，应了一声，转身就往营地深处走去。",
+   "pos": 0.409
+  },
+  {
+   "name": "裴蘅",
+   "present": true,
+   "status": "活",
+   "title": "医官",
+   "title_change": "无",
+   "quote": "裴蘅快步走到近前。她今日穿着利索的玄色劲装，腰间挂着药囊",
+   "pos": 0.487
+  }
+ ],
+ "troops": [],
+ "events": [],
+ "foreshadow": [
+  {
+   "quote": "硝石和硫磺的烟雾入肺，要是再不带个面罩，下次他就是直接去见太宗皇帝了。",
+   "note": "火药烟雾损害肺部",
+   "pos": 0.515
+  },
+  {
+   "quote": "现在的威力，只能砸开城门。我要的，是把那座城，连带着城里的高句丽人，一起彻底崩碎。",
+   "note": "追求毁灭性威力",
+   "pos": 0.708
+  }
+ ]
+}

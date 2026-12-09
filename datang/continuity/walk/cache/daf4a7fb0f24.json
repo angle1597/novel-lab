@@ -1,0 +1,71 @@
+{
+ "v": 1,
+ "n": 258,
+ "fp": "daf4a7fb0f24",
+ "at": "2026-12-10 04:22",
+ "model": "gemini/gemini-3.1-flash-lite",
+ "dropped": 0,
+ "total": 7,
+ "time": [],
+ "people": [
+  {
+   "name": "陆兴汉",
+   "present": true,
+   "status": "活",
+   "title": "副总管",
+   "title_change": "无",
+   "quote": "陆兴汉缩在厚重的皮袍里，站在营地高处，看着远处那一星半点在黑暗中挣扎的火光。",
+   "pos": 0.023
+  },
+  {
+   "name": "老秦头",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "老秦头凑了上来，满脸都是黑泥和炭灰。",
+   "pos": 0.078
+  },
+  {
+   "name": "牛黑子",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "牛黑子的嗓门像是一记闷雷，在寂静的冬夜里炸开了。",
+   "pos": 0.209
+  },
+  {
+   "name": "崔砚",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "崔砚不知何时也跟了过来，裹着一件洗得发白的布袍，手里拿着个小本子，记录着各处的用火情况。",
+   "pos": 0.415
+  }
+ ],
+ "troops": [
+  {
+   "commander": "陆兴汉",
+   "count": 2000,
+   "scope": "分队",
+   "reason": "无",
+   "quote": "拿去给白衣营的弟兄们分一部分，让他们在申时去接人之前，先垫垫肚子。",
+   "pos": 0.526
+  }
+ ],
+ "events": [],
+ "foreshadow": [
+  {
+   "quote": "在北边那一带，我们听到了凿石和刨土的声音。他们没在驻扎，是在借着土坡往下挖",
+   "note": "敌方挖掘地道",
+   "pos": 0.605
+  },
+  {
+   "quote": "牛黑子的声音里透着股前所未有的急促。北边林子外头……有人在往咱们这儿扔火油瓶",
+   "note": "敌方发动火攻",
+   "pos": 0.97
+  }
+ ]
+}

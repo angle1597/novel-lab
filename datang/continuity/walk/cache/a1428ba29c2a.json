@@ -1,0 +1,76 @@
+{
+ "v": 1,
+ "n": 259,
+ "fp": "a1428ba29c2a",
+ "at": "2026-12-10 04:22",
+ "model": "gemini/gemini-3.1-flash-lite",
+ "dropped": 0,
+ "total": 8,
+ "time": [],
+ "people": [
+  {
+   "name": "陆兴汉",
+   "present": true,
+   "status": "活",
+   "title": "副总管",
+   "title_change": "无",
+   "quote": "陆兴汉站在营地边缘，脚下的冻土被火星溅得滋滋作响。",
+   "pos": 0.034
+  },
+  {
+   "name": "牛黑子",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "牛黑子挥舞着手里那把沉重的铁锹，大口喘着粗气",
+   "pos": 0.077
+  },
+  {
+   "name": "崔砚",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "崔砚从火光后的阴影里钻出来，怀里死死抱着那本靛蓝布皮的账本",
+   "pos": 0.229
+  },
+  {
+   "name": "苏我赤狛",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "西国据点中心，苏我赤狛一把推开营帐帘子，带进一串刺骨寒风。",
+   "pos": 0.283
+  },
+  {
+   "name": "薛仁贵",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "薛仁贵正站在一堆篝火旁，手里紧紧攥着那张长弓",
+   "pos": 0.826
+  }
+ ],
+ "troops": [],
+ "events": [],
+ "foreshadow": [
+  {
+   "quote": "只要他们一踏进去，就别想再出来。",
+   "note": "陷阱即将发动",
+   "pos": 0.857
+  },
+  {
+   "quote": "药力在血液里横冲直撞，他的视线出现重影",
+   "note": "赤狛因毒酒状态异常",
+   "pos": 0.552
+  },
+  {
+   "quote": "那些生了锈的箭簇在冷风中发出轻微的撞击声，像是某种葬礼的前奏。",
+   "note": "敌方自杀式冲锋",
+   "pos": 0.652
+  }
+ ]
+}

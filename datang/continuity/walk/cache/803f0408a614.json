@@ -1,0 +1,66 @@
+{
+ "v": 1,
+ "n": 45,
+ "fp": "803f0408a614",
+ "at": "2026-12-10 04:19",
+ "model": "gemini#2/gemini-3.1-flash-lite",
+ "dropped": 0,
+ "total": 6,
+ "time": [],
+ "people": [
+  {
+   "name": "崔砚",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "崔砚蹲在简陋的木凳上，面前是一大堆刚从伤员那里收回来的换洗衣物。",
+   "pos": 0.02
+  },
+  {
+   "name": "陆兴汉",
+   "present": true,
+   "status": "活",
+   "title": "都尉",
+   "title_change": "无",
+   "quote": "陆兴汉正坐在不远处的木桩上，手里攥着一截削尖的炭条，在靛蓝粗布封皮的蓝皮账本上记录着明早的炭火周转。",
+   "pos": 0.132
+  },
+  {
+   "name": "裴蘅",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "不到半个时辰，裴蘅带着几个药童赶到了。",
+   "pos": 0.395
+  },
+  {
+   "name": "傅伏爱",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "傅伏爱掀帘进来，沉声道：“外头的事，我都安排妥了，大人只管放心。”",
+   "pos": 0.413
+  },
+  {
+   "name": "赵大石",
+   "present": true,
+   "status": "活",
+   "title": "火校尉",
+   "title_change": "无",
+   "quote": "是第三火校尉赵大石。这汉子带着几个穿着厚甲的士兵，跌跌撞撞地跑到了陆兴汉的营帐前。",
+   "pos": 0.553
+  }
+ ],
+ "troops": [],
+ "events": [],
+ "foreshadow": [
+  {
+   "quote": "这绝不是自然生长的虫子。",
+   "note": "暗示疫病虫害是人为投毒",
+   "pos": 1.0
+  }
+ ]
+}

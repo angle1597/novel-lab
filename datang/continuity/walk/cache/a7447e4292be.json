@@ -1,0 +1,79 @@
+{
+ "v": 1,
+ "n": 35,
+ "fp": "a7447e4292be",
+ "at": "2026-12-10 04:27",
+ "model": "gemini#2/gemini-3.1-flash-lite",
+ "dropped": 0,
+ "total": 8,
+ "time": [
+  {
+   "quote": "九月十八，李世民应该班师回关中，这是定数。",
+   "reign": "贞观",
+   "year": 19,
+   "month": 9,
+   "now": true,
+   "pos": 0.092
+  }
+ ],
+ "people": [
+  {
+   "name": "渊盖苏文",
+   "present": true,
+   "status": "活",
+   "title": "莫离支",
+   "title_change": "无",
+   "quote": "渊盖苏文高踞王座，身上那件黑金长袍纹路繁复，腰间悬着五把长刀。",
+   "pos": 0.042
+  },
+  {
+   "name": "陆兴汉",
+   "present": true,
+   "status": "活",
+   "title": "队正",
+   "title_change": "无",
+   "quote": "远在百里之外的安市城外，陆兴汉正跪在湿冷的营帐地板上。",
+   "pos": 0.459
+  },
+  {
+   "name": "牛黑子",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "牛黑子推开帐帘，带进一阵裹挟着冰碴的风。",
+   "pos": 0.5
+  }
+ ],
+ "troops": [
+  {
+   "commander": "渊盖苏文",
+   "count": 30000,
+   "scope": "分队",
+   "reason": "补充",
+   "quote": "组建三万雪狼死士，不要正面冲阵。",
+   "pos": 0.307
+  },
+  {
+   "commander": "陆兴汉",
+   "count": 57,
+   "scope": "分队",
+   "reason": "无",
+   "quote": "他在蓝皮账本上记下数目：存粮七百石，马匹损失三成，伤兵五十七。",
+   "pos": 0.589
+  }
+ ],
+ "events": [],
+ "foreshadow": [
+  {
+   "quote": "倭国的水军已在对马附近集结，明年开春海路能走。",
+   "note": "倭国水军明年开春参战",
+   "pos": 0.355
+  },
+  {
+   "quote": "若能撑过十二月，只要春季的粮草能接上，这局棋就活了。",
+   "note": "十二月是生死存亡期限",
+   "pos": 0.956
+  }
+ ]
+}

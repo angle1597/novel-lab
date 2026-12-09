@@ -1,0 +1,111 @@
+{
+ "v": 1,
+ "n": 183,
+ "fp": "6250489e8f72",
+ "at": "2026-12-10 04:27",
+ "model": "gemini/gemini-3.1-flash-lite",
+ "dropped": 0,
+ "total": 12,
+ "time": [
+  {
+   "quote": "贞观二十二年三月，泗沘城的风里少了些湿气，却多了几分肃杀。",
+   "reign": "贞观",
+   "year": 22,
+   "month": 3,
+   "now": true,
+   "pos": 0.021
+  }
+ ],
+ "people": [
+  {
+   "name": "陆兴汉",
+   "present": true,
+   "status": "活",
+   "title": "长史",
+   "title_change": "无",
+   "quote": "陆兴汉站在大殿中央。",
+   "pos": 0.027
+  },
+  {
+   "name": "薛仁贵",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "身后是低头擦拭横刀的薛仁贵，刀刃在日光下泛着寒芒。",
+   "pos": 0.034
+  },
+  {
+   "name": "金春秋",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "大殿两侧坐着新罗使者金春秋与金庾信。",
+   "pos": 0.049
+  },
+  {
+   "name": "金庾信",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "大殿两侧坐着新罗使者金春秋与金庾信。",
+   "pos": 0.049
+  },
+  {
+   "name": "崔砚",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "陆兴汉没有接话，扭头示意崔砚。",
+   "pos": 0.134
+  },
+  {
+   "name": "牛黑子",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "牛黑子在殿门口探头探脑，怀里揣着两个还冒着热气的红薯。",
+   "pos": 0.494
+  }
+ ],
+ "troops": [
+  {
+   "commander": "陆兴汉",
+   "count": 500,
+   "scope": "分队",
+   "reason": "无",
+   "quote": "既然你们私藏了俘虏与军资，那这五百名俘虏，我便不还了。",
+   "pos": 0.304
+  }
+ ],
+ "events": [
+  {
+   "kind": "其他",
+   "target": "百济地",
+   "now": true,
+   "quote": "今定百济地为大唐羁縻都督府，泗沘为治所。",
+   "pos": 0.146
+  }
+ ],
+ "foreshadow": [
+  {
+   "quote": "凡是装载新罗物资的船只，若是没按清单补齐赔偿，一律不得离港。",
+   "note": "将扣押新罗物资",
+   "pos": 0.889
+  },
+  {
+   "quote": "他打算用这些钱加固港口防腐设施，确保船队在冬季也能正常出入。",
+   "note": "加固防腐设施",
+   "pos": 0.667
+  },
+  {
+   "quote": "界碑要用最硬的青石刻，一寸也不准往里挪。",
+   "note": "定下边界",
+   "pos": 1.0
+  }
+ ]
+}

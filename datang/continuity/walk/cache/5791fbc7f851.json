@@ -1,0 +1,58 @@
+{
+ "v": 1,
+ "n": 52,
+ "fp": "5791fbc7f851",
+ "at": "2026-12-10 04:20",
+ "model": "gemini#2/gemini-3.1-flash-lite-preview",
+ "dropped": 0,
+ "total": 6,
+ "time": [],
+ "people": [
+  {
+   "name": "陆兴汉",
+   "present": false,
+   "status": "活",
+   "title": "果毅都尉",
+   "title_change": "无",
+   "quote": "谁能想到如今竟能在辽东立下泼天军功，成了一方折冲府的果毅都尉。",
+   "pos": 0.157
+  },
+  {
+   "name": "陆承业",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "陆承业喊道：“大娘子。”",
+   "pos": 0.175
+  },
+  {
+   "name": "生母",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "新授",
+   "quote": "从今往后，您就是这庄子的正经主户。",
+   "pos": 0.277
+  }
+ ],
+ "troops": [],
+ "events": [],
+ "foreshadow": [
+  {
+   "quote": "嫡母那里，短时间不会知道这事。",
+   "note": "嫡母对置办产业的潜在威胁",
+   "pos": 0.284
+  },
+  {
+   "quote": "嫡母似乎在怀疑您最近的开支。",
+   "note": "陆承业面临嫡母的怀疑",
+   "pos": 0.908
+  },
+  {
+   "quote": "折冲府的调度被重新调整了，子安将军的名字出现在了最关键的位置。",
+   "note": "陆兴汉在辽东地位上升",
+   "pos": 0.949
+  }
+ ]
+}

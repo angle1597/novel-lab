@@ -1,0 +1,79 @@
+{
+ "v": 1,
+ "n": 226,
+ "fp": "dde4d1abd788",
+ "at": "2026-12-10 04:22",
+ "model": "gemini#2/gemini-3.1-flash-lite-preview",
+ "dropped": 0,
+ "total": 8,
+ "time": [
+  {
+   "quote": "贞观二十二年九月初八，午后。",
+   "reign": "贞观",
+   "year": 22,
+   "month": 9,
+   "now": true,
+   "pos": 0.004
+  }
+ ],
+ "people": [
+  {
+   "name": "陆兴汉",
+   "present": true,
+   "status": "活",
+   "title": "副总管",
+   "title_change": "无",
+   "quote": "陆兴汉勒住马缰绳，战马喷出一股白汽，马蹄在湿漉漉的石板上打了个滑",
+   "pos": 0.036
+  },
+  {
+   "name": "牛黑子",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "牛黑子骑在马背上，眼珠子瞪得像铜铃，一边嚷嚷一边从口袋里捏出几个磨得毛糙的铜钱数着。",
+   "pos": 0.122
+  },
+  {
+   "name": "崔砚",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "崔砚从后面凑上来，怀里抱着几个厚厚的布包，嘴唇有些发青。",
+   "pos": 0.547
+  }
+ ],
+ "troops": [
+  {
+   "commander": "陆兴汉",
+   "count": 20,
+   "scope": "分队",
+   "reason": "无",
+   "quote": "又抬头扫了一眼陆兴汉身后那二十多名满脸风霜的亲兵老卒。",
+   "pos": 0.189
+  }
+ ],
+ "events": [
+  {
+   "kind": "其他",
+   "target": "百石补给舰",
+   "now": true,
+   "quote": "海东运往关内试航的三艘百石补给舰，在霸水与漕渠交汇处……沉了一艘！",
+   "pos": 0.312
+  }
+ ],
+ "foreshadow": [
+  {
+   "quote": "兵部给的核查期限只有三天。",
+   "note": "三天后的危机",
+   "pos": 0.925
+  },
+  {
+   "quote": "郑景隆不需要在海东直接下手，他只需要在两年前的材料采购里抠下一块烂木头",
+   "note": "沉船主谋是郑景隆",
+   "pos": 0.708
+  }
+ ]
+}

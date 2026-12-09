@@ -1,0 +1,56 @@
+{
+ "v": 1,
+ "n": 152,
+ "fp": "17b399a6978d",
+ "at": "2026-12-10 04:31",
+ "model": "gemini/gemini-3.1-flash-lite",
+ "dropped": 0,
+ "total": 5,
+ "time": [],
+ "people": [
+  {
+   "name": "陆兴汉",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "陆兴汉蹲在一块覆着积雪的青石上。",
+   "pos": 0.067
+  },
+  {
+   "name": "阿史那莫贺",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "阿史那莫贺拽了拽身上那件塞得鼓囊囊的旧皮袍。",
+   "pos": 0.006
+  }
+ ],
+ "troops": [
+  {
+   "commander": "陆兴汉",
+   "count": 5,
+   "scope": "分队",
+   "reason": "分兵",
+   "quote": "莫贺，你带五个人留在这儿看守，顺便把石缝扩大",
+   "pos": 0.677
+  }
+ ],
+ "events": [
+  {
+   "kind": "其他",
+   "target": "发现高句丽秘密粮仓",
+   "now": true,
+   "quote": "那竟然是一个人工掏空的山腹。石壁上还留着粗糙的凿痕，里面整整齐齐地码着数十个用麻袋装着的陈粮。",
+   "pos": 0.55
+  }
+ ],
+ "foreshadow": [
+  {
+   "quote": "如果北方蛮族真的在此时南下，最快几天能抵达平壤城下？",
+   "note": "担忧蛮族突袭平壤",
+   "pos": 1.0
+  }
+ ]
+}

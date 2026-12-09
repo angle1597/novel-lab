@@ -1,0 +1,132 @@
+{
+ "v": 1,
+ "n": 264,
+ "fp": "62cd22c7b9a0",
+ "at": "2026-12-10 04:22",
+ "model": "gemini/gemini-3.1-flash-lite-preview",
+ "dropped": 0,
+ "total": 14,
+ "time": [
+  {
+   "quote": "正月的寒风钻过廊柱间的缝隙",
+   "reign": "贞观",
+   "year": 19,
+   "month": 1,
+   "now": true,
+   "pos": 0.015
+  }
+ ],
+ "people": [
+  {
+   "name": "中大兄皇子",
+   "present": true,
+   "status": "活",
+   "title": "皇太子",
+   "title_change": "无",
+   "quote": "中大兄皇子坐在一张红漆小几后，紫色大袖袍显得有些空荡。",
+   "pos": 0.029
+  },
+  {
+   "name": "中臣镰足",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "站在阶下的中臣镰足弯着腰，消瘦的脸上看不出太多表情，唯有额角的青筋跳动。",
+   "pos": 0.072
+  },
+  {
+   "name": "陆兴汉",
+   "present": true,
+   "status": "活",
+   "title": "行军副总管",
+   "title_change": "无",
+   "quote": "陆兴汉胯下的战马发出一声沉重的响鼻，喷出的白气在寒冷的夜空中消散。",
+   "pos": 0.403
+  },
+  {
+   "name": "崔砚",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "崔砚凑过来，递上一只皮囊，里面是掺了烈酒的温水。",
+   "pos": 0.461
+  },
+  {
+   "name": "薛仁贵",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "薛仁贵策马过来，他那一身白袍已经变成了灰褐色，腰间的箭箙里只剩下不到十支羽箭。",
+   "pos": 0.514
+  },
+  {
+   "name": "牛黑子",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "陆兴汉转过头看向牛黑子：“马料还剩多少？”",
+   "pos": 0.542
+  },
+  {
+   "name": "老秦头",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "老秦头虽然缺了左臂，但坐在马背上依然稳健。",
+   "pos": 0.607
+  },
+  {
+   "name": "阿史那莫贺",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "阿史那莫贺催马靠近：“回大人，有两个兄弟潜进去了。”",
+   "pos": 0.69
+  }
+ ],
+ "troops": [
+  {
+   "commander": "陆兴汉",
+   "count": 3000,
+   "scope": "全军",
+   "reason": "无",
+   "quote": "精骑三千，后续步卒约有一万。",
+   "pos": 0.14
+  },
+  {
+   "commander": "陆兴汉",
+   "count": 412,
+   "scope": "分队",
+   "reason": "战损",
+   "quote": "现在跑了整整两天，马匹折损了四百一十二匹，剩下的马力也快到极限了。",
+   "pos": 0.496
+  }
+ ],
+ "events": [
+  {
+   "kind": "其他",
+   "target": "难波宫",
+   "now": true,
+   "quote": "前方五十里发现倭国使团，领头的是个叫中臣镰足的家臣！",
+   "pos": 0.83
+  }
+ ],
+ "foreshadow": [
+  {
+   "quote": "只要有一点火星，准保让那难波宫的大门飞到天上去。",
+   "note": "火药威慑",
+   "pos": 0.627
+  },
+  {
+   "quote": "圣旨还有五天，但他已经看到了难波宫倒塌的影子。",
+   "note": "限时任务",
+   "pos": 0.925
+  }
+ ]
+}

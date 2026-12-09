@@ -1,0 +1,66 @@
+{
+ "v": 1,
+ "n": 100,
+ "fp": "cdf521ad1799",
+ "at": "2026-12-10 04:27",
+ "model": "gemini#2/gemini-3.1-flash-lite",
+ "dropped": 1,
+ "total": 7,
+ "time": [
+  {
+   "quote": "此时正是贞观十九年四月，辽东的雪还没化干净。",
+   "reign": "贞观",
+   "year": 19,
+   "month": 4,
+   "now": true,
+   "pos": 0.438
+  }
+ ],
+ "people": [
+  {
+   "name": "陆兴汉",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "陆兴汉没穿甲，只穿了一身半旧的软甲，手里拎着那本蓝皮账本。",
+   "pos": 0.027
+  },
+  {
+   "name": "裴蘅",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "裴蘅背对着门口，正低头摆弄着一只羊肠线针。",
+   "pos": 0.054
+  },
+  {
+   "name": "老秦头",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "老秦头跟在后面，缺了左臂的袖管空荡荡地晃荡，走起路来一瘸一拐，像头老了的山羊。",
+   "pos": 0.039
+  },
+  {
+   "name": "刘仁轨",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "刘仁轨勒了勒缰绳，手里提着灯，大步向这边走来。",
+   "pos": 0.602
+  }
+ ],
+ "troops": [],
+ "events": [],
+ "foreshadow": [
+  {
+   "quote": "带上你的人。刘仁轨看着他的眼睛，一字一顿地说，还有那几坛你许下的好酒。",
+   "note": "陆兴汉部将参与夜袭",
+   "pos": 0.997
+  }
+ ]
+}

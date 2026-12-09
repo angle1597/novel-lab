@@ -1,0 +1,106 @@
+{
+ "v": 1,
+ "n": 19,
+ "fp": "aa1231039265",
+ "at": "2026-12-10 04:23",
+ "model": "gemini/gemini-3.1-flash-lite",
+ "dropped": 0,
+ "total": 11,
+ "time": [],
+ "people": [
+  {
+   "name": "陆兴汉",
+   "present": true,
+   "status": "重伤",
+   "title": "",
+   "title_change": "无",
+   "quote": "陆兴汉忍着断臂的剧痛，在泥水里冷笑。",
+   "pos": 0.259
+  },
+  {
+   "name": "陆承业",
+   "present": true,
+   "status": "活",
+   "title": "旅帅",
+   "title_change": "贬",
+   "quote": "李勣伸手夺过陆承业腰间的旅帅印信，随手扔在泥地里，随后一脚将印信踩入泥浆。",
+   "pos": 0.468
+  },
+  {
+   "name": "长孙无忌",
+   "present": true,
+   "status": "活",
+   "title": "相公",
+   "title_change": "无",
+   "quote": "长孙无忌坐在案后，手指轻轻敲击着案几。",
+   "pos": 0.491
+  },
+  {
+   "name": "李道宗",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "李道宗一言不发，胡须上还挂着干涸的泥浆。",
+   "pos": 0.099
+  },
+  {
+   "name": "李勣",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "李勣从帐内缓步走出，目光在那些高句丽铁锹和陆承业的信笺之间来回扫视。",
+   "pos": 0.385
+  },
+  {
+   "name": "阿史那莫贺",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "阿史那莫贺满脸黑灰，拖着两个沉重的麻布袋子从人丛里挤出来。",
+   "pos": 0.282
+  },
+  {
+   "name": "牛黑子",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "牛黑子带着全旅三十几个老兄弟，拎着横刀围在栅栏外。",
+   "pos": 0.528
+  }
+ ],
+ "troops": [
+  {
+   "commander": "陆兴汉",
+   "count": 30,
+   "scope": "分队",
+   "reason": "无",
+   "quote": "牛黑子带着全旅三十几个老兄弟，拎着横刀围在栅栏外。",
+   "pos": 0.528
+  }
+ ],
+ "events": [
+  {
+   "kind": "其他",
+   "target": "陆承业被降职",
+   "now": true,
+   "quote": "降为城下负土卒，去填壕沟。",
+   "pos": 0.472
+  }
+ ],
+ "foreshadow": [
+  {
+   "quote": "那块牌子还在，硌得他胸口生疼。陆承业，以及更多潜伏在泥泞中的视线，都在搜寻他的破绽。",
+   "note": "潜在敌人窥伺",
+   "pos": 0.98
+  },
+  {
+   "quote": "他需要一支箭，或者一场火。无论哪一种，都得在霜降之前烧开。",
+   "note": "后续行动计划",
+   "pos": 0.844
+  }
+ ]
+}

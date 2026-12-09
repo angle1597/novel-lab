@@ -1,0 +1,70 @@
+{
+ "v": 1,
+ "n": 49,
+ "fp": "419140d8e340",
+ "at": "2026-12-10 04:20",
+ "model": "gemini#2/gemini-3.1-flash-lite-preview",
+ "dropped": 0,
+ "total": 7,
+ "time": [],
+ "people": [
+  {
+   "name": "陆兴汉",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "陆兴汉坐在营帐里，面前的炭盆已经快熄了。",
+   "pos": 0.013
+  },
+  {
+   "name": "牛黑子",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "牛黑子身上带着一身雪气，肩膀上的皮甲还在往下滴水",
+   "pos": 0.112
+  },
+  {
+   "name": "莫贺",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "莫贺骑在马上，身子伏得极低。",
+   "pos": 0.285
+  }
+ ],
+ "troops": [
+  {
+   "commander": "莫贺",
+   "count": 4,
+   "scope": "分队",
+   "reason": "无",
+   "quote": "他身后跟着四个手持横刀的精锐，这些兵都是陆兴汉在安市城下从降兵里挑出来的",
+   "pos": 0.297
+  },
+  {
+   "commander": "佚名",
+   "count": 100,
+   "scope": "分队",
+   "reason": "无",
+   "quote": "那是通往西京洛阳的一个小型驿站关卡，驻守着一支百来人的巡逻队。",
+   "pos": 0.383
+  }
+ ],
+ "events": [],
+ "foreshadow": [
+  {
+   "quote": "那些大车底格里的金饼与赏银，被大量散发着强烈气味的生大蒜死死包裹着。",
+   "note": "利用大蒜气味掩盖金银",
+   "pos": 0.849
+  },
+  {
+   "quote": "雪地里绽开一朵小小的、暗红色的痕迹，像极了洛阳城里那片即将被血染红的残局。",
+   "note": "洛阳城将有流血斗争",
+   "pos": 0.991
+  }
+ ]
+}

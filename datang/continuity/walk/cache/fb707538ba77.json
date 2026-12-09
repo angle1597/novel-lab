@@ -1,0 +1,74 @@
+{
+ "v": 1,
+ "n": 69,
+ "fp": "fb707538ba77",
+ "at": "2026-12-10 04:26",
+ "model": "gemini#2/gemma-4-31b-it",
+ "dropped": 0,
+ "total": 7,
+ "time": [
+  {
+   "quote": "【贞观二十年二月。抢修进度：过半。粮仓防水层修复：需再加三日。风险：死士极易二次突袭。】",
+   "reign": "贞观",
+   "year": 20,
+   "month": 2,
+   "now": true,
+   "pos": 0.032
+  }
+ ],
+ "people": [
+  {
+   "name": "陆兴汉",
+   "present": true,
+   "status": "活",
+   "title": "都尉",
+   "title_change": "无",
+   "quote": "陆兴汉站在粮仓区边缘，脚底下的红土被冻得硬邦邦",
+   "pos": 0.012
+  },
+  {
+   "name": "老秦头",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "老秦头从一顶遮风的简易棚子里钻出来",
+   "pos": 0.052
+  },
+  {
+   "name": "崔砚",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "崔砚蹲在不远处，手里攥着一截干枯的木条",
+   "pos": 0.281
+  },
+  {
+   "name": "牛黑子",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "“杀——！！！”牛黑子那如雷般的咆哮声在爆炸的余波中响起",
+   "pos": 0.494
+  }
+ ],
+ "troops": [],
+ "events": [
+  {
+   "kind": "其他",
+   "target": "高句丽死士",
+   "now": true,
+   "quote": "几十名死士连同他们那不知名的战马，被炸得血肉横飞",
+   "pos": 0.477
+  }
+ ],
+ "foreshadow": [
+  {
+   "quote": "下次得尝试更厚实的瓷罐",
+   "note": "改进黑火药容器",
+   "pos": 0.615
+  }
+ ]
+}

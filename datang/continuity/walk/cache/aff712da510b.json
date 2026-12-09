@@ -1,0 +1,79 @@
+{
+ "v": 1,
+ "n": 127,
+ "fp": "aff712da510b",
+ "at": "2026-12-10 04:20",
+ "model": "gemini#2/gemini-3.1-flash-lite",
+ "dropped": 0,
+ "total": 8,
+ "time": [
+  {
+   "quote": "十月十二日，一封加急回信抵达营地。",
+   "reign": "贞观",
+   "year": 19,
+   "month": 10,
+   "now": true,
+   "pos": 0.73
+  }
+ ],
+ "people": [
+  {
+   "name": "崔砚",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "崔砚从怀里掏出一封信，那信封上的火漆印章被雨水打湿了一半",
+   "pos": 0.009
+  },
+  {
+   "name": "陆兴汉",
+   "present": true,
+   "status": "活",
+   "title": "游击将军",
+   "title_change": "无",
+   "quote": "陆兴汉正趴在桌子上，手里攥着一根削尖的炭条，在蓝皮账本上飞快地划着线。",
+   "pos": 0.071
+  },
+  {
+   "name": "老秦头",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "老秦头走过来，抹了一把脸上的雨水，声音低沉。",
+   "pos": 0.556
+  }
+ ],
+ "troops": [
+  {
+   "commander": "陆兴汉",
+   "count": 100000,
+   "scope": "全军",
+   "reason": "无",
+   "quote": "在他周围是十万大军，是绝对的武力，是李勣的信任和薛仁贵的利刃。",
+   "pos": 0.854
+  }
+ ],
+ "events": [
+  {
+   "kind": "其他",
+   "target": "获得兵部拨付硝石",
+   "now": true,
+   "quote": "崔砚兴奋地冲进帐篷，大喊一声：“到了！郑大人批了！”",
+   "pos": 0.737
+  }
+ ],
+ "foreshadow": [
+  {
+   "quote": "兵部特派监察官在下个月进行审计。",
+   "note": "长安派眼线来审计",
+   "pos": 0.774
+  },
+  {
+   "quote": "平壤城西方向发现异动，高延寿派出的联络人被截杀了",
+   "note": "城内有密信泄露",
+   "pos": 0.984
+  }
+ ]
+}

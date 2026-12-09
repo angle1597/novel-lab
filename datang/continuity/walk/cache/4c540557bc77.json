@@ -1,0 +1,53 @@
+{
+ "v": 1,
+ "n": 194,
+ "fp": "4c540557bc77",
+ "at": "2026-12-10 04:29",
+ "model": "gemini/gemini-3.1-flash-lite",
+ "dropped": 0,
+ "total": 5,
+ "time": [],
+ "people": [
+  {
+   "name": "陆兴汉",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "陆兴汉勒住缰绳，战马在泥地里不安地打着响鼻。",
+   "pos": 0.016
+  },
+  {
+   "name": "陆承业",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "陆承业挽着袖子，赤脚踩在田垄里，手里扶着改良铁犁。",
+   "pos": 0.024
+  },
+  {
+   "name": "牛黑子",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "牛黑子带着亲卫提着棍棒在农户间扫视。",
+   "pos": 0.143
+  }
+ ],
+ "troops": [],
+ "events": [],
+ "foreshadow": [
+  {
+   "quote": "如果不能在三日内把这套补给方案排出来，哪怕粮食堆成山，他也无法带领士卒跨过那片凶险的海峡。",
+   "note": "三日内须配出药方",
+   "pos": 0.414
+  },
+  {
+   "quote": "陆兴汉的手伸向左边那份清单，指尖触及纸面，又停在半空中，眉头紧皱。",
+   "note": "药方选择陷入两难",
+   "pos": 1.0
+  }
+ ]
+}

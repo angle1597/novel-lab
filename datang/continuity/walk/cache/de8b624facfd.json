@@ -1,0 +1,76 @@
+{
+ "v": 1,
+ "n": 207,
+ "fp": "de8b624facfd",
+ "at": "2026-12-10 04:19",
+ "model": "gemini#2/gemini-3.1-flash-lite",
+ "dropped": 0,
+ "total": 8,
+ "time": [],
+ "people": [
+  {
+   "name": "陆兴汉",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "陆兴汉正低头在那本蓝皮账本上写写画画，炭条在纸上发出细碎的沙沙声。",
+   "pos": 0.256
+  },
+  {
+   "name": "牛黑子",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "牛黑子抹了一把脸上的煤灰，捏起一块从炉子里掏出来的面坨。",
+   "pos": 0.039
+  },
+  {
+   "name": "崔砚",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "崔砚抱着蓝皮账本站在阴影里，手里拿着算筹。",
+   "pos": 0.373
+  },
+  {
+   "name": "薛仁贵",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "薛仁贵走了进来，手里提着一柄还在滴水的横刀。",
+   "pos": 0.439
+  }
+ ],
+ "troops": [
+  {
+   "commander": "陆兴汉",
+   "count": 25000,
+   "scope": "全军",
+   "reason": "无",
+   "quote": "若是全军两万五千人，每天消耗多少？",
+   "pos": 0.357
+  }
+ ],
+ "events": [],
+ "foreshadow": [
+  {
+   "quote": "阿史那莫贺派人送信来了。他说在观察海鸟时发现，海鸟的飞行轨迹变了。它们改往西飞，不再向南。这是大风暴要来的前兆。",
+   "note": "大风暴即将来临",
+   "pos": 0.74
+  },
+  {
+   "quote": "牙根松得厉害，稍微碰一下就出血。",
+   "note": "全军大规模坏血病",
+   "pos": 0.514
+  },
+  {
+   "quote": "我去写阵亡名单。要是明天太阳升起时我们还没沉，我就把这页撕了。",
+   "note": "全军面临生死危机",
+   "pos": 0.914
+  }
+ ]
+}

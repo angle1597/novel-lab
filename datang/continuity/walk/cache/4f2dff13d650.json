@@ -1,0 +1,62 @@
+{
+ "v": 1,
+ "n": 16,
+ "fp": "4f2dff13d650",
+ "at": "2026-12-10 04:22",
+ "model": "gemini/gemini-3.5-flash-lite",
+ "dropped": 0,
+ "total": 6,
+ "time": [],
+ "people": [
+  {
+   "name": "陆兴汉",
+   "present": true,
+   "status": "活",
+   "title": "队正",
+   "title_change": "无",
+   "quote": "陆兴汉蹲在木架旁，捡起那块报废的水晶。",
+   "pos": 0.044
+  },
+  {
+   "name": "老秦头",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "老秦头手里的青色水晶裂成了四瓣。",
+   "pos": 0.007
+  },
+  {
+   "name": "阿史那莫贺",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "工棚外头，阿史那莫贺正蹲在泥地里骂娘。",
+   "pos": 0.186
+  },
+  {
+   "name": "崔砚",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "崔砚抱着蓝皮账本从外面进来，见陆兴汉脸色惨白，纳闷道。",
+   "pos": 0.974
+  }
+ ],
+ "troops": [],
+ "events": [],
+ "foreshadow": [
+  {
+   "quote": "高句丽人根本没打算只靠粪汤和松油防守。",
+   "note": "高句丽暗中挖掘对冲地道",
+   "pos": 0.92
+  },
+  {
+   "quote": "准备用火油和干柴把唐军辛辛苦苦堆起来的土山从地底下直接炸塌。",
+   "note": "敌军图谋炸塌唐军土山",
+   "pos": 0.935
+  }
+ ]
+}

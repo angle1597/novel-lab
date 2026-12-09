@@ -1,0 +1,106 @@
+{
+ "v": 1,
+ "n": 128,
+ "fp": "030bcbc5b637",
+ "at": "2026-12-10 04:20",
+ "model": "gemini#2/gemini-3.1-flash-lite",
+ "dropped": 0,
+ "total": 11,
+ "time": [],
+ "people": [
+  {
+   "name": "陆兴汉",
+   "present": true,
+   "status": "活",
+   "title": "子安将军",
+   "title_change": "无",
+   "quote": "“子安将军，那玩意儿药性不稳，要是点火的时候没控制好，可能会炸膛……”老秦头说。",
+   "pos": 0.325
+  },
+  {
+   "name": "崔砚",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "“九郎，这信上的字，怎么全是血？”崔砚凑过来，声音压得很低。",
+   "pos": 0.049
+  },
+  {
+   "name": "高延寿",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "他走到陆兴汉面前，重重跪在地上。",
+   "pos": 0.145
+  },
+  {
+   "name": "老秦头",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "一个瘸腿的老兵从阴影里走出来，手里攥着一截木头。",
+   "pos": 0.287
+  },
+  {
+   "name": "牛黑子",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "牛黑子带着一队人，推着木制的运载车，在泥泞的土地上缓慢前行。",
+   "pos": 0.508
+  },
+  {
+   "name": "李勣",
+   "present": true,
+   "status": "活",
+   "title": "辽东道行军大总管",
+   "title_change": "无",
+   "quote": "陆兴汉回过头，看到李勣正带着亲卫赶来。",
+   "pos": 0.902
+  },
+  {
+   "name": "渊盖苏文",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "在平壤城的另一端，渊盖苏文也坐不住了。",
+   "pos": 0.84
+  }
+ ],
+ "troops": [
+  {
+   "commander": "薛礼",
+   "count": 0,
+   "scope": "分队",
+   "reason": "分兵",
+   "quote": "一份留给薛仁贵，告诉他，一旦城西烟雾升起，他必须带着白衣队直接往城西的缺口冲，哪怕那是死路。",
+   "pos": 0.451
+  }
+ ],
+ "events": [
+  {
+   "kind": "其他",
+   "target": "平壤城西",
+   "now": true,
+   "quote": "城西方向，废弃的土堡周围，堆积在那里的干稻草和木屑在老秦头的引燃下，冒出了一股浓黑、粘稠且带着硫磺异味的滚滚浓烟。",
+   "pos": 0.615
+  }
+ ],
+ "foreshadow": [
+  {
+   "quote": "“要是火药炸膛了，我会按军法把你修到回并州去。”陆兴汉说。",
+   "note": "火药可能炸膛",
+   "pos": 0.576
+  },
+  {
+   "quote": "“成不成，得看斛律胜的胆子有多大，也得看渊盖苏文的刀有多快。”",
+   "note": "内应与守将博弈",
+   "pos": 0.555
+  }
+ ]
+}

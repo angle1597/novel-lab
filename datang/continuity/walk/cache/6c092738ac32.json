@@ -1,0 +1,53 @@
+{
+ "v": 1,
+ "n": 153,
+ "fp": "6c092738ac32",
+ "at": "2026-12-10 04:31",
+ "model": "gemini/gemini-3.1-flash-lite-preview",
+ "dropped": 0,
+ "total": 5,
+ "time": [],
+ "people": [
+  {
+   "name": "陆兴汉",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "陆兴汉站在火炉旁，被滚滚热浪熏得眼睛发酸。",
+   "pos": 0.045
+  },
+  {
+   "name": "老秦头",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "老秦头把一块刚从高句丽人地窖里搜刮来的碎铁片往砧上一扔，骂得震天响。",
+   "pos": 0.012
+  },
+  {
+   "name": "崔砚",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "陆兴汉拍了拍手上的泥，回头对着崔砚道。",
+   "pos": 0.422
+  }
+ ],
+ "troops": [],
+ "events": [],
+ "foreshadow": [
+  {
+   "quote": "这不仅是一件农具，更是唐军在当地扎下根基、不打算撤军的明证。",
+   "note": "唐军将长期驻守",
+   "pos": 0.775
+  },
+  {
+   "quote": "这三千石，便是跨海远征的一条命脉。",
+   "note": "后续有远征计划",
+   "pos": 0.285
+  }
+ ]
+}

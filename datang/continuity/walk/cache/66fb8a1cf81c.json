@@ -1,0 +1,75 @@
+{
+ "v": 1,
+ "n": 248,
+ "fp": "66fb8a1cf81c",
+ "at": "2026-12-10 04:21",
+ "model": "gemini/gemma-4-31b-it",
+ "dropped": 0,
+ "total": 7,
+ "time": [
+  {
+   "quote": "眼下已是贞观二十一年九月，地里的稻子快熟了。",
+   "reign": "贞观",
+   "year": 21,
+   "month": 9,
+   "now": true,
+   "pos": 0.389
+  }
+ ],
+ "people": [
+  {
+   "name": "陆兴汉",
+   "present": true,
+   "status": "活",
+   "title": "行军副总管",
+   "title_change": "无",
+   "quote": "水兵们看向陆兴汉。以前他们认为这位行军副总管是个只会算账的文弱书生",
+   "pos": 0.603
+  },
+  {
+   "name": "老秦头",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "老秦头正蹲在一个木质隔板前。他那只残缺的袖管在风雨中晃荡。",
+   "pos": 0.175
+  },
+  {
+   "name": "牛黑子",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "牛黑子正把一个士兵死死拽在桅杆旁，防止他被甩出去。",
+   "pos": 0.292
+  },
+  {
+   "name": "崔砚",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "崔砚在一旁惊恐地喊道。‘将军，船快翻了！’",
+   "pos": 0.397
+  }
+ ],
+ "troops": [
+  {
+   "commander": "陆兴汉",
+   "count": 3000,
+   "scope": "全军",
+   "reason": "无",
+   "quote": "这次的颤抖源自船上数千名士兵在潜意识中产生的共振。",
+   "pos": 0.961
+  }
+ ],
+ "events": [],
+ "foreshadow": [
+  {
+   "quote": "在告知接应部队，我们的位置已经暴露，且风暴已经过去，可以准备拦截。",
+   "note": "敌方准备拦截",
+   "pos": 0.857
+  }
+ ]
+}

@@ -1,0 +1,85 @@
+{
+ "v": 1,
+ "n": 163,
+ "fp": "9e2e379f92ef",
+ "at": "2026-12-10 04:19",
+ "model": "gemini/gemini-3.1-flash-lite",
+ "dropped": 0,
+ "total": 9,
+ "time": [
+  {
+   "quote": "贞观二十一年二月。",
+   "reign": "贞观",
+   "year": 21,
+   "month": 2,
+   "now": true,
+   "pos": 0.003
+  }
+ ],
+ "people": [
+  {
+   "name": "陆兴汉",
+   "present": true,
+   "status": "活",
+   "title": "都护府长史",
+   "title_change": "无",
+   "quote": "陆兴汉从堆叠如山的粮草凭证里抬起头，眉心拧成了疙瘩。",
+   "pos": 0.096
+  },
+  {
+   "name": "阿史那莫贺",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "阿史那莫贺冲进长史府的时候，整个人像是刚从沼泽地里捞出来。",
+   "pos": 0.033
+  },
+  {
+   "name": "牛黑子",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "坐在一旁擦拭横刀的牛黑子突然抬起头。",
+   "pos": 0.158
+  },
+  {
+   "name": "金春秋",
+   "present": true,
+   "status": "活",
+   "title": "新罗使者",
+   "title_change": "无",
+   "quote": "新罗使者金春秋大人到了！",
+   "pos": 0.814
+  },
+  {
+   "name": "金庾信",
+   "present": true,
+   "status": "活",
+   "title": "将军",
+   "title_change": "无",
+   "quote": "随行还有金庾信将军！",
+   "pos": 0.818
+  }
+ ],
+ "troops": [],
+ "events": [],
+ "foreshadow": [
+  {
+   "quote": "高句丽残部勾结靺鞨，在北境这个节点上造反，绝对不是偶然。",
+   "note": "高句丽与靺鞨勾结",
+   "pos": 0.657
+  },
+  {
+   "quote": "我把那截箭簇塞进怀里。打仗不是砍头，先断了他们的铁锅，他们自己就会从山里爬出来。",
+   "note": "陆兴汉计划切断敌军后勤",
+   "pos": 1.0
+  },
+  {
+   "quote": "每一笔马粮的拨付，每一处铁矿的开采，现在看来都像是被某种看不见的手引导着，正一步步将他推向某种预设的困局。",
+   "note": "疑似陷入政治预设困局",
+   "pos": 0.909
+  }
+ ]
+}

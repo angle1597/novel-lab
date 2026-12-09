@@ -1,0 +1,53 @@
+{
+ "v": 1,
+ "n": 147,
+ "fp": "29f0adde2842",
+ "at": "2026-12-10 04:30",
+ "model": "gemini/gemini-3.1-flash-lite",
+ "dropped": 0,
+ "total": 5,
+ "time": [
+  {
+   "quote": "平壤的正月，冷得能把人的骨头缝都冻住",
+   "reign": "贞观",
+   "year": 19,
+   "month": 1,
+   "now": true,
+   "pos": 0.025
+  }
+ ],
+ "people": [
+  {
+   "name": "陆兴汉",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "陆兴汉坐在案前，手里攥着一截削尖的炭条",
+   "pos": 0.015
+  },
+  {
+   "name": "崔砚",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "崔砚正低头整理一批从后勤营送来的领料单",
+   "pos": 0.039
+  }
+ ],
+ "troops": [],
+ "events": [],
+ "foreshadow": [
+  {
+   "quote": "那是个负责誊抄文书的书吏，姓张，平时看着老实",
+   "note": "埋下敌方细作的伏笔",
+   "pos": 0.092
+  },
+  {
+   "quote": "他拿起炭条，在地图上的一个无名山谷处点了一个点",
+   "note": "计划下一个秘密藏粮点",
+   "pos": 0.994
+  }
+ ]
+}

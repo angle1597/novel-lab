@@ -1,0 +1,57 @@
+{
+ "v": 1,
+ "n": 203,
+ "fp": "36192a18cc76",
+ "at": "2026-12-10 04:19",
+ "model": "gemini#2/gemini-3.1-flash-lite",
+ "dropped": 0,
+ "total": 5,
+ "time": [],
+ "people": [
+  {
+   "name": "陆兴汉",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "陆兴汉的双眼布满血丝，眼睑沉重，目光死死盯着那张被他画得密密麻麻的受力图。",
+   "pos": 0.021
+  },
+  {
+   "name": "崔砚",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "崔砚蹲在桌边，手里拿着一盏昏黄的马灯。",
+   "pos": 0.106
+  },
+  {
+   "name": "老秦头",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "老秦头穿着一件满是油垢的短褐，左边袖管空荡荡地垂着，那是当年在土山崩塌时留下的伤痕。",
+   "pos": 0.305
+  },
+  {
+   "name": "刘仁轨",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "刘仁轨快步走进来，手里拿着一份刚从前哨船传来的水文报告。",
+   "pos": 0.455
+  }
+ ],
+ "troops": [],
+ "events": [],
+ "foreshadow": [
+  {
+   "quote": "这种利用铁箍强行固定受力点、将局部压力分散到整体结构的思路，如果用在陆地上的攻城车底盘上，或许能造出一种更稳、能承载更重投石机的战争机器。",
+   "note": "构思新型攻城器械",
+   "pos": 0.703
+  }
+ ]
+}

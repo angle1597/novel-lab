@@ -1,0 +1,83 @@
+{
+ "v": 1,
+ "n": 60,
+ "fp": "7af75105a3ed",
+ "at": "2026-12-10 04:22",
+ "model": "gemini#2/gemini-3.1-flash-lite-preview",
+ "dropped": 0,
+ "total": 8,
+ "time": [
+  {
+   "quote": "此时正是正月初，寒气足以将人的血液凝固在血管里。",
+   "reign": "贞观",
+   "year": 19,
+   "month": 1,
+   "now": true,
+   "pos": 0.048
+  }
+ ],
+ "people": [
+  {
+   "name": "陆兴汉",
+   "present": true,
+   "status": "活",
+   "title": "都尉",
+   "title_change": "无",
+   "quote": "陆兴汉没有等待上级的正式调遣，在确认情报准确后，立刻带领一支由突厥斥候组成的精锐小队",
+   "pos": 0.036
+  },
+  {
+   "name": "温简",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "温简从雪坑里连滚带爬地翻了出来，他那一身小吏服饰已经被血和泥浆糊得看不出颜色。",
+   "pos": 0.361
+  },
+  {
+   "name": "莫贺",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "莫贺声音很低，带着浓重的突厥口音，字句咬得很重，从牙缝里挤出来",
+   "pos": 0.166
+  },
+  {
+   "name": "牛黑子",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "牛黑子和几名亲卫已经围拢过来，长矛的尖端在雪光下闪烁，像是一圈冰冷的围栏。",
+   "pos": 0.522
+  }
+ ],
+ "troops": [
+  {
+   "commander": "陆兴汉",
+   "count": 300,
+   "scope": "全军",
+   "reason": "无",
+   "quote": "陆兴汉手里如今只有三百人。",
+   "pos": 0.439
+  }
+ ],
+ "events": [
+  {
+   "kind": "其他",
+   "target": "温简",
+   "now": true,
+   "quote": "他整个人被陆兴汉死死踩在脚下，膝盖顶在他的胸口，沉重的力道让他几乎无法呼吸。",
+   "pos": 0.511
+  }
+ ],
+ "foreshadow": [
+  {
+   "quote": "我发现了一个极其细小的标记，像是一个简化过的印章残迹。他想起上周在粮秣司核对数目时，某个官员案头上的私印",
+   "note": "粮秣司有内鬼",
+   "pos": 0.879
+  }
+ ]
+}

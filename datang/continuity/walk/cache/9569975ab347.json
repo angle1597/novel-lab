@@ -1,0 +1,88 @@
+{
+ "v": 1,
+ "n": 105,
+ "fp": "9569975ab347",
+ "at": "2026-12-10 04:28",
+ "model": "gemini#2/gemini-3.1-flash-lite-preview",
+ "dropped": 0,
+ "total": 9,
+ "time": [
+  {
+   "quote": "战马的鼻孔里喷出粗重的白气，像是在这闷热的七月里强行撕开一道口子。",
+   "reign": "贞观",
+   "year": 19,
+   "month": 7,
+   "now": true,
+   "pos": 0.011
+  }
+ ],
+ "people": [
+  {
+   "name": "陆兴汉",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "陆兴汉死死勒住缰绳，战马在泥地里打了个趔趄，四蹄踏出几个深深的泥坑。",
+   "pos": 0.023
+  },
+  {
+   "name": "陆承业",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "陆承业被困在残破的车阵后面，周围是几十个高句丽士兵。",
+   "pos": 0.158
+  },
+  {
+   "name": "薛仁贵",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "薛仁贵骑着那匹快马，白衣在林间掠过，手中长戟在空中划出一道惨白的弧线。",
+   "pos": 0.25
+  },
+  {
+   "name": "崔砚",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "崔砚抱着那本蓝皮账本，在几个士兵的护卫下快步跑过来。",
+   "pos": 0.789
+  }
+ ],
+ "troops": [
+  {
+   "commander": "陆兴汉",
+   "count": 100,
+   "scope": "分队",
+   "reason": "无",
+   "quote": "带着薛仁贵和一百名精锐，像疯了一样往东侧密林冲去。",
+   "pos": 0.08
+  },
+  {
+   "commander": "陆兴汉",
+   "count": 50,
+   "scope": "分队",
+   "reason": "分兵",
+   "quote": "薛礼，带五十个骑兵，在这山道两端建立哨岗，发现任何可疑动向立刻放信号弹。",
+   "pos": 0.971
+  }
+ ],
+ "events": [],
+ "foreshadow": [
+  {
+   "quote": "箭镞在擦过皮甲时，将一小块红色的丝绸碎片带进了伤口里。",
+   "note": "伤口感染隐患",
+   "pos": 0.64
+  },
+  {
+   "quote": "高句丽人的狡诈绝不会让他们就这样轻易离开。",
+   "note": "敌军后续袭击",
+   "pos": 0.933
+  }
+ ]
+}

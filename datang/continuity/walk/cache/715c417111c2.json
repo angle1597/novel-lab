@@ -1,0 +1,115 @@
+{
+ "v": 1,
+ "n": 29,
+ "fp": "715c417111c2",
+ "at": "2026-12-10 04:24",
+ "model": "gemini#2/gemini-3.1-flash-lite",
+ "dropped": 1,
+ "total": 13,
+ "time": [],
+ "people": [
+  {
+   "name": "陆兴汉",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "陆兴汉盯着那被牛皮绳死死捆扎、又用火漆封了口的药包。",
+   "pos": 0.055
+  },
+  {
+   "name": "老秦头",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "老秦头用右手举着点燃的火折子，指尖抖得像筛糠。",
+   "pos": 0.01
+  },
+  {
+   "name": "薛仁贵",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "薛仁贵白袍染血，一马当先撞进那片还没散尽的硝烟里。",
+   "pos": 0.317
+  },
+  {
+   "name": "牛黑子",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "牛黑子在那头大吼：“抛！”",
+   "pos": 0.175
+  },
+  {
+   "name": "李世民",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "后方的御盖下，李世民拔刀。",
+   "pos": 0.295
+  },
+  {
+   "name": "李道宗",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "李道宗大步走来。这位江夏王眼眶通红，手里拎着战刀。",
+   "pos": 0.377
+  },
+  {
+   "name": "阿史那莫贺",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "阿史那莫贺弓着腰，眼神阴沉地盯着那道瓮墙。",
+   "pos": 0.438
+  },
+  {
+   "name": "杨城主",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "杨城主站在那道瓮墙后。那张脸像块黑铁。",
+   "pos": 0.632
+  }
+ ],
+ "troops": [
+  {
+   "commander": "李道宗",
+   "count": 20000,
+   "scope": "分队",
+   "reason": "无",
+   "quote": "数万名将士结成紧凑的方阵。长枪如林，刀光如海。",
+   "pos": 0.905
+  }
+ ],
+ "events": [
+  {
+   "kind": "攻占",
+   "target": "安市城东南角",
+   "now": true,
+   "quote": "安市城那坚硬的铁壁在烟火里塌开了一个缺口。缺口足有四丈宽。",
+   "pos": 0.244
+  }
+ ],
+ "foreshadow": [
+  {
+   "quote": "这安市城到底是在守城，还是在守着什么见不得光的东西？",
+   "note": "安市城内有诡异秘密",
+   "pos": 0.667
+  },
+  {
+   "quote": "为什么这墙后的路，走起来像是在往坟里钻？",
+   "note": "城内可能有超自然危机",
+   "pos": 0.673
+  }
+ ]
+}

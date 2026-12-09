@@ -1,0 +1,80 @@
+{
+ "v": 1,
+ "n": 176,
+ "fp": "897d32d35205",
+ "at": "2026-12-10 04:20",
+ "model": "gemini#2/gemini-3.1-flash-lite-preview",
+ "dropped": 0,
+ "total": 8,
+ "time": [
+  {
+   "quote": "薛仁贵那边带的兵马前几日刚刚推进到泗沘城外三十里，正是缺粮少草的紧要关头。",
+   "reign": "贞观",
+   "year": 19,
+   "month": 0,
+   "now": true,
+   "pos": 0.114
+  }
+ ],
+ "people": [
+  {
+   "name": "陆兴汉",
+   "present": true,
+   "status": "活",
+   "title": "长史",
+   "title_change": "无",
+   "quote": "陆兴汉疲惫但冷峻的脸庞投射在身后的巨幅半岛地图上。",
+   "pos": 0.034
+  },
+  {
+   "name": "崔砚",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "崔砚借着昏暗的灯光，将刚刚理顺的几叠公文往旁边挪了挪。",
+   "pos": 0.066
+  },
+  {
+   "name": "牛黑子",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "牛黑子用力拍了一下大腿，震得身边的酒碗晃动。",
+   "pos": 0.127
+  },
+  {
+   "name": "陆承业",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "陆承业从随身的革囊里拿出三叠文册，解开缠在表层的麻绳，小心翼翼地铺在大案上。",
+   "pos": 0.448
+  }
+ ],
+ "troops": [
+  {
+   "commander": "薛礼",
+   "count": 30000,
+   "scope": "全军",
+   "reason": "无",
+   "quote": "前线薛礼手下三万精锐，每日消耗粟米四百五十石、豆料二百石。",
+   "pos": 0.532
+  }
+ ],
+ "events": [],
+ "foreshadow": [
+  {
+   "quote": "给北境的阿史那莫贺发一封急信，让他摸一下辽东商路上的盐路。",
+   "note": "调查盐路证据",
+   "pos": 0.381
+  },
+  {
+   "quote": "郑景隆正盯着咱们的错处呢，等打完仗回长安，这罪名够我们在廷尉狱里待几回了。",
+   "note": "战后归京隐患",
+   "pos": 0.774
+  }
+ ]
+}

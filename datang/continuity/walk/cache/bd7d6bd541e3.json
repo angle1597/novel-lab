@@ -1,0 +1,71 @@
+{
+ "v": 1,
+ "n": 71,
+ "fp": "bd7d6bd541e3",
+ "at": "2026-12-10 04:26",
+ "model": "gemini/gemini-3.1-flash-lite",
+ "dropped": 0,
+ "total": 7,
+ "time": [],
+ "people": [
+  {
+   "name": "陆兴汉",
+   "present": true,
+   "status": "活",
+   "title": "都尉",
+   "title_change": "无",
+   "quote": "陆兴汉坐在营帐内的方桌前，面前摊着那本蓝皮账本。",
+   "pos": 0.028
+  },
+  {
+   "name": "薛仁贵",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "帐帘被掀开，一股冷风裹着雪沫子卷了进来。薛仁贵走进来",
+   "pos": 0.076
+  },
+  {
+   "name": "崔砚",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "这时，崔砚缩在角落里，正拿着一叠麻纸在记录伤亡名单。",
+   "pos": 0.304
+  },
+  {
+   "name": "李勣",
+   "present": true,
+   "status": "活",
+   "title": "军使",
+   "title_change": "无",
+   "quote": "李勣军使在牛黑子的引导下，走进了营帐。",
+   "pos": 0.43
+  }
+ ],
+ "troops": [
+  {
+   "commander": "陆兴汉",
+   "count": 200,
+   "scope": "全军",
+   "reason": "无",
+   "quote": "共两百名核心参与人员，每份预估一百文",
+   "pos": 0.631
+  }
+ ],
+ "events": [],
+ "foreshadow": [
+  {
+   "quote": "那二十副残破皮甲的价格腰斩，那么他的总收入将直接减少一万文。",
+   "note": "战利品折损导致奖金赤字",
+   "pos": 0.707
+  },
+  {
+   "quote": "若有超出预期之缴获，每人额外增加一壶劣质米酒。",
+   "note": "额外的士兵福利承诺",
+   "pos": 0.727
+  }
+ ]
+}

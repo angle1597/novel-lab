@@ -1,0 +1,92 @@
+{
+ "v": 1,
+ "n": 217,
+ "fp": "0014679bd87d",
+ "at": "2026-12-10 04:21",
+ "model": "gemini#2/gemini-3.1-flash-lite",
+ "dropped": 0,
+ "total": 9,
+ "time": [],
+ "people": [
+  {
+   "name": "薛仁贵",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "薛仁贵率领的白衣营发动了冲锋。",
+   "pos": 0.117
+  },
+  {
+   "name": "牛黑子",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "牛黑子抹了一把脸上的汗和飞溅的海水",
+   "pos": 0.062
+  },
+  {
+   "name": "崔砚",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "崔砚在旗舰上大喊，声音被海风撕扯得破碎。",
+   "pos": 0.306
+  },
+  {
+   "name": "陆兴汉",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "陆兴汉侧身看向前方。",
+   "pos": 0.487
+  },
+  {
+   "name": "刘仁轨",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "刘仁轨此时正站在主甲板上，面色铁青。",
+   "pos": 0.591
+  },
+  {
+   "name": "阿史那莫贺",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "阿史那莫贺的声音从侧翼传来，他正带着几名骑射手在清理一艘刚被缴获的轻舟。",
+   "pos": 0.713
+  }
+ ],
+ "troops": [
+  {
+   "commander": "薛仁贵",
+   "count": 0,
+   "scope": "分队",
+   "reason": "战损",
+   "quote": "由于战斗过于激烈，白衣营的一半人已经陷入了混乱。",
+   "pos": 0.556
+  }
+ ],
+ "events": [
+  {
+   "kind": "其他",
+   "target": "白江口海战",
+   "now": true,
+   "quote": "他只是用极重的力道，重重地写下了两个字。大捷。",
+   "pos": 0.966
+  }
+ ],
+ "foreshadow": [
+  {
+   "quote": "他总觉得那上面刻着的纹路，他在百济的那些旧部口中听过类似的描述。",
+   "note": "漆金小袋子纹路隐情",
+   "pos": 1.0
+  }
+ ]
+}

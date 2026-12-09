@@ -1,0 +1,79 @@
+{
+ "v": 1,
+ "n": 318,
+ "fp": "0d958a89c896",
+ "at": "2026-12-10 04:24",
+ "model": "gemini#2/gemini-3.1-flash-lite",
+ "dropped": 0,
+ "total": 8,
+ "time": [
+  {
+   "quote": "圣旨在次日早朝，太极殿前公开对账。",
+   "reign": "贞观",
+   "year": 22,
+   "month": 0,
+   "now": true,
+   "pos": 0.591
+  }
+ ],
+ "people": [
+  {
+   "name": "陆兴汉",
+   "present": true,
+   "status": "活",
+   "title": "大都护",
+   "title_change": "无",
+   "quote": "陆兴汉站在大堂中央，光线从高窗投射下来，将他的影子拉得很长。",
+   "pos": 0.059
+  },
+  {
+   "name": "郑景隆",
+   "present": true,
+   "status": "被俘",
+   "title": "兵部侍郎",
+   "title_change": "贬",
+   "quote": "即刻起，革去兵部侍郎职权，羁押待审！",
+   "pos": 0.921
+  },
+  {
+   "name": "孙伏伽",
+   "present": true,
+   "status": "活",
+   "title": "大理寺卿",
+   "title_change": "无",
+   "quote": "孙伏伽此时正襟危坐，眼神在陆兴汉和郑景隆之间来回移动。",
+   "pos": 0.122
+  },
+  {
+   "name": "李勣",
+   "present": true,
+   "status": "活",
+   "title": "英国公",
+   "title_change": "无",
+   "quote": "李勣走了进来。他没穿官服，只穿着一身半旧的皂袍，满头银发在灯火下泛着白光。",
+   "pos": 0.391
+  }
+ ],
+ "troops": [],
+ "events": [
+  {
+   "kind": "其他",
+   "target": "郑景隆预审羁押",
+   "now": true,
+   "quote": "即刻起，革去兵部侍郎职权，羁押待审！",
+   "pos": 0.921
+  }
+ ],
+ "foreshadow": [
+  {
+   "quote": "若是陛下御令搜府，这火漆印泥的来源，与你兵部库房是否一模一样？",
+   "note": "暗示将搜查郑府",
+   "pos": 0.888
+  },
+  {
+   "quote": "明日太极殿，陛下会亲自盯着，莫要露怯。",
+   "note": "明日太极殿对账",
+   "pos": 0.957
+  }
+ ]
+}

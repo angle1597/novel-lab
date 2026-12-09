@@ -1,0 +1,88 @@
+{
+ "v": 1,
+ "n": 228,
+ "fp": "6d26ed2e71a3",
+ "at": "2026-12-10 04:24",
+ "model": "gemini#2/gemini-3.1-flash-lite",
+ "dropped": 0,
+ "total": 9,
+ "time": [
+  {
+   "quote": "按兵部贞观十八年水军账目，东征出海战舰共计一百二十艘。",
+   "reign": "贞观",
+   "year": 18,
+   "month": 0,
+   "now": false,
+   "pos": 0.192
+  },
+  {
+   "quote": "贞观十九年张亮大总管领水军出卑沙城，单是沿海风浪折损的旧船就有九艘。",
+   "reign": "贞观",
+   "year": 19,
+   "month": 0,
+   "now": false,
+   "pos": 0.236
+  }
+ ],
+ "people": [
+  {
+   "name": "陆兴汉",
+   "present": true,
+   "status": "活",
+   "title": "陆副总管",
+   "title_change": "无",
+   "quote": "陆副总管，这里是兵部核账大堂，不是你在辽东撒野的军营。",
+   "pos": 0.038
+  },
+  {
+   "name": "郑景隆",
+   "present": true,
+   "status": "活",
+   "title": "兵部侍郎",
+   "title_change": "无",
+   "quote": "郑景隆眼角抽搐了一下，搭在案沿上的毛笔悬在半空。",
+   "pos": 0.025
+  },
+  {
+   "name": "韩崇",
+   "present": true,
+   "status": "活",
+   "title": "值守御史",
+   "title_change": "无",
+   "quote": "那文官穿着绯色御史袍服，腰间挂银绶，正是御史台派来监督后勤交接的值守御史韩崇。",
+   "pos": 0.081
+  },
+  {
+   "name": "崔砚",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "崔砚应了一声，赶忙将背上的包袱解开。",
+   "pos": 0.116
+  }
+ ],
+ "troops": [
+  {
+   "commander": "张亮",
+   "count": 0,
+   "scope": "全军",
+   "reason": "无",
+   "quote": "贞观十九年张亮大总管领水军出卑沙城，单是沿海风浪折损的旧船就有九艘。",
+   "pos": 0.236
+  }
+ ],
+ "events": [],
+ "foreshadow": [
+  {
+   "quote": "那死掉的三名大唐水卒，又该找谁要这条命！",
+   "note": "郑景隆贪腐致军人死亡",
+   "pos": 0.894
+  },
+  {
+   "quote": "那我们现在是不是该算算，昨日那艘沉在霸水口的补给舰了？",
+   "note": "清算沉船事故责任",
+   "pos": 0.788
+  }
+ ]
+}

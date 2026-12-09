@@ -1,0 +1,89 @@
+{
+ "v": 1,
+ "n": 191,
+ "fp": "92bc19ee8523",
+ "at": "2026-12-10 04:29",
+ "model": "gemini/gemini-3.1-flash-lite",
+ "dropped": 0,
+ "total": 9,
+ "time": [
+  {
+   "quote": "今天是三月二十，离咱们出海的日子不到一个月。",
+   "reign": "贞观",
+   "year": 19,
+   "month": 3,
+   "now": true,
+   "pos": 0.396
+  }
+ ],
+ "people": [
+  {
+   "name": "陆兴汉",
+   "present": true,
+   "status": "活",
+   "title": "副总管",
+   "title_change": "无",
+   "quote": "陆兴汉蹲在龙骨一侧，手里捏着一截削尖的炭条，在木板上飞快地划着算式。",
+   "pos": 0.033
+  },
+  {
+   "name": "老秦头",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "老秦头站在旁边，左边空荡荡的袖管随风晃荡。",
+   "pos": 0.084
+  },
+  {
+   "name": "薛仁贵",
+   "present": true,
+   "status": "活",
+   "title": "副总管",
+   "title_change": "无",
+   "quote": "薛仁贵大步走进造船坊，身上披着一件沾满泥水的明光铠，手里提着一口横刀。",
+   "pos": 0.163
+  },
+  {
+   "name": "牛黑子",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "牛黑子抱着一捆麻绳从门外进来，见两人剑拔弩张，连忙把绳子往地上一扔。",
+   "pos": 0.424
+  },
+  {
+   "name": "崔砚",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "崔砚正拿着炭条在一张麻纸上记录账目，见状摇了摇头，把麻纸折好，塞进怀里。",
+   "pos": 0.461
+  },
+  {
+   "name": "刘仁轨",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "刘仁轨从码头的另一端走过来，甲胄还带着海水的湿气。",
+   "pos": 0.945
+  }
+ ],
+ "troops": [],
+ "events": [],
+ "foreshadow": [
+  {
+   "quote": "今天是三月二十，离咱们出海的日子不到一个月。",
+   "note": "一个月后远征军将出海",
+   "pos": 0.396
+  },
+  {
+   "quote": "刘仁轨从码头的另一端走过来，甲胄还带着海水的湿气。他说：子安，长安那边这几日一直没有邸报送来",
+   "note": "长安朝廷对远征态度不明",
+   "pos": 0.946
+  }
+ ]
+}

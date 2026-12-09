@@ -1,0 +1,85 @@
+{
+ "v": 1,
+ "n": 75,
+ "fp": "cdea57f803f0",
+ "at": "2026-12-10 04:26",
+ "model": "gemini/gemini-3.1-flash-lite",
+ "dropped": 0,
+ "total": 9,
+ "time": [],
+ "people": [
+  {
+   "name": "陆兴汉",
+   "present": true,
+   "status": "活",
+   "title": "折冲都尉",
+   "title_change": "升",
+   "quote": "正四品上，折冲都尉。从正五品下的果毅都尉，直接跳了一级，升到了正四品。",
+   "pos": 0.095
+  },
+  {
+   "name": "李勣",
+   "present": true,
+   "status": "活",
+   "title": "行军大总管",
+   "title_change": "无",
+   "quote": "李勣低头看了陆兴汉一眼，右手在案几上猛地拍下一纸文书。",
+   "pos": 0.021
+  },
+  {
+   "name": "长孙无忌",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "在一旁沉默许久的长孙无忌忽然冷哼了一声。",
+   "pos": 0.228
+  },
+  {
+   "name": "崔砚",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "他走出没几步，就被等在帐外的崔砚和牛黑子给围住了。",
+   "pos": 0.421
+  },
+  {
+   "name": "牛黑子",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "他走出没几步，就被等在帐外的崔砚和牛黑子给围住了。",
+   "pos": 0.421
+  }
+ ],
+ "troops": [
+  {
+   "commander": "陆兴汉",
+   "count": 1200,
+   "scope": "全军",
+   "reason": "无",
+   "quote": "他现在可以合法统领一个满编的折冲府，兵员在八百到一千二百人之间。",
+   "pos": 0.119
+  }
+ ],
+ "events": [],
+ "foreshadow": [
+  {
+   "quote": "任何额外申请，必须由兵部侍郎复核签字方可生效。",
+   "note": "埋下粮草调拨被卡脖子的伏笔",
+   "pos": 0.286
+  },
+  {
+   "quote": "他必须在短时间内迅速扩大私下补给线，建立个只有他知道的影子粮仓。",
+   "note": "主角将开展非官方补给运作",
+   "pos": 0.715
+  },
+  {
+   "quote": "在蓝皮账本的最后一页，重重地写下了一个词：冗余。",
+   "note": "为对抗权力制衡的战略方案",
+   "pos": 0.959
+  }
+ ]
+}

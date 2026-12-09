@@ -1,0 +1,80 @@
+{
+ "v": 1,
+ "n": 229,
+ "fp": "fec7432220b1",
+ "at": "2026-12-10 04:24",
+ "model": "gemini#2/gemini-3.1-flash-lite",
+ "dropped": 0,
+ "total": 8,
+ "time": [
+  {
+   "quote": "两仪殿外的廊柱在九月的清晨里显得肃杀。",
+   "reign": "贞观",
+   "year": 19,
+   "month": 9,
+   "now": true,
+   "pos": 0.006
+  }
+ ],
+ "people": [
+  {
+   "name": "陆兴汉",
+   "present": true,
+   "status": "活",
+   "title": "行军副总管",
+   "title_change": "无",
+   "quote": "末将行军副总管陆兴汉，见过司空。",
+   "pos": 0.141
+  },
+  {
+   "name": "李勣",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "李勣走在前面，那身紫色的圆领袍服被风吹得猎猎作响。",
+   "pos": 0.045
+  },
+  {
+   "name": "长孙无忌",
+   "present": true,
+   "status": "活",
+   "title": "司空",
+   "title_change": "无",
+   "quote": "那是大唐司空、齐国公长孙无忌。",
+   "pos": 0.109
+  },
+  {
+   "name": "郑景隆",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "郑景隆指着陆兴汉，声音拔高。",
+   "pos": 0.197
+  }
+ ],
+ "troops": [
+  {
+   "commander": "陆兴汉",
+   "count": 20000,
+   "scope": "全军",
+   "reason": "无",
+   "quote": "如果没有这些船，今年九月，平壤那两万将士就得在雪地里啃冰块。",
+   "pos": 0.415
+  }
+ ],
+ "events": [],
+ "foreshadow": [
+  {
+   "quote": "但海东扩军造舰一事，事关重大，兵部的弹劾虽被压下，御史台那边，陆子安你还得去走一遭。",
+   "note": "御史台将介入调查",
+   "pos": 0.558
+  },
+  {
+   "quote": "他悄悄后退一步，在袖口里攥紧了拳头。只要陆兴汉还在海东都护府担任实权，只要他还在接触那些外邦匠人，就总有办法把他定义为“叛逆”。",
+   "note": "郑景隆欲诬陷其叛逆",
+   "pos": 0.78
+  }
+ ]
+}

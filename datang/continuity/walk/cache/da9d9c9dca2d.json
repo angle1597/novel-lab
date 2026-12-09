@@ -1,0 +1,57 @@
+{
+ "v": 1,
+ "n": 106,
+ "fp": "da9d9c9dca2d",
+ "at": "2026-12-10 04:29",
+ "model": "gemini#2/gemma-4-31b-it",
+ "dropped": 0,
+ "total": 5,
+ "time": [],
+ "people": [
+  {
+   "name": "陆兴汉",
+   "present": true,
+   "status": "活",
+   "title": "都尉",
+   "title_change": "无",
+   "quote": "都尉，我去确认一下民夫的安置名单，就不在帐里陪您了。",
+   "pos": 0.587
+  },
+  {
+   "name": "崔砚",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "崔砚低声说着，手里捏着一把细小的铁镊子。",
+   "pos": 0.076
+  },
+  {
+   "name": "陆承业",
+   "present": true,
+   "status": "活",
+   "title": "辎重校尉",
+   "title_change": "无",
+   "quote": "他身上还穿着那套沾满泥土和血迹的辎重校尉甲胄",
+   "pos": 0.13
+  }
+ ],
+ "troops": [
+  {
+   "commander": "陆承业",
+   "count": 50,
+   "scope": "分队",
+   "reason": "分兵",
+   "quote": "让你的辎重营出五十个人，让他们学学怎么在泥地里设伏",
+   "pos": 0.786
+  }
+ ],
+ "events": [],
+ "foreshadow": [
+  {
+   "quote": "在洛阳那边……嫡母那边，我会处理。",
+   "note": "处理洛阳陆家内部矛盾",
+   "pos": 0.656
+  }
+ ]
+}

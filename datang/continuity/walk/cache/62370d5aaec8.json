@@ -1,0 +1,89 @@
+{
+ "v": 1,
+ "n": 150,
+ "fp": "62370d5aaec8",
+ "at": "2026-12-10 04:30",
+ "model": "gemini/gemini-3.1-flash-lite",
+ "dropped": 0,
+ "total": 9,
+ "time": [
+  {
+   "quote": "兵部的文书下来了，授陆兴汉为旅帅，只管一百来号人。",
+   "reign": "贞观",
+   "year": 19,
+   "month": 0,
+   "now": true,
+   "pos": 0.399
+  }
+ ],
+ "people": [
+  {
+   "name": "陆兴汉",
+   "present": true,
+   "status": "活",
+   "title": "旅帅",
+   "title_change": "新授",
+   "quote": "兵部的文书下来了，授陆兴汉为旅帅，只管一百来号人。",
+   "pos": 0.399
+  },
+  {
+   "name": "崔砚",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "崔砚急忙闯进行辕。",
+   "pos": 0.003
+  },
+  {
+   "name": "王虎",
+   "present": true,
+   "status": "活",
+   "title": "校尉",
+   "title_change": "无",
+   "quote": "说话的是南营的校尉王虎。",
+   "pos": 0.268
+  },
+  {
+   "name": "牛黑子",
+   "present": true,
+   "status": "活",
+   "title": "火长",
+   "title_change": "无",
+   "quote": "这个屠户出身的火长正在指挥着搬运物资。",
+   "pos": 0.371
+  },
+  {
+   "name": "裴蘅",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "裴蘅站在门廊下，眉头紧锁。",
+   "pos": 0.538
+  }
+ ],
+ "troops": [
+  {
+   "commander": "陆兴汉",
+   "count": 100,
+   "scope": "全军",
+   "reason": "无",
+   "quote": "兵部的文书下来了，授陆兴汉为旅帅，只管一百来号人。",
+   "pos": 0.399
+  }
+ ],
+ "events": [],
+ "foreshadow": [
+  {
+   "quote": "郑景隆在长安动笔杆子，难道在海东还有他的眼线？",
+   "note": "平壤城内有内奸",
+   "pos": 0.679
+  },
+  {
+   "quote": "这里不仅能自给自足，还能每年产出十万贯的盐铁与海贸红利。",
+   "note": "陆兴汉准备利用海贸创收",
+   "pos": 0.864
+  }
+ ]
+}

@@ -1,0 +1,74 @@
+{
+ "v": 1,
+ "n": 145,
+ "fp": "f65fc17285c0",
+ "at": "2026-12-10 04:30",
+ "model": "gemini/gemini-3.1-flash-lite",
+ "dropped": 0,
+ "total": 7,
+ "time": [
+  {
+   "quote": "正午的太阳被厚重的铅灰色云层压住。",
+   "reign": "贞观",
+   "year": 19,
+   "month": 0,
+   "now": true,
+   "pos": 0.04
+  }
+ ],
+ "people": [
+  {
+   "name": "薛仁贵",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "薛仁贵单手持矛，对着校场中央的一袋大沙包重重一挑。",
+   "pos": 0.008
+  },
+  {
+   "name": "陆兴汉",
+   "present": true,
+   "status": "活",
+   "title": "游击将军",
+   "title_change": "无",
+   "quote": "陆兴汉正低着头。他右手拿着一根削尖的炭条。",
+   "pos": 0.115
+  },
+  {
+   "name": "崔砚",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "陆兴汉转身吩咐崔砚。崔砚正抱着一摞公文走过来。",
+   "pos": 0.28
+  }
+ ],
+ "troops": [
+  {
+   "commander": "薛仁贵",
+   "count": 50,
+   "scope": "分队",
+   "reason": "无",
+   "quote": "那盾墙由五十名精锐白衣营士兵组成。",
+   "pos": 0.062
+  },
+  {
+   "commander": "薛仁贵",
+   "count": 200,
+   "scope": "分队",
+   "reason": "无",
+   "quote": "两百名白衣士兵迅速集结。",
+   "pos": 0.439
+  }
+ ],
+ "events": [],
+ "foreshadow": [
+  {
+   "quote": "若报告无法通过，下月的军饷拨付将重新核算。",
+   "note": "三天后需提交战术报告",
+   "pos": 0.956
+  }
+ ]
+}

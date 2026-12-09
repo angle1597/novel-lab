@@ -1,0 +1,82 @@
+{
+ "v": 1,
+ "n": 125,
+ "fp": "bd2c59e69f38",
+ "at": "2026-12-10 04:19",
+ "model": "gemini#2/gemini-3.1-flash-lite",
+ "dropped": 0,
+ "total": 8,
+ "time": [
+  {
+   "quote": "辽东的十月，风里带着刀割的硬气。",
+   "reign": "贞观",
+   "year": 19,
+   "month": 10,
+   "now": true,
+   "pos": 0.005
+  }
+ ],
+ "people": [
+  {
+   "name": "陆兴汉",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "陆兴汉伸出一根手指，在老秦头满是老茧的手背上点了点。",
+   "pos": 0.035
+  },
+  {
+   "name": "老秦头",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "老秦头翻了个白眼，把身子往旁边挪了挪，让开绞盘的位置。",
+   "pos": 0.043
+  },
+  {
+   "name": "李勣",
+   "present": true,
+   "status": "活",
+   "title": "大总管",
+   "title_change": "无",
+   "quote": "李勣骑着马在几步开外停下，身上的明光铠反射着冷光。",
+   "pos": 0.195
+  }
+ ],
+ "troops": [
+  {
+   "commander": "陆兴汉",
+   "count": 6,
+   "scope": "分队",
+   "reason": "无",
+   "quote": "六架投石机，全部就位。",
+   "pos": 0.232
+  },
+  {
+   "commander": "陆兴汉",
+   "count": 1000,
+   "scope": "分队",
+   "reason": "无",
+   "quote": "先造一千个罐子。",
+   "pos": 0.808
+  }
+ ],
+ "events": [
+  {
+   "kind": "攻占",
+   "target": "平壤外城门",
+   "now": true,
+   "quote": "那扇厚重的楠木城门连带着门钉和门框，被硬生生地炸飞了。",
+   "pos": 0.399
+  }
+ ],
+ "foreshadow": [
+  {
+   "quote": "先造一千个罐子。先把平壤城给扒了皮。",
+   "note": "火药攻城量产计划",
+   "pos": 0.811
+  }
+ ]
+}

@@ -1,0 +1,53 @@
+{
+ "v": 1,
+ "n": 51,
+ "fp": "6b15a6a757de",
+ "at": "2026-12-10 04:20",
+ "model": "gemini#2/gemini-3.1-flash-lite-preview",
+ "dropped": 0,
+ "total": 5,
+ "time": [
+  {
+   "quote": "早已挡不住洛阳腊月的严寒。",
+   "reign": "贞观",
+   "year": 19,
+   "month": 12,
+   "now": true,
+   "pos": 0.041
+  }
+ ],
+ "people": [
+  {
+   "name": "陆承业",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "站在门外的不是别人，正是嫡兄陆承业。",
+   "pos": 0.081
+  },
+  {
+   "name": "陆兴汉之母",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "生母下意识地瑟缩了一下，干枯的手指抓紧了身下的稻草。",
+   "pos": 0.061
+  }
+ ],
+ "troops": [],
+ "events": [],
+ "foreshadow": [
+  {
+   "quote": "子安在辽东拿人头换了功名，这是折冲府的公文。",
+   "note": "陆兴汉获得功名",
+   "pos": 0.155
+  },
+  {
+   "quote": "既有如释重负的解脱，也有对远在辽东的那个庶出弟弟接下来要面对的风雨说不出的恐惧。",
+   "note": "陆兴汉前路艰险",
+   "pos": 1.0
+  }
+ ]
+}

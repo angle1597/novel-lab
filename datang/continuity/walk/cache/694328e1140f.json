@@ -1,0 +1,58 @@
+{
+ "v": 1,
+ "n": 204,
+ "fp": "694328e1140f",
+ "at": "2026-12-10 04:19",
+ "model": "gemini#2/gemini-3.1-flash-lite",
+ "dropped": 0,
+ "total": 6,
+ "time": [],
+ "people": [
+  {
+   "name": "陆承业",
+   "present": true,
+   "status": "活",
+   "title": "旅帅",
+   "title_change": "无",
+   "quote": "陆旅帅，酒我不喝。老秦头声音闷闷的",
+   "pos": 0.882
+  },
+  {
+   "name": "崔砚",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "崔砚站在锅边，手里端着一个粗瓷碗。",
+   "pos": 0.219
+  },
+  {
+   "name": "老秦头",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "老秦头披着一件破羊皮袄，正用一只独眼盯着船底的龙骨。",
+   "pos": 0.876
+  }
+ ],
+ "troops": [],
+ "events": [],
+ "foreshadow": [
+  {
+   "quote": "九郎在海上打仗，需要的是粮草，是石料，不是这破船！",
+   "note": "朝廷不认同造船",
+   "pos": 0.46
+  },
+  {
+   "quote": "这批船要是不能在半月内下水，九郎在海上的屁股就得挨刀。",
+   "note": "半月为最后期限",
+   "pos": 0.339
+  },
+  {
+   "quote": "如果不能把路铺死，九郎就会掉进海里。",
+   "note": "陆兴汉海上面临危机",
+   "pos": 0.933
+  }
+ ]
+}

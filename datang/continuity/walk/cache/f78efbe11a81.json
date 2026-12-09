@@ -1,0 +1,57 @@
+{
+ "v": 1,
+ "n": 166,
+ "fp": "f78efbe11a81",
+ "at": "2026-12-10 04:19",
+ "model": "gemini/gemini-3.1-flash-lite",
+ "dropped": 0,
+ "total": 5,
+ "time": [],
+ "people": [
+  {
+   "name": "陆兴汉",
+   "present": true,
+   "status": "活",
+   "title": "平壤都护府长史",
+   "title_change": "无",
+   "quote": "平壤都护府长史陆兴汉，擅权妄为，私吞军饷，纵容高句丽降将扩充兵马",
+   "pos": 0.229
+  },
+  {
+   "name": "裴蘅",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "裴蘅正好端着个药碗从外头进来，见状不由得停住了脚。",
+   "pos": 0.177
+  },
+  {
+   "name": "崔砚",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "崔砚从里屋探出头，手里还捏着那支短小的毛笔，眼神有些涣散。",
+   "pos": 0.445
+  }
+ ],
+ "troops": [
+  {
+   "commander": "陆兴汉",
+   "count": 0,
+   "scope": "分队",
+   "reason": "调走",
+   "quote": "通知薛仁贵，集合白衣营，随船南下。",
+   "pos": 0.902
+  }
+ ],
+ "events": [],
+ "foreshadow": [
+  {
+   "quote": "等打完百济，我倒要看看，他拿什么来补这个窟窿。",
+   "note": "暗示将对百济用兵",
+   "pos": 1.0
+  }
+ ]
+}

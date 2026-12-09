@@ -1,0 +1,110 @@
+{
+ "v": 1,
+ "n": 36,
+ "fp": "430286ab8e9d",
+ "at": "2026-12-10 04:27",
+ "model": "gemini#2/gemini-3.1-flash-lite",
+ "dropped": 0,
+ "total": 11,
+ "time": [],
+ "people": [
+  {
+   "name": "陆兴汉",
+   "present": true,
+   "status": "活",
+   "title": "陆都尉",
+   "title_change": "无",
+   "quote": "抬头看向角落里的陆兴汉，眼神深沉，在估量一件待价而沽的货物。",
+   "pos": 0.059
+  },
+  {
+   "name": "长孙无忌",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "长孙无忌声音不高，像沉重的铁秤砣砸在帐内。",
+   "pos": 0.039
+  },
+  {
+   "name": "太宗",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "太宗正把玩着手里的一枚玉扳指，抬头看向角落里的陆兴汉",
+   "pos": 0.053
+  },
+  {
+   "name": "崔砚",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "旁边崔砚正蹲在柱子后面，偷偷在那本破书上练习行书。",
+   "pos": 0.306
+  },
+  {
+   "name": "薛仁贵",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "营地尽头，薛仁贵独自坐在雪地里的木桩上。",
+   "pos": 0.529
+  },
+  {
+   "name": "裴蘅",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "在长廊的尽头，他看见了裴蘅。",
+   "pos": 0.579
+  },
+  {
+   "name": "牛黑子",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "牛黑子在远处大喊，他一头撞进雪地里，指着远方。",
+   "pos": 0.69
+  },
+  {
+   "name": "老秦头",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "粮库的地窖又塌了，老秦头被埋在里面了",
+   "pos": 0.697
+  }
+ ],
+ "troops": [
+  {
+   "commander": "张亮",
+   "count": 20000,
+   "scope": "分队",
+   "reason": "无",
+   "quote": "水军大总管张亮，已穿过海雾，首批两万石海盐与五万套冬衣",
+   "pos": 0.475
+  }
+ ],
+ "events": [
+  {
+   "kind": "受降",
+   "target": "卑沙城",
+   "now": true,
+   "quote": "首批两万石海盐与五万套冬衣，已在卑沙城靠港！",
+   "pos": 0.477
+  }
+ ],
+ "foreshadow": [
+  {
+   "quote": "这地窖的设计有问题，承重梁用的是松木，冻了一晚上早就脆了。",
+   "note": "地窖结构有缺陷",
+   "pos": 0.837
+  }
+ ]
+}

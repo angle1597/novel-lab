@@ -1,0 +1,74 @@
+{
+ "v": 1,
+ "n": 102,
+ "fp": "ec9f492d3a62",
+ "at": "2026-12-10 04:28",
+ "model": "gemini/gemini-3.1-flash-lite-preview",
+ "dropped": 0,
+ "total": 7,
+ "time": [
+  {
+   "quote": "现在是戌时三刻。",
+   "reign": "贞观",
+   "year": 19,
+   "month": 0,
+   "now": true,
+   "pos": 0.164
+  }
+ ],
+ "people": [
+  {
+   "name": "陆兴汉",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "陆兴汉一个箭步蹿上前，右手死死扣住铁罐的边缘",
+   "pos": 0.007
+  },
+  {
+   "name": "老秦头",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "老秦头还在剧烈地咳嗽，整个人蜷缩成一只煮熟的虾米",
+   "pos": 0.03
+  },
+  {
+   "name": "薛仁贵",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "只见一个白色的身影像幽灵一样，悄无声息地出现在他身后三步之处。薛仁贵。",
+   "pos": 0.285
+  }
+ ],
+ "troops": [
+  {
+   "commander": "陆兴汉",
+   "count": 0,
+   "scope": "分队",
+   "reason": "无",
+   "quote": "在那漆黑的城墙根下，潜伏着几十个工匠兵。",
+   "pos": 0.176
+  }
+ ],
+ "events": [
+  {
+   "kind": "攻占",
+   "target": "乌骨城城门",
+   "now": true,
+   "quote": "那道厚重的、由铁皮和硬木构成的乌骨城门，在火药释放的狂暴压力下，像被撕开的破布，向内狠狠地凹陷了进去。",
+   "pos": 0.551
+  }
+ ],
+ "foreshadow": [
+  {
+   "quote": "如果不能在数百息内占领门洞并扩大缺口，高句丽人一旦重新组织起长枪阵，在那狭窄的裂缝处，唐军就会变成瓮中之鳖。",
+   "note": "若不能及时扩大缺口将陷入被动",
+   "pos": 0.758
+  }
+ ]
+}

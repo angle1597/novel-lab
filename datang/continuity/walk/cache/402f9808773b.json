@@ -1,0 +1,88 @@
+{
+ "v": 1,
+ "n": 184,
+ "fp": "402f9808773b",
+ "at": "2026-12-10 04:28",
+ "model": "gemini/gemini-3.1-flash-lite",
+ "dropped": 0,
+ "total": 9,
+ "time": [
+  {
+   "quote": "三月泗沘港透骨凉，海面上却热闹非凡。",
+   "reign": "贞观",
+   "year": 22,
+   "month": 3,
+   "now": true,
+   "pos": 0.016
+  }
+ ],
+ "people": [
+  {
+   "name": "陆兴汉",
+   "present": true,
+   "status": "活",
+   "title": "长史",
+   "title_change": "无",
+   "quote": "陆兴汉站在半人高木栈桥顶端，炭条在蓝皮账本上划动。",
+   "pos": 0.046
+  },
+  {
+   "name": "刘仁轨",
+   "present": true,
+   "status": "活",
+   "title": "水军大将",
+   "title_change": "无",
+   "quote": "刘仁轨顺着跳板走下。这位文官出身的水军大将甲胄外披靛青披风",
+   "pos": 0.072
+  },
+  {
+   "name": "崔砚",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "陆兴汉对身后崔砚打手势。崔砚捧着厚公文上前，在旧案上铺开。",
+   "pos": 0.183
+  },
+  {
+   "name": "阿史那莫贺",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "阿史那莫贺从暗处窜出，身后跟着十几个背角弓精锐。",
+   "pos": 0.492
+  }
+ ],
+ "troops": [
+  {
+   "commander": "刘仁轨",
+   "count": 30000,
+   "scope": "分队",
+   "reason": "无",
+   "quote": "您这船队装着三万石急用米粮，还有我特意要的生漆桐油，一两都不能少。",
+   "pos": 0.115
+  }
+ ],
+ "events": [
+  {
+   "kind": "其他",
+   "target": "泗沘港",
+   "now": true,
+   "quote": "自今日起，泗沘港不再是百济私港。凡靠泊船只，无论是军中补给船还是往来辽东商船，必须经过都护府审计。",
+   "pos": 0.2
+  }
+ ],
+ "foreshadow": [
+  {
+   "quote": "贞观二十二年三月上旬，泗沘港口仓里短少原矿铁矿石五百石。",
+   "note": "丢失矿石与郑氏有关",
+   "pos": 0.336
+  },
+  {
+   "quote": "有些不该入账的东西，怕是自己找上门来了。",
+   "note": "有不明威胁逼近",
+   "pos": 0.988
+  }
+ ]
+}

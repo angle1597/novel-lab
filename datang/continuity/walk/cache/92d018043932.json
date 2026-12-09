@@ -1,0 +1,125 @@
+{
+ "v": 1,
+ "n": 219,
+ "fp": "92d018043932",
+ "at": "2026-12-10 04:22",
+ "model": "gemini#2/gemini-3.1-flash-lite",
+ "dropped": 0,
+ "total": 13,
+ "time": [
+  {
+   "quote": "雨又开始下了，哗啦啦的雨声掩盖了海浪的拍打声。",
+   "reign": "",
+   "year": 0,
+   "month": 0,
+   "now": true,
+   "pos": 0.939
+  }
+ ],
+ "people": [
+  {
+   "name": "陆兴汉",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "陆兴汉站在旗舰船头，手里攥着那本蓝皮账本。",
+   "pos": 0.011
+  },
+  {
+   "name": "崔砚",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "崔砚从后面探出头，手里捧着狼毫笔。",
+   "pos": 0.034
+  },
+  {
+   "name": "刘仁轨",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "陆兴汉转过身，看着远处正在收帆的刘仁轨。",
+   "pos": 0.089
+  },
+  {
+   "name": "阿史那莫贺",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "“老秦头在哪里？”阿史那莫贺从阴影里走出来，手里抓着一把海草。",
+   "pos": 0.138
+  },
+  {
+   "name": "小六",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "小六动作僵硬地敬了个礼。",
+   "pos": 0.165
+  },
+  {
+   "name": "李叔",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "驿站里，驿吏李叔手里拿着漏勺在灶台前晃荡。",
+   "pos": 0.356
+  },
+  {
+   "name": "李勣",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "辽东都护府。李勣站在帐篷外，看着满地的泥泞。",
+   "pos": 0.524
+  },
+  {
+   "name": "郑景隆",
+   "present": true,
+   "status": "活",
+   "title": "侍郎",
+   "title_change": "无",
+   "quote": "长安城兵部衙门。郑景隆坐在太师椅上，手里拿着折扇有一下没一下地摇着。",
+   "pos": 0.648
+  },
+  {
+   "name": "薛仁贵",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "薛仁贵提着长枪走过来。",
+   "pos": 0.839
+  },
+  {
+   "name": "陆承业",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "这时，一个黑影从码头上方的栈桥跳了下来。陆承业浑身湿透，脸上带着泥点，手里提着一把刀。",
+   "pos": 0.867
+  }
+ ],
+ "troops": [],
+ "events": [],
+ "foreshadow": [
+  {
+   "quote": "“联系谁？”陆承业擦掉脸上的雨水。“还没查清楚，但觉得和白江口那帮人有关。”",
+   "note": "百济降将疑似暗中勾结",
+   "pos": 0.895
+  },
+  {
+   "quote": "崔砚叫住他。“郑景隆在兵部大闹了一场，说海东都护府是掘金窟。”",
+   "note": "郑景隆对陆兴汉财务不满",
+   "pos": 0.957
+  }
+ ]
+}

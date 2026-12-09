@@ -1,0 +1,67 @@
+{
+ "v": 1,
+ "n": 230,
+ "fp": "a39df2aa59fc",
+ "at": "2026-12-10 04:24",
+ "model": "gemini#2/gemini-3.1-flash-lite",
+ "dropped": 0,
+ "total": 7,
+ "time": [
+  {
+   "quote": "贞观二十二年十月，长安城的雨越下越大。",
+   "reign": "贞观",
+   "year": 22,
+   "month": 10,
+   "now": true,
+   "pos": 0.937
+  }
+ ],
+ "people": [
+  {
+   "name": "陆兴汉",
+   "present": true,
+   "status": "活",
+   "title": "海东水军副总管",
+   "title_change": "无",
+   "quote": "末将陆兴汉，叩见陛下。",
+   "pos": 0.134
+  },
+  {
+   "name": "李世民",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "李世民的声音透着沙哑，但那股积淀了数十年的威严依然在空气中搅动起压迫感。",
+   "pos": 0.07
+  },
+  {
+   "name": "牛黑子",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "宫门外的角楼下，牛黑子正焦急地来回踱步。",
+   "pos": 0.859
+  }
+ ],
+ "troops": [],
+ "events": [],
+ "foreshadow": [
+  {
+   "quote": "两个月后，冬至大朝。朕要在霸水码头看演武。",
+   "note": "冬至大朝霸水演武",
+   "pos": 0.8
+  },
+  {
+   "quote": "就在陆兴汉离开翠微宫后不久，李世民再次拿起了那枚海螺。",
+   "note": "李世民对陆兴汉态度",
+   "pos": 0.905
+  },
+  {
+   "quote": "朱雀门外一骑快马正带着登州的急报冲进皇城。",
+   "note": "海东局势突变",
+   "pos": 0.966
+  }
+ ]
+}

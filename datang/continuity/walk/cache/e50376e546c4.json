@@ -1,0 +1,106 @@
+{
+ "v": 1,
+ "n": 9,
+ "fp": "e50376e546c4",
+ "at": "2026-12-10 04:20",
+ "model": "gemini#2/gemini-3.1-flash-lite",
+ "dropped": 0,
+ "total": 11,
+ "time": [
+  {
+   "quote": "这仗再拖下去，别说打扶桑，连洛阳老家的杂货铺都快记不起名字了。",
+   "reign": "贞观",
+   "year": 19,
+   "month": 0,
+   "now": true,
+   "pos": 0.167
+  }
+ ],
+ "people": [
+  {
+   "name": "陆兴汉",
+   "present": true,
+   "status": "活",
+   "title": "队正",
+   "title_change": "无",
+   "quote": "陆兴汉没心思管他们吵嘴。",
+   "pos": 0.121
+  },
+  {
+   "name": "崔砚",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "崔砚缩着脖子往泥坑里扎。",
+   "pos": 0.004
+  },
+  {
+   "name": "老秦头",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "老秦头把铁铲往烂泥里一戳。",
+   "pos": 0.038
+  },
+  {
+   "name": "牛黑子",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "牛黑子没接茬。",
+   "pos": 0.064
+  },
+  {
+   "name": "阿史那莫贺",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "阿史那莫贺蹲在旁边磨刀。",
+   "pos": 0.086
+  },
+  {
+   "name": "李道宗",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "李道宗骑着马在远处大声呵斥。",
+   "pos": 0.383
+  }
+ ],
+ "troops": [
+  {
+   "commander": "陆兴汉",
+   "count": 30,
+   "scope": "分队",
+   "reason": "无",
+   "quote": "三十多个残兵歪歪扭扭地顺着滑溜溜的泥坡往上冲。",
+   "pos": 0.47
+  }
+ ],
+ "events": [
+  {
+   "kind": "其他",
+   "target": "土山坍塌",
+   "now": true,
+   "quote": "轰隆一声闷响。整座土山的南侧斜坡就像蒸过头的发糕从中间裂开。",
+   "pos": 0.277
+  }
+ ],
+ "foreshadow": [
+  {
+   "quote": "粮秣运到底仓还剩七天亏空。",
+   "note": "唐军面临严重粮荒危机",
+   "pos": 0.158
+  },
+  {
+   "quote": "高句丽人要是占了土山顶，架起抛石机，咱这几万人的中军大帐就是个现成的靶子！",
+   "note": "丢失土山将威胁唐军中军",
+   "pos": 0.414
+  }
+ ]
+}

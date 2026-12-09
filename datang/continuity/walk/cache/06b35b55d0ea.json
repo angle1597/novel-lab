@@ -1,0 +1,79 @@
+{
+ "v": 1,
+ "n": 108,
+ "fp": "06b35b55d0ea",
+ "at": "2026-12-10 04:29",
+ "model": "gemini/gemini-3.1-flash-lite",
+ "dropped": 0,
+ "total": 8,
+ "time": [],
+ "people": [
+  {
+   "name": "陆兴汉",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "陆兴汉站在城楼最高处的天井上，右手撑在一段被火烧得焦黑的青砖上。",
+   "pos": 0.024
+  },
+  {
+   "name": "裴蘅",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "裴蘅走到了他身边。她身上还穿着那件略显宽大的军医署青袍",
+   "pos": 0.282
+  },
+  {
+   "name": "崔砚",
+   "present": false,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "名册上的字迹很工整，那是崔砚帮忙整理的。",
+   "pos": 0.356
+  },
+  {
+   "name": "陆承业",
+   "present": true,
+   "status": "活",
+   "title": "辎重校尉",
+   "title_change": "无",
+   "quote": "陆承业走上来了。他手里捧着一只粗瓷大碗，碗里盛着温热的液体，冒着白烟。",
+   "pos": 0.549
+  }
+ ],
+ "troops": [
+  {
+   "commander": "陆兴汉",
+   "count": 34,
+   "scope": "分队",
+   "reason": "战损",
+   "quote": "白衣先锋队折损步卒三十四人，其中重伤十二，其中一名校尉，姓名不详。",
+   "pos": 0.186
+  }
+ ],
+ "events": [
+  {
+   "kind": "攻占",
+   "target": "乌骨城",
+   "now": true,
+   "quote": "仗已经打赢了，乌骨城已经拿下了，至少今晚你可以睡个安稳觉。",
+   "pos": 0.49
+  }
+ ],
+ "foreshadow": [
+  {
+   "quote": "“弟，咱们这次，真的能一路打到平壤吗？”陆承业突然问了一句。",
+   "note": "能否攻克平壤",
+   "pos": 0.646
+  },
+  {
+   "quote": "“只要账能算平，路就能走下去。”",
+   "note": "粮草是战争关键",
+   "pos": 0.669
+  }
+ ]
+}

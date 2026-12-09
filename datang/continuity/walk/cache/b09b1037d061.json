@@ -1,0 +1,62 @@
+{
+ "v": 1,
+ "n": 291,
+ "fp": "b09b1037d061",
+ "at": "2026-12-10 04:19",
+ "model": "gemini#2/gemini-3.1-flash-lite",
+ "dropped": 0,
+ "total": 6,
+ "time": [],
+ "people": [
+  {
+   "name": "陆兴汉",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "臣陆兴汉，回来了。",
+   "pos": 0.097
+  },
+  {
+   "name": "李治",
+   "present": true,
+   "status": "活",
+   "title": "太子",
+   "title_change": "无",
+   "quote": "太子李治站在屏风左侧。他没说话，整个人像尊雕塑，死死盯着榻上的人。",
+   "pos": 0.094
+  },
+  {
+   "name": "李世民",
+   "present": true,
+   "status": "死",
+   "title": "陛下",
+   "title_change": "无",
+   "quote": "李世民闭着眼，胸口的起伏越来越微弱，直到最后，连起伏都感觉不到了。",
+   "pos": 0.685
+  },
+  {
+   "name": "长孙无忌",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "门外，长孙无忌正站在台阶下。老将军的眼圈也红了，手里捧着一卷奏折",
+   "pos": 0.791
+  }
+ ],
+ "troops": [],
+ "events": [],
+ "foreshadow": [
+  {
+   "quote": "他看着李治。那不再是看一个臣子的眼神。那是一种看救命稻草的眼神。",
+   "note": "陆兴汉与李治达成政治同盟",
+   "pos": 0.658
+  },
+  {
+   "quote": "谁也抢不走。除非把他的尸骨，埋在那片海里。",
+   "note": "暗示未来会死守海东",
+   "pos": 0.985
+  }
+ ]
+}

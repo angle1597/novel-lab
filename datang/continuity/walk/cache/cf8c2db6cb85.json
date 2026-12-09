@@ -1,0 +1,88 @@
+{
+ "v": 1,
+ "n": 169,
+ "fp": "cf8c2db6cb85",
+ "at": "2026-12-10 04:19",
+ "model": "gemini#2/gemini-3.1-flash-lite",
+ "dropped": 0,
+ "total": 9,
+ "time": [],
+ "people": [
+  {
+   "name": "陆兴汉",
+   "present": true,
+   "status": "活",
+   "title": "长史",
+   "title_change": "无",
+   "quote": "陆兴汉坐在末席，手里正捏着一截没削好的炭条。",
+   "pos": 0.12
+  },
+  {
+   "name": "金春秋",
+   "present": true,
+   "status": "活",
+   "title": "新罗相",
+   "title_change": "无",
+   "quote": "那是新罗相金春秋以及新罗大将金庾信。",
+   "pos": 0.135
+  },
+  {
+   "name": "金庾信",
+   "present": true,
+   "status": "活",
+   "title": "新罗大将",
+   "title_change": "无",
+   "quote": "那是新罗相金春秋以及新罗大将金庾信。",
+   "pos": 0.135
+  },
+  {
+   "name": "李勣",
+   "present": true,
+   "status": "活",
+   "title": "大总管",
+   "title_change": "无",
+   "quote": "大殿之上，李勣的声音不大，却带着威压。",
+   "pos": 0.165
+  },
+  {
+   "name": "善德女王",
+   "present": false,
+   "status": "死",
+   "title": "",
+   "title_change": "无",
+   "quote": "善……善德大王薨逝了。",
+   "pos": 0.189
+  }
+ ],
+ "troops": [
+  {
+   "commander": "李勣",
+   "count": 0,
+   "scope": "全军",
+   "reason": "调走",
+   "quote": "传令下去，全军集结！三天之后，我们要去新罗走一遭。",
+   "pos": 0.842
+  }
+ ],
+ "events": [
+  {
+   "kind": "其他",
+   "target": "新罗",
+   "now": true,
+   "quote": "“这买卖，接了。”他看向李勣，眼神坚定。",
+   "pos": 0.806
+  }
+ ],
+ "foreshadow": [
+  {
+   "quote": "金庾信在送他离开时，悄悄在他袖口塞了一块温热的石头，那是新罗密探特有的暗记。",
+   "note": "新罗密探在监视陆兴汉",
+   "pos": 0.944
+  },
+  {
+   "quote": "在泗沘两个字旁边画了一个叉。",
+   "note": "陆兴汉意图攻灭百济",
+   "pos": 1.0
+  }
+ ]
+}

@@ -1,0 +1,76 @@
+{
+ "v": 1,
+ "n": 233,
+ "fp": "45429dd266dd",
+ "at": "2026-12-10 04:24",
+ "model": "gemini/gemini-3.1-flash-lite",
+ "dropped": 0,
+ "total": 8,
+ "time": [],
+ "people": [
+  {
+   "name": "陆兴汉",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "陆兴汉觉得脚底有些发飘。",
+   "pos": 0.007
+  },
+  {
+   "name": "内侍总管",
+   "present": true,
+   "status": "活",
+   "title": "内侍省总管",
+   "title_change": "无",
+   "quote": "内侍省总管不知从哪个角落里闪了出来",
+   "pos": 0.087
+  },
+  {
+   "name": "崔砚",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "宫门外，崔砚带着几个亲兵等着。",
+   "pos": 0.597
+  },
+  {
+   "name": "郑元则",
+   "present": false,
+   "status": "活",
+   "title": "兵部员外郎",
+   "title_change": "新授",
+   "quote": "郑大人的堂弟郑元则，昨日刚被加了兵部员外郎衔",
+   "pos": 0.444
+  }
+ ],
+ "troops": [
+  {
+   "commander": "陆兴汉",
+   "count": 60000,
+   "scope": "分队",
+   "reason": "无",
+   "quote": "他手里的六万斤熟铁必须在郑元则到任之前，全部熔成加固船底的铁箍。",
+   "pos": 0.704
+  }
+ ],
+ "events": [],
+ "foreshadow": [
+  {
+   "quote": "年底之前，你得给陛下看一份不一样的账。",
+   "note": "查汴州粮仓暗账",
+   "pos": 0.326
+  },
+  {
+   "quote": "郑元则还没等文书下达，今晚就已经在家里摆了酒，请了几个常年走汴水的帮会头子。",
+   "note": "郑家欲断海东水路",
+   "pos": 0.758
+  },
+  {
+   "quote": "咱们不看粮，咱们看人。看那些往汴仓送货的夫役",
+   "note": "陆兴汉调查手段",
+   "pos": 0.848
+  }
+ ]
+}

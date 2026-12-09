@@ -1,0 +1,80 @@
+{
+ "v": 1,
+ "n": 74,
+ "fp": "ece4a4d48ef4",
+ "at": "2026-12-10 04:26",
+ "model": "gemini/gemini-3.1-flash-lite",
+ "dropped": 0,
+ "total": 8,
+ "time": [],
+ "people": [
+  {
+   "name": "陆兴汉",
+   "present": true,
+   "status": "活",
+   "title": "都尉",
+   "title_change": "无",
+   "quote": "陆兴汉站在地窨子外的雪地里，把紧了紧身上那件略显宽大的紫貂大氅。",
+   "pos": 0.03
+  },
+  {
+   "name": "李世民",
+   "present": true,
+   "status": "活",
+   "title": "陛下",
+   "title_change": "无",
+   "quote": "李世民在一众将领的簇拥下下马。",
+   "pos": 0.081
+  },
+  {
+   "name": "长孙无忌",
+   "present": true,
+   "status": "活",
+   "title": "相",
+   "title_change": "无",
+   "quote": "长孙无忌策马跟在李世民侧后方，他的面色在晨光下显得有些阴沉",
+   "pos": 0.127
+  },
+  {
+   "name": "李勣",
+   "present": true,
+   "status": "活",
+   "title": "行军大总管",
+   "title_change": "无",
+   "quote": "李勣突然跨步上前，挡在了陆兴汉与长孙无忌之间。",
+   "pos": 0.588
+  },
+  {
+   "name": "牛黑子",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "牛黑子站在不远处的队列里，宽大的手掌攥着横刀，甚至不敢大声喘气。",
+   "pos": 0.422
+  }
+ ],
+ "troops": [
+  {
+   "commander": "陆兴汉",
+   "count": 48,
+   "scope": "分队",
+   "reason": "战损",
+   "quote": "此战虽胜，但马匹折损了四十八匹，战马的蹄铁也是耗费了精铁。",
+   "pos": 0.396
+  }
+ ],
+ "events": [],
+ "foreshadow": [
+  {
+   "quote": "若高句丽在春汛来临时发动总攻，咱们的底气，不在于粮仓，而在于能不能把这安市州，变成一座拿不下的铁城。",
+   "note": "预示高句丽春汛将发动总攻",
+   "pos": 0.777
+  },
+  {
+   "quote": "等春暖花开，朕还要看你，把这大唐的旗帜，打到鸭绿水去。",
+   "note": "李世民要求后续推进作战计划",
+   "pos": 0.842
+  }
+ ]
+}

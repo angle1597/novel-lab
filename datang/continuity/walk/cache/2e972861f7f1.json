@@ -1,0 +1,83 @@
+{
+ "v": 1,
+ "n": 115,
+ "fp": "2e972861f7f1",
+ "at": "2026-12-10 04:30",
+ "model": "gemini/gemini-3.1-flash-lite-preview",
+ "dropped": 0,
+ "total": 8,
+ "time": [],
+ "people": [
+  {
+   "name": "陆兴汉",
+   "present": true,
+   "status": "活",
+   "title": "都尉",
+   "title_change": "无",
+   "quote": "陆兴汉赶到渡口时，刘仁轨正蹲在水边的一块青石上",
+   "pos": 0.036
+  },
+  {
+   "name": "刘仁轨",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "刘仁轨站起身，拍掉手上的泥，眼神里透出一股子狠戾",
+   "pos": 0.155
+  },
+  {
+   "name": "老秦头",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "老秦头钻了出来，空荡荡的左袖在风里晃动，右手拎着个黑铁钩",
+   "pos": 0.316
+  },
+  {
+   "name": "薛仁贵",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "薛仁贵披着那件洗得发白的白袍，手里拎着一柄沉重的铁锯",
+   "pos": 0.4
+  },
+  {
+   "name": "裴蘅",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "裴蘅走了过来。她怀里抱着几个冒着热气的药罐子，眉宇间满是忧虑",
+   "pos": 0.645
+  }
+ ],
+ "troops": [
+  {
+   "commander": "刘仁轨",
+   "count": 40,
+   "scope": "分队",
+   "reason": "无",
+   "quote": "他指着泊在岸边的四十多艘平底小船",
+   "pos": 0.161
+  }
+ ],
+ "events": [
+  {
+   "kind": "其他",
+   "target": "鸭绿水航道",
+   "now": true,
+   "quote": "随着最后一根沉重的暗桩被牛车拖上岸，湍急的江面顺畅了许多",
+   "pos": 0.727
+  }
+ ],
+ "foreshadow": [
+  {
+   "quote": "要是高句丽人再敢在上游放东西，咱们就打上去，把他们的林子全给砍了烧火",
+   "note": "后续可能发起水路反击",
+   "pos": 0.877
+  }
+ ]
+}

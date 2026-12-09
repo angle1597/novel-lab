@@ -1,0 +1,94 @@
+{
+ "v": 1,
+ "n": 150,
+ "fp": "08ca7f161e68",
+ "at": "2026-12-10 04:30",
+ "model": "gemini/gemini-3.1-flash-lite",
+ "dropped": 0,
+ "total": 10,
+ "time": [
+  {
+   "quote": "他记录着运粮线的补给损耗，手指在粗糙的麻纸上缓慢移动。",
+   "reign": "贞观",
+   "year": 19,
+   "month": 0,
+   "now": true,
+   "pos": 0.045
+  }
+ ],
+ "people": [
+  {
+   "name": "陆兴汉",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "陆兴汉正拿着炭条在蓝皮账本上勾画。",
+   "pos": 0.037
+  },
+  {
+   "name": "崔砚",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "崔砚急忙闯进行辕。",
+   "pos": 0.003
+  },
+  {
+   "name": "王虎",
+   "present": true,
+   "status": "活",
+   "title": "校尉",
+   "title_change": "无",
+   "quote": "说话的是南营的校尉王虎。",
+   "pos": 0.269
+  },
+  {
+   "name": "牛黑子",
+   "present": true,
+   "status": "活",
+   "title": "火长",
+   "title_change": "无",
+   "quote": "这个屠户出身的火长正在指挥着搬运物资。",
+   "pos": 0.374
+  },
+  {
+   "name": "裴蘅",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "裴蘅站在门廊下，眉头紧锁。",
+   "pos": 0.535
+  }
+ ],
+ "troops": [
+  {
+   "commander": "薛仁贵",
+   "count": 0,
+   "scope": "分队",
+   "reason": "分兵",
+   "quote": "薛仁贵带着先锋队去清剿北面的黑旗余孽了。",
+   "pos": 0.167
+  }
+ ],
+ "events": [],
+ "foreshadow": [
+  {
+   "quote": "他必须把这片土地包装成能给长安输血的源头。",
+   "note": "打造政绩对抗撤军令",
+   "pos": 0.248
+  },
+  {
+   "quote": "将辽东的铁器、中原的丝绸运到海的那头去换回金银和硫磺",
+   "note": "规划海东贸易枢纽",
+   "pos": 0.918
+  },
+  {
+   "quote": "郑景隆在长安动笔杆子，难道在海东还有他的眼线？",
+   "note": "平壤城内有郑之眼线",
+   "pos": 0.677
+  }
+ ]
+}

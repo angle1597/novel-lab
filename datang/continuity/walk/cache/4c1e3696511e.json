@@ -1,0 +1,62 @@
+{
+ "v": 1,
+ "n": 290,
+ "fp": "4c1e3696511e",
+ "at": "2026-12-10 04:19",
+ "model": "gemini#2/gemini-3.1-flash-lite",
+ "dropped": 0,
+ "total": 6,
+ "time": [],
+ "people": [
+  {
+   "name": "陆兴汉",
+   "present": true,
+   "status": "活",
+   "title": "扶桑都督府长史",
+   "title_change": "无",
+   "quote": "陆兴汉翻身下马。左膝落地，发出沉闷的磕碰声。",
+   "pos": 0.054
+  },
+  {
+   "name": "长孙无忌",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "长孙无忌身着紫色袍服，手拄竹杖缓步走出。",
+   "pos": 0.281
+  },
+  {
+   "name": "郑景隆",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "郑景隆摇着沉香木折扇，慢悠悠踱步而出。",
+   "pos": 0.371
+  }
+ ],
+ "troops": [
+  {
+   "commander": "陆兴汉",
+   "count": 200,
+   "scope": "全军",
+   "reason": "无",
+   "quote": "两百人的队伍挤在狭窄的宫门前。",
+   "pos": 0.031
+  }
+ ],
+ "events": [],
+ "foreshadow": [
+  {
+   "quote": "大唐的天，变了。那把钥匙，就握在这个满脸血污的年轻人手里。",
+   "note": "权力交接关键时刻",
+   "pos": 0.933
+  },
+  {
+   "quote": "这一步跨过去就是深渊。这一步跨过去就是终局。",
+   "note": "进入最后结局",
+   "pos": 0.993
+  }
+ ]
+}

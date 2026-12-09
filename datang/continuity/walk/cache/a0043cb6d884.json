@@ -1,0 +1,102 @@
+{
+ "v": 1,
+ "n": 11,
+ "fp": "a0043cb6d884",
+ "at": "2026-12-10 04:20",
+ "model": "gemini#2/gemini-3.1-flash-lite",
+ "dropped": 0,
+ "total": 10,
+ "time": [
+  {
+   "quote": "李世民的御帐里没有龙椅，只有一张铺着虎皮的胡床。",
+   "reign": "贞观",
+   "year": 19,
+   "month": 0,
+   "now": true,
+   "pos": 0.008
+  }
+ ],
+ "people": [
+  {
+   "name": "陆兴汉",
+   "present": true,
+   "status": "活",
+   "title": "旅帅",
+   "title_change": "新授",
+   "quote": "朕升你为旅帅，手底下满编一百人。",
+   "pos": 0.665
+  },
+  {
+   "name": "李世民",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "李世民没穿铠甲，只套着一件半旧的常服，领口微敞。",
+   "pos": 0.077
+  },
+  {
+   "name": "李道宗",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "江夏王李道宗站在旁边，盔缨上的红毛还在滴水",
+   "pos": 0.043
+  },
+  {
+   "name": "陆承业",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "嫡兄陆承业作为督战属官，黑着脸侍立在帐角",
+   "pos": 0.056
+  },
+  {
+   "name": "长孙无忌",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "长孙无忌坐在下首，端着个粗瓷茶碗，连眼皮都没抬。",
+   "pos": 0.143
+  },
+  {
+   "name": "牛黑子",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "牛黑子蹲在两匹战马中间，笨手笨脚地用干草给马擦蹄子",
+   "pos": 0.352
+  },
+  {
+   "name": "崔砚",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "崔砚缩在马桩后面，借着帐篷缝里漏出来的亮光",
+   "pos": 0.376
+  }
+ ],
+ "troops": [
+  {
+   "commander": "陆兴汉",
+   "count": 100,
+   "scope": "全军",
+   "reason": "补充",
+   "quote": "朕升你为旅帅，手底下满编一百人。",
+   "pos": 0.665
+  }
+ ],
+ "events": [],
+ "foreshadow": [
+  {
+   "quote": "路过马桩时，他顺眼瞅了瞅拴马桩的木头缝。那桩子上面不知谁用指甲划了一道深深的刻痕，深处正嵌着半截干枯发黑的芦苇。",
+   "note": "桩缝中的芦苇暗示接头信号",
+   "pos": 0.991
+  }
+ ]
+}

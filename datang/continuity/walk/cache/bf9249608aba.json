@@ -1,0 +1,84 @@
+{
+ "v": 1,
+ "n": 24,
+ "fp": "bf9249608aba",
+ "at": "2026-12-10 04:23",
+ "model": "gemini/gemini-3.1-flash-lite",
+ "dropped": 0,
+ "total": 8,
+ "time": [
+  {
+   "quote": "若是九月十八撤军，大军陷在辽泽泥淖里",
+   "reign": "贞观",
+   "year": 19,
+   "month": 9,
+   "now": false,
+   "pos": 0.47
+  }
+ ],
+ "people": [
+  {
+   "name": "陆兴汉",
+   "present": true,
+   "status": "活",
+   "title": "都尉",
+   "title_change": "无",
+   "quote": "陆兴汉蹲在帐篷角上抠靴子底的冻泥。",
+   "pos": 0.034
+  },
+  {
+   "name": "牛黑子",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "牛黑子掀开毡帘钻进来，带进来一股子白毛风，冻得直跺脚。",
+   "pos": 0.071
+  },
+  {
+   "name": "莫贺",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "莫贺正拿着破布给马擦耳朵呢，说再这么冻两宿，连拉车的畜生都得炖了吃。",
+   "pos": 0.085
+  },
+  {
+   "name": "崔砚",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "崔砚帮着一个断了腿的老兵换上干净麻布，抬头抹了一把脸上的汗水。",
+   "pos": 0.272
+  },
+  {
+   "name": "裴蘅",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "裴蘅裹着一件半旧的狐皮斗篷掀帘进来。",
+   "pos": 0.29
+  }
+ ],
+ "troops": [
+  {
+   "commander": "陆兴汉",
+   "count": 1200,
+   "scope": "全军",
+   "reason": "无",
+   "quote": "一千两百号残兵，连上杂役和伤员，仓底剩下的黑豆只够撑九天。",
+   "pos": 0.113
+  }
+ ],
+ "events": [],
+ "foreshadow": [
+  {
+   "quote": "一匹负责运辎重的战马，胃里不吃草料，反而塞满了敌军的文书残片？",
+   "note": "运粮马胃里有敌军文书",
+   "pos": 0.699
+  }
+ ]
+}

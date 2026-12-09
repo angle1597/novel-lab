@@ -1,0 +1,65 @@
+{
+ "v": 1,
+ "n": 7,
+ "fp": "ea9f4dd883c6",
+ "at": "2026-12-10 04:19",
+ "model": "gemini/gemini-3.1-flash-lite",
+ "dropped": 0,
+ "total": 6,
+ "time": [],
+ "people": [
+  {
+   "name": "陆兴汉",
+   "present": true,
+   "status": "活",
+   "title": "队正",
+   "title_change": "无",
+   "quote": "陆兴汉拎着那截带锯痕的刺槐木半截断销走进去。",
+   "pos": 0.025
+  },
+  {
+   "name": "李勣",
+   "present": true,
+   "status": "活",
+   "title": "大总管",
+   "title_change": "无",
+   "quote": "大总管李勣正坐在胡床上一边擦着腰刀，一边盯着案头那张发黄的羊皮地图。",
+   "pos": 0.04
+  },
+  {
+   "name": "老张",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "老张鬓发花白，手里握着一把锈蚀的铁锤，进帐便闻到浓烟，咳了两声。",
+   "pos": 0.545
+  }
+ ],
+ "troops": [
+  {
+   "commander": "李勣",
+   "count": 20000,
+   "scope": "全军",
+   "reason": "无",
+   "quote": "大总管管着几万兵马，每天要操心辽东城那帮硬骨头。",
+   "pos": 0.145
+  },
+  {
+   "commander": "陆兴汉",
+   "count": 50,
+   "scope": "分队",
+   "reason": "补充",
+   "quote": "若能调给我五十个车匠，再拨两百民夫，五天之内，我就能让辽东道上所有的粮车都跑得比以前更稳。",
+   "pos": 0.878
+  }
+ ],
+ "events": [],
+ "foreshadow": [
+  {
+   "quote": "你刚才说，照这个耗法，到九月中旬粮尽。安市城下的班师日子，兵部和中军还没定下来，你怎么知道是九月中？",
+   "note": "陆兴汉对情报的预知能力",
+   "pos": 1.0
+  }
+ ]
+}

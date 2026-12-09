@@ -1,0 +1,62 @@
+{
+ "v": 1,
+ "n": 296,
+ "fp": "2e3777d013d1",
+ "at": "2026-12-10 04:21",
+ "model": "gemini#2/gemini-3.1-flash-lite",
+ "dropped": 0,
+ "total": 6,
+ "time": [
+  {
+   "quote": "贞观二十三年六月，暑气蒸腾。",
+   "reign": "贞观",
+   "year": 23,
+   "month": 6,
+   "now": true,
+   "pos": 0.01
+  }
+ ],
+ "people": [
+  {
+   "name": "陆兴汉",
+   "present": true,
+   "status": "活",
+   "title": "大都护",
+   "title_change": "无",
+   "quote": "陆兴汉裹着一身素白孝袍，腰杆挺直，手里抱着那本蓝皮账本。",
+   "pos": 0.028
+  },
+  {
+   "name": "赵三",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "站在门口的是户部小吏赵三，负责收发公文，平时最是见风使舵。",
+   "pos": 0.16
+  },
+  {
+   "name": "郑景隆",
+   "present": true,
+   "status": "活",
+   "title": "兵部尚书",
+   "title_change": "无",
+   "quote": "尚书省的后堂里，郑景隆正坐在一把宽大的太师椅上。",
+   "pos": 0.729
+  }
+ ],
+ "troops": [],
+ "events": [],
+ "foreshadow": [
+  {
+   "quote": "信上写着：难波港出现异常货船，疑似有人私自截留审计期间的税银。",
+   "note": "海东港口税银被私自截留",
+   "pos": 0.991
+  },
+  {
+   "quote": "郑景隆利用规矩，强行抵消了陆兴汉的胜势，让压力依旧压在他身上。",
+   "note": "郑景隆通过行政手段围困陆兴汉",
+   "pos": 0.799
+  }
+ ]
+}

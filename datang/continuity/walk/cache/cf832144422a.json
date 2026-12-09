@@ -1,0 +1,80 @@
+{
+ "v": 1,
+ "n": 222,
+ "fp": "cf832144422a",
+ "at": "2026-12-10 04:22",
+ "model": "gemini#2/gemini-3.1-flash-lite",
+ "dropped": 0,
+ "total": 8,
+ "time": [
+  {
+   "quote": "次日清晨，贞观二十二年八月的泗沘码头",
+   "reign": "贞观",
+   "year": 22,
+   "month": 8,
+   "now": true,
+   "pos": 0.049
+  }
+ ],
+ "people": [
+  {
+   "name": "陆兴汉",
+   "present": true,
+   "status": "活",
+   "title": "行军副总管",
+   "title_change": "无",
+   "quote": "陆兴汉站在木栈道高处，身上穿着一身寻常的暗褐色越布袍子",
+   "pos": 0.093
+  },
+  {
+   "name": "刘仁轨",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "在他身旁，刘仁轨正低头翻看手里的一叠粗麻纸册子",
+   "pos": 0.109
+  },
+  {
+   "name": "薛仁贵",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "薛仁贵从木栈道另一端走过来，脚步沉重，甲叶碰撞出脆响",
+   "pos": 0.261
+  },
+  {
+   "name": "裴蘅",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "裴蘅穿了一身利落的青灰色诊袍，头上挽着布巾，手里提着木质药箱",
+   "pos": 0.427
+  }
+ ],
+ "troops": [
+  {
+   "commander": "薛仁贵",
+   "count": 200,
+   "scope": "全军",
+   "reason": "无",
+   "quote": "薛仁贵眉头紧锁：“白衣营两百精锐，若分出一半护送副总管回京……”",
+   "pos": 0.325
+  }
+ ],
+ "events": [],
+ "foreshadow": [
+  {
+   "quote": "我只带牛黑子和阿史那莫贺，轻车简从走辽东驿道",
+   "note": "陆兴汉将独自进京",
+   "pos": 0.337
+  },
+  {
+   "quote": "郑景隆在长安兵部卡我们的军粮，无非是说海东开销无度，借着战事聚敛私财",
+   "note": "陆兴汉将对决郑景隆",
+   "pos": 0.195
+  }
+ ]
+}

@@ -1,0 +1,84 @@
+{
+ "v": 1,
+ "n": 177,
+ "fp": "580ed2e7a22d",
+ "at": "2026-12-10 04:27",
+ "model": "gemini#2/gemma-4-31b-it",
+ "dropped": 0,
+ "total": 8,
+ "time": [
+  {
+   "quote": "贞观二十一年十一月，新罗金城外的大营外头飘着劣酒的酸气。",
+   "reign": "贞观",
+   "year": 21,
+   "month": 11,
+   "now": true,
+   "pos": 0.009
+  }
+ ],
+ "people": [
+  {
+   "name": "陆兴汉",
+   "present": true,
+   "status": "活",
+   "title": "长史",
+   "title_change": "无",
+   "quote": "陆兴汉坐在帅案后头，手里捏着一截削尖的炭条，正在蓝皮账本上划掉几行发粮的数字。",
+   "pos": 0.105
+  },
+  {
+   "name": "金春秋",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "金春秋手里捧着一只镶着假宝石的金杯，脚步虚浮地往主位上凑。",
+   "pos": 0.048
+  },
+  {
+   "name": "金庾信",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "站在一旁的金庾信见状，赶忙跨前半步，将腰间的佩剑往宽袍大袖里掖了掖",
+   "pos": 0.179
+  },
+  {
+   "name": "牛黑子",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "牛黑子正蹲在火盆旁烤着一张干硬的胡饼，听到这话猛地抬起头",
+   "pos": 0.227
+  },
+  {
+   "name": "薛仁贵",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "薛仁贵提着方天画戟从外头大步走进来，银甲上还挂着未融的冰碴。",
+   "pos": 0.37
+  },
+  {
+   "name": "崔砚",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "崔砚在一旁把几封刚从前线送来的斥候密信整理好，双手递了上去。",
+   "pos": 0.983
+  }
+ ],
+ "troops": [],
+ "events": [],
+ "foreshadow": [
+  {
+   "quote": "百济南门守将近日调动频繁，且有一支不明身份的车队深夜运了大量桐油进城。",
+   "note": "百济南门有异动",
+   "pos": 1.0
+  }
+ ]
+}

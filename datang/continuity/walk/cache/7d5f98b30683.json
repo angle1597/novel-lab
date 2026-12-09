@@ -1,0 +1,66 @@
+{
+ "v": 1,
+ "n": 155,
+ "fp": "7d5f98b30683",
+ "at": "2026-12-10 04:31",
+ "model": "gemini/gemini-3.1-flash-lite-preview",
+ "dropped": 0,
+ "total": 6,
+ "time": [],
+ "people": [
+  {
+   "name": "陆兴汉",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "陆兴汉手中的炭条在麻纸上顿住，划出一道短促的黑线。",
+   "pos": 0.011
+  },
+  {
+   "name": "老秦头",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "老秦头瘫坐在泥地里，浑身被熏成了黑色，只有那双眼睛里透着绝望。",
+   "pos": 0.07
+  },
+  {
+   "name": "崔砚",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "崔砚抱着一叠公文推门而入，领口上还带着白霜。",
+   "pos": 0.33
+  },
+  {
+   "name": "牛黑子",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "牛黑子低着头走进来，手里攥着一张揉得皱巴巴的纸条。",
+   "pos": 0.521
+  }
+ ],
+ "troops": [
+  {
+   "commander": "陆兴汉",
+   "count": 3000,
+   "scope": "分队",
+   "reason": "战损",
+   "quote": "三千斤精铁，连同那艘试制船，此刻全部沉在了冰冷的鸭绿水底。",
+   "pos": 0.122
+  }
+ ],
+ "events": [],
+ "foreshadow": [
+  {
+   "quote": "我们已经摸清了火药的门道，接下来的问题，只是密封工程的问题。",
+   "note": "验证火药配比正确，后续改进密封",
+   "pos": 0.94
+  }
+ ]
+}
