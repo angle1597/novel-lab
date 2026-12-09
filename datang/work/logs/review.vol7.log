@@ -1207,3 +1207,53 @@
 [12-09 23:01:38] 模型 rq245_qt2_132_j0 → gemini#2/gemini-3.1-flash-lite finish=STOP
 [12-09 23:01:39] 模型 rq245_qt2_144_j0 → gemini#2/gemini-3.1-flash-lite finish=STOP
 [12-09 23:01:40] 第245章 评分10 字数3008→3012 已修；引号外出现第一/二人称4句（如：关于苏我赤狛的具体出击日期，俘虏此时并未提及｜在
+[12-09 22:42:12] ===== 待修队列 第246章 第1次（完整复核）：复核后质检仍未过：对白：引号外出现第一/二人称4句（如：他需要那些被苏我赤狛压在底层、渴望翻身的边缘｜苏我赤狛在利用经济手段在扶桑内部进行一次大清），多半是漏了
+[12-09 22:42:12] 模型 rv246_j0 → gemini/gemini-3.5-flash-lite finish=STOP
+[12-09 22:42:37] 模型 rv246_edit0 → gemini#2/gemini-flash-lite-latest finish=STOP
+[12-09 22:42:37] 第246章 质检第1轮未过：['禁用/句式：禁用词「瞬间」×1', '对白：引号外出现第一/二人称4句（如：他需要那些被苏我赤狛压在底层、渴望翻身的边缘｜苏我赤狛在利用经济手段在扶桑内部进行一次大清），多半是漏了引号的对白，补上全角“”']
+[12-09 22:43:36] 模型 rq246_p0_0_j0 → gemini#2/gemma-4-31b-it finish=STOP
+[12-09 22:44:54] 模型 rq246_qt0_0_j0 → gemini#2/gemma-4-31b-it finish=STOP
+[12-09 22:46:46] 模型 rq246_qt0_12_j0 → gemini/gemma-4-31b-it finish=STOP
+[12-09 22:48:48] 模型 rq246_qt0_24_j0 → gemini#2/gemma-4-31b-it finish=STOP
+[12-09 22:50:39] 模型 rq246_qt0_36_j0 → gemini#2/gemma-4-31b-it finish=STOP
+[12-09 22:55:09] 模型 rq246_qt0_48_j0 → gemini/gemma-4-31b-it finish=STOP
+[12-09 22:56:15] 模型 rq246_qt0_60_j0 → gemini#2/gemma-4-31b-it finish=STOP
+[12-09 22:57:36] 模型 rq246_qt0_72_j0 → gemini#2/gemma-4-31b-it finish=STOP
+[12-09 22:58:58] 模型 rq246_qt0_84_j0 → gemini/gemma-4-31b-it finish=STOP
+[12-09 23:01:08] 模型 rq246_qt0_96_j0 → gemini/gemma-4-31b-it finish=STOP
+[12-09 23:02:32] 模型 rq246_qt0_108_j0 → gemini#2/gemma-4-31b-it finish=STOP
+[12-09 23:03:58] 模型 rq246_qt0_120_j0 → gemini#2/gemma-4-31b-it finish=STOP
+[12-09 23:05:39] 模型 rq246_qt0_132_j0 → gemini#2/gemma-4-31b-it finish=STOP
+[12-09 23:06:45] 模型 rq246_qt0_144_j0 → gemini/gemini-3.5-flash-lite finish=STOP
+[12-09 23:06:45] 第246章 质检第2轮未过：['对白：引号外出现第一/二人称4句（如：他需要那些被苏我赤狛压在底层、渴望翻身的边缘｜苏我赤狛在利用经济手段在扶桑内部进行一次大清），多半是漏了引号的对白，补上全角“”']
+[12-09 23:06:46] 模型 rq246_p1_0_j0 → gemini/gemini-3.5-flash-lite finish=STOP
+[12-09 23:06:48] 模型 rq246_qt1_0_j0 → gemini/gemini-3.5-flash-lite finish=STOP
+[12-09 23:06:53] 模型 rq246_qt1_12_j0 → gemini/gemini-3.5-flash-lite finish=STOP
+[12-09 23:06:54] 模型 rq246_qt1_24_j0 → gemini#2/gemini-3.1-flash-lite finish=STOP
+[12-09 23:06:55] 模型 rq246_qt1_36_j0 → gemini#2/gemini-3.1-flash-lite finish=STOP
+[12-09 23:06:57] 模型 rq246_qt1_48_j0 → gemini#2/gemini-3.1-flash-lite finish=STOP
+[12-09 23:06:58] 模型 rq246_qt1_60_j0 → gemini#2/gemini-3.1-flash-lite finish=STOP
+[12-09 23:07:01] 模型 rq246_qt1_72_j0 → gemini#2/gemini-3.1-flash-lite finish=STOP
+[12-09 23:07:02] 模型 rq246_qt1_84_j0 → gemini#2/gemini-3.1-flash-lite finish=STOP
+[12-09 23:07:06] 模型 rq246_qt1_96_j0 → gemini#2/gemini-3.1-flash-lite finish=STOP
+[12-09 23:07:10] 模型 rq246_qt1_108_j0 → gemini#2/gemini-3.1-flash-lite finish=STOP
+[12-09 23:07:13] 模型 rq246_qt1_120_j0 → gemini#2/gemini-3.1-flash-lite finish=STOP
+[12-09 23:07:16] 模型 rq246_qt1_132_j0 → gemini#2/gemini-3.1-flash-lite finish=STOP
+[12-09 23:07:17] 模型 rq246_qt1_144_j0 → gemini#2/gemini-3.1-flash-lite finish=STOP
+[12-09 23:07:25] 模型 rq246_e1_edit0 → gemini#2/gemini-3.1-flash-lite finish=STOP
+[12-09 23:07:25] 第246章 质检第3轮未过：['对白：引号外出现第一/二人称5句（如：他需要那些被苏我赤狛压在底层、渴望翻身的边缘｜苏我赤狛在利用经济手段在扶桑内部进行一次大清），多半是漏了引号的对白，补上全角“”']
+[12-09 23:07:26] 模型 rq246_p2_0_j0 → gemini#2/gemini-3.1-flash-lite finish=STOP
+[12-09 23:07:28] 模型 rq246_qt2_0_j0 → gemini#2/gemini-3.1-flash-lite finish=STOP
+[12-09 23:07:30] 模型 rq246_qt2_12_j0 → gemini#2/gemini-3.1-flash-lite finish=STOP
+[12-09 23:07:34] 模型 rq246_qt2_24_j0 → gemini#2/gemini-3.1-flash-lite finish=STOP
+[12-09 23:07:36] 模型 rq246_qt2_36_j0 → gemini/gemini-3.1-flash-lite finish=STOP
+[12-09 23:07:39] 模型 rq246_qt2_48_j0 → gemini/gemini-3.1-flash-lite finish=STOP
+[12-09 23:07:41] 模型 rq246_qt2_60_j0 → gemini/gemini-3.1-flash-lite finish=STOP
+[12-09 23:07:43] 模型 rq246_qt2_72_j0 → gemini/gemini-3.1-flash-lite finish=STOP
+[12-09 23:07:45] 模型 rq246_qt2_84_j0 → gemini/gemini-3.1-flash-lite finish=STOP
+[12-09 23:07:47] 模型 rq246_qt2_96_j0 → gemini/gemini-3.1-flash-lite finish=STOP
+[12-09 23:07:49] 模型 rq246_qt2_108_j0 → gemini/gemini-3.1-flash-lite finish=STOP
+[12-09 23:07:51] 模型 rq246_qt2_120_j0 → gemini/gemini-3.1-flash-lite finish=STOP
+[12-09 23:07:54] 模型 rq246_qt2_132_j0 → gemini/gemini-3.1-flash-lite finish=STOP
+[12-09 23:07:55] 模型 rq246_qt2_144_j0 → gemini/gemini-3.1-flash-lite finish=STOP
+[12-09 23:07:55] 第246章 评分10 字数3465→3443 已修；引号外出现第一/二人称4句（如：他需要那些被苏我赤狛压在底层、渴望翻身的边缘｜苏
