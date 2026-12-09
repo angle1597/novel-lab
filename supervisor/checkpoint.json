@@ -215,28 +215,32 @@
     "prefer": "groq,zai,modelscope"
    },
    "269": {
-    "stage": "waiting",
+    "stage": "alt_requested",
+    "at": 1796832166.1917737,
     "kind": "fixq",
     "vol": 7,
-    "why": "排队等换族名额"
+    "prefer": "groq,zai,modelscope"
    },
    "270": {
-    "stage": "waiting",
+    "stage": "alt_requested",
+    "at": 1796832166.1917822,
     "kind": "fixq",
     "vol": 7,
-    "why": "排队等换族名额"
+    "prefer": "groq,zai,modelscope"
    },
    "273": {
-    "stage": "waiting",
+    "stage": "alt_requested",
+    "at": 1796832166.191789,
     "kind": "fixq",
     "vol": 7,
-    "why": "排队等换族名额"
+    "prefer": "groq,zai,modelscope"
    },
    "276": {
-    "stage": "waiting",
+    "stage": "alt_requested",
+    "at": 1796832166.1917963,
     "kind": "fixq",
     "vol": 7,
-    "why": "排队等换族名额"
+    "prefer": "groq,zai,modelscope"
    },
    "286": {
     "stage": "released",
@@ -486,16 +490,18 @@
     "why": "换族重写仍未过：第236章 监工换族重写修稿队列：新稿未过门槛，原稿保留"
    },
    "238": {
-    "stage": "waiting",
+    "stage": "alt_requested",
+    "at": 1796832166.1916912,
     "kind": "fixq",
     "vol": 6,
-    "why": "排队等换族名额"
+    "prefer": "groq,zai,modelscope"
    },
    "240": {
-    "stage": "waiting",
+    "stage": "alt_requested",
+    "at": 1796832166.1917605,
     "kind": "fixq",
     "vol": 6,
-    "why": "排队等换族名额"
+    "prefer": "groq,zai,modelscope"
    },
    "10": {
     "stage": "released",
@@ -644,7 +650,19 @@
   148208156773,
   148208156776,
   148208156798,
-  148208156831
+  148208156831,
+  148429431179,
+  148429913885,
+  148429914213,
+  148429916662,
+  148429916914,
+  148429919450,
+  148429919911,
+  148358606654,
+  148429202998,
+  148426781158,
+  148426781585,
+  148429351339
  ],
- "updated_bj": "2026-12-10 00:01"
+ "updated_bj": "2026-12-10 00:03"
 }
