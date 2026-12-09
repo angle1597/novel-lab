@@ -92,22 +92,25 @@
     "why": "换族重写仍未过：第101章 监工换族重写仍未过：去味82<85"
    },
    "84": {
-    "stage": "waiting",
+    "stage": "alt_requested",
+    "at": 1796826482.5606499,
     "kind": "fixq",
     "vol": 3,
-    "why": "排队等换族名额"
+    "prefer": "groq,zai,modelscope"
    },
    "94": {
-    "stage": "waiting",
+    "stage": "alt_requested",
+    "at": 1796826482.560658,
     "kind": "fixq",
     "vol": 3,
-    "why": "排队等换族名额"
+    "prefer": "groq,zai,modelscope"
    },
    "119": {
-    "stage": "waiting",
+    "stage": "alt_requested",
+    "at": 1796826482.5606728,
     "kind": "fixq",
     "vol": 3,
-    "why": "排队等换族名额"
+    "prefer": "groq,zai,modelscope"
    },
    "154": {
     "stage": "released",
@@ -305,22 +308,25 @@
     "why": "排队等换族名额"
    },
    "18": {
-    "stage": "waiting",
+    "stage": "alt_requested",
+    "at": 1796826482.5606165,
     "kind": "fixq",
     "vol": 1,
-    "why": "排队等换族名额"
+    "prefer": "groq,zai,modelscope"
    },
    "20": {
-    "stage": "waiting",
+    "stage": "alt_requested",
+    "at": 1796826482.5606291,
     "kind": "fixq",
     "vol": 1,
-    "why": "排队等换族名额"
+    "prefer": "groq,zai,modelscope"
    },
    "30": {
-    "stage": "waiting",
+    "stage": "alt_requested",
+    "at": 1796826482.5606387,
     "kind": "fixq",
     "vol": 1,
-    "why": "排队等换族名额"
+    "prefer": "groq,zai,modelscope"
    },
    "33": {
     "stage": "waiting",
@@ -431,16 +437,18 @@
     "why": "排队等换族名额"
    },
    "10": {
-    "stage": "waiting",
+    "stage": "alt_requested",
+    "at": 1796826482.5605445,
     "kind": "fixq",
     "vol": 1,
-    "why": "排队等换族名额"
+    "prefer": "groq,zai,modelscope"
    },
    "102": {
-    "stage": "waiting",
+    "stage": "alt_requested",
+    "at": 1796826482.5606656,
     "kind": "fixq",
     "vol": 3,
-    "why": "排队等换族名额"
+    "prefer": "groq,zai,modelscope"
    },
    "182": {
     "stage": "waiting",
@@ -505,7 +513,19 @@
   148293942711,
   148330972916,
   148330973160,
-  148330973300
+  148330973300,
+  148358606757,
+  148337460397,
+  148326976463,
+  148326976907,
+  148326977035,
+  148326977299,
+  148330836857,
+  148326446834,
+  148326447206,
+  148326833219,
+  148311415977,
+  148311785552
  ],
- "updated_bj": "2026-12-09 22:17"
+ "updated_bj": "2026-12-09 22:28"
 }
