@@ -423,3 +423,5 @@
 [12-09 17:33:34] llm ok detail_161_0 zai/glm-4.5-flash 276秒
 [12-09 17:37:50] llm ok detail_171_0 gemini/gemma-4-26b-a4b-it 254秒（被截断，重试）
 [12-09 17:44:24] llm ok detail_171_0 zai/glm-4.5-flash 393秒
+[12-09 17:44:27] 第181章骨架未就绪，等骨架流水线（60秒后拉取）
+[12-09 17:48:44] llm ok detail_181_0 gemini/gemma-4-26b-a4b-it 196秒
