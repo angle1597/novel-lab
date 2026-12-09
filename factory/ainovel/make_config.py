@@ -51,7 +51,7 @@ for v in roles.values():   # 单 key 时去掉和主模型重复的后备
     for x in v["fallbacks"]:
         if (x["provider"], x["model"]) not in seen: seen.add((x["provider"], x["model"])); fb.append(x)
     v["fallbacks"] = fb
-cfg = {"provider": ga, "model": FLASH, "reasoning_effort": "low", "providers": providers, "roles": roles,
+cfg = {"provider": ga, "model": FLASH, "providers": providers, "roles": roles,
        "style": "default", "disable_update_check": True, "notify": {"enabled": False}}
 home = os.path.expanduser("~/.ainovel"); os.makedirs(home, exist_ok=True)
 p = os.path.join(home, "config.json")

@@ -34,6 +34,7 @@
 ## 试跑记录
 （每轮的 runs/<run_id>.md 在 factory/ainovel/runs/，这里汇总）
 - 第1轮 run 48285298782（12-09 18:50，目标3章）：装引擎、生成配置都过；开书 1 分钟后“僵局熔断”退出，0章。原因：内置 gemini 原生适配器发出的工具 schema 里有 "type": [列表]，Gemini 回 HTTP 400（Proto field is not repeating），400 不算可重试错误、也不切 fallbacks，Arbiter 连续5次裁定无进展后暂停。我们的 run.sh 正确判为“本轮没有新章”显性失败。修：Gemini 改走 OpenAI 兼容端点（type openai），清掉半成品 output/ 重开。
+- 第2轮 run 48285690503（18:53）：规则归一化、启动裁定都通（Gemini OpenAI 兼容端点能用）；architect 第一次调用就报“thinking is only supported for reasoning chat models”——配置里 reasoning_effort=low，type openai 的适配器在本地拦下。修：配置不写 reasoning_effort。
 
 ## 结论
 （≥10章后补：速度章/小时、通过率、主要问题、调用次数、能否直接替换、要补哪些我们的长处；优于→小说工厂 v3 迁移方案，不如→只抄决策表、步级存档、卷弧滚动、/sync）
