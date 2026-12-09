@@ -1,0 +1,26 @@
+{
+ "wuye:86": {
+  "fixed": false,
+  "note": "第86章 监工换族重写仍未过：去味77<85",
+  "at": "2026-12-09 18:43",
+  "prefer": "groq,zai,modelscope"
+ },
+ "wuye:93": {
+  "fixed": false,
+  "note": "第93章 监工换族重写仍未过：去味74<85",
+  "at": "2026-12-09 18:45",
+  "prefer": "groq,zai,modelscope"
+ },
+ "wuye:99": {
+  "fixed": false,
+  "note": "第99章 监工换族重写仍未过：去味64<85",
+  "at": "2026-12-09 18:50",
+  "prefer": "groq,zai,modelscope"
+ },
+ "wuye:101": {
+  "fixed": false,
+  "note": "第101章 监工换族重写仍未过：去味82<85",
+  "at": "2026-12-09 18:51",
+  "prefer": "groq,zai,modelscope"
+ }
+}
