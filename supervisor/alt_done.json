@@ -328,5 +328,17 @@
   "note": "第270章 监工换族重写修稿队列：新稿未过门槛，原稿保留",
   "at": "2026-12-10 00:44",
   "prefer": "groq,zai,modelscope"
+ },
+ "wuye:273": {
+  "fixed": false,
+  "note": "第273章 监工换族重写修稿队列：新稿未过门槛，原稿保留",
+  "at": "2026-12-10 00:46",
+  "prefer": "groq,zai,modelscope"
+ },
+ "wuye:276": {
+  "fixed": false,
+  "note": "第276章 监工换族重写修稿队列：新稿未过门槛，原稿保留",
+  "at": "2026-12-10 00:47",
+  "prefer": "groq,zai,modelscope"
  }
 }
