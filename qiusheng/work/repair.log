@@ -62,3 +62,15 @@
 [12-09 13:28:43] 第73章细纲修复：通过
 [12-09 13:30:56] llm ok detail_repair_74_0 zai/glm-4.5-flash 133秒
 [12-09 13:30:56] 第74章细纲修复：通过
+[12-09 13:34:44] llm ok detail_repair_75_0 zai/glm-4.7-flash 226秒
+[12-09 13:34:44] 第75章细纲修复：通过
+[12-09 13:37:01] llm ok detail_repair_76_0 zai/glm-4.7-flash 136秒
+[12-09 13:37:01] 第76章修细纲 第1轮解析失败
+[12-09 13:39:26] llm ok detail_repair_76_1 zai/glm-4.5-flash 144秒
+[12-09 13:39:26] 第76章细纲修复：通过
+[12-09 13:41:05] llm ok detail_repair_77_0 zai/glm-4.5-flash 99秒
+[12-09 13:41:05] 第77章细纲修复：通过
+[12-09 13:42:20] llm ok detail_repair_78_0 zai/glm-4.5-flash 74秒
+[12-09 13:42:20] 第78章细纲修复：通过
+[12-09 13:44:38] llm ok detail_repair_79_0 zai/glm-4.5-flash 137秒
+[12-09 13:44:38] 第79章细纲修复：通过
