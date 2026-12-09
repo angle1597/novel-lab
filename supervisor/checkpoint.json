@@ -414,28 +414,32 @@
     "why": "换族重写仍未过：第207章 监工换族重写修稿队列：新稿未过门槛，原稿保留"
    },
    "212": {
-    "stage": "waiting",
+    "stage": "alt_requested",
+    "at": 1796829573.3509617,
     "kind": "fixq",
     "vol": 6,
-    "why": "排队等换族名额"
+    "prefer": "groq,zai,modelscope"
    },
    "214": {
-    "stage": "waiting",
+    "stage": "alt_requested",
+    "at": 1796829573.3509765,
     "kind": "fixq",
     "vol": 6,
-    "why": "排队等换族名额"
+    "prefer": "groq,zai,modelscope"
    },
    "216": {
-    "stage": "waiting",
+    "stage": "alt_requested",
+    "at": 1796829573.3509874,
     "kind": "fixq",
     "vol": 6,
-    "why": "排队等换族名额"
+    "prefer": "groq,zai,modelscope"
    },
    "217": {
-    "stage": "waiting",
+    "stage": "alt_requested",
+    "at": 1796829573.3509963,
     "kind": "fixq",
     "vol": 6,
-    "why": "排队等换族名额"
+    "prefer": "groq,zai,modelscope"
    },
    "227": {
     "stage": "waiting",
@@ -501,10 +505,11 @@
     "why": "换族重写仍未过：第182章 监工换族重写修稿队列：新稿未过门槛，原稿保留"
    },
    "199": {
-    "stage": "waiting",
+    "stage": "alt_requested",
+    "at": 1796829573.3508866,
     "kind": "fixq",
     "vol": 5,
-    "why": "排队等换族名额"
+    "prefer": "groq,zai,modelscope"
    }
   }
  },
@@ -593,7 +598,19 @@
   148258819648,
   148258819673,
   148258819692,
-  148258819694
+  148258819694,
+  148258819788,
+  148258819805,
+  148258819883,
+  148258819932,
+  148258823198,
+  148258823734,
+  148258823924,
+  148259583085,
+  148374432021,
+  148374432672,
+  148333109907,
+  148333111056
  ],
- "updated_bj": "2026-12-09 23:17"
+ "updated_bj": "2026-12-09 23:19"
 }
