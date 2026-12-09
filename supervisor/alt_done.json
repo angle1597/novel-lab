@@ -280,5 +280,17 @@
   "note": "第236章 监工换族重写修稿队列：新稿未过门槛，原稿保留",
   "at": "2026-12-09 23:50",
   "prefer": "groq,zai,modelscope"
+ },
+ "wuye:238": {
+  "fixed": false,
+  "note": "第238章 监工换族重写修稿队列：新稿未过门槛，原稿保留",
+  "at": "2026-12-10 00:05",
+  "prefer": "groq,zai,modelscope"
+ },
+ "wuye:240": {
+  "fixed": false,
+  "note": "第240章 监工换族重写修稿队列：新稿未过门槛，原稿保留",
+  "at": "2026-12-10 00:06",
+  "prefer": "groq,zai,modelscope"
  }
 }
