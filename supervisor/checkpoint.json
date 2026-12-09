@@ -92,21 +92,23 @@
     "why": "换族重写仍未过：第101章 监工换族重写仍未过：去味82<85"
    },
    "84": {
-    "stage": "alt_requested",
+    "stage": "released",
     "at": 1796826482.5606499,
     "kind": "fixq",
     "vol": 3,
-    "prefer": "groq,zai,modelscope"
+    "prefer": "groq,zai,modelscope",
+    "released_at": "2026-12-09 22:30",
+    "why": "换族重写仍未过：第84章 监工换族重写修稿队列：新稿未过门槛，原稿保留"
    },
    "94": {
-    "stage": "alt_requested",
+    "stage": "passed",
     "at": 1796826482.560658,
     "kind": "fixq",
     "vol": 3,
     "prefer": "groq,zai,modelscope"
    },
    "119": {
-    "stage": "alt_requested",
+    "stage": "passed",
     "at": 1796826482.5606728,
     "kind": "fixq",
     "vol": 3,
@@ -315,7 +317,7 @@
     "prefer": "groq,zai,modelscope"
    },
    "20": {
-    "stage": "alt_requested",
+    "stage": "passed",
     "at": 1796826482.5606291,
     "kind": "fixq",
     "vol": 1,
@@ -444,11 +446,13 @@
     "prefer": "groq,zai,modelscope"
    },
    "102": {
-    "stage": "alt_requested",
+    "stage": "released",
     "at": 1796826482.5606656,
     "kind": "fixq",
     "vol": 3,
-    "prefer": "groq,zai,modelscope"
+    "prefer": "groq,zai,modelscope",
+    "released_at": "2026-12-09 22:30",
+    "why": "换族重写仍未过：第102章 监工换族重写修稿队列：新稿未过门槛，原稿保留"
    },
    "182": {
     "stage": "waiting",
@@ -527,5 +531,5 @@
   148311415977,
   148311785552
  ],
- "updated_bj": "2026-12-09 22:28"
+ "updated_bj": "2026-12-09 22:30"
 }
