@@ -683,12 +683,12 @@
    }
   ],
   "fixed": false,
-  "tries": 4,
+  "tries": 5,
   "light_rechecked": true,
-  "cont_tries": 1,
+  "cont_tries": 2,
   "cont_sig": "4b97145667f1",
-  "chars_after": 3249,
-  "index_after": 89,
+  "chars_after": 2267,
+  "index_after": 90,
   "gates_after": [
    "正文混入提纲/元信息：-、【事实账本（第33章更新）】（删掉，只留小说正文）"
   ]
