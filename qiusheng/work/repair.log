@@ -100,3 +100,12 @@
 [12-09 19:05:51] 第214章细纲修复：通过
 [12-09 19:07:13] llm ok detail_repair_217_0 gemini/gemma-4-26b-a4b-it 81秒
 [12-09 19:07:13] 第217章细纲修复：通过
+[12-09 23:32:06] llm ok detail_repair_237_0 zai/glm-4.7-flash 106秒
+[12-09 23:34:23] llm ok detail_repair_237_1 zai/glm-4.7-flash 136秒
+[12-09 23:34:23] 第237章修细纲 第2轮解析失败
+[12-09 23:35:59] llm ok detail_repair_237_2 gemini/gemma-4-26b-a4b-it 95秒
+[12-09 23:35:59] 第237章细纲修复：3轮仍剩1条，放行并记待精修
+[12-09 23:37:36] llm ok detail_repair_257_0 gemini/gemma-4-31b-it 96秒
+[12-09 23:38:39] llm ok detail_repair_257_1 gemini/gemma-4-26b-a4b-it 63秒
+[12-09 23:39:30] llm ok detail_repair_257_2 gemini/gemma-4-26b-a4b-it 51秒
+[12-09 23:39:30] 第257章细纲修复：3轮仍剩1条，放行并记待精修
