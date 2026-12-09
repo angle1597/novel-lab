@@ -936,3 +936,10 @@
 [12-09 12:53:33] llm ok rv267_track gemini/gemini-flash-lite-latest 8秒
 [12-09 12:53:39] llm ok rv267_fix gemini/gemini-flash-lite-latest 5秒
 [12-09 12:53:40] 第267章 评分10 去味89 字数3165→3190 已修；规则R019第192章已作废，第267章又当作生效
+[12-09 15:37:49] ===== 监工换族重写 第258章（fixq，LLM_PREFER=groq,zai,modelscope）
+[12-09 15:39:56] llm ok beat258_track zai/glm-4.5-flash 126秒
+[12-09 15:42:36] llm ok beat258_4 gemini#2/gemma-4-26b-a4b-it 159秒
+[12-09 15:42:36] 第258章 beat 4（薄·业主代表哭喊求救，揭示绝望）补 444 字，插在第22段后
+[12-09 15:43:39] llm ok rv258_fix gemini/gemini-flash-lite-latest 62秒
+[12-09 15:43:40] 第258章修稿未过门槛：出现禁用词：积分
+[12-09 15:43:40] 第258章 监工换族重写修稿队列：新稿未过门槛，原稿保留
