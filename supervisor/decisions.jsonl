@@ -345,3 +345,6 @@
 {"at": "2026-12-10 03:38", "rule": "R6 车道忙", "fact": "datang-main.yml 有 1 个 run 在跑/排队", "action": "不派", "result": "缺章0、待修可修47、未复核卷[]"}
 {"at": "2026-12-10 03:38", "rule": "R6 车道忙", "fact": "qiusheng.yml 有 1 个 run 在跑/排队", "action": "不派", "result": "细纲未齐卷[6, 7, 8]"}
 {"at": "2026-12-10 03:38", "rule": "R6 车道忙", "fact": "qiusheng.yml 有 1 个 run 在跑/排队", "action": "不派", "result": "正文未齐卷[1, 2, 3, 4, 5]"}
+{"at": "2026-12-10 03:38", "rule": "R6 车道忙", "fact": "datang-main.yml 有 1 个 run 在跑/排队", "action": "不派", "result": "缺章0、待修可修47、未复核卷[]"}
+{"at": "2026-12-10 03:38", "rule": "R6 车道忙", "fact": "qiusheng.yml 有 1 个 run 在跑/排队", "action": "不派", "result": "细纲未齐卷[6, 7, 8]"}
+{"at": "2026-12-10 03:38", "rule": "R6 车道忙", "fact": "qiusheng.yml 有 1 个 run 在跑/排队", "action": "不派", "result": "正文未齐卷[1, 2, 3, 4, 5]"}
