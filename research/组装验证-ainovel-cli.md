@@ -16,8 +16,8 @@
 | 9 | 监工接入 | 跑通后加进 supervisor 决策表 | 后做 |
 
 ## 模型分工（写评异族）
-- architect：Gemini gemini-3-flash-preview（key1）→ 后备 key2 同模型、Flash-Lite、glm-4.7-flash、Groq gpt-oss-120b
-- writer：Gemini gemini-3.5-flash-lite（key2）→ 后备 key1 Flash-Lite、Flash、glm、Groq
+- 顶层（Arbiter）与 architect：Gemini gemini-3.5-flash-lite（key2）→ 后备 key1 Flash-Lite、glm-4.7-flash、Groq gpt-oss-120b
+- writer：gemini-3.5-flash-lite（key1）→ 后备 key2、glm、Groq（第3轮起不用 Flash）
 - editor：Z.ai glm-4.7-flash → 后备 Groq、Gemini Flash-Lite
 - 踩坑：12-09 本地试跑发现按“最新 flash”自动挑模型会挑到 gemini-omni-1.2-flash，它的免费档 limit: 0（每日/每分钟都是0），引擎会对同一模型反复重试而不是马上切后备。所以 make_config.py 只用仓库验证过的名字。
 
@@ -35,6 +35,9 @@
 （每轮的 runs/<run_id>.md 在 factory/ainovel/runs/，这里汇总）
 - 第1轮 run 48285298782（12-09 18:50，目标3章）：装引擎、生成配置都过；开书 1 分钟后“僵局熔断”退出，0章。原因：内置 gemini 原生适配器发出的工具 schema 里有 "type": [列表]，Gemini 回 HTTP 400（Proto field is not repeating），400 不算可重试错误、也不切 fallbacks，Arbiter 连续5次裁定无进展后暂停。我们的 run.sh 正确判为“本轮没有新章”显性失败。修：Gemini 改走 OpenAI 兼容端点（type openai），清掉半成品 output/ 重开。
 - 第2轮 run 48285690503（18:53）：规则归一化、启动裁定都通（Gemini OpenAI 兼容端点能用）；architect 第一次调用就报“thinking is only supported for reasoning chat models”——配置里 reasoning_effort=low，type openai 的适配器在本地拦下。修：配置不写 reasoning_effort。
+- 第3轮 run 48286058340（18:57，手动取消于 19:18）：20分钟0章。headless.log 34 次 429，全是 gemini-3-flash 免费档“每天 20 次”用完（key1 白天被大唐 plan 用光）；而且 Arbiter（调度裁定）用顶层模型，对 429 原地重试 23 次不切 roles 后备 → 实际卡死。修：全程不用 Flash（每天才20次，扛不住 agent 式多次调用）；顶层/architect = key2 Flash-Lite，writer = key1 Flash-Lite，editor = GLM；卡住判定 75→45 分钟（下一轮起生效）。
+- 第4轮（19:20 触发）：同目录断点续写第3轮的存档（还没有设定落盘），顺便验证它的续写。
+- 教训（给“直接拿来用”打折）：ainovel-cli 的调度 agent 很费调用，默认假设是付费 API；免费档的每日次数是它的第一瓶颈。
 
 ## 结论
 （≥10章后补：速度章/小时、通过率、主要问题、调用次数、能否直接替换、要补哪些我们的长处；优于→小说工厂 v3 迁移方案，不如→只抄决策表、步级存档、卷弧滚动、/sync）
