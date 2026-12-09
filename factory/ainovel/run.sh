@@ -27,10 +27,10 @@ if [ -f output/novel/meta/run.json ]; then MODE=续写; ARGS=(--headless); else 
 echo "# 轮次 $RUN_ID（$MODE，目标 $TARGET 章）" > "$LOG"
 echo "- 开始 $(now) 北京时间，已有 $START_N 章" >> "$LOG"
 # 第7轮起：本地中转（补 thought_signature、两 key × Flash-Lite 轮换），模型候选由 make_config.py 写在 ~/.ainovel/gproxy_models
-GPROXY_MODELS=$(cat ~/.ainovel/gproxy_models) python3 "$D/gproxy.py" 8787 2> runs/gproxy.tmp &
+GPROXY_MODELS=$(cat ~/.ainovel/gproxy_models) python3 "$D/gproxy.py" 8787 2> "runs/$RUN_ID-gproxy.log" &
 GP=$!
 for i in $(seq 1 20); do curl -sf http://127.0.0.1:8787/v1/models >/dev/null && break; sleep 0.5; done
-curl -sf http://127.0.0.1:8787/v1/models >/dev/null || { echo "::error::本地中转没起来"; cat runs/gproxy.tmp; exit 1; }
+curl -sf http://127.0.0.1:8787/v1/models >/dev/null || { echo "::error::本地中转没起来"; cat "runs/$RUN_ID-gproxy.log"; exit 1; }
 echo "- 中转已起：候选 $(cat ~/.ainovel/gproxy_models)" >> "$LOG"
 "$D/bin/ainovel-cli" "${ARGS[@]}" </dev/null > runs/stdout.tmp 2> runs/stderr.tmp &
 PID=$!
@@ -56,12 +56,12 @@ N=$(count); MIN=$(( ($(date +%s) - T0) / 60 ))
 {
   echo "- 结束 $(now)：$why；本轮新增 $((N - START_N)) 章，共 $N 章，用时 $MIN 分钟，速度 $(python3 -c "print(round(($N-$START_N)*60/max($MIN,1),2))") 章/小时"
   echo "- headless.log 累计：429 $(q429) 次，最后一次 429：$(last429)；重试 $(grep -c '重试' output/novel/logs/headless.log 2>/dev/null || true) 次"
-  echo "- 中转日志末尾："; echo '```'; tail -n 12 runs/gproxy.tmp | cut -c1-300; echo '```'
+  echo "- 中转日志末尾："; echo '```'; { grep -v "^ \|^Traceback\|^---\|Error" "runs/$RUN_ID-gproxy.log" || :; } | tail -n 15 | cut -c1-300; echo '```'
   echo "- stderr 末尾："; echo '```'; tail -n 15 runs/stderr.tmp | cut -c1-300; echo '```'
 } >> "$LOG"
 cat "$LOG" >> "${GITHUB_STEP_SUMMARY:-/dev/null}"
 kill $GP 2>/dev/null || true
-rm -f runs/stdout.tmp runs/stderr.tmp runs/gproxy.tmp
+rm -f runs/stdout.tmp runs/stderr.tmp
 save "$why"
 echo "chapters=$N" >> "${GITHUB_OUTPUT:-/dev/null}"
 if [ "$N" -le "$START_N" ]; then echo "::error::本轮没有新章（$why）"; exit 1; fi
