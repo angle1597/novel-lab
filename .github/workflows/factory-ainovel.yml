@@ -1,6 +1,6 @@
 name: factory-ainovel
 # 小说工厂 v3 组装验证（2026-12-09，research/组装计划-2026-12-09.md）：第四本《都市种田·县城夜市》用 voocel/ainovel-cli 当底座。
-# 引擎 v0.7.10 Release 二进制（校验 sha256）；配置由 secrets 生成到 ~/.ainovel/config.json，不进仓库；
+# 引擎 v0.7.10 Release 二进制（校验 sha256）；第7轮起全走 Gemini Flash-Lite（本地中转 gproxy.py）+ Groq 评审，不用 Z.ai（留给游乐园）；配置由 secrets 生成到 ~/.ainovel/config.json，不进仓库；
 # 规则 factory/ainovel/.ainovel/rules/*.md，文风 style/voice.md；产物 factory/ainovel/output/novel/。
 # 每轮写到 target 章或 330 分钟停，每20分钟提交；没到目标且本轮有产出就自己再触发一轮（rounds_left 递减）。失败显性。
 on:
@@ -36,7 +36,6 @@ jobs:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           GEMINI_API_KEY_2: ${{ secrets.GEMINI_API_KEY_2 }}
           GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
-          ZAI_API_KEY: ${{ secrets.ZAI_API_KEY }}
         run: |
           set -euo pipefail
           python3 make_config.py | tee -a "$GITHUB_STEP_SUMMARY"
@@ -47,7 +46,6 @@ jobs:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           GEMINI_API_KEY_2: ${{ secrets.GEMINI_API_KEY_2 }}
           GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
-          ZAI_API_KEY: ${{ secrets.ZAI_API_KEY }}
           TARGET: ${{ inputs.target }}
           BUDGET_MIN: "315"
           STALL_MIN: "45"
