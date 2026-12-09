@@ -1,0 +1,38 @@
+# 组装验证：ainovel-cli 当底座（第四本《都市种田·县城夜市》）
+
+按 research/组装计划-2026-12-09.md 执行。本文件今晚做到哪写到哪，≥10章后补门禁对比和结论。
+
+## 已装好的零件（12-09 晚）
+| # | 零件 | 位置 | 状态 |
+|---|---|---|---|
+| 1 | 装引擎 | factory-ainovel.yml「装引擎」：v0.7.10 Linux_x86_64 + ainovel-cli_checksums.txt 校验 | 完成 |
+| 2 | 接免费模型 | factory/ainovel/make_config.py → ~/.ainovel/config.json（不进仓库） | 完成 |
+| 3 | 6小时上限 | timeout-minutes 340；run.sh 每20分钟提交 output/；315分钟或到目标章数停；同目录自动续写；rounds_left 自动再触发 | 完成 |
+| 4 | 429/额度 | 先靠引擎自带重试+roles fallbacks；75分钟没新章判“卡住”显性失败，记最后一次429时间（runs/<run_id>.md） | 观察 |
+| 5 | 番茄硬规矩 | factory/ainovel/.ainovel/rules/番茄.md | 完成 |
+| 6 | 文风 | factory/ainovel/style/voice.md（workflow 复制到 ~/.ainovel/style/voice.md） | 完成 |
+| 7 | 门禁 | tools/gate_ainovel.py | 完成 |
+| 8 | 对比报告 | 本文件 | 进行中 |
+| 9 | 监工接入 | 跑通后加进 supervisor 决策表 | 后做 |
+
+## 模型分工（写评异族）
+- architect：Gemini gemini-3-flash-preview（key1）→ 后备 key2 同模型、Flash-Lite、glm-4.7-flash、Groq gpt-oss-120b
+- writer：Gemini gemini-3.5-flash-lite（key2）→ 后备 key1 Flash-Lite、Flash、glm、Groq
+- editor：Z.ai glm-4.7-flash → 后备 Groq、Gemini Flash-Lite
+- 踩坑：12-09 本地试跑发现按“最新 flash”自动挑模型会挑到 gemini-omni-1.2-flash，它的免费档 limit: 0（每日/每分钟都是0），引擎会对同一模型反复重试而不是马上切后备。所以 make_config.py 只用仓库验证过的名字。
+
+## 门禁口径（tools/gate_ainovel.py，每章硬项任一不过=不过）
+漏引号｜“瞬间”0次｜字数2800–4300（去空白）｜长段超限（relayout 后>120字段≥3或任一>200）｜杂符号（##、**、---、项目符号、4个以上连续英文字母）｜原创性（竞品连续≥20字/合计≥40字、句级Dice≥0.75、本书跨章连续≥30字/合计≥250字）｜套路章末句。软项：人味分（tools/deai_metrics）。
+
+## 基线：我们现有两本同口径（前30章，12-09 本地实测）
+| 书 | 硬项通过 | 人味分均值 | 章均字数 | 主要不过 |
+|---|---|---|---|---|
+| 大唐前30 | 29/30（97%） | 96.7 | 3372 | 长段超限1 |
+| 诡异小区前30 | 26/30（87%） | 97.9 | 3304 | 跨章重复2、杂符号1（**）、瞬间1 |
+注：这两本前30章已经过多轮修稿，新底座比的是初稿，结论要打折看；另记我们初稿的速度与通过率（见后）。
+
+## 试跑记录
+（每轮的 runs/<run_id>.md 在 factory/ainovel/runs/，这里汇总）
+
+## 结论
+（≥10章后补：速度章/小时、通过率、主要问题、调用次数、能否直接替换、要补哪些我们的长处；优于→小说工厂 v3 迁移方案，不如→只抄决策表、步级存档、卷弧滚动、/sync）

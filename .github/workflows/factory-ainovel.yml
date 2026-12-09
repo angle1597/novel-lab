@@ -1,0 +1,73 @@
+name: factory-ainovel
+# 小说工厂 v3 组装验证（2026-12-09，research/组装计划-2026-12-09.md）：第四本《都市种田·县城夜市》用 voocel/ainovel-cli 当底座。
+# 引擎 v0.7.10 Release 二进制（校验 sha256）；配置由 secrets 生成到 ~/.ainovel/config.json，不进仓库；
+# 规则 factory/ainovel/.ainovel/rules/*.md，文风 style/voice.md；产物 factory/ainovel/output/novel/。
+# 每轮写到 target 章或 330 分钟停，每20分钟提交；没到目标且本轮有产出就自己再触发一轮（rounds_left 递减）。失败显性。
+on:
+  workflow_dispatch:
+    inputs:
+      target: {description: "目标总章数（第一次 3 验证，通了 30）", default: "3"}
+      rounds_left: {description: "没到目标时最多再续几轮", default: "0"}
+      gate: {description: "跑完后打门禁分（≥10章才有意义）", default: "true"}
+permissions:
+  contents: write
+  actions: write
+concurrency: {group: factory-ainovel, cancel-in-progress: false}
+jobs:
+  write:
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
+    steps:
+      - uses: actions/checkout@v4
+      - run: git config user.name angle1597 && git config user.email angle1597@users.noreply.github.com
+      - name: 装引擎
+        working-directory: factory/ainovel
+        run: |
+          set -euo pipefail
+          V=0.7.10; F=ainovel-cli_${V}_Linux_x86_64.tar.gz; U=https://github.com/voocel/ainovel-cli/releases/download/v$V
+          curl -fsSLO "$U/$F"; curl -fsSLO "$U/ainovel-cli_checksums.txt"
+          grep " $F\$" ainovel-cli_checksums.txt | sha256sum -c -
+          mkdir -p bin && tar xzf "$F" -C bin ainovel-cli && rm -f "$F" ainovel-cli_checksums.txt
+          bin/ainovel-cli --version
+      - name: 生成配置（不进仓库）
+        working-directory: factory/ainovel
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_API_KEY_2: ${{ secrets.GEMINI_API_KEY_2 }}
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+          ZAI_API_KEY: ${{ secrets.ZAI_API_KEY }}
+        run: |
+          set -euo pipefail
+          python3 make_config.py | tee -a "$GITHUB_STEP_SUMMARY"
+          mkdir -p ~/.ainovel/style && cp style/voice.md ~/.ainovel/style/voice.md
+      - name: 写作
+        id: w
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_API_KEY_2: ${{ secrets.GEMINI_API_KEY_2 }}
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+          ZAI_API_KEY: ${{ secrets.ZAI_API_KEY }}
+          TARGET: ${{ inputs.target }}
+          BUDGET_MIN: "315"
+          STALL_MIN: "75"
+          RUN_ID: ${{ github.run_id }}
+        run: bash factory/ainovel/run.sh
+      - name: 门禁打分
+        if: ${{ inputs.gate == 'true' && success() }}
+        run: |
+          set -euo pipefail
+          n=$(ls factory/ainovel/output/novel/chapters/*.md | wc -l)
+          mkdir -p factory/ainovel/gate
+          python3 tools/gate_ainovel.py "新底座前${n}章" factory/ainovel/output/novel/chapters --json factory/ainovel/gate/ainovel.json --md factory/ainovel/gate/ainovel.md
+          python3 tools/gate_ainovel.py "大唐前${n}章" datang/novel/chapters --first "$n" --json factory/ainovel/gate/datang.json --md factory/ainovel/gate/datang.md
+          python3 tools/gate_ainovel.py "诡异小区前${n}章" wuye/novel/chapters --first "$n" --json factory/ainovel/gate/wuye.json --md factory/ainovel/gate/wuye.md
+          cat factory/ainovel/gate/ainovel.md factory/ainovel/gate/datang.md factory/ainovel/gate/wuye.md >> "$GITHUB_STEP_SUMMARY"
+          bash tools/safe_push.sh -m "factory/ainovel: 门禁 ${n}章" -o factory/ainovel/gate -- factory/ainovel/gate
+      - name: 续跑
+        if: ${{ success() && fromJSON(inputs.rounds_left) > 0 && fromJSON(steps.w.outputs.chapters) < fromJSON(inputs.target) }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          gh workflow run factory-ainovel.yml --ref main -f target=${{ inputs.target }} -f rounds_left=$(( ${{ inputs.rounds_left }} - 1 )) -f gate=${{ inputs.gate }}
+          echo "- 已触发下一轮（剩 $(( ${{ inputs.rounds_left }} - 1 )) 轮）" >> "$GITHUB_STEP_SUMMARY"
