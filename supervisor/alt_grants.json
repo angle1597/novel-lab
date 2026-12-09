@@ -14,5 +14,37 @@
   "vol": 7,
   "prefer": "groq,zai,modelscope",
   "at": "2026-12-10 00:02"
+ },
+ "wuye:299": {
+  "book": "wuye",
+  "n": 299,
+  "kind": "fixq",
+  "vol": 8,
+  "prefer": "groq,zai,modelscope",
+  "at": "2026-12-10 00:45"
+ },
+ "wuye:302": {
+  "book": "wuye",
+  "n": 302,
+  "kind": "fixq",
+  "vol": 8,
+  "prefer": "groq,zai,modelscope",
+  "at": "2026-12-10 00:45"
+ },
+ "wuye:303": {
+  "book": "wuye",
+  "n": 303,
+  "kind": "fixq",
+  "vol": 8,
+  "prefer": "groq,zai,modelscope",
+  "at": "2026-12-10 00:45"
+ },
+ "wuye:309": {
+  "book": "wuye",
+  "n": 309,
+  "kind": "fixq",
+  "vol": 8,
+  "prefer": "groq,zai,modelscope",
+  "at": "2026-12-10 00:45"
  }
 }
