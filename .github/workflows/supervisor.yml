@@ -1,0 +1,110 @@
+name: supervisor
+# 自动监工（2026-12-09，设计见 research/自动监工设计.md）。每 30 分钟一轮（GitHub 定时常不准，watchdog 每轮兜底：距上一轮 ≥30 分钟就派）。
+#   layer1  第一层·代码自愈：确定性决策表，零模型调用（supervisor/supervisor.py）——卡章换族/放行、额度用尽记账、空闲有活就派、同错连续2次上报
+#   alt     第一层批出的卡章：换另一模型族（Groq/Z.ai 打头）重写 1 次，门槛不降（supervisor/alt.py，复用各书自己的改稿函数）
+#   layer2  先结算 alt 结果（没过就放行），再跑第二层·监工 agent（只读）：免费模型读上报+失败日志+相关脚本，诊断写 supervisor/诊断/ 和 Step Summary
+# 失败一律显性：任何一步出错本 run 标红；不用 continue-on-error / || echo。
+on:
+  schedule: [{cron: "7,37 * * * *"}]
+  workflow_dispatch:
+    inputs:
+      diagnose_run: {description: "第二层强制诊断某个 run id（验证用，可空）", default: ""}
+      skip_alt: {description: "1=本轮不跑换族重写", default: "0"}
+permissions:
+  contents: write
+  actions: write
+concurrency: {group: supervisor, cancel-in-progress: false}
+jobs:
+  layer1:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    outputs:
+      alt: ${{ steps.s.outputs.alt }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: s
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          git config user.name angle1597; git config user.email angle1597@users.noreply.github.com
+          python3 supervisor/supervisor.py
+          for p in supervisor research/精修清单.d datang/work/state/repair datang/work/state/repair_released wuye/novel/chapters wuye/work/repair; do if [ -e "$p" ]; then git add -A "$p"; fi; done
+          if ! git diff --cached --quiet; then
+            git commit -qm "监工第一层 $(TZ=Asia/Shanghai date '+%m-%d %H:%M')"
+            bash tools/safe_push.sh -o supervisor/ -o research/精修清单.d/
+          fi
+  alt:
+    needs: layer1
+    if: ${{ needs.layer1.outputs.alt != '[]' && needs.layer1.outputs.alt != '' && inputs.skip_alt != '1' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      max-parallel: 2   # Z.ai 并发 1、Groq 日额度小：换族重写只开 2 路
+      matrix:
+        item: ${{ fromJSON(needs.layer1.outputs.alt) }}
+    env:
+      LLM_PREFER: "groq,zai,modelscope"
+      GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+      GEMINI_API_KEY_2: ${{ secrets.GEMINI_API_KEY_2 }}
+      ZAI_API_KEY: ${{ secrets.ZAI_API_KEY }}
+      GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+      MODELSCOPE_API_KEY: ${{ secrets.MODELSCOPE_API_KEY }}
+      OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: {node-version: 20}
+      - run: |
+          set -euo pipefail
+          git config user.name hark-bot; git config user.email hark-bot@users.noreply.github.com
+          git pull -q --rebase
+          LLM_LANE=$(( ${{ matrix.item.vol }} + 2 )) python3 supervisor/alt.py --book ${{ matrix.item.book }} --vol ${{ matrix.item.vol }} --minutes 45
+      - if: ${{ always() }}
+        run: |
+          set -euo pipefail
+          if [ ! -e supervisor/alt_done.json ]; then echo "本 job 没有任何换族结果"; exit 0; fi
+          git add -A supervisor/alt_done.json
+          git diff --cached --quiet && exit 0
+          git commit -qm "监工换族重写结果 ${{ matrix.item.book }} 卷${{ matrix.item.vol }}"
+          bash tools/safe_push.sh -o supervisor/alt_done.json
+  layer2:
+    needs: [layer1, alt]
+    if: ${{ !cancelled() && needs.layer1.result == 'success' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    env:
+      GH_TOKEN: ${{ github.token }}
+      LLM_PREFER: "groq,zai"
+      GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+      GEMINI_API_KEY_2: ${{ secrets.GEMINI_API_KEY_2 }}
+      ZAI_API_KEY: ${{ secrets.ZAI_API_KEY }}
+      GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+      MODELSCOPE_API_KEY: ${{ secrets.MODELSCOPE_API_KEY }}
+      OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: settle（结算换族重写：没过就放行）
+        run: |
+          set -euo pipefail
+          git config user.name angle1597; git config user.email angle1597@users.noreply.github.com
+          git pull -q --rebase
+          python3 supervisor/supervisor.py --settle
+          for p in supervisor research/精修清单.d datang/work/state/repair datang/work/state/repair_released wuye/novel/chapters wuye/work/repair; do if [ -e "$p" ]; then git add -A "$p"; fi; done
+          if ! git diff --cached --quiet; then
+            git commit -qm "监工放行结算 $(TZ=Asia/Shanghai date '+%m-%d %H:%M')"
+            bash tools/safe_push.sh -o supervisor/ -o research/精修清单.d/
+          fi
+      - name: agent（第二层只读诊断）
+        run: |
+          set -euo pipefail
+          rc=0
+          if [ -n "${{ inputs.diagnose_run }}" ]; then python3 supervisor/agent.py --run "${{ inputs.diagnose_run }}" || rc=$?; else python3 supervisor/agent.py || rc=$?; fi
+          # 诊断失败也先把已写的诊断记录推上去，最后按 agent 的退出码标红（不吞错误）
+          for p in supervisor/诊断 supervisor/reports.json; do if [ -e "$p" ]; then git add -A "$p"; fi; done
+          if ! git diff --cached --quiet; then
+            git commit -qm "监工第二层诊断 $(TZ=Asia/Shanghai date '+%m-%d %H:%M')"
+            bash tools/safe_push.sh -o supervisor/诊断/ -o supervisor/reports.json
+          fi
+          exit $rc

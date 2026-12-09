@@ -24,7 +24,7 @@ NOW = dt.datetime.now(dt.timezone.utc)
 DRY = "--dry-run" in sys.argv
 
 PIPES = ["datang-main.yml", "wuye.yml", "wuye-review.yml", "wuye-ledger.yml", "continuity.yml",
-         "originality.yml", "outline-revise.yml", "final-review.yml", "watchdog.yml"]
+         "originality.yml", "outline-revise.yml", "final-review.yml", "watchdog.yml", "supervisor.yml"]
 # 不自动重派（输入决定干什么，默认参数可能做错事）：只取消+告警
 NO_REDISPATCH = {"final-review.yml", "outline-revise.yml"}
 QUEUED = {"queued", "pending", "waiting", "requested"}

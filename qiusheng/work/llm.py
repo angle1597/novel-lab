@@ -24,6 +24,7 @@ def _ascii_key(name, v):
         sys.stderr.write(f"[llm] {name} 里有非 ASCII 字符或空格，secret 填错了，这家不用（请重新粘贴纯 key）\n"); return None
     return v
 O = _ascii_key("OPENROUTER_API_KEY", O); MS = _ascii_key("MODELSCOPE_API_KEY", MS)
+SUPQ = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "supervisor", "quota.json")
 BREAKER = "/tmp/qiusheng_llm_breaker.json"; CACHE = "/tmp/qiusheng_gemini_models.json"
 UA = "Mozilla/5.0 (X11; Linux x86_64) hark-novel/1.0"
 GROQ_MAX = int(os.getenv("GROQ_MAX_CHARS", "9000"))   # Groq 免费档 TPM 小，长提示必 413，直接跳过
@@ -84,6 +85,12 @@ def chains(plen=0):
             if head:
                 i = (lane + 2) % len(head)
                 base[r] = [y for g in head[i:] + head[:i] + tail for y in g]
+    # 2026-12-09 自动监工：LLM_PREFER=groq,zai,modelscope 把这些提供方提到每条链最前（“换另一模型族重写1次”用），其余顺序不变、照常熔断切换
+    pref = [x.strip() for x in os.getenv("LLM_PREFER", "").split(",") if x.strip()]
+    if pref:
+        for r in list(base):
+            front = [x for p in pref for x in base[r] if x[0] == p]
+            base[r] = front + [x for x in base[r] if x not in front]
     return base
 
 def _gkind(m):
@@ -93,6 +100,11 @@ def _load():
     try: d = json.load(open(BREAKER))
     except Exception: d = {}
     now = time.time()
+    # 2026-12-09 自动监工：supervisor/quota.json 记着别的 run 撞到的“日额度用完”，新 run 一开始就跳过这些 key，不再每个 run 撞一遍 429
+    try:
+        for k, v in json.load(open(SUPQ, encoding="utf-8")).items():
+            if k not in d and float(v.get("until", 0)) > now: d[k] = {"until": float(v["until"]), "why": "监工记录：" + str(v.get("why", ""))}
+    except (OSError, ValueError, KeyError, TypeError, AttributeError): pass
     return {k: v for k, v in d.items() if v.get("until", 0) > now}
 
 def _trip(key, secs, why):
