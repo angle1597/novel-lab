@@ -711,3 +711,63 @@
 [12-09 14:12:13] 模型 rq268_qt2_180_j0 → gemini#2/gemma-4-31b-it finish=STOP
 [12-09 14:16:47] 模型 rq268_e2_edit0 → gemini#2/gemma-4-31b-it finish=STOP
 [12-09 14:16:47] 第268章 评分6 字数3002→3339 已修；苏我赤狛已在第260章死去，第268章又以活人身份说话/行动；引号外出现第一/二人称12句（如：一名浑身是血的苏我氏亲信跌跌撞撞冲进来，跪伏｜；缺失核心转折点：细纲要求‘赤狛试图向唐军投降以换取性命，直接激怒中大兄皇子，加速；与下一章细纲产生严重逻辑冲突：本章结尾写到牛黑子准备‘在墙根埋火药’且‘侧门木料
+[12-09 14:18:54] 模型 rv269_j0 → gemini/gemma-4-31b-it finish=STOP
+[12-09 14:22:32] 模型 rv269_edit0 → gemini#2/gemma-4-26b-a4b-it finish=STOP
+[12-09 14:22:32] 第269章 质检第1轮未过：['对白：引号外出现第一/二人称2句（如：难波宫的守军被苏我赤狛带走了一半精锐去搞政变｜那是苏我氏的私邸。），多半是漏了引号的对白，补上全角“”']
+[12-09 14:24:09] 模型 rq269_qt0_0_j0 → gemini#2/gemma-4-31b-it finish=STOP
+[12-09 14:26:29] 模型 rq269_qt0_12_j0 → gemini#2/gemma-4-31b-it finish=STOP
+[12-09 14:28:30] 模型 rq269_qt0_24_j0 → gemini#2/gemma-4-31b-it finish=STOP
+[12-09 14:29:48] 模型 rq269_qt0_36_j0 → gemini#2/gemma-4-31b-it finish=STOP
+[12-09 14:32:01] 模型 rq269_qt0_48_j0 → gemini#2/gemma-4-31b-it finish=STOP
+[12-09 14:32:48] 模型 rq269_qt0_60_j0 → gemini#2/gemma-4-31b-it finish=STOP
+[12-09 14:36:03] 模型 rq269_qt0_72_j0 → gemini#2/gemma-4-26b-a4b-it finish=STOP
+[12-09 14:39:09] 模型 rq269_qt0_84_j0 → gemini/gemma-4-31b-it finish=STOP
+[12-09 14:39:11] 模型 rq269_qt0_96_j0 → groq/openai/gpt-oss-120b finish=stop
+[12-09 14:39:13] 模型 rq269_qt0_108_j0 → groq/openai/gpt-oss-120b finish=stop
+[12-09 14:39:51] 模型 rq269_qt0_120_j0 → gemini#2/gemma-4-31b-it finish=STOP
+[12-09 14:41:42] 模型 rq269_qt0_132_j0 → gemini#2/gemma-4-31b-it finish=STOP
+[12-09 14:43:52] 模型 rq269_qt0_144_j0 → gemini#2/gemma-4-31b-it finish=STOP
+[12-09 14:45:39] 模型 rq269_qt0_156_j0 → gemini#2/gemma-4-31b-it finish=STOP
+[12-09 14:47:08] 模型 rq269_qt0_168_j0 → gemini#2/gemma-4-31b-it finish=STOP
+[12-09 14:48:28] 模型 rq269_qt0_180_j0 → gemini#2/gemma-4-31b-it finish=STOP
+[12-09 14:50:31] 模型 rq269_qt0_192_j0 → gemini#2/gemma-4-31b-it finish=STOP
+[12-09 14:53:24] 模型 rq269_qt0_204_j0 → gemini/gemma-4-31b-it finish=STOP
+[12-09 14:53:24] 第269章 质检第2轮未过：['对白：引号外出现第一/二人称2句（如：难波宫的守军被苏我赤狛带走了一半精锐去搞政变｜那是苏我氏的私邸。），多半是漏了引号的对白，补上全角“”']
+[12-09 14:54:19] 模型 rq269_qt1_0_j0 → gemini#2/gemma-4-31b-it finish=STOP
+[12-09 14:56:15] 模型 rq269_qt1_12_j0 → gemini#2/gemma-4-31b-it finish=STOP
+[12-09 15:03:24] 模型 rq269_qt1_24_j0 → gemini/gemma-4-31b-it finish=STOP
+[12-09 15:04:28] 模型 rq269_qt1_36_j0 → zai/glm-4.7-flash finish=stop
+[12-09 15:06:39] 模型 rq269_qt1_48_j0 → gemini#2/gemma-4-31b-it finish=STOP
+[12-09 15:07:36] 模型 rq269_qt1_60_j0 → gemini/gemma-4-31b-it finish=STOP
+[12-09 15:09:19] 模型 rq269_qt1_72_j0 → zai/glm-4.7-flash finish=stop
+[12-09 15:11:36] 模型 rq269_qt1_84_j0 → zai/glm-4.7-flash finish=stop
+[12-09 15:13:49] 模型 rq269_qt1_96_j0 → gemini/gemma-4-31b-it finish=STOP
+[12-09 15:15:16] 模型 rq269_qt1_108_j0 → gemini#2/gemma-4-31b-it finish=STOP
+[12-09 15:17:43] 模型 rq269_qt1_120_j0 → gemini/gemma-4-31b-it finish=STOP
+[12-09 15:19:36] 模型 rq269_qt1_132_j0 → gemini/gemma-4-31b-it finish=STOP
+[12-09 15:22:53] 模型 rq269_qt1_144_j0 → gemini#2/gemma-4-26b-a4b-it finish=STOP
+[12-09 15:24:02] 模型 rq269_qt1_156_j0 → gemini#2/gemma-4-31b-it finish=STOP
+[12-09 15:25:59] 模型 rq269_qt1_168_j0 → gemini#2/gemma-4-26b-a4b-it finish=STOP
+[12-09 15:27:53] 模型 rq269_qt1_180_j0 → zai/glm-4.7-flash finish=stop
+[12-09 15:31:54] 模型 rq269_qt1_192_j0 → gemini/gemma-4-31b-it finish=STOP
+[12-09 15:33:42] 模型 rq269_qt1_204_j0 → gemini#2/gemma-4-31b-it finish=STOP
+[12-09 15:33:43] 第269章 质检第3轮未过：['对白：引号外出现第一/二人称2句（如：难波宫的守军被苏我赤狛带走了一半精锐去搞政变｜那是苏我氏的私邸。），多半是漏了引号的对白，补上全角“”']
+[12-09 15:35:16] 模型 rq269_qt2_0_j0 → gemini/gemma-4-26b-a4b-it finish=STOP
+[12-09 15:37:42] 模型 rq269_qt2_12_j0 → gemini#2/gemma-4-31b-it finish=STOP
+[12-09 15:40:43] 模型 rq269_qt2_24_j0 → gemini/gemma-4-31b-it finish=STOP
+[12-09 15:40:45] 模型 rq269_qt2_36_j0 → groq/openai/gpt-oss-120b finish=stop
+[12-09 15:40:47] 模型 rq269_qt2_48_j0 → groq/openai/gpt-oss-120b finish=stop
+[12-09 15:40:48] 模型 rq269_qt2_60_j0 → groq/openai/gpt-oss-120b finish=stop
+[12-09 15:42:59] 模型 rq269_qt2_72_j0 → gemini#2/gemma-4-31b-it finish=STOP
+[12-09 15:42:59] 模型 rq269_qt2_84_j0 → groq/qwen/qwen3.8-27b finish=stop
+[12-09 15:43:00] 模型 rq269_qt2_96_j0 → groq/qwen/qwen3.8-27b finish=stop
+[12-09 15:43:00] 模型 rq269_qt2_108_j0 → groq/qwen/qwen3.8-27b finish=stop
+[12-09 15:45:29] 模型 rq269_qt2_120_j0 → gemini/gemma-4-31b-it finish=STOP
+[12-09 15:45:29] 模型 rq269_qt2_132_j0 → groq/qwen/qwen3.8-27b finish=stop
+[12-09 15:45:30] 模型 rq269_qt2_144_j0 → groq/qwen/qwen3.8-27b finish=stop
+[12-09 15:47:49] 模型 rq269_qt2_156_j0 → gemini#2/gemma-4-31b-it finish=STOP
+[12-09 15:49:38] 模型 rq269_qt2_168_j0 → gemini#2/gemma-4-31b-it finish=STOP
+[12-09 15:53:46] 模型 rq269_qt2_180_j0 → gemini#2/gemma-4-26b-a4b-it finish=STOP
+[12-09 15:57:14] 模型 rq269_qt2_192_j0 → gemini/gemma-4-31b-it finish=STOP
+[12-09 15:59:31] 模型 rq269_qt2_204_j0 → gemini#2/gemma-4-31b-it finish=STOP
+[12-09 15:59:32] 第269章 评分7 字数3376→3456 已修；工匠已在第27章死去，第269章又以活人身份说话/行动；引号外出现第一/二人称2句（如：难波宫的守军被苏我赤狛带走了一半精锐去搞政变｜他；人物称呼与官职设定严重冲突。文中阿史那莫贺多次称呼陆兴汉为“队正”（如“队正，路；逻辑描述不严谨。文中提到“他在脑子里飞快地拨动算筹”，算筹是实体的象牙或竹条，不
