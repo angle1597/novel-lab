@@ -250,5 +250,11 @@
   "note": "第217章 监工换族重写修稿队列：新稿未过门槛，原稿保留",
   "at": "2026-12-09 23:21",
   "prefer": "groq,zai,modelscope"
+ },
+ "wuye:199": {
+  "fixed": false,
+  "note": "第199章 监工换族重写修稿队列：新稿未过门槛，原稿保留",
+  "at": "2026-12-09 23:22",
+  "prefer": "groq,zai,modelscope"
  }
 }
