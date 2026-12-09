@@ -5,7 +5,7 @@ name: supervisor
 #   layer2  先结算 alt 结果（没过就放行），再跑第二层·监工 agent（只读）：免费模型读上报+失败日志+相关脚本，诊断写 supervisor/诊断/ 和 Step Summary
 # 失败一律显性：任何一步出错本 run 标红；不用 continue-on-error / || echo。
 on:
-  schedule: [{cron: "7,37 * * * *"}]
+  schedule: [{cron: "7,22,37,52 * * * *"}]
   workflow_dispatch:
     inputs:
       diagnose_run: {description: "第二层强制诊断某个 run id（验证用，可空）", default: ""}
