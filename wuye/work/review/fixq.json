@@ -1448,7 +1448,7 @@
   "reasons": [
    "元信息清理（12-09）：正文里混入英文代码 SYS_OLD_GATE_REBOOT_034 和反引号，删去，改成中文通知名称或直接叙述。"
   ],
-  "tries": 0,
+  "tries": 1,
   "draft": false
  }
 }
