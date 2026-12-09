@@ -330,12 +330,12 @@
    }
   ],
   "fixed": false,
-  "tries": 2,
+  "tries": 3,
   "light_rechecked": true,
-  "chars_after": 3487,
-  "index_after": 94,
+  "cont_tries": 2,
   "cont_sig": "d438710a8584",
-  "cont_tries": 1,
+  "chars_after": 3406,
+  "index_after": 93,
   "gates_after": []
  },
  "264": {
