@@ -1,0 +1,94 @@
+{
+ "day": 7,
+ "day_quote": "第7天 14:10",
+ "people": [
+  {
+   "name": "鲍大川",
+   "status": "在场",
+   "where": "园区",
+   "injury": "左臂划伤",
+   "quote": "他的左前臂被钢板边缘狠狠地刮了一下"
+  }
+ ],
+ "acts": [
+  {
+   "name": "宗铖",
+   "quote": "宗铖没有下令撤退，他突然想起一个细节"
+  },
+  {
+   "name": "鲍大川",
+   "quote": "鲍大川把一截铜线递过来"
+  },
+  {
+   "name": "唐果",
+   "quote": "唐果拿着排班表，语气急促"
+  }
+ ],
+ "facilities": [],
+ "resources": [
+  {
+   "name": "钢材",
+   "value": 45,
+   "change": 10,
+   "why": "废车场采集",
+   "quote": "获得钢材10，铜线10m"
+  },
+  {
+   "name": "电料",
+   "value": null,
+   "change": 10,
+   "why": "废车场采集铜线",
+   "quote": "获得钢材10，铜线10m"
+  },
+  {
+   "name": "粮食",
+   "value": 6,
+   "change": null,
+   "why": "",
+   "quote": "资源状态：钢材45，粮食6，净水6"
+  },
+  {
+   "name": "净水",
+   "value": 6,
+   "change": null,
+   "why": "",
+   "quote": "资源状态：钢材45，粮食6，净水6"
+  }
+ ],
+ "items": [
+  {
+   "name": "汽车维修手册",
+   "holder": "宗铖",
+   "state": "持有",
+   "quote": "他把手册揣进工装口袋"
+  }
+ ],
+ "events": [],
+ "foreshadow_new": [
+  {
+   "quote": "青禾乐园小火车轨道，1998年闻国栋设计，环城观光线起点"
+  }
+ ],
+ "foreshadow_closed": [],
+ "secrets_new": [
+  {
+   "content": "水猪对强光有明显的趋避反应",
+   "keys": [
+    "水猪",
+    "强光",
+    "趋避"
+   ],
+   "known_by": [
+    "宗铖"
+   ],
+   "quote": "水猪对强光有明显的趋避反应"
+  }
+ ],
+ "reveals": [],
+ "uses_knowledge": [],
+ "staff": {},
+ "dropped": [],
+ "fp": "1c2939540589",
+ "n": 18,
+ "at": "2026-12-10 05:05"
+}
