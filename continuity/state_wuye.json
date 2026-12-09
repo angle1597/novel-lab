@@ -23286,6 +23286,14 @@
 "issues": 40,
 "pending_confirm": 0,
 "unavailable": null
+},
+{
+"at": "2026-12-09 12:23",
+"extracted": 0,
+"failed": 0,
+"issues": 40,
+"pending_confirm": 0,
+"unavailable": null
 }
 ],
 "ledger": {
@@ -28530,7 +28538,7 @@
 ]
 },
 "last_check": {
-"at": "2026-12-09 11:24",
+"at": "2026-12-09 12:23",
 "checked": [],
 "failed": [],
 "upto": 320
