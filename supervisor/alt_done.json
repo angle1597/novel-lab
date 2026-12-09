@@ -202,5 +202,29 @@
   "note": "第207章 监工换族重写修稿队列：新稿未过门槛，原稿保留",
   "at": "2026-12-09 23:07",
   "prefer": "groq,zai,modelscope"
+ },
+ "wuye:170": {
+  "fixed": false,
+  "note": "第170章 监工换族重写修稿队列：新稿未过门槛，原稿保留",
+  "at": "2026-12-09 23:09",
+  "prefer": "groq,zai,modelscope"
+ },
+ "wuye:182": {
+  "fixed": false,
+  "note": "第182章 监工换族重写修稿队列：新稿未过门槛，原稿保留",
+  "at": "2026-12-09 23:12",
+  "prefer": "groq,zai,modelscope"
+ },
+ "wuye:187": {
+  "fixed": false,
+  "note": "第187章 监工换族重写修稿队列：新稿未过门槛，原稿保留",
+  "at": "2026-12-09 23:16",
+  "prefer": "groq,zai,modelscope"
+ },
+ "wuye:189": {
+  "fixed": true,
+  "note": "第189章 监工换族重写修稿队列：已修",
+  "at": "2026-12-09 23:17",
+  "prefer": "groq,zai,modelscope"
  }
 }
