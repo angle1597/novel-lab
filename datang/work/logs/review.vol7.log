@@ -771,3 +771,41 @@
 [12-09 15:57:14] 模型 rq269_qt2_192_j0 → gemini/gemma-4-31b-it finish=STOP
 [12-09 15:59:31] 模型 rq269_qt2_204_j0 → gemini#2/gemma-4-31b-it finish=STOP
 [12-09 15:59:32] 第269章 评分7 字数3376→3456 已修；工匠已在第27章死去，第269章又以活人身份说话/行动；引号外出现第一/二人称2句（如：难波宫的守军被苏我赤狛带走了一半精锐去搞政变｜他；人物称呼与官职设定严重冲突。文中阿史那莫贺多次称呼陆兴汉为“队正”（如“队正，路；逻辑描述不严谨。文中提到“他在脑子里飞快地拨动算筹”，算筹是实体的象牙或竹条，不
+[12-09 16:00:33] 模型 rv270_j0 → gemini/gemma-4-31b-it finish=STOP
+[12-09 16:03:18] 模型 rv270_edit0 → gemini/gemma-4-31b-it finish=STOP
+[12-09 16:03:18] 第270章 质检第1轮未过：['对白：引号外出现第一/二人称4句（如：广场西北角的走廊下，几十名苏我氏的亲信死士正｜苏我氏的一名残部首领被薛仁贵像拧破麻袋一样从），多半是漏了引号的对白，补上全角“”']
+[12-09 16:04:34] 模型 rq270_p0_0_j0 → gemini#2/gemma-4-31b-it finish=STOP
+[12-09 16:06:46] 模型 rq270_qt0_0_j0 → gemini#2/gemma-4-31b-it finish=STOP
+[12-09 16:09:21] 模型 rq270_qt0_12_j0 → gemini#2/gemma-4-31b-it finish=STOP
+[12-09 16:10:43] 模型 rq270_qt0_24_j0 → gemini#2/gemma-4-31b-it finish=STOP
+[12-09 16:12:13] 模型 rq270_qt0_36_j0 → gemini#2/gemma-4-31b-it finish=STOP
+[12-09 16:16:54] 模型 rq270_qt0_48_j0 → gemini#2/gemma-4-26b-a4b-it finish=STOP
+[12-09 16:18:29] 模型 rq270_qt0_60_j0 → gemini#2/gemma-4-31b-it finish=STOP
+[12-09 16:20:46] 模型 rq270_qt0_72_j0 → gemini#2/gemma-4-31b-it finish=STOP
+[12-09 16:25:44] 模型 rq270_qt0_84_j0 → gemini#2/gemma-4-26b-a4b-it finish=MAX_TOKENS
+[12-09 16:25:44] rq270_qt0_84 JSON 解析失败（第1次）：'```json\n{\n  "170": "陆兴汉问：“仁贵，你向来不喜争功，今日这是怎么了？”",\n  "172": "薛仁贵低下头，看着自己沾满泥雪的皮靴，声音发沉。",\n  "174": "薛仁贵说：“出征前，家父卧病在床，拉着某的手说，'
+[12-09 16:28:49] 模型 rq270_qt0_84_j1 → gemini#2/gemma-4-31b-it finish=STOP
+[12-09 16:30:05] 模型 rq270_qt0_96_j0 → gemini#2/gemma-4-31b-it finish=STOP
+[12-09 16:30:06] 第270章 质检第2轮未过：['对白：引号外出现第一/二人称4句（如：广场西北角的走廊下，几十名苏我氏的亲信死士正｜苏我氏的一名残部首领被薛仁贵像拧破麻袋一样从），多半是漏了引号的对白，补上全角“”']
+[12-09 16:31:09] 模型 rq270_p1_0_j0 → gemini#2/gemma-4-31b-it finish=STOP
+[12-09 16:32:31] 模型 rq270_qt1_0_j0 → gemini#2/gemma-4-31b-it finish=STOP
+[12-09 16:34:02] 模型 rq270_qt1_12_j0 → gemini#2/gemma-4-31b-it finish=STOP
+[12-09 16:35:34] 模型 rq270_qt1_24_j0 → gemini#2/gemma-4-31b-it finish=STOP
+[12-09 16:38:36] 模型 rq270_qt1_36_j0 → gemini#2/gemma-4-31b-it finish=STOP
+[12-09 16:41:18] 模型 rq270_qt1_48_j0 → gemini#2/gemma-4-31b-it finish=STOP
+[12-09 16:41:21] 模型 rq270_qt1_60_j0 → groq/openai/gpt-oss-120b finish=stop
+[12-09 16:41:24] 模型 rq270_qt1_72_j0 → groq/openai/gpt-oss-120b finish=stop
+[12-09 16:43:19] 模型 rq270_qt1_84_j0 → gemini#2/gemma-4-31b-it finish=STOP
+[12-09 16:43:22] 模型 rq270_qt1_96_j0 → groq/openai/gpt-oss-120b finish=stop
+[12-09 16:43:22] 第270章 质检第3轮未过：['对白：引号外出现第一/二人称4句（如：广场西北角的走廊下，几十名苏我氏的亲信死士正｜苏我氏的一名残部首领被薛仁贵像拧破麻袋一样从），多半是漏了引号的对白，补上全角“”']
+[12-09 16:44:15] 模型 rq270_p2_0_j0 → gemini#2/gemma-4-31b-it finish=STOP
+[12-09 16:45:22] 模型 rq270_qt2_0_j0 → gemini#2/gemma-4-31b-it finish=STOP
+[12-09 16:47:00] 模型 rq270_qt2_12_j0 → gemini#2/gemma-4-31b-it finish=STOP
+[12-09 16:47:01] 模型 rq270_qt2_24_j0 → groq/qwen/qwen3.8-27b finish=stop
+[12-09 16:48:31] 模型 rq270_qt2_36_j0 → gemini#2/gemma-4-31b-it finish=STOP
+[12-09 16:50:08] 模型 rq270_qt2_48_j0 → gemini#2/gemma-4-31b-it finish=STOP
+[12-09 16:50:09] 模型 rq270_qt2_60_j0 → groq/qwen/qwen3.8-27b finish=stop
+[12-09 16:50:10] 模型 rq270_qt2_72_j0 → groq/qwen/qwen3.8-27b finish=stop
+[12-09 16:52:29] 模型 rq270_qt2_84_j0 → gemini#2/gemma-4-31b-it finish=STOP
+[12-09 16:52:30] 模型 rq270_qt2_96_j0 → groq/qwen/qwen3.8-27b finish=stop
+[12-09 16:52:30] 第270章 评分7 字数3111→3110 已修；苏我赤狛在第260章已死（“苏我赤狛在冲向唐军阵脚的最后关头，被薛仁贵的一支长箭；引号外出现第一/二人称6句（如：广场西北角的走廊下，几十名苏我氏的亲信死士正｜负；严重违反修正清单第7条及第13条的升迁设定。文中崔砚称呼陆兴汉为“队正”（原句：
