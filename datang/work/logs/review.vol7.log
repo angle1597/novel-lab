@@ -648,3 +648,66 @@
 [12-09 12:31:17] 模型 rq273_qt2_84_j0 → gemini#2/gemma-4-31b-it finish=STOP
 [12-09 12:34:01] 模型 rq273_qt2_96_j0 → gemini#2/gemma-4-31b-it finish=STOP
 [12-09 12:34:01] 第273章 评分4 字数3052→3359 已修；引号外出现第一/二人称2句（如：在他身侧，那些曾经依附于苏我氏的西国豪族首领｜苏；严重剧情抢跑：正文中关于‘李勣质疑矿脉来源’、‘陆兴汉用海商凭单解释’以及‘主动；核心事件缺失：细纲明确要求的‘郑景隆导致政事堂裁撤海东战后三成赏银’以及‘为郑氏；关键转折缺失：缺少李勣叮嘱陆兴汉‘裁撤的赏银必须由海东互市关税自行补齐’的对话，
+[12-09 12:37:08] 模型 rv268_j0 → gemini/gemma-4-31b-it finish=STOP
+[12-09 12:37:16] 模型 rv268_edit0 → groq/openai/gpt-oss-120b finish=stop
+[12-09 12:37:16] 第268章 修改稿缩水 3002→2484，不收
+[12-09 12:41:12] 模型 rv268_edit1 → gemini/gemma-4-31b-it finish=STOP
+[12-09 12:41:13] 第268章 质检第1轮未过：['现代物/现代词：概率', '叙述第一人称', '对白：引号外出现第一/二人称15句（如：一名浑身是血的苏我氏亲信跌跌撞撞冲进来，跪伏｜偏殿深处的阴影里，苏我秋成死死攥着一把淬了剧），多半是漏了引号的对白，补上全角“”']
+[12-09 12:42:36] 模型 rq268_p0_0_j0 → gemini#2/gemma-4-31b-it finish=STOP
+[12-09 12:43:57] 模型 rq268_qt0_0_j0 → gemini/gemma-4-31b-it finish=STOP
+[12-09 12:46:14] 模型 rq268_qt0_12_j0 → gemini#2/gemma-4-31b-it finish=STOP
+[12-09 12:47:27] 模型 rq268_qt0_24_j0 → gemini/gemma-4-31b-it finish=STOP
+[12-09 12:48:44] 模型 rq268_qt0_36_j0 → gemini/gemma-4-31b-it finish=STOP
+[12-09 12:50:33] 模型 rq268_qt0_48_j0 → gemini#2/gemma-4-31b-it finish=STOP
+[12-09 12:52:37] 模型 rq268_qt0_60_j0 → gemini#2/gemma-4-31b-it finish=STOP
+[12-09 12:56:16] 模型 rq268_qt0_72_j0 → zai/glm-4.7-flash finish=stop
+[12-09 12:57:30] 模型 rq268_qt0_84_j0 → gemini#2/gemma-4-31b-it finish=STOP
+[12-09 12:59:26] 模型 rq268_qt0_96_j0 → gemini#2/gemma-4-31b-it finish=STOP
+[12-09 13:03:11] 模型 rq268_qt0_108_j0 → gemini#2/gemma-4-26b-a4b-it finish=STOP
+[12-09 13:04:44] 模型 rq268_qt0_120_j0 → gemini#2/gemma-4-31b-it finish=STOP
+[12-09 13:05:41] 模型 rq268_qt0_132_j0 → gemini#2/gemma-4-31b-it finish=STOP
+[12-09 13:06:44] 模型 rq268_qt0_144_j0 → gemini#2/gemma-4-31b-it finish=STOP
+[12-09 13:09:48] 模型 rq268_qt0_156_j0 → gemini/gemma-4-31b-it finish=STOP
+[12-09 13:11:57] 模型 rq268_qt0_168_j0 → gemini#2/gemma-4-31b-it finish=STOP
+[12-09 13:13:16] 模型 rq268_qt0_180_j0 → gemini#2/gemma-4-31b-it finish=STOP
+[12-09 13:14:24] 模型 rq268_qt0_192_j0 → gemini#2/gemma-4-31b-it finish=STOP
+[12-09 13:17:56] 模型 rq268_e0_edit0 → gemini#2/gemma-4-31b-it finish=STOP
+[12-09 13:17:56] 第268章 质检第2轮未过：['叙述第一人称', '对白：引号外出现第一/二人称15句（如：一名浑身是血的苏我氏亲信跌跌撞撞冲进来，跪伏｜偏殿深处的阴影里，苏我赤狛死死攥着一把淬了剧），多半是漏了引号的对白，补上全角“”']
+[12-09 13:19:43] 模型 rq268_p1_0_j0 → gemini#2/gemma-4-31b-it finish=STOP
+[12-09 13:22:06] 模型 rq268_qt1_0_j0 → gemini/gemma-4-31b-it finish=STOP
+[12-09 13:24:54] 模型 rq268_qt1_12_j0 → gemini/gemma-4-31b-it finish=STOP
+[12-09 13:26:54] 模型 rq268_qt1_24_j0 → gemini/gemma-4-31b-it finish=STOP
+[12-09 13:32:00] 模型 rq268_qt1_36_j0 → gemini#2/gemma-4-31b-it finish=STOP
+[12-09 13:33:35] 模型 rq268_qt1_48_j0 → gemini#2/gemma-4-31b-it finish=STOP
+[12-09 13:35:31] 模型 rq268_qt1_60_j0 → gemini#2/gemma-4-31b-it finish=STOP
+[12-09 13:37:59] 模型 rq268_qt1_72_j0 → gemini#2/gemma-4-31b-it finish=STOP
+[12-09 13:38:01] 模型 rq268_qt1_84_j0 → groq/openai/gpt-oss-120b finish=stop
+[12-09 13:38:03] 模型 rq268_qt1_96_j0 → groq/openai/gpt-oss-120b finish=stop
+[12-09 13:38:06] 模型 rq268_qt1_108_j0 → groq/openai/gpt-oss-120b finish=stop
+[12-09 13:38:06] 模型 rq268_qt1_120_j0 → groq/qwen/qwen3.8-27b finish=stop
+[12-09 13:38:07] 模型 rq268_qt1_132_j0 → groq/qwen/qwen3.8-27b finish=stop
+[12-09 13:38:07] 模型 rq268_qt1_144_j0 → groq/qwen/qwen3.8-27b finish=stop
+[12-09 13:39:53] 模型 rq268_qt1_156_j0 → gemini#2/gemma-4-31b-it finish=STOP
+[12-09 13:39:54] 模型 rq268_qt1_168_j0 → groq/qwen/qwen3.8-27b finish=stop
+[12-09 13:39:54] 模型 rq268_qt1_180_j0 → groq/qwen/qwen3.8-27b finish=stop
+[12-09 13:43:58] 模型 rq268_e1_edit0 → gemini#2/gemma-4-31b-it finish=STOP
+[12-09 13:43:58] 第268章 质检第3轮未过：['叙述第一人称', '对白：引号外出现第一/二人称15句（如：一名浑身是血的苏我氏亲信跌跌撞撞冲进来，跪伏｜偏殿深处的阴影里，苏我赤狛死死攥着一把淬了剧），多半是漏了引号的对白，补上全角“”']
+[12-09 13:45:39] 模型 rq268_p2_0_j0 → gemini/gemma-4-31b-it finish=STOP
+[12-09 13:47:43] 模型 rq268_qt2_0_j0 → gemini/gemma-4-31b-it finish=STOP
+[12-09 13:49:25] 模型 rq268_qt2_12_j0 → gemini#2/gemma-4-31b-it finish=STOP
+[12-09 13:50:57] 模型 rq268_qt2_24_j0 → gemini#2/gemma-4-31b-it finish=STOP
+[12-09 13:52:33] 模型 rq268_qt2_36_j0 → gemini#2/gemma-4-31b-it finish=STOP
+[12-09 13:54:35] 模型 rq268_qt2_48_j0 → gemini#2/gemma-4-31b-it finish=STOP
+[12-09 13:56:51] 模型 rq268_qt2_60_j0 → gemini#2/gemma-4-31b-it finish=STOP
+[12-09 13:58:16] 模型 rq268_qt2_72_j0 → gemini#2/gemma-4-31b-it finish=STOP
+[12-09 13:59:19] 模型 rq268_qt2_84_j0 → gemini#2/gemma-4-31b-it finish=STOP
+[12-09 14:00:17] 模型 rq268_qt2_96_j0 → gemini#2/gemma-4-31b-it finish=STOP
+[12-09 14:02:09] 模型 rq268_qt2_108_j0 → gemini#2/gemma-4-31b-it finish=STOP
+[12-09 14:03:35] 模型 rq268_qt2_120_j0 → gemini#2/gemma-4-31b-it finish=STOP
+[12-09 14:04:49] 模型 rq268_qt2_132_j0 → gemini#2/gemma-4-31b-it finish=STOP
+[12-09 14:07:14] 模型 rq268_qt2_144_j0 → gemini/gemma-4-31b-it finish=STOP
+[12-09 14:09:13] 模型 rq268_qt2_156_j0 → gemini#2/gemma-4-31b-it finish=STOP
+[12-09 14:10:42] 模型 rq268_qt2_168_j0 → gemini#2/gemma-4-31b-it finish=STOP
+[12-09 14:12:13] 模型 rq268_qt2_180_j0 → gemini#2/gemma-4-31b-it finish=STOP
+[12-09 14:16:47] 模型 rq268_e2_edit0 → gemini#2/gemma-4-31b-it finish=STOP
+[12-09 14:16:47] 第268章 评分6 字数3002→3339 已修；苏我赤狛已在第260章死去，第268章又以活人身份说话/行动；引号外出现第一/二人称12句（如：一名浑身是血的苏我氏亲信跌跌撞撞冲进来，跪伏｜；缺失核心转折点：细纲要求‘赤狛试图向唐军投降以换取性命，直接激怒中大兄皇子，加速；与下一章细纲产生严重逻辑冲突：本章结尾写到牛黑子准备‘在墙根埋火药’且‘侧门木料
