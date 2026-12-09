@@ -1,32 +1,32 @@
 {
   "schema": 2,
-  "updated_at": "2026-12-09T10:56:04.909678449Z",
+  "updated_at": "2026-12-09T11:18:32.37338992Z",
   "overall": {
-    "input": 8680,
-    "output": 397,
-    "cache_read": 0,
+    "input": 38303,
+    "output": 828,
+    "cache_read": 4062,
     "cache_write": 0,
-    "cost_usd": 0.005531,
-    "saved_usd": 0,
+    "cost_usd": 0.014398659999999999,
+    "saved_usd": 0.00109674,
     "cache_capable": true
   },
   "per_agent": {
     "arbiter": {
-      "input": 980,
-      "output": 387,
+      "input": 4151,
+      "output": 778,
       "cache_read": 0,
       "cache_write": 0,
-      "cost_usd": 0.001651,
+      "cost_usd": 0.0035798,
       "saved_usd": 0,
       "cache_capable": true
     },
     "architect": {
-      "input": 7700,
-      "output": 10,
-      "cache_read": 0,
+      "input": 34152,
+      "output": 50,
+      "cache_read": 4062,
       "cache_write": 0,
-      "cost_usd": 0.00388,
-      "saved_usd": 0,
+      "cost_usd": 0.01081886,
+      "saved_usd": 0.00109674,
       "cache_capable": true
     }
   },
@@ -38,6 +38,15 @@
       "cache_write": 0,
       "cost_usd": 0.005531,
       "saved_usd": 0,
+      "cache_capable": true
+    },
+    "openai/gemini-3.5-flash-lite": {
+      "input": 29623,
+      "output": 431,
+      "cache_read": 4062,
+      "cache_write": 0,
+      "cost_usd": 0.00886766,
+      "saved_usd": 0.00109674,
       "cache_capable": true
     }
   },
