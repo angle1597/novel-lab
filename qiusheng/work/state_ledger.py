@@ -172,7 +172,7 @@ def extract_prompt(n, text, S, why=""):
     fos = "；".join(f"{fid}:{v['quote'][:30]}" for fid, v in S["foreshadow"].items() if v["status"] == "open") or "无"
     evs = "；".join(list(S["events"])[-25:]) or "无"
     return f"""你是小说连续性编辑。读第{n}章正文，抽取本章发生的“状态变更”，只输出一个 JSON 对象（第一个字符是 {{），不要解释。
-规则：每条都必须带 quote，quote 是从正文原样复制的连续 8–40 字（不改字、不加字）；正文没写的不要编；没有就给空数组或 null。
+规则：每条都必须带 quote，quote 是从正文原样复制的连续 8–30 字（不改字、不加字）；正文没写的不要编；没有就给空数组或 null。控制篇幅：people、acts 各≤8条，facilities、resources 各≤6条，items、events、foreshadow_new、secrets_new 各≤3条，不输出思考过程。
 本书设施只有：{'、'.join(FACS)}；资源只有：{'、'.join(RES)}。
 【本章之前的状态】荒潮第{S['day']}天；人物：{people}
 已有秘密：{secs}
@@ -428,7 +428,7 @@ def backfill(minutes):
             if d is None: log(f"第{n}章抽取两次都不是 JSON，记入 skipped.json"); _skip(n, "抽取失败"); continue
         d["dropped"] = bad[:20]; save_delta(n, d, t); done += 1
         log(f"第{n}章回填：人物{len(d['people'])} 动作{len(d['acts'])} 设施{len(d['facilities'])} 资源{len(d['resources'])} 事件{len(d['events'])} 伏笔{len(d['foreshadow_new'])} 秘密{len(d['secrets_new'])}，丢弃引文不符{len(bad)}条")
-        if done % 10 == 0: build(); push(f"状态账回填到第{n}章", ["state/"])
+        if done % 5 == 0: build(); push(f"状态账回填到第{n}章", ["state/"])
     build()
     left = [n for n in chapters() if (jload(dpath(n), {}) or {}).get("fp") != fp(text_of(n))]
     log(f"回填结束：本轮新抽{done}章，仍缺{len(left)}章{left[:10]}")

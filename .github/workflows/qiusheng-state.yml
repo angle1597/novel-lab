@@ -24,6 +24,7 @@ env:
   MODELSCOPE_API_KEY: ${{ secrets.MODELSCOPE_API_KEY }}
   OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
   LLM_LANE: "7"
+  QS_STATE_FAMILY: "groq,gemini,modelscope"   # 抽取走异族：Groq（Kimi/GPT-OSS）快，限流时落到 Gemma；都不是写手首选的 Z.ai GLM
 jobs:
   state:
     runs-on: ubuntu-latest
