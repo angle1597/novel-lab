@@ -96,3 +96,7 @@
 [12-09 18:15:08] llm ok detail_repair_191_0 gemini/gemma-4-26b-a4b-it 66秒
 [12-09 18:19:40] llm ok detail_repair_191_1 gemini/gemma-4-31b-it 271秒
 [12-09 18:19:40] 第191章细纲修复：通过
+[12-09 19:05:51] llm ok detail_repair_214_0 zai/glm-4.5-flash 118秒
+[12-09 19:05:51] 第214章细纲修复：通过
+[12-09 19:07:13] llm ok detail_repair_217_0 gemini/gemma-4-26b-a4b-it 81秒
+[12-09 19:07:13] 第217章细纲修复：通过
