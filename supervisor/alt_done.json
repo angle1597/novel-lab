@@ -112,5 +112,11 @@
   "note": "第292章 监工换族重写修稿队列：新稿未过门槛，原稿保留",
   "at": "2026-12-09 22:07",
   "prefer": "groq,zai,modelscope"
+ },
+ "datang:216": {
+  "fixed": false,
+  "note": "复核后质检仍未过：禁用/句式：心理总结句（他知道/意识到…是）×1",
+  "at": "2026-12-09 22:12",
+  "prefer": "groq,zai,modelscope"
  }
 }
