@@ -1,0 +1,69 @@
+{
+ "summary": {
+  "name": "新底座前4章",
+  "chapters": 4,
+  "pass": 0,
+  "pass_rate": 0.0,
+  "deai_avg": 93.2,
+  "deai_lt85": 0,
+  "chars_avg": 1884,
+  "fails": {
+   "字数": 4,
+   "瞬间": 2,
+   "套路章末": 1
+  }
+ },
+ "rows": [
+  {
+   "n": 1,
+   "file": "factory/ainovel/output/novel/chapters/01.md",
+   "chars": 1883,
+   "deai": 99,
+   "pass": false,
+   "fail": [
+    "字数1883"
+   ],
+   "quote": [],
+   "orig": []
+  },
+  {
+   "n": 2,
+   "file": "factory/ainovel/output/novel/chapters/02.md",
+   "chars": 1986,
+   "deai": 94,
+   "pass": false,
+   "fail": [
+    "瞬间×2",
+    "字数1986"
+   ],
+   "quote": [],
+   "orig": []
+  },
+  {
+   "n": 3,
+   "file": "factory/ainovel/output/novel/chapters/03.md",
+   "chars": 2210,
+   "deai": 91,
+   "pass": false,
+   "fail": [
+    "字数2210",
+    "套路章末"
+   ],
+   "quote": [],
+   "orig": []
+  },
+  {
+   "n": 4,
+   "file": "factory/ainovel/output/novel/chapters/04.md",
+   "chars": 1456,
+   "deai": 89,
+   "pass": false,
+   "fail": [
+    "瞬间×1",
+    "字数1456"
+   ],
+   "quote": [],
+   "orig": []
+  }
+ ]
+}

@@ -1,0 +1,54 @@
+{
+ "summary": {
+  "name": "大唐前4章",
+  "chapters": 4,
+  "pass": 4,
+  "pass_rate": 1.0,
+  "deai_avg": 96.2,
+  "deai_lt85": 0,
+  "chars_avg": 3516,
+  "fails": {}
+ },
+ "rows": [
+  {
+   "n": 1,
+   "file": "datang/novel/chapters/第001章.md",
+   "chars": 3239,
+   "deai": 91,
+   "pass": true,
+   "fail": [],
+   "quote": [],
+   "orig": []
+  },
+  {
+   "n": 2,
+   "file": "datang/novel/chapters/第002章.md",
+   "chars": 4115,
+   "deai": 100,
+   "pass": true,
+   "fail": [],
+   "quote": [],
+   "orig": []
+  },
+  {
+   "n": 3,
+   "file": "datang/novel/chapters/第003章.md",
+   "chars": 3413,
+   "deai": 100,
+   "pass": true,
+   "fail": [],
+   "quote": [],
+   "orig": []
+  },
+  {
+   "n": 4,
+   "file": "datang/novel/chapters/第004章.md",
+   "chars": 3298,
+   "deai": 94,
+   "pass": true,
+   "fail": [],
+   "quote": [],
+   "orig": []
+  }
+ ]
+}

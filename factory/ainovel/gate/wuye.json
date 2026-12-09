@@ -1,0 +1,54 @@
+{
+ "summary": {
+  "name": "诡异小区前4章",
+  "chapters": 4,
+  "pass": 4,
+  "pass_rate": 1.0,
+  "deai_avg": 98.2,
+  "deai_lt85": 0,
+  "chars_avg": 3320,
+  "fails": {}
+ },
+ "rows": [
+  {
+   "n": 1,
+   "file": "wuye/novel/chapters/第001章.md",
+   "chars": 3211,
+   "deai": 98,
+   "pass": true,
+   "fail": [],
+   "quote": [],
+   "orig": []
+  },
+  {
+   "n": 2,
+   "file": "wuye/novel/chapters/第002章.md",
+   "chars": 2932,
+   "deai": 98,
+   "pass": true,
+   "fail": [],
+   "quote": [],
+   "orig": []
+  },
+  {
+   "n": 3,
+   "file": "wuye/novel/chapters/第003章.md",
+   "chars": 3980,
+   "deai": 99,
+   "pass": true,
+   "fail": [],
+   "quote": [],
+   "orig": []
+  },
+  {
+   "n": 4,
+   "file": "wuye/novel/chapters/第004章.md",
+   "chars": 3157,
+   "deai": 98,
+   "pass": true,
+   "fail": [],
+   "quote": [],
+   "orig": []
+  }
+ ]
+}
