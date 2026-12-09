@@ -1,0 +1,362 @@
+{
+ "chapters": {
+  "datang": {
+   "183": {
+    "stage": "waiting",
+    "kind": "repair",
+    "vol": 5,
+    "why": "排队等换族名额"
+   },
+   "216": {
+    "stage": "waiting",
+    "kind": "repair",
+    "vol": 6,
+    "why": "排队等换族名额"
+   }
+  },
+  "wuye": {
+   "58": {
+    "stage": "alt_requested",
+    "at": 1796812900.6260605,
+    "kind": "draft",
+    "vol": 2,
+    "prefer": "groq,zai,modelscope"
+   },
+   "70": {
+    "stage": "alt_requested",
+    "at": 1796812900.6261322,
+    "kind": "draft",
+    "vol": 2,
+    "prefer": "groq,zai,modelscope"
+   },
+   "54": {
+    "stage": "alt_requested",
+    "at": 1796812900.6261463,
+    "kind": "fixq",
+    "vol": 2,
+    "prefer": "groq,zai,modelscope"
+   },
+   "59": {
+    "stage": "alt_requested",
+    "at": 1796812900.626157,
+    "kind": "fixq",
+    "vol": 2,
+    "prefer": "groq,zai,modelscope"
+   },
+   "86": {
+    "stage": "alt_requested",
+    "at": 1796812900.6261687,
+    "kind": "draft",
+    "vol": 3,
+    "prefer": "groq,zai,modelscope"
+   },
+   "93": {
+    "stage": "alt_requested",
+    "at": 1796812900.6261775,
+    "kind": "draft",
+    "vol": 3,
+    "prefer": "groq,zai,modelscope"
+   },
+   "99": {
+    "stage": "alt_requested",
+    "at": 1796812900.6261854,
+    "kind": "draft",
+    "vol": 3,
+    "prefer": "groq,zai,modelscope"
+   },
+   "101": {
+    "stage": "alt_requested",
+    "at": 1796812900.6261926,
+    "kind": "draft",
+    "vol": 3,
+    "prefer": "groq,zai,modelscope"
+   },
+   "84": {
+    "stage": "waiting",
+    "kind": "fixq",
+    "vol": 3,
+    "why": "排队等换族名额"
+   },
+   "94": {
+    "stage": "waiting",
+    "kind": "fixq",
+    "vol": 3,
+    "why": "排队等换族名额"
+   },
+   "119": {
+    "stage": "waiting",
+    "kind": "fixq",
+    "vol": 3,
+    "why": "排队等换族名额"
+   },
+   "154": {
+    "stage": "waiting",
+    "kind": "draft",
+    "vol": 4,
+    "why": "排队等换族名额"
+   },
+   "126": {
+    "stage": "waiting",
+    "kind": "fixq",
+    "vol": 4,
+    "why": "排队等换族名额"
+   },
+   "150": {
+    "stage": "waiting",
+    "kind": "fixq",
+    "vol": 4,
+    "why": "排队等换族名额"
+   },
+   "244": {
+    "stage": "waiting",
+    "kind": "draft",
+    "vol": 7,
+    "why": "排队等换族名额"
+   },
+   "278": {
+    "stage": "waiting",
+    "kind": "draft",
+    "vol": 7,
+    "why": "排队等换族名额"
+   },
+   "249": {
+    "stage": "waiting",
+    "kind": "fixq",
+    "vol": 7,
+    "why": "排队等换族名额"
+   },
+   "257": {
+    "stage": "waiting",
+    "kind": "fixq",
+    "vol": 7,
+    "why": "排队等换族名额"
+   },
+   "258": {
+    "stage": "waiting",
+    "kind": "fixq",
+    "vol": 7,
+    "why": "排队等换族名额"
+   },
+   "260": {
+    "stage": "waiting",
+    "kind": "fixq",
+    "vol": 7,
+    "why": "排队等换族名额"
+   },
+   "266": {
+    "stage": "waiting",
+    "kind": "fixq",
+    "vol": 7,
+    "why": "排队等换族名额"
+   },
+   "268": {
+    "stage": "waiting",
+    "kind": "fixq",
+    "vol": 7,
+    "why": "排队等换族名额"
+   },
+   "269": {
+    "stage": "waiting",
+    "kind": "fixq",
+    "vol": 7,
+    "why": "排队等换族名额"
+   },
+   "270": {
+    "stage": "waiting",
+    "kind": "fixq",
+    "vol": 7,
+    "why": "排队等换族名额"
+   },
+   "273": {
+    "stage": "waiting",
+    "kind": "fixq",
+    "vol": 7,
+    "why": "排队等换族名额"
+   },
+   "276": {
+    "stage": "waiting",
+    "kind": "fixq",
+    "vol": 7,
+    "why": "排队等换族名额"
+   },
+   "286": {
+    "stage": "waiting",
+    "kind": "draft",
+    "vol": 8,
+    "why": "排队等换族名额"
+   },
+   "285": {
+    "stage": "waiting",
+    "kind": "fixq",
+    "vol": 8,
+    "why": "排队等换族名额"
+   },
+   "288": {
+    "stage": "waiting",
+    "kind": "fixq",
+    "vol": 8,
+    "why": "排队等换族名额"
+   },
+   "292": {
+    "stage": "waiting",
+    "kind": "fixq",
+    "vol": 8,
+    "why": "排队等换族名额"
+   },
+   "299": {
+    "stage": "waiting",
+    "kind": "fixq",
+    "vol": 8,
+    "why": "排队等换族名额"
+   },
+   "302": {
+    "stage": "waiting",
+    "kind": "fixq",
+    "vol": 8,
+    "why": "排队等换族名额"
+   },
+   "303": {
+    "stage": "waiting",
+    "kind": "fixq",
+    "vol": 8,
+    "why": "排队等换族名额"
+   },
+   "309": {
+    "stage": "waiting",
+    "kind": "fixq",
+    "vol": 8,
+    "why": "排队等换族名额"
+   },
+   "311": {
+    "stage": "waiting",
+    "kind": "fixq",
+    "vol": 8,
+    "why": "排队等换族名额"
+   },
+   "314": {
+    "stage": "waiting",
+    "kind": "fixq",
+    "vol": 8,
+    "why": "排队等换族名额"
+   },
+   "316": {
+    "stage": "waiting",
+    "kind": "fixq",
+    "vol": 8,
+    "why": "排队等换族名额"
+   },
+   "319": {
+    "stage": "waiting",
+    "kind": "fixq",
+    "vol": 8,
+    "why": "排队等换族名额"
+   },
+   "18": {
+    "stage": "waiting",
+    "kind": "fixq",
+    "vol": 1,
+    "why": "排队等换族名额"
+   },
+   "20": {
+    "stage": "waiting",
+    "kind": "fixq",
+    "vol": 1,
+    "why": "排队等换族名额"
+   },
+   "30": {
+    "stage": "waiting",
+    "kind": "fixq",
+    "vol": 1,
+    "why": "排队等换族名额"
+   },
+   "33": {
+    "stage": "waiting",
+    "kind": "fixq",
+    "vol": 1,
+    "why": "排队等换族名额"
+   },
+   "170": {
+    "stage": "waiting",
+    "kind": "fixq",
+    "vol": 5,
+    "why": "排队等换族名额"
+   },
+   "187": {
+    "stage": "waiting",
+    "kind": "fixq",
+    "vol": 5,
+    "why": "排队等换族名额"
+   },
+   "189": {
+    "stage": "waiting",
+    "kind": "fixq",
+    "vol": 5,
+    "why": "排队等换族名额"
+   },
+   "201": {
+    "stage": "waiting",
+    "kind": "fixq",
+    "vol": 6,
+    "why": "排队等换族名额"
+   },
+   "203": {
+    "stage": "waiting",
+    "kind": "fixq",
+    "vol": 6,
+    "why": "排队等换族名额"
+   },
+   "205": {
+    "stage": "waiting",
+    "kind": "fixq",
+    "vol": 6,
+    "why": "排队等换族名额"
+   },
+   "207": {
+    "stage": "waiting",
+    "kind": "fixq",
+    "vol": 6,
+    "why": "排队等换族名额"
+   },
+   "212": {
+    "stage": "waiting",
+    "kind": "fixq",
+    "vol": 6,
+    "why": "排队等换族名额"
+   },
+   "214": {
+    "stage": "waiting",
+    "kind": "fixq",
+    "vol": 6,
+    "why": "排队等换族名额"
+   },
+   "216": {
+    "stage": "waiting",
+    "kind": "fixq",
+    "vol": 6,
+    "why": "排队等换族名额"
+   },
+   "217": {
+    "stage": "waiting",
+    "kind": "fixq",
+    "vol": 6,
+    "why": "排队等换族名额"
+   }
+  }
+ },
+ "dispatched": {},
+ "scanned_jobs": [
+  148204989041,
+  148206106396,
+  148206108955,
+  148206109115,
+  148206109802,
+  148049377694,
+  148049447990,
+  148049447992,
+  148049448023,
+  148049448031,
+  148049448049,
+  148049450895
+ ],
+ "updated_bj": "2026-12-09 18:41"
+}
