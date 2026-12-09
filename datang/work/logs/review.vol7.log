@@ -904,3 +904,62 @@
 [12-09 19:20:56] 模型 rq268_e2_edit0 → gemini/gemma-4-31b-it finish=STOP
 [12-09 19:20:56] 第268章 评分9 字数3550→3184 已修；去味通顺修稿（2026-12-08）：通顺第一，再去模板腔。
 【AI腔清单（人味；苏我赤狛已在第260章死去，第268章又以活人身份说话/行动；重复啰嗦：连续两句主语重复，行文生硬（本章通顺分6）；重复啰嗦：本段连续多句以相同主语开头，缺乏变化（本章通顺分6）
+[12-09 17:59:03] 模型 rv268_j0 → gemini#2/gemma-4-31b-it finish=STOP
+[12-09 18:01:11] 模型 rv268_edit0 → gemini#2/gemini-3.5-flash-lite finish=STOP
+[12-09 18:01:11] 第268章 修改稿缩水 3550→2986，不收
+[12-09 18:01:18] 模型 rv268_edit1 → gemini#2/gemini-3.5-flash-lite finish=STOP
+[12-09 18:01:18] 第268章 质检第1轮未过：['叙述第一人称', '对白：引号外出现第一/二人称13句（如：一名浑身是血的苏我氏亲信跌跌撞撞冲进来，跪伏｜偏殿深处的阴影里，苏我赤狛死死攥着一把淬了剧），多半是漏了引号的对白，补上全角“”', '结尾：末段是非主角视角收尾（末三段没有陆兴汉），改成落在陆兴汉的动作或他接到的新信息上']
+[12-09 18:01:19] 模型 rq268_p0_0_j0 → gemini#2/gemini-3.5-flash-lite finish=STOP
+[12-09 18:01:21] 模型 rq268_qt0_0_j0 → gemini/gemini-3.5-flash-lite finish=STOP
+[12-09 18:01:23] 模型 rq268_qt0_12_j0 → gemini#2/gemini-3.1-flash-lite finish=STOP
+[12-09 18:03:17] 模型 rq268_qt0_24_j0 → gemini#2/gemini-3.1-flash-lite finish=STOP
+[12-09 18:05:40] 模型 rq268_qt0_36_j0 → gemini#2/gemma-4-31b-it finish=STOP
+[12-09 18:07:22] 模型 rq268_qt0_48_j0 → gemini#2/gemma-4-31b-it finish=STOP
+[12-09 18:09:37] 模型 rq268_qt0_60_j0 → gemini#2/gemma-4-31b-it finish=STOP
+[12-09 18:11:01] 模型 rq268_qt0_72_j0 → gemini#2/gemma-4-31b-it finish=STOP
+[12-09 18:14:37] 模型 rq268_qt0_84_j0 → gemini#2/gemma-4-26b-a4b-it finish=STOP
+[12-09 18:16:48] 模型 rq268_qt0_96_j0 → gemini#2/gemma-4-31b-it finish=STOP
+[12-09 18:18:44] 模型 rq268_qt0_108_j0 → gemini/gemma-4-31b-it finish=STOP
+[12-09 18:20:33] 模型 rq268_qt0_120_j0 → gemini/gemma-4-31b-it finish=STOP
+[12-09 18:23:39] 模型 rq268_qt0_132_j0 → gemini/gemma-4-26b-a4b-it finish=STOP
+[12-09 18:25:54] 模型 rq268_qt0_144_j0 → gemini/gemma-4-31b-it finish=STOP
+[12-09 18:26:34] 模型 rq268_qt0_156_j0 → gemini/gemma-4-31b-it finish=STOP
+[12-09 18:31:01] 模型 rq268_e0_edit0 → gemini/gemma-4-31b-it finish=STOP
+[12-09 18:31:01] 第268章 质检第2轮未过：['叙述第一人称', '对白：引号外出现第一/二人称15句（如：一名浑身是血的苏我氏亲信跌跌撞撞冲进来，跪伏｜偏殿深处的阴影里，苏我赤狛死死攥着一把淬了剧），多半是漏了引号的对白，补上全角“”']
+[12-09 18:31:44] 模型 rq268_p1_0_j0 → gemini#2/gemma-4-31b-it finish=STOP
+[12-09 18:32:28] 模型 rq268_qt1_0_j0 → gemini#2/gemma-4-31b-it finish=STOP
+[12-09 18:35:30] 模型 rq268_qt1_12_j0 → gemini/gemma-4-26b-a4b-it finish=STOP
+[12-09 18:37:58] 模型 rq268_qt1_24_j0 → gemini#2/gemma-4-31b-it finish=STOP
+[12-09 18:39:16] 模型 rq268_qt1_36_j0 → gemini#2/gemma-4-31b-it finish=STOP
+[12-09 18:42:44] 模型 rq268_qt1_48_j0 → gemini#2/gemma-4-26b-a4b-it finish=STOP
+[12-09 18:44:16] 模型 rq268_qt1_60_j0 → gemini#2/gemma-4-31b-it finish=STOP
+[12-09 18:46:36] 模型 rq268_qt1_72_j0 → gemini#2/gemma-4-26b-a4b-it finish=STOP
+[12-09 18:48:57] 模型 rq268_qt1_84_j0 → gemini#2/gemma-4-31b-it finish=STOP
+[12-09 18:50:58] 模型 rq268_qt1_96_j0 → gemini#2/gemma-4-31b-it finish=STOP
+[12-09 18:53:00] 模型 rq268_qt1_108_j0 → gemini/gemma-4-31b-it finish=STOP
+[12-09 18:53:41] 模型 rq268_qt1_120_j0 → gemini#2/gemma-4-31b-it finish=STOP
+[12-09 18:55:24] 模型 rq268_qt1_132_j0 → gemini#2/gemma-4-31b-it finish=STOP
+[12-09 18:56:01] 模型 rq268_qt1_144_j0 → gemini#2/gemma-4-31b-it finish=STOP
+[12-09 18:56:35] 模型 rq268_qt1_156_j0 → gemini#2/gemma-4-31b-it finish=STOP
+[12-09 18:57:54] 模型 rq268_qt1_168_j0 → gemini#2/gemma-4-31b-it finish=STOP
+[12-09 19:01:32] 模型 rq268_e1_edit0 → gemini#2/gemma-4-31b-it finish=STOP
+[12-09 19:01:32] 第268章 质检第3轮未过：['叙述第一人称', '对白：引号外出现第一/二人称15句（如：一名浑身是血的苏我氏亲信跌跌撞撞冲进来，跪伏｜偏殿深处的阴影里，苏我赤狛死死攥着一把淬了剧），多半是漏了引号的对白，补上全角“”']
+[12-09 19:01:33] 模型 rq268_p2_0_j0 → groq/qwen/qwen3.8-27b finish=stop
+[12-09 19:01:34] 模型 rq268_qt2_0_j0 → groq/qwen/qwen3.8-27b finish=stop
+[12-09 19:01:35] 模型 rq268_qt2_12_j0 → groq/qwen/qwen3.8-27b finish=stop
+[12-09 19:02:43] 模型 rq268_qt2_24_j0 → gemini#2/gemma-4-31b-it finish=STOP
+[12-09 19:04:20] 模型 rq268_qt2_36_j0 → gemini#2/gemma-4-31b-it finish=STOP
+[12-09 19:04:56] 模型 rq268_qt2_48_j0 → gemini#2/gemma-4-31b-it finish=STOP
+[12-09 19:05:54] 模型 rq268_qt2_60_j0 → gemini#2/gemma-4-31b-it finish=STOP
+[12-09 19:07:09] 模型 rq268_qt2_72_j0 → gemini#2/gemma-4-31b-it finish=STOP
+[12-09 19:08:59] 模型 rq268_qt2_84_j0 → gemini#2/gemma-4-31b-it finish=STOP
+[12-09 19:10:48] 模型 rq268_qt2_96_j0 → gemini#2/gemma-4-31b-it finish=STOP
+[12-09 19:12:17] 模型 rq268_qt2_108_j0 → gemini#2/gemma-4-31b-it finish=STOP
+[12-09 19:14:02] 模型 rq268_qt2_120_j0 → gemini#2/gemma-4-31b-it finish=STOP
+[12-09 19:15:33] 模型 rq268_qt2_132_j0 → gemini#2/gemma-4-31b-it finish=STOP
+[12-09 19:16:45] 模型 rq268_qt2_144_j0 → gemini#2/gemma-4-31b-it finish=STOP
+[12-09 19:17:18] 模型 rq268_qt2_156_j0 → gemini#2/gemma-4-31b-it finish=STOP
+[12-09 19:17:49] 模型 rq268_qt2_168_j0 → gemini#2/gemma-4-31b-it finish=STOP
+[12-09 19:18:40] 模型 rq268_qt2_180_j0 → gemini#2/gemma-4-31b-it finish=STOP
+[12-09 19:21:10] 模型 rq268_e2_edit0 → gemini#2/gemma-4-31b-it finish=STOP
+[12-09 19:21:11] 第268章 评分7 字数3550→3095 已修；苏我赤狛已在第260章死去，第268章又以活人身份说话/行动；重复啰嗦：连续两句主语重复，行文生硬（本章通顺分6）；重复啰嗦：本段连续多句以相同主语开头，缺乏变化（本章通顺分6）；引号外出现第一/二人称15句（如：一名浑身是血的苏我氏亲信跌跌撞撞冲进来，跪伏｜
