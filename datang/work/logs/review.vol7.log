@@ -1117,3 +1117,44 @@
 [12-09 21:28:04] 模型 rq245_qt2_168_j0 → gemini/gemini-3.5-flash-lite finish=STOP
 [12-09 21:28:05] 模型 rq245_qt2_180_j0 → gemini/gemini-3.5-flash-lite finish=STOP
 [12-09 21:28:05] 第245章 评分6 字数3506 修稿未采用；引号外出现第一/二人称5句（如：他原以为苏我赤狛只是一个典型的抵抗者。｜但在扶桑；严重偏离细纲。细纲要求本章核心事件为‘心理战审讯’，且章尾钩子必须是陆兴汉关于‘；造成严重的剧情断层（Continuity Error）。本章正文结尾处于‘营地被；出现超时代现代词汇。文中使用了‘定向爆破’（原句：其威力源自经过精确计算的定向爆
+[12-09 22:10:00] ===== 待修队列 第245章 第2次（完整复核）：复核后质检仍未过：对白：引号外出现第一/二人称4句（如：苏我赤狛是一个试图控制权柄的野心家。｜关于苏我赤狛的具体出击日期，俘虏此时并未提及），多半是漏了引号的对
+[12-09 22:11:15] 模型 rv245_j0 → gemini#2/gemma-4-31b-it finish=STOP
+[12-09 22:13:20] 模型 rv245_edit0 → gemini#2/gemma-4-31b-it finish=STOP
+[12-09 22:13:21] 第245章 质检第1轮未过：['现代物/现代词：频率', '对白：引号外出现第一/二人称4句（如：关于苏我赤狛的具体出击日期，俘虏此时并未提及｜在扶桑这个局里，苏我赤狛就是那个试图控制权柄），多半是漏了引号的对白，补上全角“”']
+[12-09 22:15:06] 模型 rq245_p0_0_j0 → gemini/gemma-4-31b-it finish=STOP
+[12-09 22:16:41] 模型 rq245_qt0_0_j0 → gemini/gemma-4-31b-it finish=STOP
+[12-09 22:18:27] 模型 rq245_qt0_12_j0 → gemini/gemma-4-31b-it finish=STOP
+[12-09 22:19:20] 模型 rq245_qt0_24_j0 → gemini/gemini-3.5-flash-lite finish=STOP
+[12-09 22:19:31] 模型 rq245_qt0_36_j0 → gemini/gemini-3.5-flash-lite finish=STOP
+[12-09 22:19:32] 模型 rq245_qt0_48_j0 → gemini/gemini-3.5-flash-lite finish=STOP
+[12-09 22:19:33] 模型 rq245_qt0_60_j0 → gemini/gemini-3.5-flash-lite finish=STOP
+[12-09 22:19:35] 模型 rq245_qt0_72_j0 → gemini#2/gemini-3.1-flash-lite finish=STOP
+[12-09 22:19:41] 模型 rq245_qt0_84_j0 → gemini/gemini-3.1-flash-lite finish=STOP
+[12-09 22:19:42] 模型 rq245_qt0_96_j0 → gemini/gemini-3.1-flash-lite finish=STOP
+[12-09 22:19:47] 模型 rq245_qt0_108_j0 → gemini/gemini-3.1-flash-lite finish=STOP
+[12-09 22:26:52] 模型 rq245_qt0_120_j0 → gemini#2/gemini-flash-lite-latest finish=STOP
+[12-09 22:26:52] 第245章 质检第2轮未过：['对白：引号外出现第一/二人称4句（如：关于苏我赤狛的具体出击日期，俘虏此时并未提及｜在扶桑这个局里，苏我赤狛就是那个试图控制权柄），多半是漏了引号的对白，补上全角“”']
+[12-09 22:27:39] 模型 rq245_qt1_0_j0 → gemini#2/gemma-4-31b-it finish=STOP
+[12-09 22:28:55] 模型 rq245_qt1_12_j0 → gemini#2/gemma-4-31b-it finish=STOP
+[12-09 22:31:11] 模型 rq245_qt1_24_j0 → gemini#2/gemma-4-31b-it finish=STOP
+[12-09 22:32:55] 模型 rq245_qt1_36_j0 → gemini#2/gemma-4-31b-it finish=STOP
+[12-09 22:34:42] 模型 rq245_qt1_48_j0 → gemini/gemma-4-31b-it finish=STOP
+[12-09 22:36:17] 模型 rq245_qt1_60_j0 → gemini/gemma-4-31b-it finish=STOP
+[12-09 22:37:34] 模型 rq245_qt1_72_j0 → gemini#2/gemma-4-31b-it finish=STOP
+[12-09 22:39:35] 模型 rq245_qt1_84_j0 → gemini#2/gemma-4-31b-it finish=STOP
+[12-09 22:40:42] 模型 rq245_qt1_96_j0 → gemini#2/gemma-4-31b-it finish=STOP
+[12-09 22:41:30] 模型 rq245_qt1_108_j0 → gemini#2/gemini-3.5-flash-lite finish=STOP
+[12-09 22:41:31] 模型 rq245_qt1_120_j0 → gemini#2/gemini-3.5-flash-lite finish=STOP
+[12-09 22:41:31] 第245章 质检第3轮未过：['对白：引号外出现第一/二人称4句（如：关于苏我赤狛的具体出击日期，俘虏此时并未提及｜在扶桑这个局里，苏我赤狛就是那个试图控制权柄），多半是漏了引号的对白，补上全角“”']
+[12-09 22:41:36] 模型 rq245_qt2_0_j0 → gemini#2/gemini-3.5-flash-lite finish=STOP
+[12-09 22:41:38] 模型 rq245_qt2_12_j0 → gemini#2/gemini-3.5-flash-lite finish=STOP
+[12-09 22:41:39] 模型 rq245_qt2_24_j0 → gemini#2/gemini-3.5-flash-lite finish=STOP
+[12-09 22:41:42] 模型 rq245_qt2_36_j0 → gemini#2/gemini-3.5-flash-lite finish=STOP
+[12-09 22:41:43] 模型 rq245_qt2_48_j0 → gemini#2/gemini-3.5-flash-lite finish=STOP
+[12-09 22:41:44] 模型 rq245_qt2_60_j0 → gemini#2/gemini-3.5-flash-lite finish=STOP
+[12-09 22:41:46] 模型 rq245_qt2_72_j0 → gemini#2/gemini-3.5-flash-lite finish=STOP
+[12-09 22:41:53] 模型 rq245_qt2_84_j0 → gemini/gemini-3.5-flash-lite finish=STOP
+[12-09 22:41:59] 模型 rq245_qt2_96_j0 → gemini/gemini-3.5-flash-lite finish=STOP
+[12-09 22:42:08] 模型 rq245_qt2_108_j0 → gemini/gemini-3.5-flash-lite finish=STOP
+[12-09 22:42:09] 模型 rq245_qt2_120_j0 → gemini/gemini-3.5-flash-lite finish=STOP
+[12-09 22:42:09] 第245章 评分5 字数3506→3028 已修；引号外出现第一/二人称5句（如：他原以为苏我赤狛只是一个典型的抵抗者。｜但在扶桑；严重偏离细纲，强行加入未定义的剧情。细纲要求本章核心为心理战审讯、揭露野心、分析；章尾钩子错误且破坏衔接。细纲明确要求章尾钩子为陆兴汉对李勣说‘我们要打的不是一个；人物逻辑前后矛盾，削弱掌控感。第244章结尾陆兴汉明确指示‘除了控制水井，立刻派
