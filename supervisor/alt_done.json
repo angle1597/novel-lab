@@ -118,5 +118,11 @@
   "note": "复核后质检仍未过：禁用/句式：心理总结句（他知道/意识到…是）×1",
   "at": "2026-12-09 22:12",
   "prefer": "groq,zai,modelscope"
+ },
+ "datang:183": {
+  "fixed": true,
+  "note": "换族重写后过质检",
+  "at": "2026-12-09 22:17",
+  "prefer": "groq,zai,modelscope"
  }
 }
