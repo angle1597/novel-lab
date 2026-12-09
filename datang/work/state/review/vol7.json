@@ -1060,5 +1060,21 @@
   "qc_ok": true,
   "qc_left": "",
   "index": 97
+ },
+ "275": {
+  "score": 9,
+  "chars_before": 4533,
+  "issues": [
+   {
+    "type": "硬检",
+    "desc": "字数过多：4533字，删过场与重复，压到3800以内",
+    "how": ""
+   }
+  ],
+  "fixed": false,
+  "at": "2026-12-09 17:28",
+  "qc_ok": false,
+  "qc_left": "字数4533（要求2800–4300）",
+  "index": 90
  }
 }
