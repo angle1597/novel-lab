@@ -52,8 +52,13 @@ else
   wait $PID || RC=$?; why="${why:-引擎自己退出（退出码 $RC）}"
 fi
 rm -f output/novel/.ainovel.lock
-N=$(count); MIN=$(( ($(date +%s) - T0) / 60 ))
+N=$(count)
+# 硬闸门：逐章检查/扩写，过不了的移到 待精修（中转此时仍在运行）
+python3 "$D/postgate.py" >> "$LOG.gate" 2>&1 || echo "::warning::postgate 异常"
+PASS=$(count)
+MIN=$(( ($(date +%s) - T0) / 60 ))
 {
+  echo "- 闸门：引擎出 $N 章，过门禁留在正文 $PASS 章，其余在 待精修/；明细 runs/postgate.json"
   echo "- 结束 $(now)：$why；本轮新增 $((N - START_N)) 章，共 $N 章，用时 $MIN 分钟，速度 $(python3 -c "print(round(($N-$START_N)*60/max($MIN,1),2))") 章/小时"
   echo "- headless.log 累计：429 $(q429) 次，最后一次 429：$(last429)；重试 $(grep -c '重试' output/novel/logs/headless.log 2>/dev/null || true) 次"
   echo "- 中转日志末尾："; echo '```'; { grep -v "^ \|^Traceback\|^---\|Error" "runs/$RUN_ID-gproxy.log" || :; } | tail -n 15 | cut -c1-300; echo '```'
