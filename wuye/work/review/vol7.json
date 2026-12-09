@@ -5,7 +5,8 @@
  "244": {
   "draft_tries": 3,
   "resets": 3,
-  "light_tried": true
+  "light_tried": true,
+  "alt_tried": "2026-12-09 19:22"
  },
  "245": {
   "draft_tries": 0,
