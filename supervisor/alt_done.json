@@ -47,7 +47,6 @@
   "at": "2026-12-09 19:08",
   "prefer": "groq,zai,modelscope"
  },
-<<<<<<< Updated upstream
  "wuye:244": {
   "fixed": false,
   "note": "第244章 监工换族重写仍未过：去味81<85",
@@ -70,7 +69,8 @@
   "fixed": false,
   "note": "第278章 监工换族重写仍未过：去味69<85；禁用词3处",
   "at": "2026-12-09 19:28",
-=======
+  "prefer": "groq,zai,modelscope"
+ },
  "wuye:126": {
   "fixed": false,
   "note": "第126章 监工换族重写修稿队列：新稿未过门槛，原稿保留",
@@ -81,7 +81,6 @@
   "fixed": false,
   "note": "第150章 监工换族重写修稿队列：新稿未过门槛，原稿保留",
   "at": "2026-12-09 19:24",
->>>>>>> Stashed changes
   "prefer": "groq,zai,modelscope"
  }
 }

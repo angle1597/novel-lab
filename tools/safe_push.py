@@ -165,6 +165,9 @@ def main(argv=None):
             if ahead == "0": return 0
             ok, why = rebase_onto(top, f"origin/{br}", own)
             if not ok: err = "rebase：" + why
+            elif git("grep", "-lE", "^(<<<<<<<|>>>>>>>) (Updated upstream|Stashed changes|HEAD)", "HEAD", "--", "*.json", "*.md", "*.py", "*.txt", cwd=top).stdout.strip():
+                # 2026-12-09：autostash 冲突标记曾被提交进 supervisor/alt_done.json，监工连挂4次。带冲突标记的提交一律不推。
+                say("提交里有冲突标记，拒绝推送：" + git("grep", "-lE", "^(<<<<<<<|>>>>>>>) ", "HEAD", cwd=top).stdout[:300]); return 1
             else:
                 p = git("push", "-q", "origin", f"HEAD:{br}", cwd=top)
                 if p.returncode == 0:
