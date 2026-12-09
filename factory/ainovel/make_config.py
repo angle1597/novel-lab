@@ -18,14 +18,14 @@ def gmodels(key):
     except Exception as e:
         print(f"[config] Gemini 模型列表查询失败：{type(e).__name__}，用默认名", file=sys.stderr); return []
 
-def pick(names, must, avoid, default):
-    out = [n for n in names if all(k in n for k in must) and not any(a in n for a in avoid)]
-    out.sort(key=lambda n: ("latest" in n, "preview" in n, "exp" in n, [-ord(c) for c in n]))
-    return out[0] if out else default
-
 names = gmodels(G1 or G2)
-FLASH = pick(names, ["gemini", "flash"], ("lite", "image", "tts", "audio", "live", "thinking"), "gemini-3-flash-preview")
-LITE = pick(names, ["gemini", "flash-lite"], ("image", "tts", "audio", "live"), "gemini-3.5-flash-lite")
+# 只用仓库验证过有免费档的名字（12-09 实测 gemini-omni-1.2-flash 免费档 limit: 0，按“最新”自动挑会挑到它）
+def first(pref):
+    for m in pref:
+        if not names or m in names: return m
+    sys.exit(f"::error::Gemini 列表里没有 {pref} 任何一个，模型名要更新")
+FLASH = first(["gemini-3-flash-preview", "gemini-3.6-flash"])
+LITE = first(["gemini-3.5-flash-lite", "gemini-3.1-flash-lite"])
 CTX = 1000000
 providers = {}
 if G1: providers["gemini"] = {"api_key": G1, "models": [{"name": FLASH, "context_window": CTX}, {"name": LITE, "context_window": CTX}]}
@@ -43,6 +43,11 @@ roles = {
     "writer": {**r(gb, LITE), "fallbacks": [r(ga, LITE), r(gb, FLASH), r(ga, FLASH)] + alt_judge},
     "editor": {**(alt_judge[0]), "fallbacks": alt_judge[1:] + [r(ga, LITE), r(gb, LITE)]},
 }
+for v in roles.values():   # 单 key 时去掉和主模型重复的后备
+    seen = {(v["provider"], v["model"])}; fb = []
+    for x in v["fallbacks"]:
+        if (x["provider"], x["model"]) not in seen: seen.add((x["provider"], x["model"])); fb.append(x)
+    v["fallbacks"] = fb
 cfg = {"provider": ga, "model": FLASH, "reasoning_effort": "low", "providers": providers, "roles": roles,
        "style": "default", "disable_update_check": True, "notify": {"enabled": False}}
 home = os.path.expanduser("~/.ainovel"); os.makedirs(home, exist_ok=True)
