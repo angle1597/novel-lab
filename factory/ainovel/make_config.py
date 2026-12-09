@@ -31,7 +31,8 @@ def r(p, m): return {"provider": p, "model": m}
 #   中转补 thought_signature（真签名按 tool_call id 缓存回补，缺了补官方跳过值）、删跨厂商 reasoning 字段、
 #   429 时在 (两个 key × Flash-Lite 候选模型) 之间同格式轮换——引擎只看见一个模型 auto-lite，会话不会因换厂商坏掉。
 #   editor 用 Groq gpt-oss-120b（写评异族），后备回中转。
-LITES = [m for m in ["gemini-3.5-flash-lite", "gemini-3.1-flash-lite", "gemini-2.5-flash-lite", "gemini-2.5-flash"] if not names or m in names]
+#   第7轮实测：gemini-2.5 系对新用户 404（no longer available），候选只留 3 系；Flash（每天20次）只垫底。
+LITES = [m for m in ["gemini-3.5-flash-lite", "gemini-3.1-flash-lite", "gemini-3-flash-preview", "gemini-3.6-flash"] if not names or m in names]
 if not LITES: sys.exit("::error::Gemini 列表里没有任何 Flash-Lite 候选，模型名要更新")
 providers = {"gproxy": {"type": "openai", "base_url": "http://127.0.0.1:8787/v1", "api_key": "local-proxy",
                         "models": [{"name": "auto-lite", "context_window": CTX}]}}
