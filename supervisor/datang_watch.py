@@ -4,7 +4,7 @@
 事实：各工作流最近的 run（状态/结论/失败 job+step）、产出（walk 冲突数、待重修条数、已抽/已走章数、通读读到第几章、冷读已审章数、召回率）、
       每条车道“产出指纹”上次变化的时间。
 决策表（有序，每条车道独立）：
-  D1 在跑且 ≥45 分钟产出指纹没变、run 也已跑 ≥45 分钟 → 取消该 run，换模型族重派（full-reader 轮换 prefer；其余重派默认参数）
+  D1 在跑且 ≥LANE_STALL 分钟产出指纹没变（只在结束时提交的车道不做 D1，靠 timeout-minutes）、run 也已跑 ≥45 分钟 → 取消该 run，换模型族重派（full-reader 轮换 prefer；其余重派默认参数）
   D2 最近一次结束的 run 失败 → 同一失败点（job+step）连续计数；<3 次：换模型族重派；=3 次：告警一次（不再重派，等人）
   D3 通读读者没读完、没在跑、上次成功 → 续派（接力兜底）
   D4 同一车道 30 分钟内监工已派过 → 不重复派
@@ -19,6 +19,10 @@ STATE = P("supervisor", "datang_watch.json")
 PROG = P("ops", "datang_理顺进度.md")
 ALERTS = P("watchdog", "alerts.md")
 STALL_MIN, COOLDOWN_MIN, FAIL_MAX = 45, 30, 3
+# 12-10 06:45 修：story-walk / cold-reader / eval-recall 只在 run 结束时提交，跑中产出指纹不会变，
+# 按 45 分钟判卡会把健康的长 run 杀掉（04:19 的走查 eval、冷读者 v2 都被这样误杀过）。
+# 这三条车道不做 D1，卡死交给工作流自己的 timeout-minutes（超时=失败，走 D2 重派）；通读读者每卷提交一次，放宽到 120 分钟。
+LANE_STALL = {"story-walk": None, "cold-reader": None, "eval-recall": None, "full-reader": 120, "datang-main": STALL_MIN}
 PREFERS = ["groq,zai", "zai,groq", "gemini", ""]   # 换模型族轮换（llm.py 的 LLM_PREFER）
 LANES = {
     "story-walk": {"wf": "story-walk.yml", "inputs": lambda k: {"book": "datang", "mode": "full", "chain": "true"}},
@@ -112,7 +116,8 @@ def main(dry=False):
             r = act[0]
             started = calendar.timegm(time.strptime(r.get("run_started_at") or r["created_at"], "%Y-%m-%dT%H:%M:%SZ"))
             run_min = (time.time() - started) / 60
-            if r["status"] == "in_progress" and idle_min >= STALL_MIN and run_min >= STALL_MIN and not cool:
+            lim = LANE_STALL.get(name, STALL_MIN)
+            if lim is not None and r["status"] == "in_progress" and idle_min >= lim and run_min >= lim and not cool:
                 if not dry: api(f"/actions/runs/{r['id']}/cancel", "POST")
                 redispatch(f"run {r['id']} 在跑 {int(run_min)} 分钟、{int(idle_min)} 分钟无新产出，已取消")
         elif done:
@@ -124,6 +129,8 @@ def main(dry=False):
                     if L.get("alerted") != fs:
                         where = alert(f"{name} 同一步连续失败 {L['fails']} 次（{fs}），最近 run {r['html_url']}；监工已停止自动重派，需要看日志")
                         L["alerted"] = fs; acts.append(f"{name}：同一步连续失败 {L['fails']} 次 → 告警（{where}）")
+                elif name == "story-walk" and fs.endswith("/chain"):
+                    acts.append("story-walk：埋错召回未达标（chain 红灯），不自动接正书，等改规则后重跑 eval")
                 elif not cool:
                     redispatch(f"失败（{fs}，第 {L['fails']} 次），换模型族")
             elif r["conclusion"] == "success":

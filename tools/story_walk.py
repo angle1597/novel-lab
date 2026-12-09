@@ -25,7 +25,9 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, "datang", "work"))   # 免费模型调用层（通用，按 env 里的 key 走）
 import quote_match as QM
 
-V_EXTRACT, V_JUDGE = 1, 1
+V_EXTRACT, V_JUDGE = 1, 2
+# V_JUDGE 2（12-10 06:45）：只改了“官职倒退”的裁决口径；其他类型沿用 v1 裁决缓存，免得正书 180 多条疑点全部重裁。
+JUDGE_REUSE_V1 = lambda typ: typ != "官职倒退"
 FLASH_DAILY = 15
 TYPES = ["死人出场", "重复死亡", "官职倒退", "时间倒流", "事件重演", "兵力骤变"]
 CN = {"〇": 0, "零": 0, "一": 1, "二": 2, "两": 2, "三": 3, "四": 4, "五": 5, "六": 6, "七": 7, "八": 8, "九": 9, "正": 1, "元": 1, "冬": 11, "腊": 12}
@@ -203,6 +205,7 @@ def cmd_extract(a):
 # ---------------- 记账对账 ----------------
 def rank_tier(bk, title):
     t = re.sub(r"\s+", "", str(title or ""))
+    if "府" in t[:-1]: t = t.rsplit("府", 1)[1]   # “镇东大都护府长史”是长史不是大都护；“折冲府校尉”是校尉（12-10 06:45）
     if not t or t in bk.cfg.get("rank_skip", []): return None
     best = None
     for i, tier in enumerate(bk.cfg.get("ranks", [])):
@@ -285,6 +288,10 @@ def walk(bk, recs):
         for e in r.get("events", []):
             if e.get("now") in (False, "false", "否"): continue
             tg = re.sub(r"(城|港|宫)$", "", bk.canon(e.get("target")).strip())
+            if e.get("scan"):   # 脚本扫出来的只用来对已拿下的城，不新开账
+                hit = [k for k in towns if len(k) >= 2 and tg.endswith(k)]
+                if not hit: continue
+                tg = max(hit, key=len)
             if len(tg) < 2: continue
             k = str(e.get("kind", ""))
             if k in ("攻占", "受降"):
@@ -293,13 +300,21 @@ def walk(bk, recs):
                 elif tg not in towns or towns[tg][0] != "我": towns[tg] = ("我", n, e.get("quote", ""), k)
             elif k == "失守": towns[tg] = ("敌", n, e.get("quote", ""), k)
         # 兵力：全军骤减无交代
-        explained = {name_of(t.get("commander")) for m in (n - 2, n - 1, n) for t in recs.get(m, {}).get("troops", []) if t.get("reason") in ("战损", "分兵", "调走")}
+        # 交代要“够分量”：带走 20 人的小分队解释不了 6000→300（12-10 06:45 埋错 F1 漏抓的原因）
+        expl = collections.defaultdict(int)
+        for m in (n - 2, n - 1, n):
+            for t in recs.get(m, {}).get("troops", []):
+                if t.get("reason") in ("战损", "分兵", "调走"):
+                    try: k = int(t.get("count") or 0)
+                    except (TypeError, ValueError): k = 0
+                    expl[name_of(t.get("commander"))] = max(expl[name_of(t.get("commander"))], 10 ** 9 if t.get("scope") == "全军" or k == 0 else k)
         for t in r.get("troops", []):
             nm = name_of(t.get("commander"))
             try: c = int(t.get("count") or 0)
             except (TypeError, ValueError): continue
             if not nm or c <= 0 or t.get("scope") != "全军": continue
-            if nm in troops and c < 0.4 * troops[nm][0] and nm not in explained:
+            if not TROOP_UNIT.search(str(t.get("quote", ""))): continue   # “三万石米粮”“十二艘楼船”不是兵力
+            if nm in troops and c < 0.4 * troops[nm][0] and expl.get(nm, 0) < 0.3 * (troops[nm][0] - c):
                 o = troops[nm]; C("兵力骤变", n, t.get("quote"), o[1], o[2], f"{nm}第{o[1]}章麾下{o[0]}人，第{n}章只剩{c}人，前后无战损/分兵交代")
                 continue
             troops[nm] = (c, n, t.get("quote", ""))
@@ -308,14 +323,45 @@ def walk(bk, recs):
              "time": [tstr(last_t[0]), last_t[1]] if last_t else None}
     return conf, state
 
+# ---- 正文直扫（零模型，12-10 06:45 加）：抽取漏记时兜底。只看叙述（去掉“”里的对白），跳过回忆/假设句 ----
+TROOP_UNIT = re.compile(r"[\d一二三四五六七八九十百千万两几数余]+(?:名|个)?(?:人|兵|卒|骑|军|将士|兵马|水手|甲士|士卒|精锐|弟兄|府兵|步骑|唐军|大军|水卒|水师)")
+TOWN_FALL = [re.compile(r"([\u4e00-\u9fa5]{2,6})城(?:今日|终于|已经|总算|当即)?(?:被[^，。；]{0,6}?)?(?:攻破|攻下|破了|陷落|易手|开城出降|开城投降)"),
+             re.compile(r"(?:攻破|攻下|拿下|夺下|打下)了?([\u4e00-\u9fa5]{2,6})城")]
+NOT_NOW = re.compile(r"回忆|想起|当年|那年|那时|那天|那日|曾经|曾|若是|如果|要是|假如|倘若|只要|除非|一旦|等到|梦")
+
+def narr_sents(text):
+    body = re.sub(r"“[^”]*”", "", QM.body(text))
+    return [x.strip() for x in re.split(r"[。！？\n]", body) if x.strip()]
+
+def scan_text(bk, recs, texts):
+    names = {bk.canon(p.get("name")) for r in recs.values() for p in r.get("people", [])}
+    names = sorted((x for x in names if len(x) >= 2), key=len, reverse=True)
+    ranks = sorted({k for tier in bk.cfg.get("ranks", []) for k in tier if k not in bk.cfg.get("rank_skip", [])}, key=len, reverse=True)
+    rank_rx = re.compile("(" + "|".join(map(re.escape, ranks)) + ")(" + "|".join(map(re.escape, names)) + ")") if ranks and names else None
+    rank_rx2 = re.compile("(" + "|".join(map(re.escape, names)) + ")[^，。]{0,6}?不过是[个一名]?(" + "|".join(map(re.escape, ranks)) + ")") if ranks and names else None
+    for n, t in texts.items():
+        if n not in recs or not t: continue
+        r = recs[n] = dict(recs[n]); r["people"] = list(r.get("people", [])); r["events"] = list(r.get("events", []))
+        for sent in narr_sents(t):
+            if NOT_NOW.search(sent): continue
+            for rx in TOWN_FALL:
+                for m in rx.finditer(sent):
+                    r["events"].append({"kind": "攻占", "target": m.group(1), "now": True, "quote": sent[:60], "scan": True})
+            if rank_rx:
+                for m in rank_rx.finditer(sent):
+                    r["people"].append({"name": m.group(2), "present": True, "status": "活", "title": m.group(1), "title_change": "无", "quote": sent[:60], "scan": True})
+                for m in rank_rx2.finditer(sent):
+                    r["people"].append({"name": m.group(1), "present": True, "status": "活", "title": m.group(2), "title_change": "无", "quote": sent[:60], "scan": True})
+    return recs
+
 def load_recs(bk, real=False):
-    recs, missing = {}, []
+    recs, missing, texts = {}, [], {}
     for n in bk.chapters:
-        t = bk.text(n, real)
+        t = bk.text(n, real); texts[n] = t
         rec = jload(os.path.join(bk.cache, f"{fp(t)}.json")) if t else None
         if rec and rec.get("v") == V_EXTRACT: recs[n] = rec
         else: missing.append(n)
-    return recs, missing
+    return scan_text(bk, recs, texts), missing
 
 def ckey(c, bk, real=False):
     f1 = fp(bk.text(c["n"], real) or ""); f2 = fp(bk.text(c["ref_n"], real) or "")
@@ -338,6 +384,7 @@ def judge_prompt(bk, c, real=False):
 - 真：读者通读会发现的硬伤（死了的人又出场说话、已攻下的城又被攻一次、官职无故倒退、时间往回走、兵力凭空少了大半）。
 - 假：其实说得通（是回忆/梦/转述/同名不同人/另一支部队/带出去的分队/正式贬职/攻下后又失守再夺回/只是提到年份而非当前时间等）。
 - 存疑：给的上下文不够判断。
+- 官职倒退的口径：只比两处原句里写出的官名本身。后文用明显更低的官名称呼他（如镇东大都护→果毅都尉、行军副总管→队正、游击将军→校尉），本处上下文又没写贬官/降职/削职，就判真；不要拿你自己推测的升迁经过、别的官名（长史、都护等）去替它解释。
 真冲突时说清改哪一章（以细纲为准：哪章违背细纲就改哪章；都不违背就改后出现的那章），改法要具体到把哪句改成什么。
 只输出一个 JSON 对象：{{"verdict":"真|假|存疑","why":"≤40字","fix_chapter":章号,"fix":"改法≤80字"}}"""
 
@@ -363,7 +410,7 @@ def adjudicate(bk, conf, recs, verdicts, cap, deadline):
     for c in conf:
         k = ckey(c, bk); c["key"] = k
         v = verdicts.get(k)
-        if v and v.get("v") == V_JUDGE and v.get("verdict") != "待裁决":
+        if v and (v.get("v") == V_JUDGE or (v.get("v") == 1 and JUDGE_REUSE_V1(c["type"]))) and v.get("verdict") != "待裁决":
             c.update(verdict=v["verdict"], why=v.get("why", ""), fix_chapter=v.get("fix_chapter"), fix=v.get("fix", ""), judge=v.get("model")); continue
         if unavailable or cap <= 0 or time.time() > deadline - 60:
             c["verdict"] = "待裁决"; left += 1; continue
