@@ -124,5 +124,29 @@
   "note": "换族重写后过质检",
   "at": "2026-12-09 22:17",
   "prefer": "groq,zai,modelscope"
+ },
+ "wuye:84": {
+  "fixed": false,
+  "note": "第84章 监工换族重写修稿队列：新稿未过门槛，原稿保留",
+  "at": "2026-12-09 22:28",
+  "prefer": "groq,zai,modelscope"
+ },
+ "wuye:94": {
+  "fixed": true,
+  "note": "第94章 监工换族重写修稿队列：已修",
+  "at": "2026-12-09 22:29",
+  "prefer": "groq,zai,modelscope"
+ },
+ "wuye:102": {
+  "fixed": false,
+  "note": "第102章 监工换族重写修稿队列：新稿未过门槛，原稿保留",
+  "at": "2026-12-09 22:29",
+  "prefer": "groq,zai,modelscope"
+ },
+ "wuye:119": {
+  "fixed": true,
+  "note": "第119章 监工换族重写修稿队列：已修",
+  "at": "2026-12-09 22:29",
+  "prefer": "groq,zai,modelscope"
  }
 }
