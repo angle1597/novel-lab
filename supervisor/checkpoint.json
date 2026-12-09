@@ -239,18 +239,22 @@
     "why": "换族重写仍未过：第270章 监工换族重写修稿队列：新稿未过门槛，原稿保留"
    },
    "273": {
-    "stage": "alt_requested",
+    "stage": "released",
     "at": 1796832166.191789,
     "kind": "fixq",
     "vol": 7,
-    "prefer": "groq,zai,modelscope"
+    "prefer": "groq,zai,modelscope",
+    "released_at": "2026-12-10 00:55",
+    "why": "换族重写仍未过：第273章 监工换族重写修稿队列：新稿未过门槛，原稿保留"
    },
    "276": {
-    "stage": "alt_requested",
+    "stage": "released",
     "at": 1796832166.1917963,
     "kind": "fixq",
     "vol": 7,
-    "prefer": "groq,zai,modelscope"
+    "prefer": "groq,zai,modelscope",
+    "released_at": "2026-12-10 00:55",
+    "why": "换族重写仍未过：第276章 监工换族重写修稿队列：新稿未过门槛，原稿保留"
    },
    "286": {
     "stage": "released",
@@ -289,32 +293,40 @@
     "why": "换族重写仍未过：第292章 监工换族重写修稿队列：新稿未过门槛，原稿保留"
    },
    "299": {
-    "stage": "alt_requested",
+    "stage": "released",
     "at": 1796834746.2194133,
     "kind": "fixq",
     "vol": 8,
-    "prefer": "groq,zai,modelscope"
+    "prefer": "groq,zai,modelscope",
+    "released_at": "2026-12-10 00:55",
+    "why": "换族重写仍未过：第299章 监工换族重写修稿队列：新稿未过门槛，原稿保留"
    },
    "302": {
-    "stage": "alt_requested",
+    "stage": "released",
     "at": 1796834746.219486,
     "kind": "fixq",
     "vol": 8,
-    "prefer": "groq,zai,modelscope"
+    "prefer": "groq,zai,modelscope",
+    "released_at": "2026-12-10 00:55",
+    "why": "换族重写仍未过：第302章 监工换族重写修稿队列：新稿未过门槛，原稿保留"
    },
    "303": {
-    "stage": "alt_requested",
+    "stage": "released",
     "at": 1796834746.2195008,
     "kind": "fixq",
     "vol": 8,
-    "prefer": "groq,zai,modelscope"
+    "prefer": "groq,zai,modelscope",
+    "released_at": "2026-12-10 00:55",
+    "why": "换族重写仍未过：第303章 监工换族重写修稿队列：新稿未过门槛，原稿保留"
    },
    "309": {
-    "stage": "alt_requested",
+    "stage": "released",
     "at": 1796834746.219512,
     "kind": "fixq",
     "vol": 8,
-    "prefer": "groq,zai,modelscope"
+    "prefer": "groq,zai,modelscope",
+    "released_at": "2026-12-10 00:55",
+    "why": "换族重写仍未过：第309章 监工换族重写修稿队列：新稿未过门槛，原稿保留"
    },
    "311": {
     "stage": "waiting",
@@ -694,5 +706,5 @@
   148285849494,
   148285994063
  ],
- "updated_bj": "2026-12-10 00:46"
+ "updated_bj": "2026-12-10 00:55"
 }
