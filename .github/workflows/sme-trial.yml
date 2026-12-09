@@ -12,13 +12,13 @@ env:
 jobs:
   trial:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 40
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with: {python-version: "3.11"}
       - run: pip install -q "git+https://github.com/jack66g/spatial-memory-engine.git"
-      - run: timeout 900 python3 tools/sme_trial.py
+      - run: timeout 1500 python3 tools/sme_trial.py
       - if: always()
         run: cat results/sme_trial.md >> "$GITHUB_STEP_SUMMARY"
       - run: |

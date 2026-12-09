@@ -31,14 +31,21 @@ def build(mode):
     if mode == "gemini":
         c.embedding.provider = "openai"; c.embedding.base_url = "https://generativelanguage.googleapis.com/v1beta/openai"
         c.embedding.api_key = os.environ["GEMINI_API_KEY"]; c.embedding.model = os.getenv("SME_EMB_MODEL", "gemini-embedding-001")
-        c.embedding.dim = int(os.getenv("SME_EMB_DIM", "3072")); c.embedding.batch_size = 16
+        c.embedding.dim = int(os.getenv("SME_EMB_DIM", "3072")); c.embedding.batch_size = 8
     return SpatialMemoryEngine(c)
 
 def run(mode, data):
     t0 = time.time(); eng = build(mode); print(f"[{mode}] 建库开始 {len(data)} 块", flush=True)
-    for i in range(0, len(data), 32):
-        part = data[i:i + 32]
-        eng.add_many([t for _, t in part], metadata={"book": "datang"}); print(f"[{mode}] 已入库 {i + len(part)}", flush=True)
+    step = 32 if mode == "hashing" else 8   # Gemini 免费嵌入有每分钟 token 限额：每 8 块歇 8 秒，429 等 40 秒重试
+    for i in range(0, len(data), step):
+        part = data[i:i + step]
+        for tr in range(4):
+            try: eng.add_many([t for _, t in part], metadata={"book": "datang"}); break
+            except Exception as e:
+                if "429" not in str(e) or tr == 3: raise
+                print(f"[{mode}] 429，等40秒", flush=True); time.sleep(40)
+        print(f"[{mode}] 已入库 {i + len(part)}", flush=True)
+        if mode != "hashing": time.sleep(8)
     tb = time.time() - t0; res = {}
     for q, text, ok in QS:
         hits = eng.search(text, top_k=5)
