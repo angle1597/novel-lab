@@ -36,3 +36,19 @@
 [12-09 12:49:04] 第34章修细纲 第2轮解析失败
 [12-09 12:51:51] llm ok detail_repair_34_2 zai/glm-4.5-flash 166秒
 [12-09 12:51:51] 第34章细纲修复：通过
+[12-09 12:54:49] llm ok detail_repair_35_0 zai/glm-4.5-flash 176秒
+[12-09 12:54:49] 第35章细纲修复：通过
+[12-09 12:58:33] llm ok detail_repair_36_0 gemini/gemma-4-31b-it 223秒
+[12-09 13:02:10] llm ok detail_repair_36_1 zai/glm-4.5-flash 217秒
+[12-09 13:02:10] 第36章细纲修复：通过
+[12-09 13:03:55] llm ok detail_repair_37_0 gemini/gemma-4-31b-it 104秒
+[12-09 13:05:06] llm ok detail_repair_37_1 zai/glm-4.5-flash 70秒
+[12-09 13:05:06] 第37章细纲修复：通过
+[12-09 13:07:42] llm ok detail_repair_38_0 zai/glm-4.7-flash 156秒
+[12-09 13:07:42] 第38章修细纲 第1轮解析失败
+[12-09 13:12:15] llm ok detail_repair_38_1 groq/openai/gpt-oss-120b 273秒
+[12-09 13:12:15] 第38章修细纲 第2轮解析失败
+[12-09 13:14:41] llm ok detail_repair_38_2 gemini/gemma-4-31b-it 146秒
+[12-09 13:14:41] 第38章细纲修复：3轮仍剩1条，放行并记待精修
+[12-09 13:17:31] llm ok detail_repair_39_0 zai/glm-4.5-flash 169秒
+[12-09 13:17:31] 第39章细纲修复：通过
