@@ -33,7 +33,32 @@
   "resets": 1
  },
  "180": {
-  "draft_tries": 1
+  "score": 10,
+  "chars_before": 3624,
+  "index_before": 90,
+  "gates_before": [],
+  "issues": [
+   {
+    "type": "连贯性·通顺",
+    "desc": "逻辑/动作矛盾：前文说沈一冲出办公室顺楼道跑，后文却隔着对讲机喊，空间逻辑混乱（本章通顺分8）",
+    "quote": "他路过四楼拐角时，看见李姐正挥着拖把在那儿忙活。",
+    "how": "删除“路过”或改为“听到”，统一为远程沟通或面对面"
+   },
+   {
+    "type": "连贯性·通顺",
+    "desc": "描述生硬：阴气与水泥墙的比喻搭配不当，感官错位（本章通顺分8）",
+    "quote": "楼道里的阴气像受潮返碱的劣质水泥墙一样，黏糊糊地往人身上钻。",
+    "how": "改为“像潮湿的霉墙一样，湿冷地往人身上渗”"
+   }
+  ],
+  "fixed": false,
+  "tries": 1,
+  "light_rechecked": true,
+  "chars_after": 3388,
+  "index_after": 90,
+  "cont_sig": "e959af434c7f",
+  "cont_tries": 1,
+  "gates_after": []
  },
  "185": {
   "draft_tries": 0
