@@ -1,0 +1,6 @@
+{'n': 1, 'pass': True, 'tries': 1, 'first': ['字数1235不足2800', '含“瞬间”×1'], 'left': [], 'chars': 2867}
+{'n': 2, 'pass': True, 'tries': 2, 'first': ['字数767不足2800'], 'left': [], 'chars': 4036}
+{'n': 3, 'pass': True, 'tries': 1, 'first': ['字数1284不足2800', '含“瞬间”×2'], 'left': [], 'chars': 3445}
+{'n': 4, 'pass': True, 'tries': 2, 'first': ['字数1011不足2800', '含“瞬间”×1'], 'left': [], 'chars': 4218}
+{'n': 5, 'pass': False, 'tries': 3, 'first': ['字数1051不足2800'], 'left': ['字数4442超4300'], 'chars': 4442}
+{'n': 6, 'pass': True, 'tries': 2, 'first': ['字数1475不足2800', '含“瞬间”×2'], 'left': [], 'chars': 3140}

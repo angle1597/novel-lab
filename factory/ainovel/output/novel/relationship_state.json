@@ -1,0 +1,26 @@
+[
+  {
+    "character_a": "林放",
+    "character_b": "大头",
+    "relation": "正面交锋，矛盾进一步升级",
+    "chapter": 3
+  },
+  {
+    "character_a": "林放",
+    "character_b": "赵大妈",
+    "relation": "邻里关系更加稳固，赵大妈明确表态支持林放防范地痞。",
+    "chapter": 5
+  },
+  {
+    "character_a": "林放",
+    "character_b": "胖子食客",
+    "relation": "因美味烤肉建立起初期的食客与摊主信任",
+    "chapter": 4
+  },
+  {
+    "character_a": "林放",
+    "character_b": "大头表弟",
+    "relation": "商业竞争白热化，冲突进一步加剧",
+    "chapter": 6
+  }
+]

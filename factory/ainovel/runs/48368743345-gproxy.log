@@ -1,0 +1,34 @@
+18:01:29 gproxy 监听 127.0.0.1:8787，2 个 key，候选模型 ['gemini-3.5-flash-lite', 'gemini-3.1-flash-lite', 'gemini-3-flash-preview', 'gemini-3.6-flash']
+18:01:33 key1/gemini-3.5-flash-lite HTTP 503，冷却15秒，换下一个候选
+18:01:37 key2/gemini-3.5-flash-lite HTTP 503，冷却15秒，换下一个候选
+18:11:29 统计 {"req": 4, "429": 0, "sig_real": 0, "sig_skip": 0, "gemini-3.1-flash-lite": 3}
+18:11:49 key1/gemini-3.5-flash-lite 连接错误 TimeoutError
+18:12:15 key1/gemini-3.5-flash-lite HTTP 503，冷却15秒，换下一个候选
+18:13:01 key1/gemini-3.5-flash-lite HTTP 503，冷却15秒，换下一个候选
+18:13:15 key2/gemini-3.5-flash-lite HTTP 503，冷却15秒，换下一个候选
+18:14:01 key1/gemini-3.5-flash-lite HTTP 503，冷却15秒，换下一个候选
+18:14:23 key2/gemini-3.5-flash-lite HTTP 503，冷却15秒，换下一个候选
+18:15:42 key1/gemini-3.5-flash-lite HTTP 503，冷却15秒，换下一个候选
+18:17:17 key1/gemini-3.5-flash-lite HTTP 503，冷却15秒，换下一个候选
+18:17:26 key2/gemini-3.5-flash-lite HTTP 503，冷却15秒，换下一个候选
+18:18:33 key1/gemini-3.5-flash-lite HTTP 503，冷却15秒，换下一个候选
+18:18:36 key2/gemini-3.5-flash-lite HTTP 503，冷却15秒，换下一个候选
+18:18:36 key1/gemini-3.1-flash-lite HTTP 503，冷却15秒，换下一个候选
+18:19:22 key1/gemini-3.5-flash-lite HTTP 503，冷却15秒，换下一个候选
+18:19:28 key2/gemini-3.5-flash-lite HTTP 503，冷却15秒，换下一个候选
+18:19:49 key1/gemini-3.5-flash-lite HTTP 503，冷却15秒，换下一个候选
+18:19:51 key2/gemini-3.5-flash-lite HTTP 503，冷却15秒，换下一个候选
+18:20:29 key1/gemini-3.5-flash-lite HTTP 503，冷却15秒，换下一个候选
+18:20:31 key2/gemini-3.5-flash-lite HTTP 503，冷却15秒，换下一个候选
+18:20:33 key2/gemini-3.5-flash-lite HTTP 503，冷却15秒，换下一个候选
+18:20:35 key1/gemini-3.1-flash-lite 引擎提前断开流
+18:21:03 key1/gemini-3.5-flash-lite HTTP 503，冷却15秒，换下一个候选
+18:21:05 key2/gemini-3.5-flash-lite HTTP 503，冷却15秒，换下一个候选
+18:21:05 key1/gemini-3.1-flash-lite HTTP 503，冷却15秒，换下一个候选
+18:21:29 统计 {"req": 63, "429": 0, "sig_real": 161, "sig_skip": 0, "gemini-3.1-flash-lite": 17, "gemini-3.5-flash-lite": 45}
+18:21:33 key1/gemini-3.5-flash-lite HTTP 503，冷却15秒，换下一个候选
+18:21:39 key2/gemini-3.5-flash-lite HTTP 503，冷却15秒，换下一个候选
+18:23:16 key1/gemini-3.5-flash-lite HTTP 503，冷却15秒，换下一个候选
+18:23:20 key2/gemini-3.5-flash-lite HTTP 503，冷却15秒，换下一个候选
+18:25:52 key1/gemini-3.5-flash-lite HTTP 503，冷却15秒，换下一个候选
+18:25:56 key2/gemini-3.5-flash-lite HTTP 503，冷却15秒，换下一个候选

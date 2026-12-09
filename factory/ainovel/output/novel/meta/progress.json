@@ -1,0 +1,43 @@
+{
+  "phase": "writing",
+  "current_chapter": 7,
+  "total_chapters": 50,
+  "completed_chapters": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+  ],
+  "total_word_count": 7037,
+  "chapter_word_counts": {
+    "1": 1279,
+    "2": 781,
+    "3": 1322,
+    "4": 1041,
+    "5": 1087,
+    "6": 1527
+  },
+  "in_progress_chapter": 7,
+  "flow": "writing",
+  "strand_history": [
+    "quest",
+    "quest",
+    "quest",
+    "quest",
+    "quest",
+    "quest"
+  ],
+  "hook_history": [
+    "choice",
+    "emotion",
+    "crisis",
+    "mystery",
+    "crisis",
+    "crisis"
+  ],
+  "current_volume": 1,
+  "current_arc": 1,
+  "layered": true
+}
