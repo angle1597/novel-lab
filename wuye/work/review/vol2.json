@@ -42,9 +42,8 @@
   "draft_tries": 3
  },
  "58": {
-  "draft_tries": 3,
-  "resets": 2,
-  "light_tried": true
+  "draft_tries": 0,
+  "resets": 3
  },
  "59": {
   "draft_tries": 0,
