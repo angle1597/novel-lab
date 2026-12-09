@@ -68,7 +68,7 @@ class H(BaseHTTPRequestHandler):
         stream = bool(body.get("stream"))
         STATS["req"] += 1
         last = None
-        for attempt in range(3):
+        for attempt in range(8):
             for ki, m in CANDS:
                 if cool.get((ki, m), 0) > time.time(): continue
                 body["model"] = m
@@ -78,18 +78,24 @@ class H(BaseHTTPRequestHandler):
                     r = urllib.request.urlopen(req, timeout=600)
                 except urllib.error.HTTPError as e:
                     data = e.read()
-                    if e.code in (429, 500, 503):
+                    if e.code in (404, 429, 500, 503):
                         STATS["429"] += e.code == 429
-                        cool[(ki, m)] = time.time() + (60 if e.code == 429 else 15)
-                        log(f"key{ki+1}/{m} HTTP {e.code}，换下一个候选"); last = (e.code, data); continue
+                        txt = data.decode("utf-8", "replace")
+                        # 404=模型对本 key 不可用（如 2.5 系“no longer available to new users”）→ 整轮不再试；每日额度用完冷却 1 小时
+                        sec = 86400 if e.code == 404 else 3600 if (e.code == 429 and "PerDay" in txt) else 60 if e.code == 429 else 15
+                        cool[(ki, m)] = time.time() + sec
+                        q = [w for w in ("PerDay", "PerMinute") if w in txt]
+                        log(f"key{ki+1}/{m} HTTP {e.code}{'(' + q[0] + ')' if q else ''}，冷却{sec}秒，换下一个候选"); last = (e.code, data); continue
                     log(f"key{ki+1}/{m} HTTP {e.code}: {data[:300]!r}")
                     return self._send(e.code, data)
                 except Exception as e:
                     log(f"key{ki+1}/{m} 连接错误 {type(e).__name__}"); last = (502, b'{"error":"upstream"}'); continue
+                STATS[m] = STATS.get(m, 0) + 1
                 return self._relay(r, stream, ki, m)
             wait = max(5, min(60, min(cool.values(), default=time.time()) - time.time()))
             log(f"全部候选不可用，等 {int(wait)} 秒（第{attempt+1}次）"); time.sleep(wait)
         code, data = last or (429, b'{"error":"all candidates exhausted"}')
+        if code == 404: code = 429  # 让引擎按限流重试，而不是当成致命错误暂停
         self._send(code, data)
 
     def _relay(self, r, stream, ki, m):
@@ -115,8 +121,13 @@ class H(BaseHTTPRequestHandler):
                             elif tc.get("index", 0) in ids: tc = {**tc, "id": ids[tc["index"]]}
                             remember(tc)
                 except Exception: pass
-            self.wfile.write(b"%x\r\n%s\r\n" % (len(line), line)); self.wfile.flush()
-        self.wfile.write(b"0\r\n\r\n"); self.wfile.flush()
+            try:
+                self.wfile.write(b"%x\r\n%s\r\n" % (len(line), line)); self.wfile.flush()
+            except (BrokenPipeError, ConnectionResetError):
+                log(f"key{ki+1}/{m} 引擎提前断开流"); return
+        try:
+            self.wfile.write(b"0\r\n\r\n"); self.wfile.flush()
+        except (BrokenPipeError, ConnectionResetError): pass
 
 if __name__ == "__main__":
     port = int(sys.argv[1]) if len(sys.argv) > 1 else 8787
