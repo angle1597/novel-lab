@@ -1,5 +1,5 @@
 {
- "updated_bj": "2026-12-09 19:36",
+ "updated_bj": "2026-12-09 19:44",
  "pipelines": {
   "datang-main": {
    "last_success_bj": "2026-12-09 17:55",
@@ -42,8 +42,10 @@
   "continuity": {
    "last_success_bj": "2026-12-09 19:19",
    "last_run_bj": "2026-12-09 19:27",
-   "state": "idle",
-   "active_runs": [],
+   "state": "running",
+   "active_runs": [
+    48291613189
+   ],
    "stuck": false,
    "stuck_reason": null,
    "consecutive_failures_2": false
@@ -76,30 +78,30 @@
    "consecutive_failures_2": false
   },
   "watchdog": {
-   "last_success_bj": "2026-12-09 19:35",
-   "last_run_bj": "2026-12-09 19:35",
-   "state": "running",
-   "active_runs": [
-    48292989935
-   ],
+   "last_success_bj": "2026-12-09 19:44",
+   "last_run_bj": "2026-12-09 19:44",
+   "state": "idle",
+   "active_runs": [],
    "stuck": false,
    "stuck_reason": null,
    "consecutive_failures_2": false
   },
   "supervisor": {
    "last_success_bj": "2026-12-09 19:11",
-   "last_run_bj": "2026-12-09 19:19",
+   "last_run_bj": "2026-12-09 19:36",
    "state": "idle",
    "active_runs": [],
    "stuck": false,
    "stuck_reason": null,
-   "consecutive_failures_2": false
+   "consecutive_failures_2": true
   },
   "factory-ainovel": {
    "last_success_bj": null,
-   "last_run_bj": "2026-12-09 19:17",
-   "state": "idle",
-   "active_runs": [],
+   "last_run_bj": "2026-12-09 19:38",
+   "state": "running",
+   "active_runs": [
+    48293454706
+   ],
    "stuck": false,
    "stuck_reason": null,
    "consecutive_failures_2": true
