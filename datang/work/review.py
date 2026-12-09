@@ -10,6 +10,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import cfg, core, ops, orig, cont, facts as F
 from core import rd, wr, log, N
 sys.path.insert(0, os.path.join(os.path.dirname(core.ROOT), "tools")); import deai_enqueue as DE   # 2026-12-08 去味通顺修稿队列
+import surgical_fix as SF   # 2026-12-10 手术刀修稿（tools/surgical_fix.py）：先逐句 SEARCH/REPLACE 修，3 轮全淘汰的问题才整章重写并标记
 
 def dup_ratio(t):
     ps = [p.strip() for p in core.body_of(t).split("\n") if len(p.strip()) >= 12]
@@ -91,10 +92,28 @@ def review_one(n, k, st, sp, rp, light=False, rq=0, reason=""):
         if dq: issues = [{"type": "去味通顺", "desc": reason[reason.find(DE.PREFIX):][:2600], "how": "通顺问题逐条改通；AI腔按清单里的改法改；剧情、人物、对白内容不变"}] + issues
         cr = "冷读者终审：" in (reason or "")   # 2026-12-10 冷读者逐章终审（tools/cold_reader.py）：问题单带逐字原文和改法，缺的五要素要补
         if cr: issues = [{"type": "冷读者终审", "desc": reason[reason.find("冷读者终审："):].split("｜原队列：", 1)[0][:2600], "how": "按问题单逐条改；缺的目标/阻碍/转折/小兑现/追读钩子补成具体场面；剧情走向、人物、细纲不变"}] + issues
-        need = cr or dq or on or cn or bool(li) or rv.get("verdict") != "ok" or int(rv.get("score") or 0) < 8
+        rr = "通读读者：" in (reason or "")   # 2026-12-10 通读读者（tools/full_reader.py）：跨章矛盾/重复，带本章与前文原句，已文本核实
+        if rr: issues = [{"type": "通读读者", "desc": reason[reason.find("通读读者："):].split("｜原队列：", 1)[0][:2400], "how": "只改本章这几句，让它和前文对上；剧情走向不变"}] + issues
+        need = rr or cr or dq or on or cn or bool(li) or rv.get("verdict") != "ok" or int(rv.get("score") or 0) < 8
         rec = {"score": rv.get("score"), "chars_before": chars, "issues": issues, "fixed": False, "at": ops.now()}
         if need:
-            t2 = ops.edit_full(n, text, core.title_of(n), "按问题单修改：\n" + json.dumps(issues, ensure_ascii=False, indent=1)[:5000], f"rv{n}", core.outline_of(n) or "")
+            # 2026-12-10 手术刀修稿：原创性待修仍整章换写法；其余问题先逐句修（硬检的字数/排版交给后面的 extend/compress/qc_repair），
+            # 3 轮候选全淘汰的问题才整章重写（只带这些问题），并在记录里标 whole_rewrite。
+            t2 = None
+            sf_iss = [] if on else [y for x in issues if x.get("type") != "硬检" for y in (SF.issues_from_reason(x.get("desc", "")) if x.get("type") in ("冷读者终审", "去味通顺", "通读读者") else [x])]
+            left = [x for x in issues if x.get("type") != "硬检"] if on else []
+            if sf_iss and os.getenv("SURGICAL", "1") == "1":
+                t_sf, sf_rec = SF.fix(n, text, sf_iss, tag=f"sf{n}")
+                rec["surgical"] = {"fixed": len(sf_rec["fixed"]), "failed": len(sf_rec["failed"]), "patches": sf_rec["patches"]}
+                if t_sf: t2 = t_sf
+                left = [{"type": "手术刀未修成", "desc": f.get("issue", ""), "how": "只改相关段落"} for f in sf_rec["failed"]]
+                if not t_sf and not sf_rec["failed"]: left = sf_iss
+            elif sf_iss:
+                left = issues
+            if left or (not sf_iss and not on and (rv.get("verdict") != "ok" or int(rv.get("score") or 0) < 8)):
+                base_t = t2 or text
+                t_full = ops.edit_full(n, base_t, core.title_of(n), "按问题单修改：\n" + json.dumps(left or issues, ensure_ascii=False, indent=1)[:5000], f"rv{n}", core.outline_of(n) or "")
+                if t_full: t2 = t_full; rec["whole_rewrite"] = True; log(f"第{n}章 手术刀未修成 {len(left)} 条，整章重写并标记")
             if t2:
                 if core.count_chars(t2) < cfg.TARGET[0]: t2 = ops.extend(n, t2, core.title_of(n), core.outline_of(n), f"rv{n}")
                 if core.count_chars(t2) > cfg.TARGET[1]: t2 = ops.compress(n, t2, core.title_of(n), f"rv{n}")
@@ -120,7 +139,7 @@ def review_one(n, k, st, sp, rp, light=False, rq=0, reason=""):
         wr(sp, json.dumps(st, ensure_ascii=False, indent=1) + "\n")
         line = f"第{n}章 评分{rec['score']} 字数{chars}{'→' + str(rec.get('chars_after')) if rec.get('fixed') else ''} {'已修' if rec['fixed'] else ('修稿未采用' if need else '通过')}；" + "；".join(str(i.get('desc', ''))[:40] for i in issues[:4])
         open(N(rp), "a", encoding="utf-8").write(line + "\n"); log(line)
-        core.commit(f"datang 复核第{n}章{'（定稿）' if ok3 else '（仍在待修）'}{'·待修队列第'+str(rq)+'次' if rq else ''}", [core.ch_path(n), sp, rp, rp_n, ops.ch_state_path(n), f"work/logs/review.vol{k}.log", osp, csp])
+        core.commit(f"datang 复核第{n}章{'（定稿）' if ok3 else '（仍在待修）'}{'·待修队列第'+str(rq)+'次' if rq else ''}{'·手术刀' if rec.get('surgical', {}).get('patches') else ''}", [core.ch_path(n), sp, rp, rp_n, ops.ch_state_path(n), f"work/logs/review.vol{k}.log", osp, csp] + [p for p in rec.get("surgical", {}).get("patches", [])])
         return True
 
 QMAX = 2   # 已复核卷的待修章，队列消化最多再修 2 次；仍不过的留给人工（写在 work/review/待重修.txt）

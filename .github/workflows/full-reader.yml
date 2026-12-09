@@ -1,0 +1,62 @@
+name: full-reader
+# 通读读者（2026-12-10）：一个读者从第1章顺序读到第320章，带滚动读者记忆（tools/full_reader.py）。
+# 每读完一卷提交一次；没读完就自我接力（rounds_left 递减）；修稿后开跑时自动从改动最早章所在卷重读。
+# 结果：datang/work/final/reader/state.json、datang/work/final/reader_report.md；核实过的跨章矛盾/重复进大唐修稿队列。
+# 模型：Gemma/Gemini 打头的 track 链，Groq、Z.ai 兜底（llm.py 熔断退避）；prefer 可由监工换族时指定。失败显性，不吞错误。
+on:
+  workflow_dispatch:
+    inputs:
+      to: {description: "读到第几章", default: "320"}
+      minutes: {description: "本轮最多跑几分钟", default: "330"}
+      rounds_left: {description: "没读完时还能自我接力几轮", default: "4"}
+      prefer: {description: "LLM_PREFER（空=默认链；监工换族时填 groq,zai 等）", default: ""}
+permissions:
+  contents: write
+  actions: write
+concurrency: {group: full-reader, cancel-in-progress: false}
+env:
+  GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+  GEMINI_API_KEY_2: ${{ secrets.GEMINI_API_KEY_2 }}
+  ZAI_API_KEY: ${{ secrets.ZAI_API_KEY }}
+  GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+  MODELSCOPE_API_KEY: ${{ secrets.MODELSCOPE_API_KEY }}
+  OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+jobs:
+  read:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    steps:
+      - uses: actions/checkout@v4
+      - run: git config user.name hark-bot && git config user.email hark-bot@users.noreply.github.com
+      - name: read
+        run: |
+          set -euo pipefail
+          export LLM_LANE=8
+          if [ -n "${{ inputs.prefer }}" ]; then export LLM_PREFER="${{ inputs.prefer }}"; fi
+          python3 tools/full_reader.py --to ${{ inputs.to }} --minutes ${{ inputs.minutes }} --commit-each-vol 2> >(tee /tmp/llm.err >&2)
+      - name: save
+        if: ${{ always() }}
+        run: |
+          set -euo pipefail
+          git add -A datang/work/final/reader datang/work/final/reader_report.md
+          for p in datang/work/state/repair datang/work/review/待重修.txt; do if [ -e "$p" ]; then git add -A "$p"; fi; done
+          if ! git diff --cached --quiet; then
+            git commit -qm "通读读者 大唐 进度 $(TZ=Asia/Shanghai date '+%m-%d %H:%M')"
+            bash tools/safe_push.sh -o datang/work/final/reader/ -o datang/work/final/reader_report.md
+          fi
+          sed -n '1,40p' datang/work/final/reader_report.md >> "$GITHUB_STEP_SUMMARY"
+          echo '### 模型调用错误（末尾）' >> "$GITHUB_STEP_SUMMARY"
+          touch /tmp/llm.err
+          awk '/fail|熔断|不可用/' /tmp/llm.err | tail -n 12 | cut -c1-240 >> "$GITHUB_STEP_SUMMARY"
+      - name: relay（没读完就接力）
+        if: ${{ success() && inputs.rounds_left != '0' }}
+        env: {GH_TOKEN: "${{ github.token }}"}
+        run: |
+          set -euo pipefail
+          UP=$(python3 -c "import json;print(json.load(open('datang/work/final/reader/state.json'))['upto'])")
+          if [ "$UP" -lt "${{ inputs.to }}" ]; then
+            gh workflow run full-reader.yml -f to=${{ inputs.to }} -f minutes=${{ inputs.minutes }} -f rounds_left=$(( ${{ inputs.rounds_left }} - 1 )) -f prefer="${{ inputs.prefer }}"
+            echo "- 读到第 $UP 章，已接力下一轮" >> "$GITHUB_STEP_SUMMARY"
+          else
+            echo "- 全书读完（第 $UP 章）" >> "$GITHUB_STEP_SUMMARY"
+          fi

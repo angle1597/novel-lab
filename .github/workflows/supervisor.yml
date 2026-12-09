@@ -1,5 +1,7 @@
 name: supervisor
 # 自动监工（2026-12-09，设计见 research/自动监工设计.md）。每 30 分钟一轮（GitHub 定时常不准，watchdog 每轮兜底：距上一轮 ≥30 分钟就派）。
+#   watch   （12-10）大唐理顺巡查 supervisor/datang_watch.py：story-walk/cold-reader/eval-recall/full-reader/datang-main 状态与产出，
+#           45 分钟无进展取消换族重派、失败换族重派、同一步连败 3 次告警；每轮一行写 ops/datang_理顺进度.md
 #   layer1  第一层·代码自愈：确定性决策表，零模型调用（supervisor/supervisor.py）——卡章换族/放行、额度用尽记账、空闲有活就派、同错连续2次上报
 #   alt     第一层批出的卡章：换另一模型族（Groq/Z.ai 打头）重写 1 次，门槛不降（supervisor/alt.py，复用各书自己的改稿函数）
 #   layer2  先结算 alt 结果（没过就放行），再跑第二层·监工 agent（只读）：免费模型读上报+失败日志+相关脚本，诊断写 supervisor/诊断/ 和 Step Summary
@@ -25,14 +27,17 @@ jobs:
       - id: s
         env:
           GH_TOKEN: ${{ github.token }}
+          QQ_SMTP_USER: ${{ secrets.QQ_SMTP_USER }}
+          QQ_SMTP_PASS: ${{ secrets.QQ_SMTP_PASS }}
         run: |
           set -euo pipefail
           git config user.name angle1597; git config user.email angle1597@users.noreply.github.com
           python3 supervisor/supervisor.py
-          for p in supervisor research/精修清单.d datang/work/state/repair datang/work/state/repair_released wuye/novel/chapters wuye/work/repair; do if [ -e "$p" ]; then git add -A "$p"; fi; done
+          python3 supervisor/datang_watch.py
+          for p in ops/datang_理顺进度.md watchdog/alerts.md supervisor research/精修清单.d datang/work/state/repair datang/work/state/repair_released wuye/novel/chapters wuye/work/repair; do if [ -e "$p" ]; then git add -A "$p"; fi; done
           if ! git diff --cached --quiet; then
             git commit -qm "监工第一层 $(TZ=Asia/Shanghai date '+%m-%d %H:%M')"
-            bash tools/safe_push.sh -o supervisor/ -o research/精修清单.d/
+            bash tools/safe_push.sh -o supervisor/ -o research/精修清单.d/ -o ops/datang_理顺进度.md
           fi
   alt:
     needs: layer1
