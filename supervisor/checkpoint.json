@@ -414,32 +414,38 @@
     "why": "换族重写仍未过：第207章 监工换族重写修稿队列：新稿未过门槛，原稿保留"
    },
    "212": {
-    "stage": "alt_requested",
+    "stage": "passed",
     "at": 1796829573.3509617,
     "kind": "fixq",
     "vol": 6,
     "prefer": "groq,zai,modelscope"
    },
    "214": {
-    "stage": "alt_requested",
+    "stage": "released",
     "at": 1796829573.3509765,
     "kind": "fixq",
     "vol": 6,
-    "prefer": "groq,zai,modelscope"
+    "prefer": "groq,zai,modelscope",
+    "released_at": "2026-12-09 23:23",
+    "why": "换族重写仍未过：第214章 监工换族重写修稿队列：新稿未过门槛，原稿保留"
    },
    "216": {
-    "stage": "alt_requested",
+    "stage": "released",
     "at": 1796829573.3509874,
     "kind": "fixq",
     "vol": 6,
-    "prefer": "groq,zai,modelscope"
+    "prefer": "groq,zai,modelscope",
+    "released_at": "2026-12-09 23:23",
+    "why": "换族重写仍未过：第216章 监工换族重写修稿队列：新稿未过门槛，原稿保留"
    },
    "217": {
-    "stage": "alt_requested",
+    "stage": "released",
     "at": 1796829573.3509963,
     "kind": "fixq",
     "vol": 6,
-    "prefer": "groq,zai,modelscope"
+    "prefer": "groq,zai,modelscope",
+    "released_at": "2026-12-09 23:23",
+    "why": "换族重写仍未过：第217章 监工换族重写修稿队列：新稿未过门槛，原稿保留"
    },
    "227": {
     "stage": "waiting",
@@ -505,11 +511,13 @@
     "why": "换族重写仍未过：第182章 监工换族重写修稿队列：新稿未过门槛，原稿保留"
    },
    "199": {
-    "stage": "alt_requested",
+    "stage": "released",
     "at": 1796829573.3508866,
     "kind": "fixq",
     "vol": 5,
-    "prefer": "groq,zai,modelscope"
+    "prefer": "groq,zai,modelscope",
+    "released_at": "2026-12-09 23:23",
+    "why": "换族重写仍未过：第199章 监工换族重写修稿队列：新稿未过门槛，原稿保留"
    }
   }
  },
@@ -612,5 +620,5 @@
   148333109907,
   148333111056
  ],
- "updated_bj": "2026-12-09 23:19"
+ "updated_bj": "2026-12-09 23:23"
 }
