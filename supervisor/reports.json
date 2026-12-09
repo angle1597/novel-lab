@@ -10,5 +10,16 @@
   "at": "2026-12-09 21:50",
   "status": "diagnosed",
   "diag": "supervisor/诊断/2026-12-09.md"
+ },
+ "supervisor.yml:48412968263:48422341489": {
+  "title": "supervisor.yml 连续2次同一处失败",
+  "detail": "alt:Run set -euo pipefail",
+  "runs": [
+   48422341489,
+   48412968263
+  ],
+  "wf": "supervisor.yml",
+  "at": "2026-12-10 07:30",
+  "status": "open"
  }
 }
