@@ -18,8 +18,9 @@ jobs:
       - uses: actions/setup-python@v5
         with: {python-version: "3.11"}
       - run: pip install -q "git+https://github.com/jack66g/spatial-memory-engine.git"
-      - run: python3 tools/sme_trial.py
-      - run: cat results/sme_trial.md >> "$GITHUB_STEP_SUMMARY"
+      - run: timeout 900 python3 tools/sme_trial.py
+      - if: always()
+        run: cat results/sme_trial.md >> "$GITHUB_STEP_SUMMARY"
       - run: |
           git config user.name hark-bot && git config user.email hark-bot@users.noreply.github.com
           git add results/sme_trial.md && git commit -m "SME 小试结果" && bash tools/safe_push.sh -o results/sme_trial.md

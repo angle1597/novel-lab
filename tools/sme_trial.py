@@ -35,10 +35,10 @@ def build(mode):
     return SpatialMemoryEngine(c)
 
 def run(mode, data):
-    t0 = time.time(); eng = build(mode)
+    t0 = time.time(); eng = build(mode); print(f"[{mode}] 建库开始 {len(data)} 块", flush=True)
     for i in range(0, len(data), 32):
         part = data[i:i + 32]
-        eng.add_many([t for _, t in part], metadata={"book": "datang"})
+        eng.add_many([t for _, t in part], metadata={"book": "datang"}); print(f"[{mode}] 已入库 {i + len(part)}", flush=True)
     tb = time.time() - t0; res = {}
     for q, text, ok in QS:
         hits = eng.search(text, top_k=5)
@@ -54,6 +54,7 @@ def answer(q, hits):
     try:
         sys.path.insert(0, os.path.join(ROOT, "datang", "work")); import llm
         ctx = "\n".join(f"[{i+1}] {h['text']}" for i, h in enumerate(hits))
+        os.environ["DATANG_DEADLINE"] = str(time.time() + 150)
         r = llm.generate(f"只根据下面检索到的小说片段回答问题，答不了就说“片段不足”。一句话。\n问题：{q}\n片段：\n{ctx}", role="track", tag="sme_ans")
         return r["text"].strip()[:200]
     except Exception as e:
