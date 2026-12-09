@@ -364,5 +364,29 @@
   "note": "第309章 监工换族重写修稿队列：新稿未过门槛，原稿保留",
   "at": "2026-12-10 00:55",
   "prefer": "groq,zai,modelscope"
+ },
+ "wuye:311": {
+  "fixed": false,
+  "note": "第311章 监工换族重写修稿队列：新稿未过门槛，原稿保留",
+  "at": "2026-12-10 01:09",
+  "prefer": "groq,zai,modelscope"
+ },
+ "wuye:314": {
+  "fixed": false,
+  "note": "第314章 监工换族重写修稿队列：新稿未过门槛，原稿保留",
+  "at": "2026-12-10 01:10",
+  "prefer": "groq,zai,modelscope"
+ },
+ "wuye:316": {
+  "fixed": false,
+  "note": "第316章 监工换族重写修稿队列：新稿未过门槛，原稿保留",
+  "at": "2026-12-10 01:13",
+  "prefer": "groq,zai,modelscope"
+ },
+ "wuye:319": {
+  "fixed": true,
+  "note": "第319章 监工换族重写修稿队列：已修",
+  "at": "2026-12-10 01:16",
+  "prefer": "groq,zai,modelscope"
  }
 }
