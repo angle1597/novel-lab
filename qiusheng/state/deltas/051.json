@@ -1,0 +1,111 @@
+{
+ "day": null,
+ "day_quote": "",
+ "people": [
+  {
+   "name": "宗铖",
+   "status": "在场",
+   "where": "海盗船",
+   "injury": "",
+   "quote": "宗铖把那个用油布层层包裹的小包递了出去。"
+  },
+  {
+   "name": "戴琳",
+   "status": "离园",
+   "where": "水厂",
+   "injury": "",
+   "quote": "“谢了，宗铖。”戴琳的声音从对讲机里传出来，透着劫后余生的疲惫。"
+  },
+  {
+   "name": "唐果",
+   "status": "在场",
+   "where": "海盗船",
+   "injury": "",
+   "quote": "唐果指着他的鼻子，语气焦躁。"
+  },
+  {
+   "name": "鲍大川",
+   "status": "在场",
+   "where": "海盗船",
+   "injury": "",
+   "quote": "鲍大川蹲在支架一侧，手里拿着磨亮的砂纸"
+  }
+ ],
+ "acts": [
+  {
+   "name": "宗铖",
+   "quote": "宗铖咬着牙，用身体重量压在拉马上。"
+  },
+  {
+   "name": "唐果",
+   "quote": "唐果指着他的鼻子，语气焦躁。"
+  },
+  {
+   "name": "鲍大川",
+   "quote": "鲍大川蹲在支架一侧，手里拿着磨亮的砂纸"
+  }
+ ],
+ "facilities": [
+  {
+   "name": "海盗船",
+   "level": 1,
+   "state": "损坏",
+   "quote": "等级1用途：摆动额定载客：每舱10人"
+  },
+  {
+   "name": "售票亭",
+   "level": null,
+   "state": "损坏",
+   "quote": "铆钉精准击中售票亭玻璃窗，在透明玻璃上留下清晰圆孔"
+  }
+ ],
+ "resources": [
+  {
+   "name": "零件",
+   "value": null,
+   "change": -1,
+   "why": "用于水厂紧急维修",
+   "quote": "XH-20型号轴承一枚，用于水厂紧急维修。"
+  }
+ ],
+ "items": [
+  {
+   "name": "XH-20特种轴承",
+   "holder": "戴琳",
+   "state": "用于紧急维修",
+   "quote": "XH-20型号轴承一枚，用于水厂紧急维修。"
+  },
+  {
+   "name": "次品轴承",
+   "holder": "海盗船",
+   "state": "带裂纹",
+   "quote": "他在晨光下观察那道裂纹。裂纹很细"
+  }
+ ],
+ "events": [
+  {
+   "name": "海盗船强行升级试乘",
+   "keys": [
+    "海盗船",
+    "升级",
+    "试乘"
+   ],
+   "once": true,
+   "quote": "海盗船QH-08，L1强行升级试乘完成。"
+  }
+ ],
+ "foreshadow_new": [
+  {
+   "quote": "由于震动过大，部分非承重铆钉存在崩飞风险"
+  }
+ ],
+ "foreshadow_closed": [],
+ "secrets_new": [],
+ "reveals": [],
+ "uses_knowledge": [],
+ "staff": {},
+ "dropped": [],
+ "fp": "a32ba42cd5c2",
+ "n": 51,
+ "at": "2026-12-10 06:07"
+}
