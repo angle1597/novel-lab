@@ -184,8 +184,27 @@
   "gates_after": []
  },
  "138": {
-  "draft_tries": 0,
-  "resets": 3
+  "score": 10,
+  "chars_before": 3058,
+  "index_before": 92,
+  "gates_before": [],
+  "issues": [
+   {
+    "type": "连贯性·提前写死",
+    "desc": "西装男在第138章写死，但细纲第289章仍要他出场，以细纲为准",
+    "quote": "西装男身体迅速褪色，最后化作一缕青烟消散，只留下一摊微弱的灰烬。",
+    "how": "把第138章西装男的死亡改成重伤/昏迷/被擒/逃走，保留本章冲突与代价；细纲安排的退场章才能写死"
+   }
+  ],
+  "fixed": true,
+  "tries": 1,
+  "light_rechecked": true,
+  "chars_after": 3037,
+  "index_after": 93,
+  "cont_sig": "5431aca5b384",
+  "cont_tries": 1,
+  "cont_sig_done": "5431aca5b384",
+  "gates_after": []
  },
  "140": {
   "draft_tries": 3,
