@@ -22,5 +22,29 @@
   "note": "第101章 监工换族重写仍未过：去味82<85",
   "at": "2026-12-09 18:51",
   "prefer": "groq,zai,modelscope"
+ },
+ "wuye:54": {
+  "fixed": false,
+  "note": "第54章 监工换族重写修稿队列：新稿未过门槛，原稿保留",
+  "at": "2026-12-09 18:52",
+  "prefer": "groq,zai,modelscope"
+ },
+ "wuye:58": {
+  "fixed": false,
+  "note": "第58章 监工换族重写仍未过：分句复读：“如果接受这种变相的捐赠”出现2次（删或换写法，别靠重复凑字数）",
+  "at": "2026-12-09 18:58",
+  "prefer": "groq,zai,modelscope"
+ },
+ "wuye:59": {
+  "fixed": false,
+  "note": "第59章 监工换族重写修稿队列：新稿未过门槛，原稿保留",
+  "at": "2026-12-09 19:05",
+  "prefer": "groq,zai,modelscope"
+ },
+ "wuye:70": {
+  "fixed": false,
+  "note": "第70章 监工换族重写仍未过：去味79<85",
+  "at": "2026-12-09 19:08",
+  "prefer": "groq,zai,modelscope"
  }
 }
