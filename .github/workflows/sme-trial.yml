@@ -1,0 +1,25 @@
+name: sme-trial
+# SME 记忆插件小试（2026-12-09）：装 jack66g/spatial-memory-engine，大唐前30章建库，检索两个已知错误场景，结果写 results/sme_trial.md。手动触发。
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+env:
+  GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+  GEMINI_API_KEY_2: ${{ secrets.GEMINI_API_KEY_2 }}
+  ZAI_API_KEY: ${{ secrets.ZAI_API_KEY }}
+  GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+jobs:
+  trial:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.11"}
+      - run: pip install -q "git+https://github.com/jack66g/spatial-memory-engine.git"
+      - run: python3 tools/sme_trial.py
+      - run: cat results/sme_trial.md >> "$GITHUB_STEP_SUMMARY"
+      - run: |
+          git config user.name hark-bot && git config user.email hark-bot@users.noreply.github.com
+          git add results/sme_trial.md && git commit -m "SME 小试结果" && bash tools/safe_push.sh -o results/sme_trial.md
