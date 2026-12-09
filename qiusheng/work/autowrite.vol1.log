@@ -521,3 +521,5 @@
 [12-09 21:29:24] llm ok ch40_draft zai/glm-4.5-flash 85秒
 [12-09 21:29:25] 第40章 体检(修0轮后): ok=False 去味指数=97 字数=2809
 [12-09 21:29:25] 第40章《纸条进门》定稿 2809字 去味指数97 用时1分
+[12-09 21:32:25] llm ok ch40_track zai/glm-4.5-flash 178秒
+[12-09 21:32:25] 追踪 JSON 解析失败: Expecting ':' delimiter: line 13 column 53 (char 588)
