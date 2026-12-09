@@ -292,5 +292,41 @@
   "note": "第240章 监工换族重写修稿队列：新稿未过门槛，原稿保留",
   "at": "2026-12-10 00:06",
   "prefer": "groq,zai,modelscope"
+ },
+ "wuye:258": {
+  "fixed": false,
+  "note": "第258章 监工换族重写修稿队列：新稿未过门槛，原稿保留",
+  "at": "2026-12-10 00:12",
+  "prefer": "groq,zai,modelscope"
+ },
+ "wuye:260": {
+  "fixed": false,
+  "note": "第260章 监工换族重写修稿队列：新稿未过门槛，原稿保留",
+  "at": "2026-12-10 00:18",
+  "prefer": "groq,zai,modelscope"
+ },
+ "wuye:266": {
+  "fixed": false,
+  "note": "第266章 监工换族重写修稿队列：新稿未过门槛，原稿保留",
+  "at": "2026-12-10 00:19",
+  "prefer": "groq,zai,modelscope"
+ },
+ "wuye:268": {
+  "fixed": false,
+  "note": "第268章 监工换族重写修稿队列：新稿未过门槛，原稿保留",
+  "at": "2026-12-10 00:37",
+  "prefer": "groq,zai,modelscope"
+ },
+ "wuye:269": {
+  "fixed": true,
+  "note": "第269章 监工换族重写修稿队列：已修",
+  "at": "2026-12-10 00:37",
+  "prefer": "groq,zai,modelscope"
+ },
+ "wuye:270": {
+  "fixed": false,
+  "note": "第270章 监工换族重写修稿队列：新稿未过门槛，原稿保留",
+  "at": "2026-12-10 00:44",
+  "prefer": "groq,zai,modelscope"
  }
 }
