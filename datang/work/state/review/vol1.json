@@ -849,7 +849,7 @@
   "index": 90
  },
  "39": {
-  "score": 10,
+  "score": 9,
   "chars_before": 3596,
   "issues": [
    {
@@ -859,12 +859,17 @@
     "how": "写清其余兵马去向（分兵/留守/战损），或按1200人写"
    }
   ],
-  "fixed": false,
-  "at": "2026-12-09 22:17",
-  "continuity": "连贯性修稿未采用",
+  "fixed": true,
+  "at": "2026-12-09 23:42",
+  "chars_after": 3334,
+  "deai": null,
+  "continuity": "已按连贯性问题单修",
+  "qc_fixed": [
+   "逐段修2段"
+  ],
   "qc_ok": true,
   "qc_left": "",
-  "index": 91
+  "index": 92
  },
  "40": {
   "score": 6,
