@@ -148,5 +148,29 @@
   "note": "第119章 监工换族重写修稿队列：已修",
   "at": "2026-12-09 22:29",
   "prefer": "groq,zai,modelscope"
+ },
+ "wuye:10": {
+  "fixed": false,
+  "note": "第10章 监工换族重写修稿队列：新稿未过门槛，原稿保留",
+  "at": "2026-12-09 22:46",
+  "prefer": "groq,zai,modelscope"
+ },
+ "wuye:18": {
+  "fixed": false,
+  "note": "第18章 监工换族重写修稿队列：新稿未过门槛，原稿保留",
+  "at": "2026-12-09 22:49",
+  "prefer": "groq,zai,modelscope"
+ },
+ "wuye:30": {
+  "fixed": false,
+  "note": "第30章 监工换族重写修稿队列：新稿未过门槛，原稿保留",
+  "at": "2026-12-09 22:49",
+  "prefer": "groq,zai,modelscope"
+ },
+ "wuye:33": {
+  "fixed": false,
+  "note": "第33章 监工换族重写修稿队列：新稿未过门槛，原稿保留",
+  "at": "2026-12-09 22:56",
+  "prefer": "groq,zai,modelscope"
  }
 }
