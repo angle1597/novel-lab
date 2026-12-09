@@ -608,9 +608,9 @@
   "resets": 1
  },
  "30": {
-  "score": 10,
-  "chars_before": 2803,
-  "index_before": 89,
+  "score": 9,
+  "chars_before": 3702,
+  "index_before": 87,
   "gates_before": [],
   "issues": [
    {
@@ -621,12 +621,12 @@
    }
   ],
   "fixed": false,
-  "tries": 1,
+  "tries": 2,
   "light_rechecked": true,
-  "chars_after": 3540,
-  "index_after": 87,
+  "cont_tries": 2,
   "cont_sig": "0015418176ee",
-  "cont_tries": 1,
+  "chars_after": 3140,
+  "index_after": 89,
   "gates_after": []
  },
  "31": {
