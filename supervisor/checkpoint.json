@@ -106,11 +106,13 @@
     "why": "排队等换族名额"
    },
    "154": {
-    "stage": "alt_requested",
+    "stage": "released",
     "at": 1796815174.4830651,
     "kind": "draft",
     "vol": 4,
-    "prefer": "groq,zai,modelscope"
+    "prefer": "groq,zai,modelscope",
+    "released_at": "2026-12-09 22:08",
+    "why": "换族重写仍未过：第154章 监工换族重写仍未过：禁用词3处"
    },
    "126": {
     "stage": "released",
@@ -215,32 +217,40 @@
     "why": "排队等换族名额"
    },
    "286": {
-    "stage": "alt_requested",
+    "stage": "released",
     "at": 1796824217.708338,
     "kind": "draft",
     "vol": 8,
-    "prefer": "groq,zai,modelscope"
+    "prefer": "groq,zai,modelscope",
+    "released_at": "2026-12-09 22:08",
+    "why": "换族重写仍未过：第286章 监工换族重写仍未过：字数1585；字数不足：1585字，需补到3000以上（扩写关键场景，不灌水）"
    },
    "285": {
-    "stage": "alt_requested",
+    "stage": "released",
     "at": 1796824217.7083497,
     "kind": "fixq",
     "vol": 8,
-    "prefer": "groq,zai,modelscope"
+    "prefer": "groq,zai,modelscope",
+    "released_at": "2026-12-09 22:08",
+    "why": "换族重写仍未过：第285章 监工换族重写修稿队列：新稿未过门槛，原稿保留"
    },
    "288": {
-    "stage": "alt_requested",
+    "stage": "released",
     "at": 1796824217.708359,
     "kind": "fixq",
     "vol": 8,
-    "prefer": "groq,zai,modelscope"
+    "prefer": "groq,zai,modelscope",
+    "released_at": "2026-12-09 22:08",
+    "why": "换族重写仍未过：第288章 监工换族重写修稿队列：新稿未过门槛，原稿保留"
    },
    "292": {
-    "stage": "alt_requested",
+    "stage": "released",
     "at": 1796824217.7083666,
     "kind": "fixq",
     "vol": 8,
-    "prefer": "groq,zai,modelscope"
+    "prefer": "groq,zai,modelscope",
+    "released_at": "2026-12-09 22:08",
+    "why": "换族重写仍未过：第292章 监工换族重写修稿队列：新稿未过门槛，原稿保留"
    },
    "299": {
     "stage": "waiting",
@@ -481,5 +491,5 @@
   148206106157,
   148206106519
  ],
- "updated_bj": "2026-12-09 21:50"
+ "updated_bj": "2026-12-09 22:08"
 }
