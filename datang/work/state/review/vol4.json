@@ -660,22 +660,11 @@
   "index": 93
  },
  "145": {
-  "score": 9,
-  "chars_before": 3533,
-  "issues": [
-   {
-    "type": "硬检",
-    "desc": "“说：”后面没加引号1处（如：账本上快速写道：【三斤量，五丈缺），对白用全角“”",
-    "how": ""
-   }
-  ],
-  "fixed": true,
-  "at": "2026-12-09 02:30",
-  "chars_after": 3489,
-  "deai": null,
-  "qc_fixed": [
-   "逐段修7段"
-  ],
+  "score": 10,
+  "chars_before": 3466,
+  "issues": [],
+  "fixed": false,
+  "at": "2026-12-10 23:10",
   "qc_ok": true,
   "qc_left": "",
   "index": 93
