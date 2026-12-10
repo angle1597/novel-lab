@@ -205,7 +205,10 @@ def vote(n, old, passed, gen_fams, deadline, tag):
         for j in judges[:3]:
             os.environ["LLM_PREFER"] = j
             try:
-                r = L.generate(p, role="track", deadline=deadline, tag=f"{tag}_vote_{j}", min_len=1)
+                # 12-10 18:20：LLM_PREFER 只调顺序，评委族熔断时会落回出方案的同族（多是 gemini）被跳过，
+                # 4 个补丁全是“评委都不可用”。改用 keep 把链限定在评委这一族，每位评委最多等 2 分钟。
+                r = L.generate(p, role="track", deadline=min(deadline, time.time() + 120), tag=f"{tag}_vote_{j}", min_len=1,
+                               keep=lambda pv, mm, j=j: pv == j)
             except Exception as e:
                 if type(e).__name__ != "LLMUnavailable": raise
                 continue
