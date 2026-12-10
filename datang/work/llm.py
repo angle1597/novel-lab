@@ -78,7 +78,7 @@ def chains():
     GF = [("gemini", m) for m in flash] if G else []
     GL = [("gemini", m) for m in lite] if G else []
     GE = [("gemini", m) for m in gemma] if G else []
-    ZA = [("zai", "glm-4.7-flash")] if Z else []
+    ZA = [("zai", "glm-4.7-flash"), ("zai", "glm-4.5-flash")] if Z else []   # 12-10 20:50：4.7 常 1302/1305，评委只剩 zai 时整票作废；4.5-flash 同 key 可用，接在后面兜底
     GQ = [("groq", "openai/gpt-oss-120b"), ("groq", "qwen/qwen3.8-27b")] if Q else []
     OR = [("openrouter", m) for m in ("google/gemma-4-31b-it:free", "nvidia/nemotron-3-ultra-550b-a55b:free", "google/gemma-4-26b-a4b-it:free")] if O else []
     MSC = [("modelscope", m) for m in MSM] if MS else []
