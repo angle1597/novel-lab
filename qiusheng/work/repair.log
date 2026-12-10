@@ -131,3 +131,17 @@
 [12-10 00:02:08] 第267章细纲修复：通过
 [12-10 00:03:54] llm ok detail_repair_271_0 zai/glm-4.5-flash 105秒
 [12-10 00:03:54] 第271章细纲修复：通过
+[12-10 00:05:49] llm ok detail_repair_272_0 zai/glm-4.5-flash 113秒
+[12-10 00:07:40] llm ok detail_repair_272_1 zai/glm-4.5-flash 110秒
+[12-10 00:08:47] llm ok detail_repair_272_2 gemini/gemma-4-26b-a4b-it 66秒
+[12-10 00:08:47] 第272章细纲修复：3轮仍剩2条，放行并记待精修
+[12-10 00:12:27] llm ok detail_repair_276_0 zai/glm-4.5-flash 219秒
+[12-10 00:14:07] llm ok detail_repair_276_1 zai/glm-4.5-flash 99秒
+[12-10 00:15:02] llm ok detail_repair_276_2 gemini/gemma-4-26b-a4b-it 55秒
+[12-10 00:15:03] 第276章细纲修复：3轮仍剩1条，放行并记待精修
+[12-10 00:16:48] llm ok detail_repair_292_0 zai/glm-4.5-flash 105秒
+[12-10 00:16:48] 第292章细纲修复：通过
+[12-10 00:19:11] llm ok detail_repair_293_0 zai/glm-4.5-flash 143秒
+[12-10 00:19:11] 第293章细纲修复：通过
+[12-10 00:21:35] llm ok detail_repair_300_0 zai/glm-4.5-flash 143秒
+[12-10 00:21:35] 第300章细纲修复：通过
