@@ -31,19 +31,11 @@
   "wf": "datang-main.yml",
   "run": 48518292477
  },
- "groq/openai/gpt-oss-120b": {
-  "until": 1796927240,
-  "why": "groq 日额度/余额",
-  "seen_bj": "2026-12-11 01:27",
-  "until_bj": "2026-12-11 02:27",
-  "wf": "datang-main.yml",
-  "run": 48599338679
- },
  "groq/qwen/qwen3.8-27b": {
-  "until": 1796927752,
+  "until": 1796931039,
   "why": "groq 日额度/余额",
-  "seen_bj": "2026-12-11 01:35",
-  "until_bj": "2026-12-11 02:35",
+  "seen_bj": "2026-12-11 02:30",
+  "until_bj": "2026-12-11 03:30",
   "wf": "datang-main.yml",
   "run": 48599338679
  },
@@ -60,6 +52,30 @@
   "why": "Gemini 日额度用完，熔到北京16:00重置",
   "seen_bj": "2026-12-11 01:44",
   "until_bj": "2026-12-11 16:04",
+  "wf": "datang-main.yml",
+  "run": 48599338679
+ },
+ "gemini/gemini-flash-lite-latest": {
+  "until": 1796976299,
+  "why": "Gemini 日额度用完，熔到北京16:00重置",
+  "seen_bj": "2026-12-11 02:00",
+  "until_bj": "2026-12-11 16:04",
+  "wf": "datang-main.yml",
+  "run": 48599338679
+ },
+ "gemini/gemini-3.5-flash-lite": {
+  "until": 1796976299,
+  "why": "Gemini 日额度用完，熔到北京16:00重置",
+  "seen_bj": "2026-12-11 02:10",
+  "until_bj": "2026-12-11 16:04",
+  "wf": "datang-main.yml",
+  "run": 48599338679
+ },
+ "groq/openai/gpt-oss-120b": {
+  "until": 1796930800,
+  "why": "groq 日额度/余额",
+  "seen_bj": "2026-12-11 02:26",
+  "until_bj": "2026-12-11 03:26",
   "wf": "datang-main.yml",
   "run": 48599338679
  }
