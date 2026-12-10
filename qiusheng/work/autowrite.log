@@ -7,3 +7,5 @@
 [12-10 01:20:59] llm ok state_fix17_0 gemini/gemma-4-26b-a4b-it 137秒
 [12-10 01:23:17] llm ok state_fix17_1 gemini/gemma-4-26b-a4b-it 137秒
 [12-10 01:25:28] llm ok state_fix17_2 gemini/gemma-4-31b-it 130秒
+[12-10 01:27:40] llm ok state_fix18_0 gemini/gemma-4-31b-it 128秒
+[12-10 01:32:53] llm ok state_fix18_1 gemini/gemma-4-31b-it 168秒
