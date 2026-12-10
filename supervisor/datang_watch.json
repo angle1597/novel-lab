@@ -42,8 +42,8 @@
    "fail_sig": "",
    "fails": 0,
    "seen_fail": 0,
-   "k": 1,
-   "dispatched": 1796850775.6411467,
+   "k": 2,
+   "dispatched": 1796878439.4989247,
    "alerted": "",
    "fail_kind": "",
    "scale": 1.0
@@ -68,5 +68,5 @@
   "e14019612d9a89408bef986e09e7c07d5be97a1a": true,
   "a753d0346d1c46739831e39341bd5974e46e6108": true
  },
- "line_sig": "e6f9b8565dc3"
+ "line_sig": "2ea771158923"
 }
