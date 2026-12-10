@@ -223,3 +223,6 @@
 [2026-12-10 12:26] 第36章状态修稿：3次不过，标待精修（正文不动）
 [2026-12-10 12:24] 抽取 state_201 gemini/gemma-4-26b-a4b-it
 [2026-12-10 12:37] 抽取 state_201 gemini/gemma-4-31b-it
+[2026-12-10 12:23] 抽取 state_122 zai/glm-4.5-flash
+[2026-12-10 12:25] 抽取 state_122 zai/glm-4.5-flash
+[2026-12-10 12:29] 抽取 state_122 gemini/gemma-4-31b-it
