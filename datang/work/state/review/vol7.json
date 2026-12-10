@@ -857,9 +857,15 @@
  "285": {
   "score": 9,
   "chars_before": 3504,
-  "issues": [],
+  "issues": [
+   {
+    "type": "details",
+    "desc": "The prompt mentioned the親兵 (personal guard) was at the dock and gave a report, but the text briefly mentions he was already kneeling/waiting in the transition from the previous chapter. The flow is acceptable but leans slightly on re-describing the arrival.",
+    "how": "No action needed; the narrative consistency remains within acceptable limits."
+   }
+  ],
   "fixed": false,
-  "at": "2026-12-09 20:24",
+  "at": "2026-12-11 07:37",
   "qc_ok": true,
   "qc_left": "",
   "index": 95
