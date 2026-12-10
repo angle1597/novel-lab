@@ -1,84 +1,4 @@
 {
- "groq/openai/gpt-oss-120b": {
-  "until": 1796899711,
-  "why": "groq 日额度/余额",
-  "seen_bj": "2026-12-10 17:48",
-  "until_bj": "2026-12-10 18:48",
-  "wf": "datang-main.yml",
-  "run": 48518292477
- },
- "modelscope/ZhipuAI/GLM-5.2": {
-  "until": 1796899713,
-  "why": "魔搭余额/日额度用完，整家熔 1 小时",
-  "seen_bj": "2026-12-10 17:48",
-  "until_bj": "2026-12-10 18:48",
-  "wf": "datang-main.yml",
-  "run": 48518292477
- },
- "modelscope/deepseek-ai/DeepSeek-V4-Pro-0813": {
-  "until": 1796899713,
-  "why": "魔搭余额/日额度用完，整家熔 1 小时",
-  "seen_bj": "2026-12-10 17:48",
-  "until_bj": "2026-12-10 18:48",
-  "wf": "datang-main.yml",
-  "run": 48518292477
- },
- "modelscope/Qwen/Qwen3.5-397B-A17B": {
-  "until": 1796899713,
-  "why": "魔搭余额/日额度用完，整家熔 1 小时",
-  "seen_bj": "2026-12-10 17:48",
-  "until_bj": "2026-12-10 18:48",
-  "wf": "datang-main.yml",
-  "run": 48518292477
- },
- "modelscope/deepseek-ai/DeepSeek-V4.1-Flash-1017": {
-  "until": 1796899713,
-  "why": "魔搭余额/日额度用完，整家熔 1 小时",
-  "seen_bj": "2026-12-10 17:48",
-  "until_bj": "2026-12-10 18:48",
-  "wf": "datang-main.yml",
-  "run": 48518292477
- },
- "modelscope/Qwen/Qwen3.5-122B-A10B": {
-  "until": 1796899713,
-  "why": "魔搭余额/日额度用完，整家熔 1 小时",
-  "seen_bj": "2026-12-10 17:48",
-  "until_bj": "2026-12-10 18:48",
-  "wf": "datang-main.yml",
-  "run": 48518292477
- },
- "modelscope/Qwen/Qwen3.8-27B": {
-  "until": 1796899713,
-  "why": "魔搭余额/日额度用完，整家熔 1 小时",
-  "seen_bj": "2026-12-10 17:48",
-  "until_bj": "2026-12-10 18:48",
-  "wf": "datang-main.yml",
-  "run": 48518292477
- },
- "modelscope/Qwen/Qwen3.8-Flash-Next": {
-  "until": 1796899713,
-  "why": "魔搭余额/日额度用完，整家熔 1 小时",
-  "seen_bj": "2026-12-10 17:48",
-  "until_bj": "2026-12-10 18:48",
-  "wf": "datang-main.yml",
-  "run": 48518292477
- },
- "modelscope/Qwen/Qwen3.5-35B-A3B": {
-  "until": 1796899713,
-  "why": "魔搭余额/日额度用完，整家熔 1 小时",
-  "seen_bj": "2026-12-10 17:48",
-  "until_bj": "2026-12-10 18:48",
-  "wf": "datang-main.yml",
-  "run": 48518292477
- },
- "groq/qwen/qwen3.8-27b": {
-  "until": 1796896906,
-  "why": "groq 日额度/余额",
-  "seen_bj": "2026-12-10 17:01",
-  "until_bj": "2026-12-10 18:01",
-  "wf": "datang-main.yml",
-  "run": 48505958998
- },
  "gemini/gemini-omni-1.2-flash": {
   "until": 1796976299,
   "why": "Gemini 日额度用完，熔到北京16:00重置",
@@ -108,6 +28,86 @@
   "why": "Gemini 日额度用完，熔到北京16:00重置",
   "seen_bj": "2026-12-10 18:22",
   "until_bj": "2026-12-11 16:04",
+  "wf": "datang-main.yml",
+  "run": 48518292477
+ },
+ "modelscope/ZhipuAI/GLM-5.2": {
+  "until": 1796900252,
+  "why": "魔搭余额/日额度用完，整家熔 1 小时",
+  "seen_bj": "2026-12-10 17:57",
+  "until_bj": "2026-12-10 18:57",
+  "wf": "datang-main.yml",
+  "run": 48518292477
+ },
+ "modelscope/deepseek-ai/DeepSeek-V4-Pro-0813": {
+  "until": 1796900252,
+  "why": "魔搭余额/日额度用完，整家熔 1 小时",
+  "seen_bj": "2026-12-10 17:57",
+  "until_bj": "2026-12-10 18:57",
+  "wf": "datang-main.yml",
+  "run": 48518292477
+ },
+ "modelscope/Qwen/Qwen3.5-397B-A17B": {
+  "until": 1796900252,
+  "why": "魔搭余额/日额度用完，整家熔 1 小时",
+  "seen_bj": "2026-12-10 17:57",
+  "until_bj": "2026-12-10 18:57",
+  "wf": "datang-main.yml",
+  "run": 48518292477
+ },
+ "modelscope/deepseek-ai/DeepSeek-V4.1-Flash-1017": {
+  "until": 1796900252,
+  "why": "魔搭余额/日额度用完，整家熔 1 小时",
+  "seen_bj": "2026-12-10 17:57",
+  "until_bj": "2026-12-10 18:57",
+  "wf": "datang-main.yml",
+  "run": 48518292477
+ },
+ "modelscope/Qwen/Qwen3.5-122B-A10B": {
+  "until": 1796900252,
+  "why": "魔搭余额/日额度用完，整家熔 1 小时",
+  "seen_bj": "2026-12-10 17:57",
+  "until_bj": "2026-12-10 18:57",
+  "wf": "datang-main.yml",
+  "run": 48518292477
+ },
+ "modelscope/Qwen/Qwen3.8-27B": {
+  "until": 1796900252,
+  "why": "魔搭余额/日额度用完，整家熔 1 小时",
+  "seen_bj": "2026-12-10 17:57",
+  "until_bj": "2026-12-10 18:57",
+  "wf": "datang-main.yml",
+  "run": 48518292477
+ },
+ "modelscope/Qwen/Qwen3.8-Flash-Next": {
+  "until": 1796900252,
+  "why": "魔搭余额/日额度用完，整家熔 1 小时",
+  "seen_bj": "2026-12-10 17:57",
+  "until_bj": "2026-12-10 18:57",
+  "wf": "datang-main.yml",
+  "run": 48518292477
+ },
+ "modelscope/Qwen/Qwen3.5-35B-A3B": {
+  "until": 1796900252,
+  "why": "魔搭余额/日额度用完，整家熔 1 小时",
+  "seen_bj": "2026-12-10 17:57",
+  "until_bj": "2026-12-10 18:57",
+  "wf": "datang-main.yml",
+  "run": 48518292477
+ },
+ "groq/qwen/qwen3.8-27b": {
+  "until": 1796902011,
+  "why": "groq 日额度/余额",
+  "seen_bj": "2026-12-10 18:26",
+  "until_bj": "2026-12-10 19:26",
+  "wf": "datang-main.yml",
+  "run": 48518292477
+ },
+ "groq/openai/gpt-oss-120b": {
+  "until": 1796902011,
+  "why": "groq 日额度/余额",
+  "seen_bj": "2026-12-10 18:26",
+  "until_bj": "2026-12-10 19:26",
   "wf": "datang-main.yml",
   "run": 48518292477
  }
