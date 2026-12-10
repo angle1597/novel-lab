@@ -1,11 +1,11 @@
 {
  "workflow": "datang-main",
  "part": "queue1",
- "chapter": 14,
- "done": 10,
- "note": "",
- "time": "2026-12-10 23:49:17",
- "ts": 1796917757,
- "run_id": "48575541466",
+ "chapter": 1,
+ "done": 1,
+ "note": "开工",
+ "time": "2026-12-11 00:59:10",
+ "ts": 1796921950,
+ "run_id": "48599338679",
  "job": "queue"
 }
