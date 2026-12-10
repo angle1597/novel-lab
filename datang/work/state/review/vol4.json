@@ -390,14 +390,10 @@
  },
  "134": {
   "score": 10,
-  "chars_before": 3243,
+  "chars_before": 3163,
   "issues": [],
   "fixed": false,
-  "at": "2026-12-08 20:52",
-  "qc_fixed": [
-   "合并碎段/去重句",
-   "逐段修4段"
-  ],
+  "at": "2026-12-10 23:10",
   "qc_ok": true,
   "qc_left": "",
   "index": 93
