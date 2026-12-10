@@ -1776,3 +1776,25 @@
 [12-11 05:24:43] 模型 rq268_qt2_180_j0 → gemini#2/gemini-3.1-flash-lite finish=STOP
 [12-11 05:24:52] 模型 rq268_e2_edit0 → gemini#2/gemini-3.1-flash-lite finish=STOP
 [12-11 05:24:52] 第268章 评分9 字数3474→3506 已修；苏我赤狛在第268章写死，但细纲第269、270章仍要他出场，以细纲为准；引号外出现第一/二人称15句（如：一名浑身是血的苏我氏亲信跌跌撞撞冲进来，跪伏｜；部分动作描写（如赤狛吼叫与亲信退下）略显机械，过渡到战乱场面的节奏可以更紧凑。
+[12-11 05:24:54] ===== 待修队列 第269章 第1次（完整复核）：连贯对账：官职倒退：第249章“陆兴汉没去捡。他看着手指上沾满的黑色碳粉，指甲缝里嵌着一道洗不掉的划痕。”与第269章“陆兴汉把防潮皮袋往怀里揣了揣。”矛盾（陆
+[12-11 05:25:01] 模型 rv269_j0 → gemini#2/gemini-3.1-flash-lite finish=STOP
+[12-11 05:25:01] 第269章 质检第1轮未过：['对白：引号外出现第一/二人称2句（如：难波宫的守军被苏我赤狛带走了一半精锐去搞政变｜那是苏我氏的私邸。），多半是漏了引号的对白，补上全角“”']
+[12-11 05:25:05] 模型 rq269_qt0_0_j0 → gemini#2/gemini-3.1-flash-lite finish=STOP
+[12-11 05:25:10] 模型 rq269_qt0_12_j0 → gemini#2/gemini-3.1-flash-lite finish=STOP
+[12-11 05:25:15] 模型 rq269_qt0_24_j0 → gemini/gemini-3.1-flash-lite finish=STOP
+[12-11 05:25:20] 模型 rq269_qt0_36_j0 → gemini/gemini-3.1-flash-lite finish=STOP
+[12-11 05:25:27] 模型 rq269_qt0_48_j0 → gemini#2/gemini-3.1-flash-lite-preview finish=STOP
+[12-11 05:25:34] 模型 rq269_qt0_60_j0 → gemini#2/gemini-3.1-flash-lite-preview finish=STOP
+[12-11 05:25:40] 模型 rq269_qt0_72_j0 → gemini#2/gemini-3.1-flash-lite-preview finish=STOP
+[12-11 05:25:44] 模型 rq269_qt0_84_j0 → gemini#2/gemini-3.1-flash-lite-preview finish=STOP
+[12-11 05:25:49] 模型 rq269_qt0_96_j0 → gemini#2/gemini-3.1-flash-lite-preview finish=STOP
+[12-11 05:25:55] 模型 rq269_qt0_108_j0 → gemini#2/gemini-3.1-flash-lite-preview finish=STOP
+[12-11 05:26:03] 模型 rq269_qt0_120_j0 → gemini#2/gemini-3.1-flash-lite-preview finish=STOP
+[12-11 05:26:07] 模型 rq269_qt0_132_j0 → gemini#2/gemini-3.1-flash-lite-preview finish=STOP
+[12-11 05:26:13] 模型 rq269_qt0_144_j0 → gemini#2/gemini-3.1-flash-lite-preview finish=STOP
+[12-11 05:26:20] 模型 rq269_qt0_156_j0 → gemini#2/gemini-3.1-flash-lite-preview finish=STOP
+[12-11 05:26:25] 模型 rq269_qt0_168_j0 → gemini#2/gemini-3.1-flash-lite-preview finish=STOP
+[12-11 05:26:32] 模型 rq269_qt0_180_j0 → gemini#2/gemini-3.1-flash-lite-preview finish=STOP
+[12-11 05:26:36] 模型 rq269_qt0_192_j0 → gemini#2/gemini-3.1-flash-lite-preview finish=STOP
+[12-11 05:26:41] 模型 rq269_qt0_204_j0 → gemini#2/gemini-3.1-flash-lite-preview finish=STOP
+[12-11 05:26:41] 第269章 评分9 字数3456 修稿未采用；引号外出现第一/二人称2句（如：难波宫的守军被苏我赤狛带走了一半精锐去搞政变｜那
