@@ -1840,3 +1840,28 @@
 [12-11 05:33:02] ===== 待修队列 第272章 第1次（完整复核）：连贯对账：时间倒流：第271章“二月的难波港，海风里裹着没散透的寒气。”与第272章“大唐扶桑都督府今日落成，旨在为诸位立规矩，而非断绝生路。”矛盾（第271章
 [12-11 05:33:04] 模型 rv272_j0 → gemini/gemini-3.1-flash-lite finish=STOP
 [12-11 05:33:04] 第272章 评分9 字数3688 通过；在描述中提到'陆兴汉用炭条补全的海东地形图'和'重重写下扶桑都督府五个字'，但前
+[12-11 05:33:06] ===== 待修队列 第273章 第1次（完整复核）：连贯对账：时间倒流：第271章“二月的难波港，海风里裹着没散透的寒气。”与第273章“明光铠上的熟铁甲片在二月的冷日下泛着幽光。”矛盾（第271章已是648年2
+[12-11 05:33:09] 模型 rv273_j0 → gemini/gemini-3.1-flash-lite finish=STOP
+[12-11 05:35:34] 第273章 质检第1轮未过：['对白：引号外出现第一/二人称2句（如：在他身侧，那些曾经依附于苏我氏的西国豪族首领｜苏我赤狛的尸身还没凉透，难波宫外的破口还没补），多半是漏了引号的对白，补上全角“”']
+[12-11 05:35:36] 模型 rq273_p0_0_j0 → gemini#2/gemini-3.1-flash-lite finish=STOP
+[12-11 05:35:38] 模型 rq273_qt0_0_j0 → gemini#2/gemini-3.1-flash-lite finish=STOP
+[12-11 05:35:44] 模型 rq273_qt0_12_j0 → gemini#2/gemini-3.1-flash-lite finish=STOP
+[12-11 05:35:45] 模型 rq273_qt0_24_j0 → gemini#2/gemini-3.1-flash-lite finish=STOP
+[12-11 05:35:47] 模型 rq273_qt0_36_j0 → gemini#2/gemini-3.1-flash-lite finish=STOP
+[12-11 05:35:49] 模型 rq273_qt0_48_j0 → gemini#2/gemini-3.1-flash-lite finish=STOP
+[12-11 05:35:50] 模型 rq273_qt0_60_j0 → gemini#2/gemini-3.1-flash-lite finish=STOP
+[12-11 05:35:52] 模型 rq273_qt0_72_j0 → gemini#2/gemini-3.1-flash-lite finish=STOP
+[12-11 05:35:54] 模型 rq273_qt0_84_j0 → gemini#2/gemini-3.1-flash-lite finish=STOP
+[12-11 05:35:55] 模型 rq273_qt0_96_j0 → gemini#2/gemini-3.1-flash-lite finish=STOP
+[12-11 05:35:55] 第273章 质检第2轮未过：['对白：引号外出现第一/二人称2句（如：在他身侧，那些曾经依附于苏我氏的西国豪族首领｜苏我赤狛的尸身还没凉透，难波宫外的破口还没补），多半是漏了引号的对白，补上全角“”']
+[12-11 05:35:57] 模型 rq273_qt1_0_j0 → gemini#2/gemini-3.1-flash-lite finish=STOP
+[12-11 05:35:58] 模型 rq273_qt1_12_j0 → gemini#2/gemini-3.1-flash-lite finish=STOP
+[12-11 05:36:00] 模型 rq273_qt1_24_j0 → gemini#2/gemini-3.1-flash-lite finish=STOP
+[12-11 05:36:01] 模型 rq273_qt1_36_j0 → gemini#2/gemini-3.1-flash-lite finish=STOP
+[12-11 05:36:03] 模型 rq273_qt1_48_j0 → gemini#2/gemini-3.1-flash-lite finish=STOP
+[12-11 05:36:05] 模型 rq273_qt1_60_j0 → gemini/gemini-3.1-flash-lite finish=STOP
+[12-11 05:36:11] 模型 rq273_qt1_72_j0 → gemini/gemini-3.1-flash-lite finish=STOP
+[12-11 05:36:17] 模型 rq273_qt1_84_j0 → gemini/gemini-3.1-flash-lite finish=STOP
+[12-11 05:36:24] 模型 rq273_qt1_96_j0 → gemini/gemini-3.1-flash-lite finish=STOP
+[12-11 05:37:13] 模型 rq273_e1_edit0 → gemini/gemini-3.1-flash-lite finish=STOP
+[12-11 05:37:13] 第273章 评分9 字数3357→3396 已修；引号外出现第一/二人称2句（如：在他身侧，那些曾经依附于苏我氏的西国豪族首领｜苏；在描述中大兄皇子宣读条例时，部分用词（如‘声波随寒风掠过’）略显现代抽象，带有少
