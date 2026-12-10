@@ -11,3 +11,4 @@
 - 2026-12-10 08:21｜walk 疑点0/真0/待裁0｜已抽340章 走查0遍｜待重修25条(repair 25)｜通读读到80/320(第1遍)｜冷读45章｜召回65%｜补丁0｜story-walk=在跑(无进展102分) cold-reader=success(无进展236分) eval-recall=success(无进展102分) full-reader=在跑 datang-main=在跑
 - 2026-12-10 09:13｜walk 疑点0/真0/待裁0｜已抽340章 走查0遍｜待重修27条(repair 28)｜通读读到120/320(第1遍)｜冷读45章｜召回65%｜补丁0｜story-walk=在跑(无进展154分) cold-reader=success(无进展287分) eval-recall=success(无进展154分) full-reader=在跑 datang-main=在跑
 - 2026-12-10 09:29｜walk 疑点0/真0/待裁0｜已抽346章 走查0遍｜待重修27条(repair 28)｜通读读到120/320(第1遍)｜冷读45章｜召回95%｜补丁0｜story-walk=failure(连败1) cold-reader=success(无进展304分) eval-recall=success full-reader=在跑(无进展16分) datang-main=在跑(无进展16分)｜动作：story-walk：失败（ledger/ledger，第 1 次），换模型族 → 重派 {'book': 'datang', 'mode': 'full', 'chain': 'true'}
+- 2026-12-10 09:36｜walk 疑点0/真0/待裁0｜已抽346章 走查0遍｜待重修27条(repair 28)｜通读读到120/320(第1遍)｜冷读45章｜召回95%｜补丁0｜story-walk=在跑(连败1) cold-reader=success(无进展311分) eval-recall=success full-reader=在跑(无进展23分) datang-main=在跑(无进展23分)
