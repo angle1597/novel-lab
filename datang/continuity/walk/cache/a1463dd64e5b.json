@@ -1,0 +1,75 @@
+{
+ "v": 1,
+ "n": 28,
+ "fp": "a1463dd64e5b",
+ "at": "2026-12-10 22:05",
+ "model": "gemini/gemini-flash-lite-latest",
+ "dropped": 0,
+ "total": 7,
+ "time": [],
+ "people": [
+  {
+   "name": "陆兴汉",
+   "present": true,
+   "status": "活",
+   "title": "队正",
+   "title_change": "无",
+   "quote": "陆兴汉连滚带爬地往外撤。",
+   "pos": 0.023
+  },
+  {
+   "name": "王铁柱",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "王铁柱正跟一个沉重粮袋较劲。",
+   "pos": 0.125
+  },
+  {
+   "name": "牛黑子",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "牛黑子正扛着一袋沙土往火里冲，那袋子临时缝的，里头的沙子渗出不少。",
+   "pos": 0.178
+  },
+  {
+   "name": "薛仁贵",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "薛仁贵穿着一身染血的白袍，胯下战马疾驰如龙。",
+   "pos": 0.245
+  },
+  {
+   "name": "阿史那莫贺",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "阿史那莫贺从雪堆里翻出来，大腿被敌人的短矛扎了个对穿。",
+   "pos": 0.432
+  },
+  {
+   "name": "老秦头",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "老秦头颤巍巍地走过来，脚下的靴子踩在焦黑的木炭上，发出咯吱咯吱的响声。",
+   "pos": 0.69
+  }
+ ],
+ "troops": [],
+ "events": [],
+ "foreshadow": [
+  {
+   "quote": "明日拂晓，某为你打头阵，咱们直接把那城墙给撕开。",
+   "note": "薛仁贵说明日破城",
+   "pos": 0.844
+  }
+ ]
+}

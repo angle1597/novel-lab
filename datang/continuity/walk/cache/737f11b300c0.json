@@ -1,0 +1,90 @@
+{
+ "v": 1,
+ "n": 1,
+ "fp": "737f11b300c0",
+ "at": "2026-12-10 22:02",
+ "model": "zai/glm-4.7-flash",
+ "dropped": 4,
+ "total": 14,
+ "time": [
+  {
+   "quote": "今儿是六月二十，雨下个不停。",
+   "reign": "贞观",
+   "year": 19,
+   "now": true,
+   "pos": 0.278
+  }
+ ],
+ "people": [
+  {
+   "name": "九郎",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "九郎在草窠里瞄见那人",
+   "pos": 0.58
+  },
+  {
+   "name": "火长",
+   "present": true,
+   "status": "死",
+   "title": "火长",
+   "title_change": "无",
+   "quote": "火长仰面躺在泥泞里，脑袋正中赫然插着支秃羽箭",
+   "pos": 0.934
+  },
+  {
+   "name": "陆承业",
+   "present": true,
+   "status": "活",
+   "title": "旅帅",
+   "title_change": "无",
+   "quote": "陆承业冷笑勒令死守原位",
+   "pos": 0.97
+  }
+ ],
+ "troops": [
+  {
+   "commander": "陆兴汉",
+   "count": 31,
+   "scope": "分队",
+   "reason": "无",
+   "quote": "清点下来，一共三十一人。",
+   "pos": 0.238
+  }
+ ],
+ "events": [
+  {
+   "kind": "其他",
+   "target": "洼地营地",
+   "now": true,
+   "quote": "陆承业下令放火烧了洼地的空营棚。",
+   "pos": 0.703
+  },
+  {
+   "kind": "其他",
+   "target": "安市城外",
+   "now": true,
+   "quote": "一片由火把汇成的赤红火线",
+   "pos": 0.87
+  }
+ ],
+ "foreshadow": [
+  {
+   "quote": "这牌子不是折冲府的番号。",
+   "note": "身份异常",
+   "pos": 0.19
+  },
+  {
+   "quote": "明日高句丽十五万援军便至。",
+   "note": "十五万大军将至",
+   "pos": 0.888
+  },
+  {
+   "quote": "这厮是在找替死鬼断后。",
+   "note": "兄长是敌人",
+   "pos": 0.663
+  }
+ ]
+}

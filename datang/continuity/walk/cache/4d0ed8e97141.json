@@ -1,0 +1,75 @@
+{
+ "v": 1,
+ "n": 103,
+ "fp": "4d0ed8e97141",
+ "at": "2026-12-10 22:01",
+ "model": "gemini/gemini-3.5-flash-lite",
+ "dropped": 0,
+ "total": 7,
+ "time": [],
+ "people": [
+  {
+   "name": "陆兴汉",
+   "present": true,
+   "status": "活",
+   "title": "都尉",
+   "title_change": "无",
+   "quote": "陆兴汉站在裂缝外，耳根子还在嗡嗡作响。",
+   "pos": 0.022
+  },
+  {
+   "name": "薛仁贵",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "薛仁贵已经如同一头白色的猛虎般躬身窜进了那道仅容两人并肩通过的城门裂缝。",
+   "pos": 0.017
+  },
+  {
+   "name": "老秦头",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "在老秦头的带领下，这些人将此次战斗视作一次紧急的工期抢修。",
+   "pos": 0.08
+  },
+  {
+   "name": "阿史那莫贺",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "阿史那莫贺正骑在马上，手里攥着一把弯刀，眼神中满是渴望。",
+   "pos": 0.349
+  },
+  {
+   "name": "崔砚",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "他看向身边的崔砚。这个十六岁的小书生此刻脸色惨白",
+   "pos": 0.784
+  }
+ ],
+ "troops": [
+  {
+   "commander": "阿史那莫贺",
+   "count": 200,
+   "scope": "分队",
+   "reason": "补充",
+   "quote": "莫贺大吼一声，指挥着两百名突厥骑兵全部弃马。",
+   "pos": 0.383
+  }
+ ],
+ "events": [],
+ "foreshadow": [
+  {
+   "quote": "都尉！城内禁卫军溃散了，北门那边出了乱子！",
+   "note": "北门出现乱子",
+   "pos": 1.0
+  }
+ ]
+}

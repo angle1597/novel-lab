@@ -1,0 +1,79 @@
+{
+ "v": 1,
+ "n": 125,
+ "fp": "46fdd1f08404",
+ "at": "2026-12-10 22:03",
+ "model": "gemini#2/gemini-3.5-flash-lite",
+ "dropped": 0,
+ "total": 8,
+ "time": [
+  {
+   "quote": "次日黎明，雨势渐歇，平壤城外寒气逼人。",
+   "reign": "",
+   "year": 0,
+   "month": 0,
+   "now": true,
+   "pos": 0.879
+  }
+ ],
+ "people": [
+  {
+   "name": "陆兴汉",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "陆兴汉伸出一根手指，在老秦头满是老茧的手背上点了点。",
+   "pos": 0.034
+  },
+  {
+   "name": "老秦头",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "老秦头蹲在投石机旁，手里捧着特制的铁罐。",
+   "pos": 0.011
+  },
+  {
+   "name": "李勣",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "李勣骑着马在几步开外停下，身上的明光铠反射着冷光。",
+   "pos": 0.191
+  }
+ ],
+ "troops": [
+  {
+   "commander": "陆兴汉",
+   "count": 1000,
+   "scope": "分队",
+   "reason": "补充",
+   "quote": "此次行动他临时接管了白衣先锋营，调度千人规模的兵力。",
+   "pos": 0.901
+  }
+ ],
+ "events": [
+  {
+   "kind": "攻占",
+   "target": "平壤城外城",
+   "now": true,
+   "quote": "轰隆隆，那扇厚重的楠木城门连带着门钉和门框，被硬生生地炸飞了。",
+   "pos": 0.39
+  }
+ ],
+ "foreshadow": [
+  {
+   "quote": "先造一千个罐子。先把平壤城给扒了皮。",
+   "note": "量产千个火药罐",
+   "pos": 0.794
+  },
+  {
+   "quote": "进入城内后，巷战和内部掩体的清理将是另一种完全不同的算计。",
+   "note": "准备城内巷战",
+   "pos": 0.924
+  }
+ ]
+}

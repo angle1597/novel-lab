@@ -1,0 +1,91 @@
+{
+ "v": 1,
+ "n": 179,
+ "fp": "5fed52a28a0d",
+ "at": "2026-12-10 22:02",
+ "model": "gemini#2/gemini-3.5-flash-lite",
+ "dropped": 0,
+ "total": 9,
+ "time": [],
+ "people": [
+  {
+   "name": "陆兴汉",
+   "present": true,
+   "status": "活",
+   "title": "长史",
+   "title_change": "无",
+   "quote": "陆兴汉披着一件灰布面子的羊皮短袄，蹲在覆满积雪的废弃石碾子旁。",
+   "pos": 0.044
+  },
+  {
+   "name": "薛仁贵",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "蹲在他身旁的薛仁贵正低头系紧手腕上的护臂。",
+   "pos": 0.123
+  },
+  {
+   "name": "牛黑子",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "牛黑子领着几十名身材魁梧的折冲府汉子蹲在林子边缘。",
+   "pos": 0.226
+  },
+  {
+   "name": "阿史那莫贺",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "阿史那莫贺猫着腰从外围潜了回来。",
+   "pos": 0.253
+  },
+  {
+   "name": "金庾信",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "新罗大将金庾信披着猩红色的斗篷，骑在战马之上。",
+   "pos": 0.84
+  }
+ ],
+ "troops": [
+  {
+   "commander": "薛仁贵",
+   "count": 200,
+   "scope": "分队",
+   "reason": "无",
+   "quote": "白衣营二百人，每个人带两日干粮、一竹筒冷开水。",
+   "pos": 0.08
+  },
+  {
+   "commander": "牛黑子",
+   "count": 300,
+   "scope": "分队",
+   "reason": "补充",
+   "quote": "在他身后，三百名持长刀与重斧的折冲府兵发出一阵呼喊，顺着炸开的城楼缺口涌入。",
+   "pos": 0.743
+  }
+ ],
+ "events": [
+  {
+   "kind": "攻占",
+   "target": "泗沘城南门",
+   "now": true,
+   "quote": "泗沘城南门的木质城门连同下方的半座水门基石，在火药产生的定向冲击力下彻底崩裂。",
+   "pos": 0.522
+  }
+ ],
+ "foreshadow": [
+  {
+   "note": "新罗畏惧大唐不敢生异心",
+   "quote": "金庾信在心里发誓，只要这陆兴汉在海东一日，新罗便绝不能生出半点与大唐对抗的异心。",
+   "pos": 0.94
+  }
+ ]
+}

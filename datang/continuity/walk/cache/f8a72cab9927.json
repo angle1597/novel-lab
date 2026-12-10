@@ -1,0 +1,108 @@
+{
+ "v": 1,
+ "n": 9,
+ "fp": "f8a72cab9927",
+ "at": "2026-12-10 22:05",
+ "model": "gemini/gemini-3.5-flash-lite",
+ "dropped": 0,
+ "total": 11,
+ "time": [],
+ "people": [
+  {
+   "name": "老秦头",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "老秦头把铁铲往烂泥里一戳。",
+   "pos": 0.038
+  },
+  {
+   "name": "牛黑子",
+   "present": true,
+   "status": "重伤",
+   "title": "",
+   "title_change": "无",
+   "quote": "牛黑子没接茬。他蹲在土沟边上翻找那块丢了的枣木牌子。",
+   "pos": 0.069
+  },
+  {
+   "name": "阿史那莫贺",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "阿史那莫贺蹲在旁边磨刀。",
+   "pos": 0.086
+  },
+  {
+   "name": "陆兴汉",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "陆兴汉没心思管他们吵嘴。他趴在斜坡底下的洼地里。",
+   "pos": 0.125
+  },
+  {
+   "name": "崔砚",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "崔砚声音直打颤，指着头顶上方的土台子。",
+   "pos": 0.225
+  },
+  {
+   "name": "李道宗",
+   "present": true,
+   "status": "活",
+   "title": "江夏王",
+   "title_change": "无",
+   "quote": "李道宗骑着马在远处大声呵斥。",
+   "pos": 0.383
+  }
+ ],
+ "troops": [
+  {
+   "commander": "陆兴汉",
+   "count": 57,
+   "scope": "分队",
+   "reason": "无",
+   "quote": "短柄铁铲五十七把，完好率不到八成。",
+   "pos": 0.148
+  },
+  {
+   "commander": "陆兴汉",
+   "count": 30,
+   "scope": "分队",
+   "reason": "无",
+   "quote": "三十多个残兵歪歪扭扭地顺着滑溜溜的泥坡往上冲。",
+   "pos": 0.47
+  },
+  {
+   "commander": "陆兴汉",
+   "count": 20000,
+   "scope": "全军",
+   "reason": "无",
+   "quote": "高句丽人要是占了土山顶，架起抛石机，咱这几万人的中军大帐就是个现成的靶子！",
+   "pos": 0.414
+  }
+ ],
+ "events": [
+  {
+   "kind": "其他",
+   "target": "土山",
+   "now": true,
+   "quote": "整座土山的南侧斜坡就像蒸过头的发糕从中间裂开。十几万斛吸饱了雨水的黄土轰然塌陷。",
+   "pos": 0.282
+  }
+ ],
+ "foreshadow": [
+  {
+   "quote": "这仗再拖下去，别说打扶桑，连洛阳老家的杂货铺都快记不起名字了。",
+   "note": "粮草不足将影响远征",
+   "pos": 0.167
+  }
+ ]
+}

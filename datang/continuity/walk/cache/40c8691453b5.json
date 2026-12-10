@@ -1,0 +1,128 @@
+{
+ "v": 1,
+ "n": 22,
+ "fp": "40c8691453b5",
+ "at": "2026-12-10 22:05",
+ "model": "gemini#2/gemini-3.5-flash-lite",
+ "dropped": 0,
+ "total": 13,
+ "time": [],
+ "people": [
+  {
+   "name": "傅伏爱",
+   "present": true,
+   "status": "活",
+   "title": "都尉",
+   "title_change": "无",
+   "quote": "傅伏爱正坐在中军帐里。",
+   "pos": 0.04
+  },
+  {
+   "name": "陆兴汉",
+   "present": true,
+   "status": "活",
+   "title": "队正",
+   "title_change": "无",
+   "quote": "此时的山脚下，陆兴汉蹲在刨了一半的泄水沟旁。",
+   "pos": 0.134
+  },
+  {
+   "name": "牛黑子",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "牛黑子把车轴往泥里一顿，抹了一把脸上的汗。",
+   "pos": 0.183
+  },
+  {
+   "name": "崔砚",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "崔砚抱着一捆干草跌跌撞撞跑过来。",
+   "pos": 0.24
+  },
+  {
+   "name": "杨城主",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "杨城主亲自引着数百名精锐死士，顺着这道泥石斜坡杀出。",
+   "pos": 0.348
+  },
+  {
+   "name": "阿史那莫贺",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "阿史那莫贺，守住左翼！",
+   "pos": 0.512
+  },
+  {
+   "name": "老秦头",
+   "present": true,
+   "status": "重伤",
+   "title": "",
+   "title_change": "无",
+   "quote": "老秦头庞大的身躯晃了晃，手里攥着的铁锸当啷落地。",
+   "pos": 0.695
+  },
+  {
+   "name": "李世民",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "御营高台上，李世民骑在白马背上，阴沉着脸看着土山方向的惨烈厮杀。",
+   "pos": 0.806
+  },
+  {
+   "name": "李勣",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "李勣在一旁躬身道。",
+   "pos": 0.837
+  },
+  {
+   "name": "杨万春",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "此时，杨万春已经在夺占的土山顶端点起了烽火。",
+   "pos": 0.976
+  }
+ ],
+ "troops": [
+  {
+   "commander": "陆兴汉",
+   "count": 20,
+   "scope": "分队",
+   "reason": "无",
+   "quote": "陆兴汉带着本部二十来个残兵，借着事先挖好的三条泄水沟，还有死死钉入冻土的松木桩，抗住了第一波泥石流的冲击。",
+   "pos": 0.489
+  }
+ ],
+ "events": [
+  {
+   "kind": "其他",
+   "target": "安市城东南女墙",
+   "now": true,
+   "quote": "泥土带着雷霆万钧之势向前倾倒，像一头被剥了皮的巨兽，狠狠砸向安市城的东南女墙。",
+   "pos": 0.031
+  }
+ ],
+ "foreshadow": [
+  {
+   "quote": "在土山崩塌露出的大片深土断层中，被泥水冲刷得干干净净的峭壁上，露出一堵深埋于地底数十尺的无字青砖墙。",
+   "note": "地下藏有神秘古墙",
+   "pos": 0.95
+  }
+ ]
+}

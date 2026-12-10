@@ -1,0 +1,66 @@
+{
+ "v": 1,
+ "n": 250,
+ "fp": "3f5775068fe2",
+ "at": "2026-12-10 22:02",
+ "model": "gemini/gemma-4-31b-it",
+ "dropped": 0,
+ "total": 6,
+ "time": [],
+ "people": [
+  {
+   "name": "陆兴汉",
+   "present": true,
+   "status": "活",
+   "title": "队正",
+   "title_change": "无",
+   "quote": "陆兴汉蹲在湿漉漉的沙地上。他手里攥着一根削尖的细木条。",
+   "pos": 0.014
+  },
+  {
+   "name": "崔砚",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "崔砚蹲在旁边。他怀里紧紧抱着那本蓝皮账本",
+   "pos": 0.036
+  },
+  {
+   "name": "薛仁贵",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "薛仁贵不知何时站在身后，他穿着一身洗得发白的白衣",
+   "pos": 0.289
+  },
+  {
+   "name": "牛黑子",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "牛黑子从海边跑了回来，脚上沾满了黑色的烂泥。",
+   "pos": 0.4
+  }
+ ],
+ "troops": [
+  {
+   "commander": "陆兴汉",
+   "count": 2000,
+   "scope": "全军",
+   "reason": "无",
+   "quote": "直觉能让你一个人砍翻一百个人，但不能让两千个人在箭雨中安全登陆",
+   "pos": 0.362
+  }
+ ],
+ "events": [],
+ "foreshadow": [
+  {
+   "quote": "三日之约，即是大唐剑锋直指扶桑的生死线。",
+   "note": "三日后发起登陆总攻",
+   "pos": 0.995
+  }
+ ]
+}

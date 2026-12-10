@@ -1,0 +1,66 @@
+{
+ "v": 1,
+ "n": 15,
+ "fp": "5cf28be29684",
+ "at": "2026-12-10 22:05",
+ "model": "gemini/gemini-3.5-flash-lite",
+ "dropped": 0,
+ "total": 6,
+ "time": [],
+ "people": [
+  {
+   "name": "薛仁贵",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "薛仁贵的白袍上已经溅了三道乌黑的血槽，他单手勒缰，右手铁胎弓挽如满月。",
+   "pos": 0.01
+  },
+  {
+   "name": "陆兴汉",
+   "present": true,
+   "status": "活",
+   "title": "队正",
+   "title_change": "无",
+   "quote": "陆兴汉趴在一截矮墙后头，手里捏着两根从老秦头那儿顺来的旧桐木尺。",
+   "pos": 0.103
+  },
+  {
+   "name": "牛黑子",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "旁边牛黑子正蹲在地上磨一把豁了口的横刀，刺耳的滋滋声刮得人牙酸。",
+   "pos": 0.129
+  },
+  {
+   "name": "崔砚",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "崔砚跪在泥地里，手里握着个秃了毫的狼毫笔，在蓝皮账本上划拉着。",
+   "pos": 0.191
+  },
+  {
+   "name": "老秦头",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "老秦头正带着几个工匠兵围着抛石机转悠。",
+   "pos": 0.225
+  }
+ ],
+ "troops": [],
+ "events": [],
+ "foreshadow": [
+  {
+   "quote": "整座安市城的肃杀之气全聚了过来。他冷漠地朝陆兴汉的阵地望了一眼，目光如刀。城内几个被抓来的唐民俘虏缩在墙角，低声哆嗦着传语。“那是杨城主……”",
+   "note": "安市城主杨万春登场",
+   "pos": 1.0
+  }
+ ]
+}

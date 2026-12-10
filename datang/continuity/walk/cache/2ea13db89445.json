@@ -1,0 +1,67 @@
+{
+ "v": 1,
+ "n": 122,
+ "fp": "2ea13db89445",
+ "at": "2026-12-10 22:01",
+ "model": "gemini#2/gemini-flash-lite-latest",
+ "dropped": 0,
+ "total": 7,
+ "time": [],
+ "people": [
+  {
+   "name": "陆兴汉",
+   "present": true,
+   "status": "活",
+   "title": "唐朝小将军",
+   "title_change": "无",
+   "quote": "陆兴汉把脸贴在冰凉的水晶棱镜边缘。",
+   "pos": 0.012
+  },
+  {
+   "name": "薛仁贵",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "身后传来一声短促的问话。薛仁贵就站在他侧后方。",
+   "pos": 0.084
+  },
+  {
+   "name": "高延寿",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "站在一旁的高延寿，身子猛地一颤。",
+   "pos": 0.301
+  },
+  {
+   "name": "裴蘅",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "是裴蘅。她手里拎着一个药囊，脸色在微弱的暮色中显得有些白。",
+   "pos": 0.648
+  }
+ ],
+ "troops": [],
+ "events": [],
+ "foreshadow": [
+  {
+   "quote": "今晚，咱们走西门。",
+   "note": "今晚夜袭平壤西门",
+   "pos": 0.534
+  },
+  {
+   "quote": "只要火药炸得够狠，他们只会以为是天雷。",
+   "note": "将使用火药炸城",
+   "pos": 0.756
+  },
+  {
+   "quote": "如果是二更，城头的更夫换岗最是敷衍。",
+   "note": "定于二更天动手",
+   "pos": 0.922
+  }
+ ]
+}

@@ -1,0 +1,89 @@
+{
+ "v": 1,
+ "n": 14,
+ "fp": "2af307d1149f",
+ "at": "2026-12-10 22:05",
+ "model": "gemini/gemini-3.5-flash-lite",
+ "dropped": 0,
+ "total": 9,
+ "time": [],
+ "people": [
+  {
+   "name": "陆兴汉",
+   "present": true,
+   "status": "活",
+   "title": "队正",
+   "title_change": "无",
+   "quote": "陆兴汉手里捏着那本蓝皮账本，用卷成筒的硬纸片敲了敲木桶边沿",
+   "pos": 0.085
+  },
+  {
+   "name": "牛黑子",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "牛黑子抱着折冲府配发的大铁锤蹲在门口",
+   "pos": 0.04
+  },
+  {
+   "name": "老秦头",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "老秦头坐在角落里，手里握着把生了锈的挫刀",
+   "pos": 0.059
+  },
+  {
+   "name": "阿史那莫贺",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "阿史那莫贺从阴影里跨步进来，突厥汉子粗壮的手掌揪住伙夫的头发",
+   "pos": 0.183
+  },
+  {
+   "name": "崔砚",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "崔砚坐在旁边的小木凳上，手里握着个秃了毫的狼毫笔",
+   "pos": 0.241
+  },
+  {
+   "name": "温简",
+   "present": true,
+   "status": "死",
+   "title": "典事",
+   "title_change": "无",
+   "quote": "老秦头瘸着腿走进来，手里提着半截还在冒烟的松木棍，指着角落里一具瘫软的尸体。队正，后门那儿挂着个人。众人围过去，火把一照，正是温简手下那个贴身账房。那厮脖子上缠着一条麻绳",
+   "pos": 0.476
+  }
+ ],
+ "troops": [
+  {
+   "commander": "陆兴汉",
+   "count": 20,
+   "scope": "分队",
+   "reason": "无",
+   "quote": "二十个并州老兵哗啦拉栓上刀，跟着陆兴汉直奔西营角落的温简私宅",
+   "pos": 0.302
+  }
+ ],
+ "events": [],
+ "foreshadow": [
+  {
+   "quote": "这不仅仅是个贪墨粮饷的后营小吏，这是个盘踞在唐军大营里最深处的细作头子。",
+   "note": "温简是细作头子",
+   "pos": 0.57
+  },
+  {
+   "quote": "他必须赶在天亮前夺下城头藏匿的烽火台。以此彻底截断高句丽人向扶桑残部求援的退路。",
+   "note": "夺烽火台断退路",
+   "pos": 1.0
+  }
+ ]
+}

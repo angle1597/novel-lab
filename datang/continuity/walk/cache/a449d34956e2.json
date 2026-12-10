@@ -1,0 +1,89 @@
+{
+ "v": 1,
+ "n": 27,
+ "fp": "a449d34956e2",
+ "at": "2026-12-10 22:05",
+ "model": "gemini#2/gemini-3.5-flash-lite",
+ "dropped": 0,
+ "total": 9,
+ "time": [],
+ "people": [
+  {
+   "name": "崔砚",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "崔砚缩在临时搭的矮棚里，手指冻得通红，捏着账本时不停打颤。",
+   "pos": 0.069
+  },
+  {
+   "name": "陆兴汉",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "陆兴汉没吭声。他正蹲在冰地里，用一块从伙房顺来的破粗布擦着算筹。",
+   "pos": 0.11
+  },
+  {
+   "name": "老秦头",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "老秦头一瞪眼，手里锤子一停。",
+   "pos": 0.189
+  },
+  {
+   "name": "李靖",
+   "present": true,
+   "status": "活",
+   "title": "监军",
+   "title_change": "无",
+   "quote": "监军李靖的随从斜眼看着这边，眼神冷得像冰。",
+   "pos": 0.253
+  },
+  {
+   "name": "牛黑子",
+   "present": true,
+   "status": "重伤",
+   "title": "",
+   "title_change": "无",
+   "quote": "牛黑子光着膀子从雪堆里抬出一根碗口粗的松木，胳膊上的青筋像一条条盘着的粗蛇。",
+   "pos": 0.266
+  },
+  {
+   "name": "阿史那莫贺",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "阿史那莫贺说话腔调别扭，手里转着一把磨得雪亮的剔骨尖刀，嘴里嚼着一块干牛肉。",
+   "pos": 0.306
+  },
+  {
+   "name": "杨万春",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "安市城城主杨万春站在城头，冷眼看着城下那些巨大的木架子。",
+   "pos": 0.365
+  }
+ ],
+ "troops": [],
+ "events": [],
+ "foreshadow": [
+  {
+   "quote": "剧烈摩擦让轴心发烫得能烤熟鸡蛋。如此剧烈损耗下，每具石机顶多发射五十次",
+   "note": "石机损耗快",
+   "pos": 0.786
+  },
+  {
+   "quote": "他死死盯着城头上那一排正准备进行第二轮齐射的敌军抛石机。",
+   "note": "准备反击敌抛石机",
+   "pos": 0.963
+  }
+ ]
+}

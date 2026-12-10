@@ -1,0 +1,97 @@
+{
+ "v": 1,
+ "n": 41,
+ "fp": "475eba98f1e7",
+ "at": "2026-12-10 22:05",
+ "model": "gemini/gemma-4-31b-it",
+ "dropped": 0,
+ "total": 10,
+ "time": [
+  {
+   "quote": "在这极寒的十一月，半个月的补给延迟就足以让一支军队在睡梦中集体减员。",
+   "reign": "贞观",
+   "year": 19,
+   "month": 11,
+   "now": true,
+   "pos": 0.543
+  }
+ ],
+ "people": [
+  {
+   "name": "陆兴汉",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "陆兴汉盯着那道断痕，眉头拧成了一个死结。",
+   "pos": 0.021
+  },
+  {
+   "name": "崔砚",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "崔砚从外面跑进来，手里拿着那本被冻得发皱的蓝皮账本。",
+   "pos": 0.597
+  },
+  {
+   "name": "牛黑子",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "他叫住了守在门口的牛黑子。",
+   "pos": 0.258
+  },
+  {
+   "name": "火长",
+   "present": true,
+   "status": "死",
+   "title": "火长",
+   "title_change": "无",
+   "quote": "随即揪出一名带头贪污的火长，陆兴汉冷冷挥手，直接将其拖出去斩首示众。",
+   "pos": 0.454
+  },
+  {
+   "name": "火长",
+   "present": true,
+   "status": "重伤",
+   "title": "火长",
+   "title_change": "无",
+   "quote": "火长虽在暴雪中重伤昏迷，可防线总算稳住。",
+   "pos": 0.951
+  }
+ ],
+ "troops": [
+  {
+   "commander": "陆兴汉",
+   "count": 5000,
+   "scope": "全军",
+   "reason": "无",
+   "quote": "这两个月，是这五千名士兵的生死关口。",
+   "pos": 0.483
+  }
+ ],
+ "events": [
+  {
+   "kind": "其他",
+   "target": "补给点栈道",
+   "now": true,
+   "quote": "报！西边通往补给点的栈道被积雪和冰层压塌了！",
+   "pos": 0.521
+  }
+ ],
+ "foreshadow": [
+  {
+   "quote": "脚趾头在短时间内就会冻烂坏死，最后只能在营帐里被活生生截掉。",
+   "note": "士兵面临严重冻伤风险",
+   "pos": 0.867
+  },
+  {
+   "quote": "若霉米占了总量的一成半，安市州的库存只能支撑到明年二月中旬。",
+   "note": "粮食危机支撑至二月",
+   "pos": 0.475
+  }
+ ]
+}

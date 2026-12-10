@@ -1,0 +1,107 @@
+{
+ "v": 1,
+ "n": 5,
+ "fp": "daa2c021c945",
+ "at": "2026-12-10 22:05",
+ "model": "zai/glm-4.7-flash",
+ "dropped": 0,
+ "total": 12,
+ "time": [],
+ "people": [
+  {
+   "name": "陆兴汉",
+   "present": true,
+   "status": "活",
+   "title": "队正",
+   "title_change": "无",
+   "quote": "陆兴汉把账本往怀里一塞",
+   "pos": 0.118
+  },
+  {
+   "name": "老秦头",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "老秦头……把黑布包往火盆边上一搁",
+   "pos": 0.125
+  },
+  {
+   "name": "裴蘅",
+   "present": true,
+   "status": "活",
+   "title": "医官",
+   "title_change": "无",
+   "quote": "裴蘅……把药箱重重地顿在地上",
+   "pos": 0.591
+  },
+  {
+   "name": "崔砚",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "崔砚……手里还紧紧抓着半个硬得像石头一样的黑饼",
+   "pos": 0.946
+  },
+  {
+   "name": "温简",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "温简……这便是你算出来的妙法",
+   "pos": 0.98
+  },
+  {
+   "name": "牛黑子",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "牛黑子在一旁喊道",
+   "pos": 0.87
+  }
+ ],
+ "troops": [],
+ "events": [
+  {
+   "kind": "其他",
+   "target": "试验车",
+   "now": true,
+   "quote": "车轴在重压下发出哀鸣……崩！",
+   "pos": 0.892
+  },
+  {
+   "kind": "其他",
+   "target": "粟米",
+   "now": true,
+   "quote": "粟米像是决堤的洪水一样倾泻而出",
+   "pos": 0.918
+  },
+  {
+   "kind": "其他",
+   "target": "崔砚",
+   "now": true,
+   "quote": "崔砚……掉在那一堆滚落的粟米里",
+   "pos": 0.935
+  }
+ ],
+ "foreshadow": [
+  {
+   "quote": "温简那孙子要是敢动这五百车粮草的道儿",
+   "note": "温简可能威胁粮草",
+   "pos": 0.472
+  },
+  {
+   "quote": "裴蘅……我这就去军法处告你",
+   "note": "军法处冲突伏笔",
+   "pos": 0.71
+  },
+  {
+   "quote": "温简……这便是你算出来的妙法",
+   "note": "温简讽刺车轴质量",
+   "pos": 0.98
+  }
+ ]
+}
