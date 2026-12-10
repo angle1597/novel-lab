@@ -43,7 +43,7 @@
    "fails": 0,
    "seen_fail": 0,
    "k": 1,
-   "dispatched": 1796893824.8944464,
+   "dispatched": 1796850775.6411467,
    "alerted": "",
    "fail_kind": "",
    "scale": 1.0
@@ -54,8 +54,8 @@
    "fail_sig": "",
    "fails": 0,
    "seen_fail": 0,
-   "k": 1,
-   "dispatched": 1796894847.2333744,
+   "k": 0,
+   "dispatched": 0,
    "alerted": "",
    "fail_kind": "",
    "scale": 1.0
@@ -78,6 +78,6 @@
   "1eea668c5d806f91575e81eccedb079192e8b29f": true,
   "167c7e2c0ea5711091050129d08559047707a7c1": true
  },
- "line_sig": "7e57c1d0eac2",
+ "line_sig": "e6f9b8565dc3",
  "autofix_day": "2026-12-10"
 }
