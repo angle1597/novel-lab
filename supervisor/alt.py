@@ -38,7 +38,12 @@ def run_datang(vol, items, t_end):
         rq = int(d.get("rq", 0)) + 1
         d["rq"] = rq; R.wr(f"{cfg.STATE}/repair/{n:03d}.json", json.dumps(d, ensure_ascii=False) + "\n")   # 先记次数，崩了也不会无限重来
         R.log(f"===== 监工换族重写 第{n}章（第{rq}次，LLM_PREFER={os.getenv('LLM_PREFER')}）：{str(d.get('reason',''))[:80]}")
-        ok = R.review_one(n, vol, st, sp, rp, light=False, rq=rq, reason=str(d.get("reason", "")))
+        try:
+            ok = R.review_one(n, vol, st, sp, rp, light=False, rq=rq, reason=str(d.get("reason", "")))
+        except core.llm.LLMUnavailable as e:
+            if "deadline" in str(e) and time.time() >= t_end - 60:   # 时间预算正常用完，不算失败；rq 已记，下一轮接着做
+                print(f"[alt] 第{n}章做到 deadline 收工：{e}"); break
+            raise
         fixed = ok and not os.path.exists(rpath)
         left = json.loads(open(rpath, encoding="utf-8").read().strip().splitlines()[-1]).get("reason", "") if os.path.exists(rpath) else ""
         record("datang", n, fixed, "换族重写后过质检" if fixed else ("审稿 JSON 失败" if not ok else left))
