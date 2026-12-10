@@ -1,0 +1,32 @@
+name: anti-ai-scan
+# 去AI味体检：运行时克隆 mahaonanStart/novel-anti-ai-polish（非商业许可，不拷进本仓库），整书批量打分
+on:
+  workflow_dispatch:
+    inputs:
+      book: {description: "书目录", default: "datang"}
+jobs:
+  scan:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - run: git config user.name hark-bot && git config user.email hark-bot@users.noreply.github.com
+      - run: git clone -q --depth 1 https://github.com/mahaonanStart/novel-anti-ai-polish /tmp/naap
+      - run: |
+          set -euo pipefail
+          B=${{ inputs.book }}
+          mkdir -p $B/work/final
+          python3 /tmp/naap/scripts/check_anti_ai.py $B/novel/chapters/ --compact > $B/work/final/anti_ai_scan.json
+          python3 - "$B" <<'PY'
+          import json,sys,statistics as s
+          b=sys.argv[1]; d=json.load(open(f"{b}/work/final/anti_ai_scan.json"))["files"]
+          d.sort(key=lambda f:-f["avg_pred"])
+          L=[f"# 去AI味体检（{len(d)}章）","",f"P0通过 {sum(f['p0_pass'] for f in d)} 章；平均AI概率 {s.mean(f['avg_pred'] for f in d):.2f}","","## 风险最高30章"]
+          L+= [f"- {f['file'].split('/')[-1]} pred={f['avg_pred']:.2f} 安全窗{f['safe_win']} {'；'.join(f['p0_fails'][:3])}" for f in d[:30]]
+          open(f"{b}/work/final/anti_ai_report.md","w").write("\n".join(L)+"\n")
+          PY
+          cat $B/work/final/anti_ai_report.md >> "$GITHUB_STEP_SUMMARY"
+      - run: |
+          git add -A ${{ inputs.book }}/work/final/anti_ai_*
+          git commit -qm "去AI味体检 ${{ inputs.book }}" || exit 0
+          for i in 1 2 3; do git pull -q --rebase && git push -q && break; sleep 5; done
