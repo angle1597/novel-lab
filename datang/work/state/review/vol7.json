@@ -523,11 +523,11 @@
   "index": 95
  },
  "262": {
-  "score": 9,
+  "score": 10,
   "chars_before": 3740,
   "issues": [],
   "fixed": false,
-  "at": "2026-12-09 06:06",
+  "at": "2026-12-11 01:57",
   "qc_ok": true,
   "qc_left": "",
   "index": 93
