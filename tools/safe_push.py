@@ -14,7 +14,9 @@ import argparse, fnmatch, json, os, random, subprocess, sys, tempfile, time
 
 TRIES = int(os.getenv("SAFE_PUSH_TRIES", "5"))
 UNION_GLOBS = ["*.log", "*.jsonl", "*/logs/*", "*/work/state/review/vol*.md", "*/work/review/vol*.md",
-               "watchdog/alerts.md", "ops/stall_log.md", "*/work/review/待重修.txt"]
+               "watchdog/alerts.md", "ops/stall_log.md"]
+# 12-10 19:20 待重修.txt 是脚本生成的快照，不能行合并（会叠表头、留下已修好的旧章），冲突时取表头时间较新的整份
+SNAPSHOT_GLOBS = ["*/work/review/待重修.txt"]
 MISSING = object()
 
 
@@ -90,7 +92,9 @@ def is_own(p, own):
 def resolve(top, p, own):
     base, up, ours = stage(top, 1, p), stage(top, 2, p), stage(top, 3, p)   # rebase 中：2=远端（上游），3=本 job 正在重放的提交
     how = None
-    if up is not None and ours is not None and any(fnmatch.fnmatch(p, g) for g in UNION_GLOBS):
+    if up is not None and ours is not None and any(fnmatch.fnmatch(p, g) for g in SNAPSHOT_GLOBS):
+        res, how = max((up, ours), key=lambda t: t.split("\n", 1)[0]), "快照取较新"
+    elif up is not None and ours is not None and any(fnmatch.fnmatch(p, g) for g in UNION_GLOBS):
         res, how = union(base, up, ours), "日志行合并"
     elif up is not None and ours is not None and p.endswith(".json"):
         try:
