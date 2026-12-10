@@ -8,7 +8,9 @@
    "seen_fail": 48424171931,
    "k": 2,
    "dispatched": 1796866198.706077,
-   "alerted": ""
+   "alerted": "",
+   "fail_kind": "",
+   "scale": 1.0
   },
   "cold-reader": {
    "sig": "38f2d38d1d",
@@ -18,7 +20,9 @@
    "seen_fail": 0,
    "k": 2,
    "dispatched": 1796855939.5808103,
-   "alerted": ""
+   "alerted": "",
+   "fail_kind": "",
+   "scale": 1.0
   },
   "eval-recall": {
    "sig": "174064de3b",
@@ -28,7 +32,9 @@
    "seen_fail": 0,
    "k": 0,
    "dispatched": 0,
-   "alerted": ""
+   "alerted": "",
+   "fail_kind": "",
+   "scale": 1.0
   },
   "full-reader": {
    "sig": "1094da3dbc",
@@ -38,7 +44,9 @@
    "seen_fail": 0,
    "k": 1,
    "dispatched": 1796850775.6411467,
-   "alerted": ""
+   "alerted": "",
+   "fail_kind": "",
+   "scale": 1.0
   },
   "datang-main": {
    "sig": "7faf6a94a6",
@@ -48,7 +56,15 @@
    "seen_fail": 0,
    "k": 0,
    "dispatched": 0,
-   "alerted": ""
+   "alerted": "",
+   "fail_kind": "",
+   "scale": 1.0
   }
- }
+ },
+ "hb_sha": {
+  "074ea7dd947433ccca2f31bd74925dd2d77457bf": false,
+  "c607fcceacae8c14e251462d015700f879cb2b23": false,
+  "f9015ab4e156738c8d29d2674631fee7f0dff02b": false
+ },
+ "line_sig": "e6f9b8565dc3"
 }

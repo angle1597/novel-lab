@@ -15,3 +15,4 @@
 - 2026-12-10 09:55｜walk 疑点0/真0/待裁0｜已抽346章 走查0遍｜待重修27条(repair 28)｜通读读到120/320(第1遍)｜冷读45章｜召回95%｜补丁0｜story-walk=在跑(无进展25分)(连败1) cold-reader=success(无进展330分) eval-recall=success(无进展25分) full-reader=在跑(无进展42分) datang-main=在跑(无进展42分)
 - 2026-12-10 10:12｜walk 疑点0/真0/待裁0｜已抽346章 走查0遍｜待重修27条(repair 28)｜通读读到120/320(第1遍)｜冷读45章｜召回95%｜补丁0｜story-walk=在跑(无进展42分)(连败1) cold-reader=success(无进展347分) eval-recall=success(无进展42分) full-reader=在跑(无进展59分) datang-main=在跑(无进展59分)
 - 2026-12-10 10:29｜walk 疑点0/真0/待裁0｜已抽346章 走查0遍｜待重修28条(repair 28)｜通读读到160/320(第1遍)｜冷读45章｜召回95%｜补丁0｜story-walk=在跑(无进展59分)(连败1) cold-reader=success(无进展364分) eval-recall=success(无进展59分) full-reader=在跑 datang-main=在跑
+- 2026-12-10 10:33｜walk 疑点0/真0/待裁0｜已抽346章 走查0遍｜待重修28条(repair 28)｜通读读到160/320(第1遍)｜冷读45章｜召回95%｜补丁0｜story-walk=在跑(旧版无心跳，交给超时)(连败1) cold-reader=success eval-recall=success full-reader=在跑(旧版无心跳，交给超时) datang-main=在跑(旧版无心跳，交给超时)
