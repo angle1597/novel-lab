@@ -83,8 +83,8 @@
   "9fcdb443ce68ba764fc0dd8a376ec1e19bdfc516": true,
   "11785e370980af2adbb6db7834b0426380c450c7": true
  },
- "line_sig": "7f946e67fdcf",
- "autofix_day": "2026-12-10",
+ "line_sig": "a2ef66c0cbf8",
+ "autofix_day": "2026-12-11",
  "prod": {
   "val": "53|101",
   "since": 1796918352.0979931,
