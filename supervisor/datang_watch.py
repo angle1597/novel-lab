@@ -164,6 +164,32 @@ def failed_info(run):
     return where, "其他", ""
 
 
+def spin_check(st, rs, cfg, name, dry, acts):
+    """空转体检（12-10 18:20 加）：心跳正常≠在干活。看本工作流最近已结束的 job 日志，
+    模型回复大量被当空丢、评委全不可用、调用很多却 0 成功 → 判“逻辑 bug”，派 autofix 并告警。
+    今天两个真 bug（短回复被丢、评委落回同族）都是这种：不报错、有心跳、额度白烧。"""
+    seen = st.setdefault("spin_seen", [])
+    for r in rs[:4]:
+        for j in jobs_of(r["id"]):
+            if j.get("status") != "completed" or j["id"] in seen or not j["name"].split(" ")[0] in ("queue", "review", "write"): continue
+            seen.append(j["id"]); del seen[:-300]
+            log = job_log(j["id"])
+            ok, empty, fail = (len(re.findall(rf"\[llm\] {k} ", log)) for k in ("ok", "empty", "fail"))
+            nojudge = log.count("评委都不可用")
+            why = ""
+            if ok + empty >= 10 and empty > ok: why = f"模型回复 {empty} 次被当空丢、只有 {ok} 次成功"
+            elif ok == 0 and empty + fail >= 20: why = f"调用 {empty + fail} 次 0 成功"
+            elif nojudge >= 3: why = f"“评委都不可用” {nojudge} 次（投票没生效）"
+            if not why: continue
+            msg = f"{name} job {j['name']}（run {r['id']}）空转：{why}"
+            A = st.setdefault("spin_alerted", {})
+            if A.get(name) == why.split(" ")[0]: acts.append(msg + "（已告警过，等人修）"); continue
+            A[name] = why.split(" ")[0]
+            if not dry and os.path.exists(P(".github", "workflows", "autofix.yml")):
+                dispatch("autofix.yml", {"workflow": cfg["wf"], "run_id": str(r["id"]), "note": "监工空转体检：" + why + "。不是限流，是逻辑 bug（例：短回复被当空丢、评委选不到），查 datang/work/llm.py 与 tools/ 里的调用方"})
+            acts.append(msg + f" → 派 autofix + 告警（{alert(msg) if not dry else 'dry'}）")
+
+
 def alert(msg):
     u, pw = os.environ.get("QQ_SMTP_USER", ""), os.environ.get("QQ_SMTP_PASS", "")
     if u and pw:
@@ -184,6 +210,12 @@ def main(dry=False):
     st = jload(STATE, {}); st.setdefault("lanes", {})
     o = outputs(); acts, cells, sigparts = [], [], []
     now = time.time()
+    # 产出停滞（12-10 18:20 加）：有活（待重修>0）但补丁数和待重修 2 小时都没动 → 告警一次
+    PH = st.setdefault("prod", {"val": "", "since": now, "alerted": 0})
+    v = f"{o['patches']}|{o['待重修']}"
+    if v != PH["val"]: PH.update(val=v, since=now, alerted=0)
+    elif o["待重修"] and now - PH["since"] > 7200 and not PH["alerted"]:
+        PH["alerted"] = 1; acts.append(f"产出停滞：补丁{o['patches']}、待重修{o['待重修']}已 {int((now - PH['since']) / 60)} 分钟没动 → 告警（{alert('大唐修稿产出停滞 2 小时：车道在跑但补丁和待修都不变，多半是逻辑 bug，需要看日志') if not dry else 'dry'}）")
     for name, cfg in LANES.items():
         L = st["lanes"].setdefault(name, {})
         for k, v in {"fail_kind": "", "fails": 0, "seen_fail": 0, "k": 0, "dispatched": 0, "alerted": "", "scale": 1.0}.items(): L.setdefault(k, v)
@@ -267,6 +299,7 @@ def main(dry=False):
                     redispatch(f"读到第 {o['reader_upto']} 章未读完且没在跑")
         else:
             state = "无记录"
+        if name == "datang-main": spin_check(st, rs, cfg, name, dry, acts)
         cells.append(f"{name}={state}{hbcell}{('(连败%d' % L['fails'] + ('·' + L['fail_kind'] if L['fail_kind'] else '') + ')') if L['fails'] else ''}")
         sigparts.append(f"{name}={state}|{L['fails']}")
     body = (f"walk 疑点{o['walk_suspects']}/真{o['walk_real']}/待裁{o['walk_pending']}｜已抽{o['walk_extracted']}章 走查{o['walk_passes']}遍"
