@@ -6,8 +6,8 @@
    "fail_sig": "ledger/ledger",
    "fails": 1,
    "seen_fail": 48424171931,
-   "k": 3,
-   "dispatched": 1796899959.0044856,
+   "k": 2,
+   "dispatched": 1796866198.706077,
    "alerted": "",
    "fail_kind": "",
    "scale": 1.0
@@ -80,7 +80,7 @@
   "cb8475fc7f5ab3cc7d34d99bdb1fd9893c4ad282": true,
   "5c244a072ba549cd474de748ec2ba719ecb07f9d": true
  },
- "line_sig": "7ffa0189db99",
+ "line_sig": "7e424736ba2c",
  "autofix_day": "2026-12-10",
  "prod": {
   "val": "16|59",

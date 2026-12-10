@@ -756,11 +756,11 @@
   "index": 89
  },
  "68": {
-  "score": 9,
-  "chars_before": 3439,
+  "score": 10,
+  "chars_before": 3419,
   "issues": [],
   "fixed": false,
-  "at": "2026-12-08 16:43",
+  "at": "2026-12-10 17:48",
   "qc_ok": true,
   "qc_left": "",
   "index": 94,
@@ -925,7 +925,7 @@
   "index": 93
  },
  "77": {
-  "score": 9,
+  "score": 10,
   "chars_before": 3059,
   "issues": [
    {
@@ -940,7 +940,7 @@
    }
   ],
   "fixed": false,
-  "at": "2026-12-10 03:43",
+  "at": "2026-12-10 17:48",
   "orig": "修稿未采用",
   "qc_ok": true,
   "qc_left": "",
@@ -962,10 +962,10 @@
  },
  "79": {
   "score": 10,
-  "chars_before": 3153,
+  "chars_before": 3145,
   "issues": [],
   "fixed": false,
-  "at": "2026-12-08 17:03",
+  "at": "2026-12-10 17:48",
   "qc_ok": true,
   "qc_left": "",
   "index": 96,
@@ -989,8 +989,8 @@
     "how": "按问题单逐条改；缺的目标/阻碍/转折/小兑现/追读钩子补成具体场面；剧情走向、人物、细纲不变"
    }
   ],
-  "fixed": false,
-  "at": "2026-12-10 03:43",
+  "fixed": true,
+  "at": "2026-12-10 17:48",
   "surgical": {
    "fixed": 1,
    "failed": 2,
@@ -1006,6 +1006,6 @@
   ],
   "qc_ok": true,
   "qc_left": "",
-  "index": 89
+  "index": 87
  }
 }
