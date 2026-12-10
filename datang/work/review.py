@@ -177,6 +177,7 @@ def queue_main(k, minutes):
         if time.time() - t0 > minutes * 60 - 20 * 60 or core.stopped(): log("到时间或 STOP"); break
         rq = int(d.get("rq", 0)) + 1
         light = str(d.get("reason", "")).startswith("体检补规则漏网")
+        HB.beat("datang-main", n, part=f"queue{k}", note="开工")   # 12-10 16:00 开工也跳：限流时单章可超 45 分钟，首章前一跳都没有会被误杀
         log(f"===== 待修队列 第{n}章 第{rq}次（{'轻修' if light else '完整复核'}）：{str(d.get('reason',''))[:80]}")
         # 先把次数记上，防止同一章失败后无限重来
         d["rq"] = rq; wr(f"{cfg.STATE}/repair/{n:03d}.json", json.dumps(d, ensure_ascii=False) + "\n")

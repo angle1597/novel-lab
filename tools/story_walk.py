@@ -429,6 +429,7 @@ def adjudicate(bk, conf, recs, verdicts, cap, deadline):
             o = parse_verdict(r["text"])
             if o: res = (o, r["model"]); break
         if not res:
+            HB.beat("story-walk", c["n"], part="ledger", note="裁决未出（限流）")   # 12-10 16:00 限流时也跳心跳：一次模型尝试结束=活着，免得被监工按卡死误杀
             c["verdict"] = "待裁决"; left += 1; continue
         cap -= 1
         o, model = res
