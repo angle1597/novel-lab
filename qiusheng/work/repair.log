@@ -157,3 +157,14 @@
 [12-10 00:33:57] 第287章修细纲 第1轮解析失败
 [12-10 00:35:54] llm ok detail_repair_287_1 zai/glm-4.5-flash 116秒
 [12-10 00:35:54] 第287章细纲修复：通过
+[12-10 00:45:08] llm ok detail_repair_288_0 gemini/gemma-4-26b-a4b-it 551秒
+[12-10 00:47:48] llm ok detail_repair_288_1 zai/glm-4.5-flash 159秒
+[12-10 00:47:48] 第288章细纲修复：通过
+[12-10 00:49:10] llm ok detail_repair_290_0 zai/glm-4.5-flash 82秒
+[12-10 00:49:10] 第290章细纲修复：通过
+[12-10 00:50:45] llm ok detail_repair_291_0 zai/glm-4.5-flash 94秒
+[12-10 00:50:45] 第291章细纲修复：通过
+[12-10 00:53:03] llm ok detail_repair_294_0 zai/glm-4.5-flash 137秒
+[12-10 00:53:03] 第294章细纲修复：通过
+[12-10 00:56:22] llm ok detail_repair_295_0 zai/glm-4.5-flash 199秒
+[12-10 00:56:22] 第295章细纲修复：通过
