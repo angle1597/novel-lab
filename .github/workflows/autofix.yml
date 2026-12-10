@@ -1,0 +1,68 @@
+name: autofix
+# 自动修脚本（2026-12-10）：开源编程 agent OpenCode（MIT，github.com/anomalyco/opencode）+ 免费模型，替 Hark 修脚本小毛病。
+# 触发：supervisor/datang_watch.py 发现失败属于代码错误（Traceback/SyntaxError/KeyError…，不是限流）时派；也可手动派。
+# 守门全在 tools/autofix.py：只许改 tools/ supervisor/ .github/workflows/；改动 >80 行或越界作废；不许加吞错误写法；
+#   py_compile + yaml 解析自检；不过就写 watchdog/alerts.md 并标红。通过才提交（autofix: 开头）、推送、重派原工作流。
+# 模型顺序 Z.ai GLM → Groq → Gemini（限流就换）。OpenCode 版本锁定在 OPENCODE_VERSION，每周手动升级一次，升级前先跑测试分支。
+# 失败一律显性：不用 continue-on-error / || echo。
+on:
+  workflow_dispatch:
+    inputs:
+      workflow: {description: "失败的工作流文件名（如 story-walk.yml）", required: true}
+      run_id: {description: "失败的 run id（测试分支可空）", default: ""}
+      note: {description: "补充说明", default: ""}
+      selftest_file: {description: "测试用：要修的 .py（只在测试分支用）", default: ""}
+      redispatch: {description: "1=修好后重派原工作流", default: "1"}
+permissions:
+  contents: write
+  actions: write
+concurrency: {group: "autofix-${{ github.ref_name }}", cancel-in-progress: false}
+env:
+  OPENCODE_VERSION: "2.4.6"
+jobs:
+  fix:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    env:
+      GH_TOKEN: ${{ github.token }}
+      ZAI_API_KEY: ${{ secrets.ZAI_API_KEY }}
+      GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+      GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: {node-version: 22}
+      - name: 安装 OpenCode（锁定版本）
+        run: |
+          set -euo pipefail
+          npm install --global "@opencode/cli@${OPENCODE_VERSION}"
+          opencode --version
+          pip install -q pyyaml
+          sudo mkdir -p /etc/opencode && sudo chown "$(id -u)" /etc/opencode
+      - name: 修
+        id: fix
+        run: |
+          set -euo pipefail
+          git config user.name angle1597; git config user.email angle1597@users.noreply.github.com
+          rc=0
+          python3 tools/autofix.py --workflow "${{ inputs.workflow }}" --run-id "${{ inputs.run_id }}" \
+            --note "${{ inputs.note }}" --selftest-file "${{ inputs.selftest_file }}" || rc=$?
+          echo "rc=$rc" >> "$GITHUB_OUTPUT"
+          files=""
+          if [ -f .autofix_files ]; then files=$(tr '\n' ' ' < .autofix_files); rm -f .autofix_files; fi
+          for p in ops/autofix_log.md watchdog/alerts.md $files; do if [ -e "$p" ] || git ls-files --error-unmatch "$p" >/dev/null 2>&1; then git add -A "$p"; fi; done
+          if ! git diff --cached --quiet; then
+            if [ "$rc" = "0" ] && [ -n "$files" ]; then msg="autofix: 修 ${{ inputs.workflow }} ${{ inputs.run_id }}（$files）"; else msg="autofix 记录：${{ inputs.workflow }} 未修好"; fi
+            git commit -qm "$msg"
+            bash tools/safe_push.sh -o ops/autofix_log.md
+          fi
+          echo "fixed=$([ "$rc" = "0" ] && [ -n "$files" ] && echo 1 || echo 0)" >> "$GITHUB_OUTPUT"
+          exit $rc
+      - name: 重派原工作流
+        if: ${{ steps.fix.outputs.fixed == '1' && inputs.redispatch == '1' && github.ref_name == 'main' && inputs.run_id != '' }}
+        run: |
+          set -euo pipefail
+          curl -fsS -X POST -H "Authorization: Bearer $GH_TOKEN" -H "Accept: application/vnd.github+json" \
+            "https://api.github.com/repos/${{ github.repository }}/actions/workflows/${{ inputs.workflow }}/dispatches" \
+            -d '{"ref":"main"}'
+          echo "已重派 ${{ inputs.workflow }}"

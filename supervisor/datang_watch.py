@@ -15,6 +15,8 @@ datang-main 的 run 显示 queued（其实是矩阵 job 在等名额）没人看
        超时（exceeded the maximum execution time / timed out）→ 缩小批次（minutes、adjudicate_max 减半，最低 1/4）重派；
        文件/ledger 冲突（CONFLICT、non-fast-forward、push 失败、rebase）→ 本地 pull --rebase 拿最新后重派；
        限流/模型不可用（429、rate limit、quota、熔断、模型不可用）→ 换模型族（prefer 轮换）重派；
+       代码错误（Traceback/SyntaxError/KeyError 等，排在限流之后判）→ 派 autofix.yml（OpenCode 修脚本），每工作流每小时最多 1 次，
+         同一错误修 2 次仍失败 → 告警停手（2026-12-10 加）；每天一行 autofix 成功率汇总写进进度文件；
        其他 → 换模型族重派。同一类失败连续 3 次 → 告警一次，停止自动重派等人。
        story-walk 的 chain 红灯（召回未达标）不自动重派。
   D3 通读读者没读完、没在跑、上次成功 → 续派。
@@ -48,7 +50,43 @@ FAIL_KINDS = [  # （类别, 日志正则），按顺序取第一个命中的
     ("超时", re.compile(r"exceeded the maximum execution time|has timed out|timed out after|The job running on runner .* has exceeded", re.I)),
     ("冲突", re.compile(r"CONFLICT \(|could not apply|non-fast-forward|\[rejected\]|failed to push|push 失败|PushFailed|rebase.*(failed|冲突)|Merge conflict", re.I)),
     ("限流", re.compile(r"\b429\b|rate.?limit|quota|RESOURCE_EXHAUSTED|Too Many Requests|熔断|模型不可用|LLMUnavailable|不可用：|限流", re.I)),
+    ("代码错误", re.compile(r"Traceback \(most recent call last\)|\b(SyntaxError|IndentationError|NameError|KeyError|TypeError|AttributeError|"
+                         r"ImportError|ModuleNotFoundError|IndexError|UnboundLocalError|ZeroDivisionError)\b")),
 ]
+AUTOFIX_LOG = P("ops", "autofix_log.md")
+AUTOFIX_GAP_MIN, AUTOFIX_SAME_MAX = 60, 2   # 每工作流每小时最多派 1 次；同一错误修 2 次仍失败就停手告警
+
+
+def autofix(st, name, cfg, r, where, ev, dry, acts):
+    """代码错误 → 派 autofix.yml（OpenCode 修脚本）。返回 True 表示已处理（派了或停手告警），不再走换模型族重派。"""
+    A = st.setdefault("autofix", {}).setdefault(name, {"last": 0, "sig": "", "n": 0, "alerted": ""})
+    sig = hashlib.md5(re.sub(r"\d+", "#", ev).encode()).hexdigest()[:10]
+    if sig != A["sig"]: A["sig"], A["n"], A["alerted"] = sig, 0, ""
+    if A["n"] >= AUTOFIX_SAME_MAX:
+        if A["alerted"] != sig:
+            w = alert(f"{name} 同一代码错误自动修了 {A['n']} 次仍失败（{where}：{ev[:80]}），最近 run {r['html_url']}；autofix 停手，需要人看")
+            A["alerted"] = sig; acts.append(f"{name}：同一代码错误修 {A['n']} 次仍失败 → 告警（{w}），autofix 停手")
+        return True
+    if (time.time() - A["last"]) / 60 < AUTOFIX_GAP_MIN:
+        acts.append(f"{name}：代码错误（{where}），本小时已派过 autofix，先不派"); return True
+    if not os.path.exists(P(".github", "workflows", "autofix.yml")): return False
+    if not dry: dispatch("autofix.yml", {"workflow": cfg["wf"], "run_id": str(r["id"]), "note": f"监工判定代码错误：{where}：{ev[:120]}"})
+    A["last"], A["n"] = time.time(), A["n"] + 1
+    acts.append(f"{name}：代码错误（{where}：{ev[:60]}）→ 派 autofix 第 {A['n']} 次"); return True
+
+
+def autofix_daily(st):
+    """每天一次：把昨天（北京）autofix 成功率汇总成一行，返回行文本或空。"""
+    today = now_bj()[:10]
+    if st.get("autofix_day") == today: return ""
+    st["autofix_day"] = today
+    y = time.strftime("%Y-%m-%d", time.gmtime(time.time() + 8 * 3600 - 86400))
+    try: ls = [l for l in open(AUTOFIX_LOG, encoding="utf-8") if l.startswith(f"- {y}")]
+    except FileNotFoundError: return ""
+    ls = [l for l in ls if "无需修复" not in l]
+    if not ls: return ""
+    ok = sum("｜成功" in l for l in ls); oob = sum("越界" in l for l in ls)
+    return f"- {now_bj()}｜autofix 日汇总 {y}：{len(ls)} 次，成功 {ok}（{100 * ok // len(ls)}%），越界 {oob}"
 
 
 def ts(s):
@@ -215,6 +253,8 @@ def main(dry=False):
                 elif not cool:
                     if kind == "超时":
                         L["scale"] = max(0.25, L.get("scale", 1.0) / 2); redispatch(f"失败={kind}（{where}）→ 缩小批次到 {L['scale']:g}")
+                    elif kind == "代码错误" and autofix(st, name, cfg, r, where, ev, dry, acts):
+                        L["dispatched"] = time.time()
                     elif kind == "冲突":
                         if not dry: git_pull()
                         redispatch(f"失败={kind}（{where}：{ev[:60]}）→ 已 pull --rebase 拿最新")
@@ -222,6 +262,7 @@ def main(dry=False):
                         redispatch(f"失败={kind}（{where}{'：' + ev[:60] if ev else ''}，第 {L['fails']} 次）→ 换模型族", switch=True)
             elif r["conclusion"] == "success":
                 L["fails"], L["fail_kind"], L["alerted"], L["scale"] = 0, "", "", 1.0
+                if name in st.get("autofix", {}): st["autofix"][name].update(sig="", n=0, alerted="")
                 if name == "full-reader" and o["reader_upto"] < 320 and not cool:   # D3 接力兜底
                     redispatch(f"读到第 {o['reader_upto']} 章未读完且没在跑")
         else:
@@ -233,13 +274,14 @@ def main(dry=False):
             f"｜冷读{o['cold_done']}章｜召回{o['recall'] or '-'}｜补丁{o['patches']}")
     line = f"- {now_bj()}｜{body}｜" + " ".join(cells) + ("｜动作：" + "；".join(acts) if acts else "")
     sig = hashlib.md5((body + "|" + " ".join(sigparts)).encode()).hexdigest()[:12]
-    changed = acts or sig != st.get("line_sig")
+    daily = autofix_daily(st)
+    changed = acts or sig != st.get("line_sig") or daily
     if dry: print(line if changed else "（无变化，不写进度行）" + line); return
     if changed:
         if not os.path.exists(PROG):
             os.makedirs(os.path.dirname(PROG), exist_ok=True)
             open(PROG, "w", encoding="utf-8").write("# 大唐理顺进度（supervisor/datang_watch.py 生成；只在有变化或有动作时写一行）\n\n")
-        with open(PROG, "a", encoding="utf-8") as f: f.write(line + "\n")
+        with open(PROG, "a", encoding="utf-8") as f: f.write(line + "\n" + (daily + "\n" if daily else ""))
         st["line_sig"] = sig
     jsave(STATE, st)
     summary("### 大唐理顺巡查\n" + line + ("" if changed else "\n（与上一行相比无变化、无动作：不写进度行）"))
