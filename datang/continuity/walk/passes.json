@@ -22,5 +22,13 @@
   "suspects": 147,
   "real": 37,
   "pending": 95
+ },
+ {
+  "at": "2026-12-10 21:47",
+  "chapters": 320,
+  "missing": 0,
+  "suspects": 147,
+  "real": 53,
+  "pending": 70
  }
 ]

@@ -1,0 +1,89 @@
+{
+ "v": 1,
+ "n": 80,
+ "fp": "54c7a597fd05",
+ "at": "2026-12-10 19:16",
+ "model": "gemini#2/gemini-3.5-flash-lite",
+ "dropped": 0,
+ "total": 9,
+ "time": [],
+ "people": [
+  {
+   "name": "陆兴汉",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "陆兴汉负手站在城垛旁，靴底踩着一层薄薄的、混着泥水的青砖。",
+   "pos": 0.022
+  },
+  {
+   "name": "裴蘅",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "裴蘅走到了他身边，手里端着一盏粗陶制的茶盏。",
+   "pos": 0.099
+  },
+  {
+   "name": "崔砚",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "崔砚小跑着上了城墙，额头上渗出了细密的汗珠，在冷风里冒着白烟。",
+   "pos": 0.457
+  },
+  {
+   "name": "陆承业",
+   "present": false,
+   "status": "活",
+   "title": "校尉",
+   "title_change": "无",
+   "quote": "按照重量测算，加上陆承业校尉那边调拨的最后一批干肉，咱们能维持先锋队行军十二天。",
+   "pos": 0.494
+  },
+  {
+   "name": "牛黑子",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "牛黑子那魁梧的身影在人群中格外显眼。",
+   "pos": 0.624
+  },
+  {
+   "name": "莫贺",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "莫贺带着他的突厥斥候队，像是一道灰色的闪电，在营帐与码头之间穿梭，传递着最后的集结信号。",
+   "pos": 0.648
+  }
+ ],
+ "troops": [
+  {
+   "commander": "陆兴汉",
+   "count": 2000,
+   "scope": "全军",
+   "reason": "补充",
+   "quote": "随着南下号令，数千个营帐像是是一片灰褐色的鳞片，密密麻麻地铺满了辽东平原。",
+   "pos": 0.052
+  }
+ ],
+ "events": [],
+ "foreshadow": [
+  {
+   "quote": "陆兴汉盯着南方。那里是鸭绿水，是高句丽的咽喉，也是他在蓝皮账本上推演过无数次的死亡线。",
+   "note": "南下鸭绿水之战",
+   "pos": 0.079
+  },
+  {
+   "quote": "“郑景隆想看我断粮，不是一天两天了。”陆兴汉盯着南方那片被阴云笼罩的山脊，语气平静。",
+   "note": "郑景隆暗中断粮",
+   "pos": 0.25
+  }
+ ]
+}

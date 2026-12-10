@@ -1,0 +1,112 @@
+{
+ "v": 1,
+ "n": 1,
+ "fp": "ee650f5034b6",
+ "at": "2026-12-10 19:16",
+ "model": "zai/glm-4.7-flash",
+ "dropped": 0,
+ "total": 13,
+ "time": [
+  {
+   "quote": "今儿是六月二十，雨下个不停。咱们蹲的是个洼地。",
+   "reign": "贞观",
+   "year": 19,
+   "month": 6,
+   "now": true,
+   "pos": 0.281
+  }
+ ],
+ "people": [
+  {
+   "name": "陆兴汉",
+   "present": true,
+   "status": "活",
+   "title": "队正",
+   "quote": "如今是折冲府的一个队正。",
+   "pos": 0.094
+  },
+  {
+   "name": "崔砚",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "quote": "崔砚蹲在草窝里缩着，声音尖细。",
+   "pos": 0.126
+  },
+  {
+   "name": "牛黑子",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "quote": "牛黑子从后头挪过来。这并州汉子是个屠户...",
+   "pos": 0.263
+  },
+  {
+   "name": "陆承业",
+   "present": true,
+   "status": "活",
+   "title": "旅帅",
+   "quote": "这支前锋营的旅帅。",
+   "pos": 0.575
+  },
+  {
+   "name": "死去的火长",
+   "present": false,
+   "status": "死",
+   "title": "",
+   "quote": "死掉的火长身架极大。",
+   "pos": 0.155
+  },
+  {
+   "name": "另一个火长",
+   "present": false,
+   "status": "死",
+   "title": "",
+   "quote": "死掉两个火长，伤兵都在后方。",
+   "pos": 0.248
+  }
+ ],
+ "troops": [
+  {
+   "commander": "陆兴汉",
+   "count": 31,
+   "scope": "分队",
+   "reason": "无",
+   "quote": "清点下来，一共三十一人。",
+   "pos": 0.238
+  }
+ ],
+ "events": [
+  {
+   "kind": "火攻",
+   "target": "洼地",
+   "now": true,
+   "quote": "陆承业下令放火烧了洼地的空营棚。",
+   "pos": 0.703
+  },
+  {
+   "kind": "命令",
+   "target": "全军",
+   "now": true,
+   "quote": "全军听令，立即拔营后撤十里！",
+   "pos": 0.957
+  }
+ ],
+ "foreshadow": [
+  {
+   "quote": "这牌子不是折冲府的番号。",
+   "note": "万春牌身份成谜",
+   "pos": 0.19
+  },
+  {
+   "quote": "明日高句丽十五万援军便至。",
+   "note": "十五万援军即将到来",
+   "pos": 0.888
+  },
+  {
+   "quote": "这是拿他们当诱饵。",
+   "note": "兄长要拿他们做诱饵",
+   "pos": 0.744
+  }
+ ]
+}
