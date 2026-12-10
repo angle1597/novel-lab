@@ -54,8 +54,8 @@
    "fail_sig": "",
    "fails": 0,
    "seen_fail": 0,
-   "k": 0,
-   "dispatched": 0,
+   "k": 1,
+   "dispatched": 1796886644.3296928,
    "alerted": "",
    "fail_kind": "",
    "scale": 1.0
@@ -71,6 +71,6 @@
   "80480efd7c7145ab64c8bef8e80d407bb66f6f37": true,
   "b1d12ba282ae5a56ef3454545bb2aa7d9c883cfd": true
  },
- "line_sig": "1578ccd9526a",
+ "line_sig": "a1712e576dd6",
  "autofix_day": "2026-12-10"
 }
