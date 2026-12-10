@@ -93,6 +93,18 @@ def pick(snap, final):
         add("时间倒流", t, para, f"前文已是荒潮第{D}天（补位）", "补位"); j += 1
     return seeds, max(0, short)
 
+def merge(orig, new, seed):
+    """埋错章的抽取 = 原章抽取（没改的正文不重抽，免得模型抖动把前文秘密/事件编号弄乱）+ 新抽取里引文落在埋的那段上的条目。"""
+    if not orig: return new
+    out = copy.deepcopy(orig); ns = SL.norm(seed)
+    on = lambda q: bool(q) and (SL.norm(q)[:10] in ns or (len(SL.norm(q)) >= 6 and SL.norm(q) in ns))
+    if on(new.get("day_quote")): out["day"], out["day_quote"] = new.get("day"), new.get("day_quote")
+    for k in ("people", "acts", "facilities", "resources", "items", "events", "foreshadow_new", "foreshadow_closed", "secrets_new", "reveals", "uses_knowledge"):
+        out[k] = list(out.get(k) or []) + [x for x in new.get(k) or [] if on(x.get("quote"))]
+    st = new.get("staff") or {}
+    if on(st.get("quote")): out["staff"] = st
+    return out
+
 def main():
     ap = argparse.ArgumentParser(); ap.add_argument("--only", default="")
     a = ap.parse_args()
@@ -120,7 +132,7 @@ def main():
             if d is None: d, bad = SL.extract(n, t, snap[n], "上次输出不是合法 JSON")
             if d is None: SL.log(f"埋错第{n}章抽取失败，按空抽取计（只剩代码扫描）"); d, bad = {}, ["抽取失败"]
             d["fp"] = SL.fp(t); d["dropped"] = bad[:10]; SL.jsave(cp, d); c = d
-        over[n] = c
+        over[n] = merge(SL.jload(SL.dpath(n), None), c, s["text"])
     seed_P, _ = SL.reconcile(over, texts)
     key = lambda x: (x["n"], x["kind"], SL.norm(x["quote"])[:16])
     bk = {key(x) for x in base_P}; new = [x for x in seed_P if key(x) not in bk and x["kind"] in SL.HARD]

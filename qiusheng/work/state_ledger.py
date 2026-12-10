@@ -75,6 +75,13 @@ def empty():
             "staff": {"value": st.get("start_staff", 1), "at": 0},
             "items": {}, "events": {}, "foreshadow": {}, "secrets": {}}
 
+TELL = re.compile(r"告诉|告知|说给|透露|讲了|讲给|交代|坦白|解释|听说|听到|听见|偷听|得知|知道了|看到|看见|发现|转告|汇报|报告|提醒|问清")
+FAKE_TELL = re.compile(r"早就知道|早知道|门儿清|我知道|心里有数|瞒不过")
+def real_reveal(r):
+    """被告知必须真有告知/得知动作；“这事我早就知道”之类是自称知情，不算告知。"""
+    q = r.get("quote") or ""
+    return bool(TELL.search(q)) and not FAKE_TELL.search(q)
+
 def apply(S, n, d):
     """把第 n 章的合法变更并进状态（只并已核对过引文的条目）。"""
     S["upto"] = n
@@ -119,6 +126,7 @@ def apply(S, n, d):
             S["secrets"][sid] = {"n": n, "content": s["content"], "keys": [k for k in s.get("keys") or [] if k][:5],
                                  "known_by": sorted(set([x for x in s.get("known_by") or [] if x] + [HERO]))}
     for r in d.get("reveals") or []:
+        if not real_reveal(r): continue
         sid = r.get("secret")
         if sid in S["secrets"]: S["secrets"][sid]["known_by"] = sorted(set(S["secrets"][sid]["known_by"]) | set(r.get("to") or []))
     return S
@@ -259,6 +267,17 @@ SPEAK = r"(?:说|道|问|喊|叫|骂|笑|答|嚷|吼|嘟囔|点头|摇头|走|�
 NOT_NOW = re.compile(r"想起|回想|记得|回忆|当初|那时|那天|当时|曾经|生前|遗物|遗照|照片|梦|如果|要是|假如|名字|名单|墓|坟|纪念|以前|从前|之前|若是|倘若|悼")
 RES_RE = re.compile("(" + "|".join(RES) + r")[^。！？\n“”，]{0,8}?(?:只剩下|只剩|还剩下|还剩|剩下|剩了|剩|还有|只有|存量|库存|共有)(?:了)?" + NUM + r"(?![半成部点些])")
 DAY_RE = re.compile(r"荒潮(?:降临|爆发)?(?:后|以来)?的?第" + NUM + r"天|今天是第" + NUM + r"天")
+DAY_RE2 = re.compile(r"荒潮[^。！？\n]{0,14}?(?:过去|过了)(?:了)?" + NUM + r"天")
+BACK_RE = re.compile(r"回来|回到|归来|返回|回园|进园|入园|走进园|找回|救回|带回|赶回|回了|重新进|又进了|折返|回乐园")
+SPEND_OK = lambda old, ch, v: isinstance(ch, (int, float)) and abs(old + ch - v) <= max(2, abs(old) * 0.2)
+def nums_of(s): return re.findall(r"[0-9]+|[一二两三四五六七八九十]+级", s or "")
+def diff_event(a, b):
+    """两个事件名明显不是同一件：数字/等级不同、提到的设施不同、入/离方向相反。"""
+    if nums_of(a) and nums_of(b) and nums_of(a) != nums_of(b): return True
+    fa = {f for f in FACS if f in a}; fb = {f for f in FACS if f in b}
+    if fa and fb and not (fa & fb): return True
+    if (("入" in a or "进" in a) and "离" in b) or (("入" in b or "进" in b) and "离" in a): return True
+    return False
 DAY_NOT = re.compile(r"日期|合同|签|约定|起算|开始算|那会儿|那天|那时|当时|想起|回想|记得|以前|之前|曾|到第|等到|撑到|熬到|再过|之后|以后|还有|前的|那一天|回忆|计划|预计")
 
 def sents(t): return [x for x in re.split(r"(?<=[。！？!?])|\n", body(t)) if x and x.strip()]
@@ -289,7 +308,8 @@ def check_chapter(n, text, d, S):
     d = d or {}
     has = lambda k: d.get(k) or []
     # 1 死人出场 / 退场复出：模型 acts + 代码正文扫描，两路任一命中
-    back = {p.get("name") for p in has("people") if p.get("status") in ("返回", "在场")}
+    back = {p.get("name") for p in has("people") if p.get("status") in ("返回", "在场")
+            and (BACK_RE.search(p.get("quote") or "") or any(p.get("name", "") in s and BACK_RE.search(s) for s in sents(text)))}
     for nm, v in S["people"].items():
         if v["status"] not in ("死亡", "离园", "失踪") or len(nm) < 2: continue
         q = [a.get("quote") for a in has("acts") if a.get("name") == nm] + acts_of(nm, text)
@@ -302,6 +322,9 @@ def check_chapter(n, text, d, S):
         for m in DAY_RE.finditer(s):
             v = cn2i(m.group(1) or m.group(2) or "")
             if v is not None and not DAY_NOT.search(s): days.append((v, s.strip()[:40]))
+        for m in DAY_RE2.finditer(s):
+            v = cn2i(m.group(1) or "")
+            if v is not None and not re.search(r"那会儿|那天|那时|当时|想起|回想|记得|以前|曾|等到|撑到|熬到|再过|计划|预计", s): days.append((v, s.strip()[:40]))
     if d.get("day") is not None and d.get("day_quote"):
         ctx = next((x for x in sents(text) if norm(d["day_quote"])[:8] in norm(x)), d["day_quote"])
         if not DAY_NOT.search(ctx): days.append((d["day"], d["day_quote"]))
@@ -324,7 +347,11 @@ def check_chapter(n, text, d, S):
         lost = [p for p in has("people") if p.get("status") in ("离园", "失踪", "死亡")]
         if len(lost) < S["staff"]["value"] - sv - 1: add("人数骤减", f"员工从{S['staff']['value']}人变成{sv}人，本章只交代了{len(lost)}人离开", d["staff"].get("quote"))
     # 5 数值骤变（资源存量骤减须有支出事件）
-    why = {r.get("name") for r in has("resources") if (r.get("why") or "").strip() and (r.get("change") or 0) < 0}
+    whych = {}   # 模型说的支出：只有“旧存量+本章增减≈新存量”时才算交代了去向
+    for r in has("resources"):
+        # 写明存量的那条（value 有数）里的 change 多是模型倒推的，不算支出交代；只算单独写支出的条目
+        if (r.get("why") or "").strip() and isinstance(r.get("change"), (int, float)) and r["change"] < 0 and not isinstance(r.get("value"), (int, float)):
+            whych[r.get("name")] = whych.get(r.get("name"), 0) + r["change"]
     cand = [(r.get("name"), r.get("value"), r.get("quote")) for r in has("resources") if isinstance(r.get("value"), (int, float))]
     for s in sents(text):
         if NOT_NOW.search(s): continue
@@ -333,7 +360,8 @@ def check_chapter(n, text, d, S):
     for nm, v, q in cand:
         if nm not in S["resources"]: continue
         old = S["resources"][nm]["value"]
-        if nm in seen or v is None or not isinstance(old, (int, float)) or nm in why or S["resources"][nm]["at"] == 0: continue
+        if nm in seen or v is None or not isinstance(old, (int, float)) or S["resources"][nm]["at"] == 0: continue
+        if nm in whych and SPEND_OK(old, whych[nm], v): continue
         if old - v >= 8 and v < old * 0.4 and not re.search(re.escape(nm) + r"[^。]{0,15}(?:用掉|用了|花了|耗|扣|交出|换|送|分给|运走|被抢|丢|烧|淹|坏)", text):
             seen.add(nm); add("数值骤变", f"{nm}第{S['resources'][nm]['at']}章记为{old}，本章变成{v}，没写用在哪", q)
     # 6 事件重演：模型认定本章发生的一次性事件与前文同名/关键词重合；或正文几乎原样复述前文一次性事件
@@ -342,8 +370,14 @@ def check_chapter(n, text, d, S):
         for k, v in S["events"].items():
             ks = [x for x in v["keys"] if x]; ek = [x for x in e.get("keys") or [] if x]
             ov = len(set(ks) & set(ek))
+            if e.get("name") != k and diff_event(e.get("name", ""), k): continue
             if e.get("name") == k or sim(e.get("name", ""), k) >= 0.7 or (ks and ek and ov >= max(2, min(len(ks), len(ek)) - 1)):
                 add("事件重演", f"“{e.get('name')}”与第{v['n']}章“{k}”是同一件一次性事件", e.get("quote")); break
+    for k, v in S["events"].items():   # 正文把前文一次性事件的名字原样当成“此刻发生”写
+        if len(norm(k)) < 4 or diff_event(k, k + "x") : continue
+        for s in sents(text):
+            if norm(k) in norm(s) and not NOT_NOW.search(s) and not re.search(r"之后|以后|过后|后[，,]|上次|那次|上回|那回|又一次|再次|跟.{0,4}一样|像.{0,6}那样|没.{0,2}再|别再|防止|万一|准备|计划|如果|担心|怕", s):
+                add("事件重演", f"第{v['n']}章已发生的“{k}”又被当成本章新发生的事写了一遍", s.strip()); break
     for k, v in S["events"].items():
         oq = norm(v.get("quote", ""))
         if len(oq) < 10: continue
@@ -351,7 +385,7 @@ def check_chapter(n, text, d, S):
             if len(norm(s)) >= max(8, len(oq) * 0.6) and not NOT_NOW.search(s) and sim(s, oq) >= 0.75:
                 add("事件重演", f"正文几乎原样又写了一遍第{v['n']}章的“{k}”", s.strip()); break
     # 7 知情越界：不在知情名单、本章也没被告知的人说出秘密
-    told = {(r.get("secret"), t) for r in has("reveals") for t in r.get("to") or []}
+    told = {(r.get("secret"), t) for r in has("reveals") if real_reveal(r) for t in r.get("to") or []}
     for u in has("uses_knowledge"):
         s = S["secrets"].get(u.get("secret"))
         if s and u.get("who") not in s["known_by"] and (u.get("secret"), u.get("who")) not in told:
@@ -363,7 +397,8 @@ def check_chapter(n, text, d, S):
         for p in paras(text):
             hit = False
             for m in re.finditer(r"“([^”]{4,})”", p):
-                if sum(k in m.group(1) for k in ks) < need: continue
+                cov = len(bigr(s["content"]) & bigr(m.group(1))) / max(1, len(bigr(s["content"])))
+                if sum(k in m.group(1) for k in ks) < need and cov < 0.7: continue
                 pre = p[:m.start()][-14:] + p[m.end():m.end() + 8]
                 who = [nm for nm in S["people"] if len(nm) >= 2 and nm in pre and nm not in s["known_by"] and (sid, nm) not in told]
                 if who: add("知情越界", f"{who[0]}不在“{s['content'][:20]}”的知情人里，却说出了它", m.group(0)); hit = True; break
@@ -445,12 +480,17 @@ def write_reconcile(P, enqueue):
     open(os.path.join(SD, "对账报告.md"), "w", encoding="utf-8").write("\n".join(L) + "\n")
     if enqueue:
         q = jload(os.path.join(SD, "repair_queue.json"), {"items": {}})
+        cur = {f"{x['kind']}：{x['desc']}｜原句“{x['quote']}”" for x in hard}
+        for k, it in q["items"].items():   # 规则改过后不再成立的旧问题清掉，免得拿误报去改正文
+            if it["status"] == "待修":
+                it["issues"] = [i for i in it["issues"] if i in cur]
+                if not it["issues"]: it["status"] = "已消失"
         for x in hard:
             it = q["items"].setdefault(str(x["n"]), {"issues": [], "tries": 0, "status": "待修"})
             line = f"{x['kind']}：{x['desc']}｜原句“{x['quote']}”"
             if line not in it["issues"]:
                 it["issues"].append(line)
-                if it["status"] == "已修": it["status"] = "待修"
+                if it["status"] in ("已修", "已消失"): it["status"] = "待修"
         jsave(os.path.join(SD, "repair_queue.json"), q)
         open(os.path.join(SD, "待重修.txt"), "w", encoding="utf-8").write(
             "".join(f"{k} {v['status']} 已试{v['tries']}次：{'；'.join(v['issues'])[:300]}\n" for k, v in sorted(q["items"].items(), key=lambda y: int(y[0]))))
@@ -495,7 +535,7 @@ def main():
     ap.add_argument("n", nargs="?", type=int); ap.add_argument("--minutes", type=int, default=0); ap.add_argument("--max", type=int, default=20)
     ap.add_argument("--enqueue", action="store_true")
     a = ap.parse_args()
-    if a.minutes: os.environ["QS_DEADLINE"] = str(time.time() + a.minutes * 60)
+    if a.minutes: os.environ["QS_DEADLINE"] = str(time.time() + (a.minutes + (45 if a.cmd == "fix" else 0)) * 60)   # fix：到点不再开新章，已开的章多给45分钟收尾
     if a.cmd == "backfill":
         left = backfill(a.minutes)
         if left and not a.minutes: sys.exit(f"回填后仍缺 {len(left)} 章：{left[:10]}")
