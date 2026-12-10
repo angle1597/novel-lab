@@ -24,6 +24,10 @@ def _ascii_key(name, v):
         sys.stderr.write(f"[llm] {name} 里有非 ASCII 字符或空格，secret 填错了，这家不用（请重新粘贴纯 key）\n"); return None
     return v
 O = _ascii_key("OPENROUTER_API_KEY", O); MS = _ascii_key("MODELSCOPE_API_KEY", MS)
+# 2026-12-10 23:55：魔搭账号被封“魔粒限制使用至 2026-12-17 18:04”（403），其余模型报 no provider。
+# 封禁期内整家不进链，免得每次调用白撞、评委白等；过期自动恢复。
+import time as _t
+if MS and _t.time() < 1797501840: MS = None   # 2026-12-17 18:04 CST
 # 2026-12-08：Hugging Face Inference Providers 实测要预付费额度（账号 billingMode=prepaid），不接入。
 # OpenRouter 只用 id 以 “:free” 结尾的模型，_call 里再硬校验一次，绝不走付费模型。
 SUPQ = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "supervisor", "quota.json")

@@ -199,7 +199,8 @@ def vote(n, old, passed, gen_fams, deadline, tag):
         diffs.append(f"【方案{lab}】\n" + "\n".join(parts[:4]))
     p = f"""下面是《大唐》第{n}章同一处问题的几个修改方案。你是挑剔的番茄老读者，选读起来最自然、最像人写的、和上下文最顺的一个。只输出一个字母（{'/'.join(labels)}）。
 """ + "\n\n".join(diffs)
-    judges = [f for f in ("modelscope", "groq", "gemini", "zai") if f not in gen_fams] or ["modelscope", "groq"]
+    _fams = [f for f in ("modelscope", "groq", "gemini", "zai") if f != "modelscope" or getattr(L, "MS", None)]   # 魔搭封禁期不当评委
+    judges = [f for f in _fams if f not in gen_fams] or _fams[:2]
     ballots = []; old_pref = os.environ.get("LLM_PREFER")
     try:
         for j in judges[:3]:
