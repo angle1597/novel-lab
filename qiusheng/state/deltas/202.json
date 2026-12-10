@@ -1,0 +1,109 @@
+{
+ "day": 67,
+ "day_quote": "他是在荒潮第67天返回园内的",
+ "people": [
+  {
+   "name": "郝闻",
+   "status": "返回",
+   "where": "配电房",
+   "injury": "",
+   "quote": "他是在荒潮第67天返回园内的"
+  }
+ ],
+ "acts": [
+  {
+   "name": "宗铖",
+   "quote": "宗铖蹲在废弃碰碰车堆的阴影里"
+  },
+  {
+   "name": "鲍大川",
+   "quote": "鲍大川没说话，他把那块挡风玻璃往怀里一揣"
+  },
+  {
+   "name": "唐果",
+   "quote": "唐果正坐在桌子后面，对着手里的一叠纸张发呆"
+  }
+ ],
+ "facilities": [
+  {
+   "name": "售票亭",
+   "level": null,
+   "state": "损坏",
+   "quote": "售票亭的玻璃上出现了一道裂纹"
+  },
+  {
+   "name": "配电房",
+   "level": null,
+   "state": "正常",
+   "quote": "电闸过载保护启动"
+  }
+ ],
+ "resources": [
+  {
+   "name": "钢材",
+   "value": null,
+   "change": 15,
+   "why": "拆除废车并用于售票亭改造",
+   "quote": "一共拆下来三块钢板，大概四十五公斤"
+  },
+  {
+   "name": "木料",
+   "value": null,
+   "change": -24,
+   "why": "用于售票亭改造",
+   "quote": "材料：钢材40，木料24，零件16，电料12"
+  },
+  {
+   "name": "零件",
+   "value": null,
+   "change": -16,
+   "why": "用于售票亭改造",
+   "quote": "材料：钢材40，木料24，零件16，电料12"
+  },
+  {
+   "name": "电料",
+   "value": null,
+   "change": -12,
+   "why": "用于售票亭改造",
+   "quote": "材料：钢材40，木料24，零件16，电料12"
+  }
+ ],
+ "items": [
+  {
+   "name": "检修本",
+   "holder": "宗铖",
+   "state": "使用中",
+   "quote": "他从兜里掏出检修本"
+  },
+  {
+   "name": "万用表",
+   "holder": "郝闻",
+   "state": "使用中",
+   "quote": "手里还紧紧攥着一把万用表"
+  }
+ ],
+ "events": [
+  {
+   "name": "售票亭改造",
+   "keys": [
+    "售票亭",
+    "交易窗口"
+   ],
+   "once": true,
+   "quote": "门票亭改造：加装交易窗口，加宽30cm"
+  }
+ ],
+ "foreshadow_new": [
+  {
+   "quote": "配电房电压波动异常，排查短路点"
+  }
+ ],
+ "foreshadow_closed": [],
+ "secrets_new": [],
+ "reveals": [],
+ "uses_knowledge": [],
+ "staff": {},
+ "fp": "934a35588513",
+ "n": 202,
+ "at": "2026-12-10 12:59"
+}
