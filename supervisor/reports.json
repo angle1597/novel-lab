@@ -32,6 +32,7 @@
   ],
   "wf": "supervisor.yml",
   "at": "2026-12-10 08:21",
-  "status": "open"
+  "status": "diagnosed",
+  "diag": "supervisor/诊断/2026-12-10.md"
  }
 }
