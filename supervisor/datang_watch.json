@@ -6,8 +6,8 @@
    "fail_sig": "ledger/ledger",
    "fails": 1,
    "seen_fail": 48424171931,
-   "k": 3,
-   "dispatched": 1796887663.258832,
+   "k": 2,
+   "dispatched": 1796866198.706077,
    "alerted": "",
    "fail_kind": "",
    "scale": 1.0
@@ -54,8 +54,8 @@
    "fail_sig": "",
    "fails": 0,
    "seen_fail": 0,
-   "k": 1,
-   "dispatched": 1796890730.302679,
+   "k": 0,
+   "dispatched": 0,
    "alerted": "",
    "fail_kind": "",
    "scale": 1.0
@@ -74,6 +74,6 @@
   "c345625cb03744dd9b7cc91b2fcac92202a3a5cf": true,
   "8d47976193c0fe6453efbc2923bbefc66eeb5c27": true
  },
- "line_sig": "ce2acd118e72",
+ "line_sig": "e6f9b8565dc3",
  "autofix_day": "2026-12-10"
 }
