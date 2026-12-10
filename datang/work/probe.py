@@ -6,7 +6,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import llm
 P = "用一句中文回答：长安在今天的哪个城市？"
 tests = []
-if llm.MS: tests.append(("modelscope", "Qwen/Qwen3-235B-A22B-Instruct-2507", None))
+if llm.MS: tests.append(("modelscope", "ZhipuAI/GLM-5.2", None))
 if llm.O: tests.append(("openrouter", "google/gemma-4-31b-it:free", None))
 k2 = os.getenv("GEMINI_API_KEY_2")
 if k2: tests.append(("gemini#2", "gemma-4-31b-it", k2))

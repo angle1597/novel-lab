@@ -68,7 +68,7 @@ def chains():
     ZA = [("zai", "glm-4.7-flash")] if Z else []
     GQ = [("groq", "openai/gpt-oss-120b"), ("groq", "qwen/qwen3.8-27b")] if Q else []
     OR = [("openrouter", m) for m in ("google/gemma-4-31b-it:free", "nvidia/nemotron-3-ultra-550b-a55b:free", "google/gemma-4-26b-a4b-it:free")] if O else []
-    MSC = [("modelscope", m) for m in ("Qwen/Qwen3-235B-A22B-Instruct-2507", "deepseek-ai/DeepSeek-V3.2", "Qwen/Qwen3-Next-80B-A3B-Instruct")] if MS else []
+    MSC = [("modelscope", m) for m in ("ZhipuAI/GLM-5.2", "deepseek-ai/DeepSeek-V4-Pro-0813", "Qwen/Qwen3.5-397B-A17B", "Qwen/Qwen3.8-27B")] if MS else []
     base = {"plan": GF + GL + GE + MSC + GQ + ZA + OR, "draft": GL + GE + MSC + GF + GQ + ZA + OR,
             "fix": GE + GL + MSC + GQ + ZA + OR, "track": GE + GL + GQ + MSC + ZA + OR}
     # 分路错峰（2026-12-08）：写作并行 6–7 路，每路按 LLM_LANE 把 draft/fix/track 链按“提供方”轮转起点，
