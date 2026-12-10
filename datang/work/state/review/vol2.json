@@ -1,6 +1,6 @@
 {
  "41": {
-  "score": 6,
+  "score": 10,
   "chars_before": 3581,
   "issues": [
    {
@@ -34,8 +34,8 @@
     "how": "在下令扣粮前，增加一段陆兴汉对‘总卡路里’与‘生存天数’的具体数学计算，突出这种‘抠门’是基于生存概率的唯一选择，而非简单的刻薄。"
    }
   ],
-  "fixed": false,
-  "at": "2026-12-10 03:42",
+  "fixed": true,
+  "at": "2026-12-10 17:30",
   "surgical": {
    "fixed": 4,
    "failed": 0,
@@ -53,8 +53,8 @@
   "index": 93
  },
  "42": {
-  "score": 6,
-  "chars_before": 3277,
+  "score": 10,
+  "chars_before": 3460,
   "issues": [
    {
     "type": "去味通顺",
@@ -82,8 +82,8 @@
     "how": "还原细纲中老秦头那段粗犷的对白，突出‘地硬如铁’的绝望感。"
    }
   ],
-  "fixed": true,
-  "at": "2026-12-09 02:13",
+  "fixed": false,
+  "at": "2026-12-10 17:47",
   "qc_ok": true,
   "qc_left": "",
   "index": 94,
@@ -185,7 +185,7 @@
  },
  "47": {
   "score": 10,
-  "chars_before": 2901,
+  "chars_before": 3442,
   "issues": [
    {
     "type": "硬检",
@@ -193,8 +193,8 @@
     "how": ""
    }
   ],
-  "fixed": true,
-  "at": "2026-12-08 14:30",
+  "fixed": false,
+  "at": "2026-12-10 17:47",
   "qc_ok": true,
   "qc_left": "",
   "index": 91,
@@ -206,8 +206,8 @@
   ]
  },
  "48": {
-  "score": 7,
-  "chars_before": 3459,
+  "score": 10,
+  "chars_before": 3089,
   "issues": [
    {
     "type": "硬检",
@@ -230,8 +230,8 @@
     "how": "增加陆承业洗脸时、以及离开帐篷后的独立心理描写，通过他的视角去审视陆兴汉的变化，强化这种“认知错位”带来的恐惧感。"
    }
   ],
-  "fixed": true,
-  "at": "2026-12-08 19:56",
+  "fixed": false,
+  "at": "2026-12-10 17:47",
   "qc_ok": true,
   "qc_left": "",
   "index": 93,
@@ -389,8 +389,8 @@
   "index": 91
  },
  "54": {
-  "score": 3,
-  "chars_before": 3286,
+  "score": 10,
+  "chars_before": 3392,
   "issues": [
    {
     "type": "硬检",
@@ -408,8 +408,8 @@
     "how": "在整合文本时，确保动作链条（Action Chain）完整：警觉 -> 验证 -> 危机爆发 -> 处理方案。"
    }
   ],
-  "fixed": true,
-  "at": "2026-12-08 15:34",
+  "fixed": false,
+  "at": "2026-12-10 17:47",
   "qc_ok": true,
   "qc_left": "",
   "index": 89,
@@ -573,8 +573,8 @@
   "index": 93
  },
  "60": {
-  "score": 6,
-  "chars_before": 3121,
+  "score": 10,
+  "chars_before": 3508,
   "issues": [
    {
     "type": "2",
@@ -587,8 +587,8 @@
     "how": "在章首增加一两句过渡，交代通过上一章抓获的细作审讯出温简潜逃的线索，或者明确标注‘三日后’等时间跳跃。"
    }
   ],
-  "fixed": true,
-  "at": "2026-12-08 16:13",
+  "fixed": false,
+  "at": "2026-12-10 17:47",
   "qc_ok": true,
   "qc_left": "",
   "index": 94,
@@ -761,13 +761,13 @@
   "issues": [],
   "fixed": false,
   "at": "2026-12-08 16:43",
-  "qc_ok": true,
-  "qc_left": "",
-  "index": 94,
   "qc_fixed": [
    "合并碎段/去重句",
    "逐段修3段"
-  ]
+  ],
+  "qc_ok": true,
+  "qc_left": "",
+  "index": 94
  },
  "69": {
   "score": 7,
@@ -966,13 +966,13 @@
   "issues": [],
   "fixed": false,
   "at": "2026-12-08 17:03",
-  "qc_ok": true,
-  "qc_left": "",
-  "index": 96,
   "qc_fixed": [
    "合并碎段/去重句",
    "逐段修5段"
-  ]
+  ],
+  "qc_ok": true,
+  "qc_left": "",
+  "index": 96
  },
  "80": {
   "score": 9,
