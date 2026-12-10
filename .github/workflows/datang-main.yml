@@ -2,12 +2,15 @@ name: datang-main
 # 《大唐》唯一主工作流（2026-12-07 重做）。所有写 datang/ 的 job 都在这一个 concurrency 组里。
 # 顺序：fix1（第1–40章清理）→ plan（设定 v2/总纲 v3/卷2–8 串行细纲）‖ write（细纲定稿的卷，最多 7 卷同时，卷内串行）→ aggregate（唯一写 progress/tracking 汇总）→ 有推进且 rounds_left>0 才续跑。
 # 滚动复核（2026-12-07 晚）：最多 7 卷同时占名额，卷写完立刻复核+修稿（review job），复核完才腾出名额放下一卷。
+# 心跳（12-10）：write/review/queue 每处理完一章写 ops/heartbeat/datang-main.<write|review|queue><卷>.json（约10章推一次），监工只按心跳判卡死。
 # 正文收稿不放宽：质检不过的章进待修队列（work/state/repair），不算定稿。datang/STOP 存在即全部退出。
 on:
   workflow_dispatch:
     inputs:
       stage: {description: "auto / fix1 / plan / write / review", default: "auto"}
       rounds_left: {description: "最多再续跑几轮", default: "12"}
+      minutes: {description: "待修队列每卷最多跑几分钟（监工超时缩批时调小）", default: "90"}
+      prefer: {description: "LLM_PREFER 换模型族（空=默认链；监工按失败原因填）", default: ""}
 permissions:
   contents: write
   actions: write
@@ -131,6 +134,7 @@ jobs:
           GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
           MODELSCOPE_API_KEY: ${{ secrets.MODELSCOPE_API_KEY }}
           OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+          LLM_PREFER: ${{ inputs.prefer || '' }}
         run: LLM_LANE=${{ matrix.vol }} python3 work/write.py --vol ${{ matrix.vol }} --minutes 320 --wait 240
       - if: ${{ failure() }}
         working-directory: datang
@@ -163,6 +167,7 @@ jobs:
           GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
           MODELSCOPE_API_KEY: ${{ secrets.MODELSCOPE_API_KEY }}
           OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+          LLM_PREFER: ${{ inputs.prefer || '' }}
         run: LLM_LANE=${{ matrix.vol }} python3 work/review.py --vol ${{ matrix.vol }} --minutes 320
       - if: ${{ failure() }}
         working-directory: datang
@@ -198,7 +203,8 @@ jobs:
           GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
           MODELSCOPE_API_KEY: ${{ secrets.MODELSCOPE_API_KEY }}
           OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
-        run: LLM_LANE=${{ matrix.vol }} python3 work/review.py --vol ${{ matrix.vol }} --queue --minutes 90
+          LLM_PREFER: ${{ inputs.prefer || '' }}
+        run: LLM_LANE=${{ matrix.vol }} python3 work/review.py --vol ${{ matrix.vol }} --queue --minutes ${{ inputs.minutes || '90' }}
       - if: ${{ failure() }}
         working-directory: datang
         run: |

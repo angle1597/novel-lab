@@ -17,6 +17,7 @@
 import argparse, datetime, hashlib, json, os, re, subprocess, sys, time
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import quote_match as QM
+import heartbeat as HB   # 2026-12-10 每章心跳，监工按心跳判卡死
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DT = os.path.join(ROOT, "datang")
@@ -271,6 +272,7 @@ def main():
         elif old.get("enqueued_fp"): rec["enqueued_fp"] = old["enqueued_fp"]
         if a.enqueue and res["pass"] and withdraw(n): withdrawn.append(n); log(f"第{n}章 重审通过，已撤出修稿队列里的冷读者条目")
         json.dump(rec, open(sp, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+        HB.beat("cold-reader", n)
         log(f"第{n}章 {'过' if res['pass'] else '不过'}｜{res['model']}｜{res['scores']}｜丢弃无原文问题 {res['dropped']}")
     if a.enqueue: rebuild_queue_txt()
     write_report(todo, results, failed, withdrawn)

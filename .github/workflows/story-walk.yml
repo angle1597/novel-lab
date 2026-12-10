@@ -3,6 +3,7 @@ name: story-walk
 # 1) extract：按卷 matrix 并行，免费模型逐章抽“状态变更”JSON（须引原文，脚本模糊核对），按正文指纹缓存，改过的章才重抽。
 # 2) ledger：单 job 顺序 1→N 记账对账（死人出场、官职倒退、时间倒流、事件重演、兵力骤变），疑点交另一模型族裁决，
 #    真冲突写 <book>/continuity/walk_report.md 并送修稿队列（mode=full）；mode=eval 用埋错副本算召回（<book>/eval/走查召回报告.md）。
+# 心跳（12-10）：extract 每章、ledger 每次裁决写 ops/heartbeat/story-walk.<分片>.json（tools/heartbeat.py，约10章推一次），监工只按心跳判卡死。
 # chain=true：eval 达标（≥80%）自动接 full；full 有送修 → 触发 datang-main 修稿，并留 LOOP 标记，定时每小时等修稿车道空闲时再走一遍，
 #   连续两遍完整走查零冲突写 DONE、撤 LOOP。失败显性：抽取缺章/裁决未完/召回未达标 → run 红灯（已完成的照存）。
 on:
@@ -13,6 +14,7 @@ on:
       minutes: {description: "每个 job 最多跑几分钟", default: "150"}
       adjudicate_max: {description: "本次最多裁决几条", default: "250"}
       chain: {description: "eval 达标自动接 full；full 送修后自动循环", default: "true"}
+      prefer: {description: "LLM_PREFER 换模型族（空=默认链；监工按失败原因填）", default: ""}
   schedule:
     - cron: "17 * * * *"
 permissions:
@@ -29,6 +31,7 @@ env:
   BOOK: ${{ inputs.book || 'datang' }}
   MODE: ${{ inputs.mode || 'full' }}
   CHAIN: ${{ inputs.chain || 'true' }}
+  LLM_PREFER: ${{ inputs.prefer || '' }}   # 空串=默认链（llm.py 忽略空值）
 jobs:
   prep:
     runs-on: ubuntu-latest

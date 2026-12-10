@@ -18,6 +18,7 @@ import argparse, datetime, difflib, hashlib, json, os, re, subprocess, sys, time
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DT = os.path.join(ROOT, "datang")
 sys.path.insert(0, os.path.join(DT, "work")); sys.path.insert(0, os.path.join(ROOT, "tools"))
+import heartbeat as HB   # 2026-12-10 每章心跳，监工按心跳判卡死
 OUT = os.path.join(DT, "work", "final", "reader")
 STATE = os.path.join(OUT, "state.json")
 REPORT = os.path.join(DT, "work", "final", "reader_report.md")
@@ -254,6 +255,7 @@ def main():
         st["chapters"][str(n)] = {"fp": fp(text), "follow": follow, "issues": kept, "dropped": dropped,
                                   "one_line": str(o.get("one_line", ""))[:60], "model": o.get("_model"), "at": now()}
         st["upto"] = n
+        HB.beat("full-reader", n)
         log(f"第{n}章 追读{follow}｜{o.get('_model')}｜问题{len(kept)}（丢弃{dropped}）")
         json.dump(st, open(STATE, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
         v = vol_of(n)

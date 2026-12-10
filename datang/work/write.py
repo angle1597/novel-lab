@@ -9,6 +9,7 @@
 import argparse, os, re, sys, time, json, subprocess
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import cfg, core, ops, facts as F
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "tools")); import heartbeat as HB   # 2026-12-10 每章心跳
 from core import rd, wr, log, N
 
 VOL = 0
@@ -175,9 +176,11 @@ def main():
             wr(redo_path(n), json.dumps(r, ensure_ascii=False) + "\n")
             core.commit(f"datang 第{n}章进重写队列：{why[:40]}", paths(n))
             log(f"第{n}章 进重写队列：{why}"); core.summary(f"- 第{n}章 进重写队列：{why}")
+            HB.beat("datang-main", n, part=f"write{k}", note="进重写队列")
             if r["tries"] % 2 == 0: break     # 同一轮连续两次失败，停本卷，下一轮再来
             continue
         accept(n, text, idx, ok, why=why); wrote += 1
+        HB.beat("datang-main", n, part=f"write{k}")
     seam(k)
     log(f"卷{k} 本轮写了 {wrote} 章")
 

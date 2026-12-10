@@ -2,6 +2,7 @@ name: full-reader
 # 通读读者（2026-12-10）：一个读者从第1章顺序读到第320章，带滚动读者记忆（tools/full_reader.py）。
 # 每读完一卷提交一次；没读完就自我接力（rounds_left 递减）；修稿后开跑时自动从改动最早章所在卷重读。
 # 结果：datang/work/final/reader/state.json、datang/work/final/reader_report.md；核实过的跨章矛盾/重复进大唐修稿队列。
+# 心跳（12-10）：每读完一章写 ops/heartbeat/full-reader.json（约10章推一次），监工只按心跳判卡死。
 # 模型：Gemma/Gemini 打头的 track 链，Groq、Z.ai 兜底（llm.py 熔断退避）；prefer 可由监工换族时指定。失败显性，不吞错误。
 on:
   workflow_dispatch:

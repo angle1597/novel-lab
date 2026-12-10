@@ -24,6 +24,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, "datang", "work"))   # 免费模型调用层（通用，按 env 里的 key 走）
 import quote_match as QM
+import heartbeat as HB   # 2026-12-10 每章心跳，监工按心跳判卡死
 
 V_EXTRACT, V_JUDGE = 1, 2
 # V_JUDGE 2（12-10 06:45）：只改了“官职倒退”的裁决口径；其他类型沿用 v1 裁决缓存，免得正书 180 多条疑点全部重裁。
@@ -199,6 +200,7 @@ def cmd_extract(a):
                 if fresh: log(f"第{n}章 抽取 ok｜{rec['model']}｜人{len(rec['people'])} 时{len(rec['time'])} 兵{len(rec['troops'])} 事{len(rec['events'])}｜丢弃 {rec['dropped']}/{rec['total']}")
             except RuntimeError as e:
                 log(str(e)); fails.append(n); break
+        HB.beat("story-walk", n, part=f"extract{a.shard}")
     log(f"分片 {a.shard}：{len(todo)} 章，抽取完成 {done} 份（新抽 {new}），失败 {len(fails)}：{fails}")
     if fails: sys.exit(2)
 
@@ -443,6 +445,7 @@ def adjudicate(bk, conf, recs, verdicts, cap, deadline):
                     if type(e).__name__ != "LLMUnavailable": raise
                     log(f"存疑复裁不可用：{e}")
         c.update(verdict=o["verdict"], why=o["why"], fix_chapter=o["fix_chapter"] or c["n"], fix=o["fix"], judge=model)
+        HB.beat("story-walk", c["n"], part="ledger", note="裁决")
         verdicts[k] = {"v": V_JUDGE, "verdict": c["verdict"], "why": c["why"], "fix_chapter": c["fix_chapter"], "fix": c["fix"], "model": model, "at": now()}
         log(f"裁决 第{c['n']}章 {c['type']} → {c['verdict']}｜{model}｜{c['why']}")
     return left, unavailable

@@ -1,6 +1,7 @@
 name: cold-reader
 # 冷读者逐章终审（2026-12-10）：免费模型以番茄读者身份逐章冷读《大唐》，问题必须带正文原句（脚本核对），五要素缺一不过。
 # 结果 datang/work/final/cold/（每章 NNN.json + report.md，断点续跑）；enqueue=true 时不过的章进大唐修稿队列并触发 datang-main 复核消化。
+# 心跳（12-10）：每审完一章写 ops/heartbeat/cold-reader.json（约10章推一次），监工只按心跳判卡死。
 # Groq 审稿为主（LLM_PREFER=groq），Gemini 等免费链兜底；模型全不可用 → 已完成的照存，红灯退出，重跑接着审。
 on:
   workflow_dispatch:
@@ -8,6 +9,7 @@ on:
       chapters: {description: "章号：a-b,单章,vol=各卷首末章", default: "1-30,vol"}
       minutes: {description: "最多跑几分钟", default: "150"}
       enqueue: {description: "不过的章送修稿队列", default: "true"}
+      prefer: {description: "LLM_PREFER 换模型族（空=默认链；监工按失败原因填）", default: ""}
 permissions:
   contents: write
   actions: write
@@ -31,7 +33,7 @@ jobs:
         run: |
           ARGS="--chapters ${{ inputs.chapters }} --minutes ${{ inputs.minutes }}"
           [ "${{ inputs.enqueue }}" = "true" ] && ARGS="$ARGS --enqueue"
-          LLM_PREFER=groq LLM_LANE=9 python3 tools/cold_reader.py $ARGS 2> >(tee /tmp/llm.err >&2)
+          LLM_PREFER="${{ inputs.prefer || 'groq' }}" LLM_LANE=9 python3 tools/cold_reader.py $ARGS 2> >(tee /tmp/llm.err >&2)
       - name: summary
         if: always()
         run: |

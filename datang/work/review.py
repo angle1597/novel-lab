@@ -10,6 +10,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import cfg, core, ops, orig, cont, facts as F
 from core import rd, wr, log, N
 sys.path.insert(0, os.path.join(os.path.dirname(core.ROOT), "tools")); import deai_enqueue as DE   # 2026-12-08 去味通顺修稿队列
+import heartbeat as HB   # 2026-12-10 每章心跳（ops/heartbeat/datang-main.*.json），监工按心跳判卡死
 import surgical_fix as SF   # 2026-12-10 手术刀修稿（tools/surgical_fix.py）：先逐句 SEARCH/REPLACE 修，3 轮全淘汰的问题才整章重写并标记
 
 def dup_ratio(t):
@@ -66,7 +67,8 @@ def main():
         if time.time() - t0 > a.minutes * 60 - 20 * 60 or core.stopped(): log("到时间或 STOP"); break
         if not core.have(n) or (str(n) in st and n not in pend): continue
         if k == 1 and not os.path.exists(N(f"{cfg.STATE}/repair/{n:03d}.json")): continue   # 卷1只修待修队列里的章
-        if not review_one(n, k, st, sp, rp): continue
+        review_one(n, k, st, sp, rp)
+        HB.beat("datang-main", n, part=f"review{k}")
     finish_vol(k, st, lo, hi)
 
 def review_one(n, k, st, sp, rp, light=False, rq=0, reason=""):
@@ -180,6 +182,7 @@ def queue_main(k, minutes):
         d["rq"] = rq; wr(f"{cfg.STATE}/repair/{n:03d}.json", json.dumps(d, ensure_ascii=False) + "\n")
         if not review_one(n, k, st, sp, rp, light=light, rq=rq, reason=str(d.get("reason", ""))):
             core.commit(f"datang 待修队列第{n}章第{rq}次审稿失败", [f"{cfg.STATE}/repair/{n:03d}.json", f"work/logs/review.vol{k}.log"])
+        HB.beat("datang-main", n, part=f"queue{k}")
 
 def finish_vol(k, st, lo, hi):
     if True:
