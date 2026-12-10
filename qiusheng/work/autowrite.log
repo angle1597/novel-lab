@@ -19,3 +19,7 @@
 [12-10 02:53:36] llm ok state_fix25_0 gemini#2/gemma-4-26b-a4b-it 209秒（被截断，重试）
 [12-10 03:01:23] llm ok state_fix25_0 gemini#2/gemma-4-31b-it 466秒
 [12-10 03:12:26] llm ok state_fix25_1 gemini/gemma-4-31b-it 504秒
+[12-10 03:18:28] llm ok state_fix27_0 zai/glm-4.5-flash 256秒
+[12-10 03:32:03] llm ok state_fix27_1 gemini/gemma-4-31b-it 456秒（被截断，重试）
+[12-10 03:38:41] llm ok state_fix27_1 gemini/gemma-4-31b-it 397秒
+[12-10 03:45:47] llm ok state_fix27_2 gemini/gemma-4-31b-it 252秒
