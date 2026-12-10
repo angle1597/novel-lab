@@ -187,9 +187,10 @@ def family(prov, m=""):
     """模型族（2026-12-10）：抽取与复核/裁决要用不同族。Gemini 与 Gemma 同属谷歌族。"""
     return "google" if prov == "gemini" else prov
 
-def generate(prompt, role="draft", json_mode=False, deadline=None, tag="", keep=None):
-    """keep(prov, model) -> bool：2026-12-10 只在链里留下满足条件的模型（换模型族重问、给 3-flash 省额度用）。"""
+def generate(prompt, role="draft", json_mode=False, deadline=None, tag="", keep=None, min_len=None):
+    """min_len：2026-12-10 短答（投票只回一个字母）要传 1，否则正确答案被当空回复丢弃、整条链白烧。keep(prov, model) -> bool：2026-12-10 只在链里留下满足条件的模型（换模型族重问、给 3-flash 省额度用）。"""
     deadline = deadline or float(os.getenv("DATANG_DEADLINE") or (time.time() + 3600))
+    if min_len is None: min_len = 2 if json_mode else 21   # {"issues":[]} 只有 13 字，是合法的“没问题”
     chain = chains().get(role) or chains()["draft"]
     if keep: chain = [(p, m) for p, m in chain if keep(p, m)]
     if not chain: raise LLMUnavailable("没有任何可用的 API key" + ("（按 keep 过滤后为空）" if keep else ""))
@@ -202,7 +203,7 @@ def generate(prompt, role="draft", json_mode=False, deadline=None, tag="", keep=
             tried += 1
             try:
                 text, finish = _call(prov, m, prompt, json_mode, gkey)
-                if text and len(text.strip()) > 20:
+                if text and len(text.strip()) >= min_len:
                     _err(f"[llm] ok model={key} role={role} finish={finish} tag={tag}")
                     return {"text": text, "model": key, "finish": finish}
                 _err(f"[llm] empty {key} finish={finish} tag={tag}")

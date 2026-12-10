@@ -198,13 +198,13 @@ def vote(n, old, passed, gen_fams, deadline, tag):
         diffs.append(f"【方案{lab}】\n" + "\n".join(parts[:4]))
     p = f"""下面是《大唐》第{n}章同一处问题的几个修改方案。你是挑剔的番茄老读者，选读起来最自然、最像人写的、和上下文最顺的一个。只输出一个字母（{'/'.join(labels)}）。
 """ + "\n\n".join(diffs)
-    judges = [f for f in ("zai", "groq", "gemini", "modelscope") if f not in gen_fams] or ["zai", "groq"]
+    judges = [f for f in ("modelscope", "groq", "gemini", "zai") if f not in gen_fams] or ["modelscope", "groq"]
     ballots = []; old_pref = os.environ.get("LLM_PREFER")
     try:
         for j in judges[:3]:
             os.environ["LLM_PREFER"] = j
             try:
-                r = L.generate(p, role="track", deadline=deadline, tag=f"{tag}_vote_{j}")
+                r = L.generate(p, role="track", deadline=deadline, tag=f"{tag}_vote_{j}", min_len=1)
             except Exception as e:
                 if type(e).__name__ != "LLMUnavailable": raise
                 continue
