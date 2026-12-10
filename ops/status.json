@@ -1,5 +1,5 @@
 {
- "updated_bj": "2026-12-10 22:08",
+ "updated_bj": "2026-12-10 22:17",
  "pipelines": {
   "datang-main": {
    "last_success_bj": "2026-12-10 13:25",
@@ -76,12 +76,10 @@
    "consecutive_failures_2": false
   },
   "watchdog": {
-   "last_success_bj": "2026-12-10 22:08",
-   "last_run_bj": "2026-12-10 22:08",
-   "state": "running",
-   "active_runs": [
-    48564209899
-   ],
+   "last_success_bj": "2026-12-10 22:17",
+   "last_run_bj": "2026-12-10 22:17",
+   "state": "idle",
+   "active_runs": [],
    "stuck": false,
    "stuck_reason": null,
    "consecutive_failures_2": false
