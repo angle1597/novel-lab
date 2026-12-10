@@ -64,3 +64,4 @@
 - 2026-12-11 00:18｜autofix 日汇总 2026-12-10：1 次，成功 1（100%），越界 0
 - 2026-12-11 00:35｜walk 疑点139/真95/待裁0｜已抽365章 走查5遍｜待重修101条(repair 73)｜通读读到320/320(第2遍)｜冷读45章｜召回95%｜补丁63｜story-walk=success cold-reader=success eval-recall=success full-reader=success datang-main=在跑(心跳13分前·第81章)｜动作：datang-main job queue (2)（run 48575541466）空转：“评委都不可用” 3 次（投票没生效）（已告警过，等人修）；datang-main job queue (6)（run 48575541466）空转：“评委都不可用” 4 次（投票没生效）（已告警过，等人修）
 - 2026-12-11 01:09｜walk 疑点139/真95/待裁0｜已抽365章 走查5遍｜待重修74条(repair 67)｜通读读到320/320(第2遍)｜冷读45章｜召回95%｜补丁63｜story-walk=success cold-reader=success eval-recall=success full-reader=success datang-main=在跑(心跳10分前·第83章)
+- 2026-12-11 01:26｜walk 疑点139/真95/待裁0｜已抽365章 走查5遍｜待重修74条(repair 60)｜通读读到320/320(第2遍)｜冷读45章｜召回95%｜补丁66｜story-walk=success cold-reader=success eval-recall=success full-reader=success datang-main=在跑(心跳2分前·第253章)

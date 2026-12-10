@@ -30,21 +30,5 @@
   "until_bj": "2026-12-11 16:04",
   "wf": "datang-main.yml",
   "run": 48518292477
- },
- "groq/openai/gpt-oss-120b": {
-  "until": 1796923290,
-  "why": "groq 日额度/余额",
-  "seen_bj": "2026-12-11 00:21",
-  "until_bj": "2026-12-11 01:21",
-  "wf": "datang-main.yml",
-  "run": 48575541466
- },
- "groq/qwen/qwen3.8-27b": {
-  "until": 1796923483,
-  "why": "groq 日额度/余额",
-  "seen_bj": "2026-12-11 00:24",
-  "until_bj": "2026-12-11 01:24",
-  "wf": "datang-main.yml",
-  "run": 48575541466
  }
 }
