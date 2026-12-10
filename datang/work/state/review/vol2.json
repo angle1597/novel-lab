@@ -132,22 +132,10 @@
  },
  "47": {
   "score": 10,
-  "chars_before": 2901,
-  "issues": [
-   {
-    "type": "硬检",
-    "desc": "字数不足：2901字，需补到3000以上（扩写细纲里写薄了的场景，不灌水）",
-    "how": ""
-   }
-  ],
-  "fixed": true,
-  "at": "2026-12-08 14:30",
-  "chars_after": 3459,
-  "qc_fixed": [
-   "合并碎段/去重句",
-   "逐段修3段",
-   "补对白引号12段"
-  ],
+  "chars_before": 3442,
+  "issues": [],
+  "fixed": false,
+  "at": "2026-12-10 17:47",
   "qc_ok": true,
   "qc_left": "",
   "index": 91
