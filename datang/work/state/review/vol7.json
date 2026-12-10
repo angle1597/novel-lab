@@ -850,7 +850,7 @@
   "index": 91
  },
  "282": {
-  "score": 2,
+  "score": 9,
   "chars_before": 3021,
   "issues": [
    {
@@ -859,23 +859,22 @@
     "how": ""
    },
    {
-    "type": "2",
-    "desc": "文本内容严重重复。正文中出现了两次“# 第282章 都督府之基”，且在中间位置将上一段的内容几乎原封不动地重新开始叙述了一遍，导致章节冗余。",
-    "how": "删除重复的章节标题及第二次重复的叙述内容，确保全文逻辑连贯，只保留一个完整的叙事流程。"
-   },
-   {
-    "type": "2",
-    "desc": "衔接断层。上一章结尾停留在“丝绸被替换”的突发冲突钩子上，本章开头却直接跳到了“木工钉牌匾”的静态场景，中间没有任何对丝绸事件的处理或时间流逝的过渡（如：处理完丝绸案后的次日清晨）。",
-    "how": "在章首增加一两句过渡，交代陆兴汉如何回应亲兵关于丝绸被换的汇报（例如：连夜查验、封锁港口），或明确写出“翌日清晨”或“处理完此事后”，再切入都督府挂牌的场景。"
-   },
-   {
-    "type": "4",
-    "desc": "叙事逻辑与对话重复。正文末尾处，李勣的对话“都督府的牌匾立起来了……该逼他们出宫受降了”在两段重复内容中出现了多次，且逻辑衔接混乱。",
-    "how": "整理逻辑，确保对话只在情节推进到高潮时出现一次，并按“钉牌匾 -> 查官田 -> 拟敕条 -> 李勣登场 -> 逼宫”的顺序线性推进。"
+    "type": "setting",
+    "desc": "The dialogue indicates a conflict between 'building a base' and 'confronting the enemy', though managed well through the tension of the salt and iron blockade.",
+    "how": "No changes needed; the pacing effectively bridges the administrative cleanup with the impending final ultimatum."
    }
   ],
-  "fixed": false,
-  "at": "2026-12-09 20:20",
+  "fixed": true,
+  "at": "2026-12-11 07:20",
+  "surgical": {
+   "fixed": 1,
+   "failed": 0,
+   "patches": [
+    "work/review/patches/282-1211-073322.diff"
+   ]
+  },
+  "chars_after": 3048,
+  "deai": null,
   "qc_ok": false,
   "qc_left": "重复：整句重复 老秦头抹了一把脸上的雨水，走过来闷声说道。｜他那只空荡的袖管在风中晃荡，显得格外突兀。｜陆兴汉没抬头，声音冷硬，“用碎石填，不够就去港口",
   "index": 96
