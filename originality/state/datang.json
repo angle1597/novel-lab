@@ -1,6 +1,6 @@
 {
 "book": "datang",
-"time": "2026-12-09 18:05 CST",
+"time": "2026-12-10 17:07 CST",
 "text": {
 "1": {
 "exact": [],
@@ -86,7 +86,7 @@
 "other": 22,
 "len": 16,
 "notice": false,
-"ours": "陆兴汉顺着他手指的方向望去。在土山"
+"ours": "陆兴汉顺着他手指的方向望去。  在土山"
 }
 ],
 "exact_total": 0,
@@ -137,12 +137,6 @@
 "ours": "那双鹰一样的眼睛死死盯着陆兴汉"
 },
 {
-"other": 109,
-"len": 13,
-"notice": false,
-"ours": "坐在下首，手里端着个粗瓷茶碗"
-},
-{
 "other": 12,
 "len": 13,
 "notice": false,
@@ -150,7 +144,7 @@
 }
 ],
 "exact_total": 0,
-"self_total": 41
+"self_total": 28
 },
 "12": {
 "exact": [],
@@ -261,9 +255,82 @@
 "19": {
 "exact": [],
 "sent": [],
-"self": [],
+"self": [
+{
+"other": 318,
+"len": 24,
+"notice": false,
+"ours": "账本。  那是用麻纸订成的册子，封皮包着一块靛蓝色的粗布"
+},
+{
+"other": 271,
+"len": 21,
+"notice": false,
+"ours": "是用麻纸订成的册子，封皮包着一块靛蓝色的粗布"
+},
+{
+"other": 162,
+"len": 19,
+"notice": false,
+"ours": "麻纸订成的册子，封皮包着一块靛蓝色的粗布"
+},
+{
+"other": 42,
+"len": 19,
+"notice": false,
+"ours": "麻纸订成的册子，封皮包着一块靛蓝色的粗布"
+},
+{
+"other": 57,
+"len": 17,
+"notice": false,
+"ours": "订成的册子，封皮包着一块靛蓝色的粗布"
+},
+{
+"other": 166,
+"len": 16,
+"notice": false,
+"ours": "用麻纸订成的册子，封皮包着一块靛蓝"
+},
+{
+"other": 29,
+"len": 15,
+"notice": false,
+"ours": "账本。  那是用麻纸订成的册子，封皮包"
+},
+{
+"other": 43,
+"len": 15,
+"notice": false,
+"ours": "的册子，封皮包着一块靛蓝色的粗布"
+},
+{
+"other": 77,
+"len": 15,
+"notice": false,
+"ours": "的册子，封皮包着一块靛蓝色的粗布"
+},
+{
+"other": 49,
+"len": 15,
+"notice": false,
+"ours": "的册子，封皮包着一块靛蓝色的粗布"
+},
+{
+"other": 277,
+"len": 15,
+"notice": false,
+"ours": "的册子，封皮包着一块靛蓝色的粗布"
+},
+{
+"other": 186,
+"len": 15,
+"notice": false,
+"ours": "的册子，封皮包着一块靛蓝色的粗布"
+}
+],
 "exact_total": 0,
-"self_total": 0
+"self_total": 206
 },
 "20": {
 "exact": [],
@@ -287,25 +354,31 @@
 "other": 164,
 "len": 22,
 "notice": false,
-"ours": "账本。  那是他用麻纸订的册子，封皮包着一块靛蓝粗布"
+"ours": "账本，那是他用麻纸订的册子，封皮包着一块靛蓝粗布"
 },
 {
 "other": 210,
 "len": 22,
 "notice": false,
-"ours": "账本。  那是他用麻纸订的册子，封皮包着一块靛蓝粗布"
+"ours": "账本，那是他用麻纸订的册子，封皮包着一块靛蓝粗布"
 },
 {
 "other": 60,
 "len": 22,
 "notice": false,
-"ours": "账本。  那是他用麻纸订的册子，封皮包着一块靛蓝粗布"
+"ours": "账本，那是他用麻纸订的册子，封皮包着一块靛蓝粗布"
 },
 {
 "other": 43,
 "len": 20,
 "notice": false,
-"ours": "账本。  那是他用麻纸订的册子，封皮包着一块靛蓝"
+"ours": "账本，那是他用麻纸订的册子，封皮包着一块靛蓝"
+},
+{
+"other": 77,
+"len": 20,
+"notice": false,
+"ours": "账本，那是他用麻纸订的册子，封皮包着一块靛蓝"
 },
 {
 "other": 40,
@@ -314,7 +387,7 @@
 "ours": "那是他用麻纸订的册子，封皮包着一块靛蓝"
 },
 {
-"other": 183,
+"other": 277,
 "len": 18,
 "notice": false,
 "ours": "那是他用麻纸订的册子，封皮包着一块靛蓝"
@@ -348,16 +421,10 @@
 "len": 15,
 "notice": false,
 "ours": "用麻纸订的册子，封皮包着一块靛蓝"
-},
-{
-"other": 186,
-"len": 15,
-"notice": false,
-"ours": "用麻纸订的册子，封皮包着一块靛蓝"
 }
 ],
 "exact_total": 0,
-"self_total": 220
+"self_total": 225
 },
 "23": {
 "exact": [],
@@ -371,6 +438,12 @@
 "sent": [],
 "self": [
 {
+"other": 252,
+"len": 13,
+"notice": false,
+"ours": "头，手里捏着那本蓝皮账本。  账本"
+},
+{
 "other": 151,
 "len": 13,
 "notice": false,
@@ -378,7 +451,7 @@
 }
 ],
 "exact_total": 0,
-"self_total": 13
+"self_total": 26
 },
 "25": {
 "exact": [],
@@ -401,10 +474,16 @@
 "len": 13,
 "notice": false,
 "ours": "炭条在粗布封皮上蹭出一道黑"
+},
+{
+"other": 94,
+"len": 13,
+"notice": false,
+"ours": "声在寂静的帐内显得格外刺耳"
 }
 ],
 "exact_total": 0,
-"self_total": 41
+"self_total": 54
 },
 "26": {
 "exact": [],
@@ -412,9 +491,9 @@
 "self": [
 {
 "other": 242,
-"len": 13,
+"len": 15,
 "notice": false,
-"ours": "那本封皮包着靛蓝粗布的账本"
+"ours": "拿起那本封皮包着靛蓝粗布的账本"
 },
 {
 "other": 226,
@@ -430,7 +509,7 @@
 }
 ],
 "exact_total": 0,
-"self_total": 39
+"self_total": 41
 },
 "27": {
 "exact": [],
@@ -449,9 +528,28 @@
 "28": {
 "exact": [],
 "sent": [],
-"self": [],
+"self": [
+{
+"other": 235,
+"len": 14,
+"notice": false,
+"ours": "他把账本合上，靛蓝色的粗布封皮"
+},
+{
+"other": 80,
+"len": 13,
+"notice": false,
+"ours": "他把账本合上，靛蓝色的粗布封"
+},
+{
+"other": 35,
+"len": 13,
+"notice": false,
+"ours": "把账本合上，靛蓝色的粗布封皮"
+}
+],
 "exact_total": 0,
-"self_total": 0
+"self_total": 40
 },
 "29": {
 "exact": [],
@@ -464,6 +562,18 @@
 "ours": "那本蓝皮账本。  那是用麻纸订成的册子，封皮包"
 },
 {
+"other": 19,
+"len": 15,
+"notice": false,
+"ours": "账本。  那是用麻纸订成的册子，封皮包"
+},
+{
+"other": 240,
+"len": 13,
+"notice": false,
+"ours": "用麻纸订成的册子，封皮包了一"
+},
+{
 "other": 50,
 "len": 13,
 "notice": false,
@@ -471,7 +581,7 @@
 }
 ],
 "exact_total": 0,
-"self_total": 32
+"self_total": 60
 },
 "30": {
 "exact": [],
@@ -491,7 +601,13 @@
 "ours": "那是他用麻纸订的册子。封皮包着一块靛蓝色的粗布"
 },
 {
-"other": 183,
+"other": 77,
+"len": 22,
+"notice": false,
+"ours": "那是他用麻纸订的册子。封皮包着一块靛蓝色的粗布"
+},
+{
+"other": 277,
 "len": 22,
 "notice": false,
 "ours": "那是他用麻纸订的册子。封皮包着一块靛蓝色的粗布"
@@ -549,16 +665,10 @@
 "len": 15,
 "notice": false,
 "ours": "用麻纸订的册子。封皮包着一块靛蓝"
-},
-{
-"other": 162,
-"len": 15,
-"notice": false,
-"ours": "的册子。封皮包着一块靛蓝色的粗布"
 }
 ],
 "exact_total": 0,
-"self_total": 218
+"self_total": 225
 },
 "32": {
 "exact": [],
@@ -632,10 +742,16 @@
 "len": 13,
 "notice": false,
 "ours": "炭条，在账本的空白处写下了一"
+},
+{
+"other": 28,
+"len": 13,
+"notice": false,
+"ours": "把账本合上，靛蓝色的粗布封皮"
 }
 ],
 "exact_total": 0,
-"self_total": 129
+"self_total": 142
 },
 "36": {
 "exact": [],
@@ -686,16 +802,10 @@
 "len": 13,
 "notice": false,
 "ours": "那本封皮包着靛蓝粗布的账本"
-},
-{
-"other": 136,
-"len": 13,
-"notice": false,
-"ours": "账本，用炭条在空白页上飞快地"
 }
 ],
 "exact_total": 0,
-"self_total": 53
+"self_total": 40
 },
 "40": {
 "exact": [],
@@ -708,7 +818,13 @@
 "ours": "那是他用麻纸订的册子，封皮包着一块靛蓝色"
 },
 {
-"other": 183,
+"other": 77,
+"len": 19,
+"notice": false,
+"ours": "那是他用麻纸订的册子，封皮包着一块靛蓝色"
+},
+{
+"other": 277,
 "len": 19,
 "notice": false,
 "ours": "那是他用麻纸订的册子，封皮包着一块靛蓝色"
@@ -769,7 +885,7 @@
 }
 ],
 "exact_total": 0,
-"self_total": 191
+"self_total": 210
 },
 "41": {
 "exact": [],
@@ -844,6 +960,12 @@
 "ours": "麻纸订成的册子，封皮包着一块靛蓝色的粗布"
 },
 {
+"other": 19,
+"len": 19,
+"notice": false,
+"ours": "麻纸订成的册子，封皮包着一块靛蓝色的粗布"
+},
+{
 "other": 318,
 "len": 19,
 "notice": false,
@@ -868,13 +990,19 @@
 "ours": "的册子，封皮包着一块靛蓝色的粗布"
 },
 {
+"other": 77,
+"len": 15,
+"notice": false,
+"ours": "的册子，封皮包着一块靛蓝色的粗布"
+},
+{
 "other": 49,
 "len": 15,
 "notice": false,
 "ours": "的册子，封皮包着一块靛蓝色的粗布"
 },
 {
-"other": 183,
+"other": 277,
 "len": 15,
 "notice": false,
 "ours": "的册子，封皮包着一块靛蓝色的粗布"
@@ -890,21 +1018,21 @@
 "len": 15,
 "notice": false,
 "ours": "的册子，封皮包着一块靛蓝色的粗布"
-},
-{
-"other": 151,
-"len": 13,
-"notice": false,
-"ours": "麻纸订成的册子，封皮包着一块"
 }
 ],
 "exact_total": 0,
-"self_total": 177
+"self_total": 198
 },
 "43": {
 "exact": [],
 "sent": [],
 "self": [
+{
+"other": 77,
+"len": 27,
+"notice": false,
+"ours": "的蓝皮账本，那是他用麻纸订的册子，封皮包着一块靛蓝色的粗布"
+},
 {
 "other": 60,
 "len": 25,
@@ -924,7 +1052,7 @@
 "ours": "蓝皮账本，那是他用麻纸订的册子，封皮包着一块靛蓝"
 },
 {
-"other": 183,
+"other": 277,
 "len": 22,
 "notice": false,
 "ours": "那是他用麻纸订的册子，封皮包着一块靛蓝色的粗布"
@@ -960,12 +1088,6 @@
 "ours": "用麻纸订的册子，封皮包着一块靛蓝色的粗布"
 },
 {
-"other": 57,
-"len": 16,
-"notice": false,
-"ours": "的册子，封皮包着一块靛蓝色的粗布。他"
-},
-{
 "other": 172,
 "len": 16,
 "notice": false,
@@ -979,7 +1101,7 @@
 }
 ],
 "exact_total": 0,
-"self_total": 238
+"self_total": 249
 },
 "44": {
 "exact": [],
@@ -1048,6 +1170,12 @@
 "ours": "拿起炭条，在账本的空白处，写下了一个"
 },
 {
+"other": 150,
+"len": 14,
+"notice": false,
+"ours": "崔砚站在一旁，看着陆兴汉的背影"
+},
+{
 "other": 111,
 "len": 14,
 "notice": false,
@@ -1067,21 +1195,14 @@
 }
 ],
 "exact_total": 0,
-"self_total": 75
+"self_total": 89
 },
 "46": {
 "exact": [],
 "sent": [],
-"self": [
-{
-"other": 245,
-"len": 14,
-"notice": false,
-"ours": "陆兴汉的声音很平，没有任何起伏"
-}
-],
+"self": [],
 "exact_total": 0,
-"self_total": 14
+"self_total": 0
 },
 "47": {
 "exact": [],
@@ -1109,6 +1230,12 @@
 "sent": [],
 "self": [
 {
+"other": 77,
+"len": 23,
+"notice": false,
+"ours": "用麻纸订的册子，封皮包着一块靛蓝色的粗布，边缘已经"
+},
+{
 "other": 186,
 "len": 22,
 "notice": false,
@@ -1121,7 +1248,7 @@
 "ours": "用麻纸订的册子，封皮包着一块靛蓝色的粗布"
 },
 {
-"other": 183,
+"other": 277,
 "len": 19,
 "notice": false,
 "ours": "用麻纸订的册子，封皮包着一块靛蓝色的粗布"
@@ -1163,26 +1290,20 @@
 "ours": "用麻纸订的册子，封皮包着一块靛蓝色"
 },
 {
-"other": 318,
+"other": 57,
 "len": 16,
 "notice": false,
 "ours": "的册子，封皮包着一块靛蓝色的粗布，边"
 },
 {
-"other": 239,
+"other": 318,
 "len": 16,
 "notice": false,
-"ours": "包着一块靛蓝色的粗布，边缘已经磨得"
-},
-{
-"other": 267,
-"len": 15,
-"notice": false,
-"ours": "炭条，在蓝皮账本的最后一页重重地"
+"ours": "的册子，封皮包着一块靛蓝色的粗布，边"
 }
 ],
 "exact_total": 0,
-"self_total": 210
+"self_total": 218
 },
 "50": {
 "exact": [],
@@ -1327,7 +1448,7 @@
 "ours": "蓝皮账本，封皮上的靛蓝粗布已"
 },
 {
-"other": 268,
+"other": 301,
 "len": 13,
 "notice": false,
 "ours": "蓝皮账本，封皮上的靛蓝粗布已"
@@ -1391,10 +1512,22 @@
 "sent": [],
 "self": [
 {
+"other": 318,
+"len": 26,
+"notice": false,
+"ours": "订成的册子，封皮包着一块靛蓝色的粗布，边角已经磨得发白。  他"
+},
+{
 "other": 56,
 "len": 23,
 "notice": false,
 "ours": "等明年开春咱们打到平壤的时候，全军都得饿死在路边"
+},
+{
+"other": 271,
+"len": 18,
+"notice": false,
+"ours": "订成的册子，封皮包着一块靛蓝色的粗布，边"
 },
 {
 "other": 162,
@@ -1409,31 +1542,31 @@
 "ours": "订成的册子，封皮包着一块靛蓝色的粗布"
 },
 {
-"other": 271,
+"other": 19,
 "len": 17,
 "notice": false,
 "ours": "订成的册子，封皮包着一块靛蓝色的粗布"
 },
 {
-"other": 318,
-"len": 17,
-"notice": false,
-"ours": "订成的册子，封皮包着一块靛蓝色的粗布"
-},
-{
-"other": 43,
+"other": 77,
 "len": 16,
 "notice": false,
-"ours": "的册子，封皮包着一块靛蓝色的粗布。他"
+"ours": "的册子，封皮包着一块靛蓝色的粗布，边"
 },
 {
 "other": 49,
+"len": 16,
+"notice": false,
+"ours": "的册子，封皮包着一块靛蓝色的粗布，边"
+},
+{
+"other": 43,
 "len": 15,
 "notice": false,
 "ours": "的册子，封皮包着一块靛蓝色的粗布"
 },
 {
-"other": 183,
+"other": 277,
 "len": 15,
 "notice": false,
 "ours": "的册子，封皮包着一块靛蓝色的粗布"
@@ -1449,22 +1582,10 @@
 "len": 15,
 "notice": false,
 "ours": "的册子，封皮包着一块靛蓝色的粗布"
-},
-{
-"other": 166,
-"len": 13,
-"notice": false,
-"ours": "订成的册子，封皮包着一块靛蓝"
-},
-{
-"other": 114,
-"len": 13,
-"notice": false,
-"ours": "他重新翻开蓝皮账本，在那一页"
 }
 ],
 "exact_total": 0,
-"self_total": 193
+"self_total": 210
 },
 "58": {
 "exact": [],
@@ -1516,6 +1637,12 @@
 "ours": "蓝皮账本。那是他用麻纸订的册子，封皮包着一块靛蓝粗布"
 },
 {
+"other": 77,
+"len": 23,
+"notice": false,
+"ours": "的蓝皮账本。那是他用麻纸订的册子，封皮包着一块靛蓝"
+},
+{
 "other": 22,
 "len": 22,
 "notice": false,
@@ -1528,7 +1655,7 @@
 "ours": "那是他用麻纸订的册子，封皮包着一块靛蓝"
 },
 {
-"other": 183,
+"other": 277,
 "len": 18,
 "notice": false,
 "ours": "那是他用麻纸订的册子，封皮包着一块靛蓝"
@@ -1562,16 +1689,10 @@
 "len": 15,
 "notice": false,
 "ours": "用麻纸订的册子，封皮包着一块靛蓝"
-},
-{
-"other": 166,
-"len": 14,
-"notice": false,
-"ours": "的册子，封皮包着一块靛蓝粗布。在"
 }
 ],
 "exact_total": 0,
-"self_total": 228
+"self_total": 237
 },
 "61": {
 "exact": [],
@@ -1607,16 +1728,10 @@
 "len": 13,
 "notice": false,
 "ours": "声音在安静的屋子里显得格外"
-},
-{
-"other": 312,
-"len": 13,
-"notice": false,
-"ours": "在账本的最后一页写下了一个"
 }
 ],
 "exact_total": 0,
-"self_total": 66
+"self_total": 53
 },
 "63": {
 "exact": [],
@@ -1708,6 +1823,12 @@
 "ours": "跪在陆兴汉面前，额头重重地磕在"
 },
 {
+"other": 77,
+"len": 13,
+"notice": false,
+"ours": "削尖的炭条，在粗糙的麻纸上划"
+},
+{
 "other": 62,
 "len": 13,
 "notice": false,
@@ -1715,21 +1836,14 @@
 }
 ],
 "exact_total": 0,
-"self_total": 86
+"self_total": 99
 },
 "69": {
 "exact": [],
 "sent": [],
-"self": [
-{
-"other": 160,
-"len": 14,
-"notice": false,
-"ours": "的炭条，在蓝皮账本的空白处重重"
-}
-],
+"self": [],
 "exact_total": 0,
-"self_total": 14
+"self_total": 0
 },
 "70": {
 "exact": [],
@@ -1804,6 +1918,12 @@
 "ours": "封皮包着一块靛蓝色的粗布，边缘已经磨得"
 },
 {
+"other": 77,
+"len": 16,
+"notice": false,
+"ours": "封皮包着一块靛蓝色的粗布，边缘已经"
+},
+{
 "other": 271,
 "len": 15,
 "notice": false,
@@ -1814,6 +1934,12 @@
 "len": 13,
 "notice": false,
 "ours": "蓝皮账本。  封皮包着一块靛蓝色"
+},
+{
+"other": 57,
+"len": 13,
+"notice": false,
+"ours": "封皮包着一块靛蓝色的粗布，边"
 },
 {
 "other": 318,
@@ -1829,7 +1955,7 @@
 }
 ],
 "exact_total": 0,
-"self_total": 92
+"self_total": 121
 },
 "72": {
 "exact": [],
@@ -1875,48 +2001,89 @@
 "76": {
 "exact": [],
 "sent": [],
-"self": [
-{
-"other": 77,
-"len": 21,
-"notice": false,
-"ours": "暗了下来，远处的山峦像一群沉默的巨兽趴在黑暗"
-},
-{
-"other": 77,
-"len": 20,
-"notice": false,
-"ours": "人的命，记着几万人的粮，记着这一场即将到来的"
-}
-],
+"self": [],
 "exact_total": 0,
-"self_total": 41
+"self_total": 0
 },
 "77": {
 "exact": [],
 "sent": [],
 "self": [
 {
-"other": 76,
-"len": 21,
+"other": 43,
+"len": 27,
 "notice": false,
-"ours": "暗了下来，远处的山峦像一群沉默的巨兽，趴在黑暗"
+"ours": "的蓝皮账本。那是他用麻纸订的册子，封皮包着一块靛蓝色的粗布"
 },
 {
-"other": 76,
+"other": 164,
+"len": 23,
+"notice": false,
+"ours": "的蓝皮账本。那是他用麻纸订的册子，封皮包着一块靛蓝"
+},
+{
+"other": 60,
+"len": 23,
+"notice": false,
+"ours": "的蓝皮账本。那是他用麻纸订的册子，封皮包着一块靛蓝"
+},
+{
+"other": 49,
+"len": 23,
+"notice": false,
+"ours": "用麻纸订的册子，封皮包着一块靛蓝色的粗布，边缘已经"
+},
+{
+"other": 210,
+"len": 22,
+"notice": false,
+"ours": "蓝皮账本。那是他用麻纸订的册子，封皮包着一块靛蓝"
+},
+{
+"other": 277,
+"len": 22,
+"notice": false,
+"ours": "那是他用麻纸订的册子，封皮包着一块靛蓝色的粗布"
+},
+{
+"other": 31,
+"len": 22,
+"notice": false,
+"ours": "那是他用麻纸订的册子，封皮包着一块靛蓝色的粗布"
+},
+{
+"other": 22,
 "len": 20,
 "notice": false,
-"ours": "人的命，记着几万人的粮，记着这一场即将到来的"
+"ours": "账本。那是他用麻纸订的册子，封皮包着一块靛蓝"
 },
 {
-"other": 163,
-"len": 13,
+"other": 40,
+"len": 19,
 "notice": false,
-"ours": "牛黑子嘿嘿一笑，露出一口黄牙"
+"ours": "那是他用麻纸订的册子，封皮包着一块靛蓝色"
+},
+{
+"other": 186,
+"len": 19,
+"notice": false,
+"ours": "用麻纸订的册子，封皮包着一块靛蓝色的粗布"
+},
+{
+"other": 271,
+"len": 18,
+"notice": false,
+"ours": "的册子，封皮包着一块靛蓝色的粗布，边缘已"
+},
+{
+"other": 57,
+"len": 16,
+"notice": false,
+"ours": "的册子，封皮包着一块靛蓝色的粗布，边"
 }
 ],
 "exact_total": 0,
-"self_total": 54
+"self_total": 254
 },
 "78": {
 "exact": [],
@@ -1983,16 +2150,10 @@
 "len": 13,
 "notice": false,
 "ours": "那本靛蓝粗布封皮的“蓝皮账本"
-},
-{
-"other": 129,
-"len": 13,
-"notice": false,
-"ours": "眼神里没有恐惧，只有一种近乎"
 }
 ],
 "exact_total": 0,
-"self_total": 117
+"self_total": 104
 },
 "80": {
 "exact": [],
@@ -2003,10 +2164,16 @@
 "len": 13,
 "notice": false,
 "ours": "他把账本合上，靛蓝色的粗布封"
+},
+{
+"other": 28,
+"len": 13,
+"notice": false,
+"ours": "他把账本合上，靛蓝色的粗布封"
 }
 ],
 "exact_total": 0,
-"self_total": 13
+"self_total": 26
 },
 "81": {
 "exact": [],
@@ -2249,12 +2416,6 @@
 "ours": "那本靛蓝粗布封皮的蓝皮账本。他"
 },
 {
-"other": 160,
-"len": 14,
-"notice": false,
-"ours": "根削尖的炭条，在蓝皮账本的空白"
-},
-{
 "other": 41,
 "len": 13,
 "notice": false,
@@ -2298,7 +2459,7 @@
 }
 ],
 "exact_total": 0,
-"self_total": 163
+"self_total": 149
 },
 "90": {
 "exact": [],
@@ -2306,12 +2467,6 @@
 "self": [
 {
 "other": 264,
-"len": 15,
-"notice": false,
-"ours": "蓝皮账本，封皮上的靛蓝粗布已经被"
-},
-{
-"other": 268,
 "len": 15,
 "notice": false,
 "ours": "蓝皮账本，封皮上的靛蓝粗布已经被"
@@ -2348,7 +2503,7 @@
 }
 ],
 "exact_total": 0,
-"self_total": 98
+"self_total": 83
 },
 "91": {
 "exact": [],
@@ -2420,6 +2575,12 @@
 "ours": "的响声，在寂静的帐内显得格外"
 },
 {
+"other": 25,
+"len": 13,
+"notice": false,
+"ours": "声，在寂静的帐内显得格外刺耳"
+},
+{
 "other": 161,
 "len": 13,
 "notice": false,
@@ -2427,7 +2588,7 @@
 }
 ],
 "exact_total": 0,
-"self_total": 98
+"self_total": 111
 },
 "95": {
 "exact": [],
@@ -2468,19 +2629,13 @@
 "ours": "地喘着气，胸口起伏得像个破风箱"
 },
 {
-"other": 196,
-"len": 13,
-"notice": false,
-"ours": "薛仁贵咧嘴一笑，露出一口白牙"
-},
-{
 "other": 168,
 "len": 13,
 "notice": false,
 "ours": "薛仁贵咧嘴一笑，露出一口白牙"
 },
 {
-"other": 276,
+"other": 196,
 "len": 13,
 "notice": false,
 "ours": "薛仁贵咧嘴一笑，露出一口白牙"
@@ -2499,7 +2654,7 @@
 }
 ],
 "exact_total": 0,
-"self_total": 79
+"self_total": 66
 },
 "99": {
 "exact": [],
@@ -2516,16 +2671,10 @@
 "len": 15,
 "notice": false,
 "ours": "削尖的炭条，在蓝皮账本上飞快地划"
-},
-{
-"other": 121,
-"len": 14,
-"notice": false,
-"ours": "削尖的炭条，在蓝皮账本上飞快地"
 }
 ],
 "exact_total": 0,
-"self_total": 44
+"self_total": 30
 },
 "100": {
 "exact": [],
@@ -2637,12 +2786,6 @@
 "ours": "那本封皮包着靛蓝粗布的蓝皮账本"
 },
 {
-"other": 245,
-"len": 15,
-"notice": false,
-"ours": "那本封皮包着靛蓝粗布的蓝皮账本"
-},
-{
 "other": 155,
 "len": 15,
 "notice": false,
@@ -2674,7 +2817,7 @@
 }
 ],
 "exact_total": 0,
-"self_total": 161
+"self_total": 146
 },
 "107": {
 "exact": [],
@@ -2719,16 +2862,9 @@
 "109": {
 "exact": [],
 "sent": [],
-"self": [
-{
-"other": 11,
-"len": 13,
-"notice": false,
-"ours": "坐在下首，手里端着个粗瓷茶碗"
-}
-],
+"self": [],
 "exact_total": 0,
-"self_total": 13
+"self_total": 0
 },
 "110": {
 "exact": [],
@@ -2783,10 +2919,16 @@
 "len": 14,
 "notice": false,
 "ours": "崔砚站在一旁，看着陆兴汉的背影"
+},
+{
+"other": 150,
+"len": 14,
+"notice": false,
+"ours": "崔砚站在一旁，看着陆兴汉的背影"
 }
 ],
 "exact_total": 0,
-"self_total": 38
+"self_total": 52
 },
 "112": {
 "exact": [],
@@ -2855,12 +2997,6 @@
 "ours": "那本封皮包着靛蓝粗布的蓝皮账本"
 },
 {
-"other": 245,
-"len": 15,
-"notice": false,
-"ours": "那本封皮包着靛蓝粗布的蓝皮账本"
-},
-{
 "other": 145,
 "len": 13,
 "notice": false,
@@ -2868,7 +3004,7 @@
 }
 ],
 "exact_total": 0,
-"self_total": 105
+"self_total": 90
 },
 "114": {
 "exact": [],
@@ -2899,9 +3035,16 @@
 "115": {
 "exact": [],
 "sent": [],
-"self": [],
+"self": [
+{
+"other": 248,
+"len": 15,
+"notice": false,
+"ours": "伸手摸向怀里的蓝皮账本。指尖触碰"
+}
+],
 "exact_total": 0,
-"self_total": 0
+"self_total": 15
 },
 "116": {
 "exact": [],
@@ -2972,28 +3115,9 @@
 "121": {
 "exact": [],
 "sent": [],
-"self": [
-{
-"other": 99,
-"len": 14,
-"notice": false,
-"ours": "削尖的炭条在蓝皮账本上飞快地"
-},
-{
-"other": 134,
-"len": 14,
-"notice": false,
-"ours": "削尖的炭条在蓝皮账本上飞快地"
-},
-{
-"other": 127,
-"len": 14,
-"notice": false,
-"ours": "削尖的炭条在蓝皮账本上飞快地"
-}
-],
+"self": [],
 "exact_total": 0,
-"self_total": 42
+"self_total": 0
 },
 "122": {
 "exact": [],
@@ -3067,13 +3191,13 @@
 "ours": "用麻纸订的册子，封皮包着一块靛蓝"
 },
 {
-"other": 183,
+"other": 77,
 "len": 15,
 "notice": false,
 "ours": "用麻纸订的册子，封皮包着一块靛蓝"
 },
 {
-"other": 31,
+"other": 277,
 "len": 15,
 "notice": false,
 "ours": "用麻纸订的册子，封皮包着一块靛蓝"
@@ -3176,12 +3300,6 @@
 "ours": "削尖的炭条，在蓝皮账本上飞快地划"
 },
 {
-"other": 121,
-"len": 14,
-"notice": false,
-"ours": "削尖的炭条，在蓝皮账本上飞快地"
-},
-{
 "other": 62,
 "len": 14,
 "notice": false,
@@ -3201,34 +3319,28 @@
 }
 ],
 "exact_total": 0,
-"self_total": 102
+"self_total": 88
 },
 "128": {
+"exact": [],
+"sent": [],
+"self": [
+{
+"other": 19,
+"len": 15,
+"notice": false,
+"ours": "封皮包着一块靛蓝色的粗布，已经被"
+}
+],
+"exact_total": 0,
+"self_total": 15
+},
+"129": {
 "exact": [],
 "sent": [],
 "self": [],
 "exact_total": 0,
 "self_total": 0
-},
-"129": {
-"exact": [],
-"sent": [],
-"self": [
-{
-"other": 257,
-"len": 14,
-"notice": false,
-"ours": "陆兴汉合上账本，发出一声沉闷的"
-},
-{
-"other": 79,
-"len": 13,
-"notice": false,
-"ours": "眼神里没有恐惧，只有一种近乎"
-}
-],
-"exact_total": 0,
-"self_total": 27
 },
 "130": {
 "exact": [],
@@ -3333,12 +3445,6 @@
 "ours": "削尖的炭条，在蓝皮账本上飞快地划"
 },
 {
-"other": 121,
-"len": 14,
-"notice": false,
-"ours": "削尖的炭条，在蓝皮账本上飞快地"
-},
-{
 "other": 260,
 "len": 13,
 "notice": false,
@@ -3352,7 +3458,7 @@
 }
 ],
 "exact_total": 0,
-"self_total": 88
+"self_total": 74
 },
 "135": {
 "exact": [],
@@ -3390,12 +3496,6 @@
 "ours": "那本封皮包着靛蓝粗布的蓝皮账本"
 },
 {
-"other": 245,
-"len": 15,
-"notice": false,
-"ours": "那本封皮包着靛蓝粗布的蓝皮账本"
-},
-{
 "other": 155,
 "len": 15,
 "notice": false,
@@ -3414,12 +3514,6 @@
 "ours": "封皮包着靛蓝粗布的蓝皮账本"
 },
 {
-"other": 39,
-"len": 13,
-"notice": false,
-"ours": "账本，用炭条在空白页上飞快地"
-},
-{
 "other": 36,
 "len": 13,
 "notice": false,
@@ -3427,7 +3521,7 @@
 }
 ],
 "exact_total": 0,
-"self_total": 144
+"self_total": 116
 },
 "137": {
 "exact": [],
@@ -3660,12 +3754,6 @@
 "ours": "封皮包着靛蓝粗布的蓝皮账本"
 },
 {
-"other": 245,
-"len": 13,
-"notice": false,
-"ours": "封皮包着靛蓝粗布的蓝皮账本"
-},
-{
 "other": 155,
 "len": 13,
 "notice": false,
@@ -3673,7 +3761,7 @@
 }
 ],
 "exact_total": 0,
-"self_total": 91
+"self_total": 78
 },
 "146": {
 "exact": [],
@@ -3804,7 +3892,13 @@
 "ours": "用麻纸订的册子，封皮包着一块靛蓝"
 },
 {
-"other": 183,
+"other": 77,
+"len": 15,
+"notice": false,
+"ours": "用麻纸订的册子，封皮包着一块靛蓝"
+},
+{
+"other": 277,
 "len": 15,
 "notice": false,
 "ours": "用麻纸订的册子，封皮包着一块靛蓝"
@@ -3814,16 +3908,10 @@
 "len": 15,
 "notice": false,
 "ours": "用麻纸订的册子，封皮包着一块靛蓝"
-},
-{
-"other": 318,
-"len": 13,
-"notice": false,
-"ours": "着那本蓝皮账本。  那是用麻纸订"
 }
 ],
 "exact_total": 0,
-"self_total": 192
+"self_total": 194
 },
 "149": {
 "exact": [],
@@ -3835,9 +3923,22 @@
 "150": {
 "exact": [],
 "sent": [],
-"self": [],
+"self": [
+{
+"other": 45,
+"len": 14,
+"notice": false,
+"ours": "崔砚站在一旁，看着陆兴汉的背影"
+},
+{
+"other": 111,
+"len": 14,
+"notice": false,
+"ours": "崔砚站在一旁，看着陆兴汉的背影"
+}
+],
 "exact_total": 0,
-"self_total": 0
+"self_total": 28
 },
 "151": {
 "exact": [],
@@ -3880,6 +3981,12 @@
 "ours": "麻纸订成的册子，封皮包着一块"
 },
 {
+"other": 19,
+"len": 13,
+"notice": false,
+"ours": "麻纸订成的册子，封皮包着一块"
+},
+{
 "other": 318,
 "len": 13,
 "notice": false,
@@ -3893,7 +4000,7 @@
 }
 ],
 "exact_total": 0,
-"self_total": 105
+"self_total": 118
 },
 "152": {
 "exact": [],
@@ -3944,12 +4051,6 @@
 "ours": "蓝皮账本。  封皮上的靛蓝粗布已"
 },
 {
-"other": 268,
-"len": 13,
-"notice": false,
-"ours": "蓝皮账本。  封皮上的靛蓝粗布已"
-},
-{
 "other": 301,
 "len": 13,
 "notice": false,
@@ -3969,7 +4070,7 @@
 }
 ],
 "exact_total": 0,
-"self_total": 119
+"self_total": 106
 },
 "155": {
 "exact": [],
@@ -4001,12 +4102,6 @@
 },
 {
 "other": 238,
-"len": 15,
-"notice": false,
-"ours": "那本封皮包着靛蓝粗布的蓝皮账本"
-},
-{
-"other": 245,
 "len": 15,
 "notice": false,
 "ours": "那本封皮包着靛蓝粗布的蓝皮账本"
@@ -4046,10 +4141,16 @@
 "len": 13,
 "notice": false,
 "ours": "他重新拿起炭条，在蓝皮账本上"
+},
+{
+"other": 83,
+"len": 13,
+"notice": false,
+"ours": "陆兴汉在蓝皮账本上快速划了"
 }
 ],
 "exact_total": 0,
-"self_total": 174
+"self_total": 172
 },
 "156": {
 "exact": [],
@@ -4105,20 +4206,14 @@
 "sent": [],
 "self": [
 {
-"other": 89,
+"other": 174,
 "len": 14,
 "notice": false,
-"ours": "根削尖的炭条，在蓝皮账本的空白"
-},
-{
-"other": 69,
-"len": 14,
-"notice": false,
-"ours": "的炭条，在蓝皮账本的空白处重重"
+"ours": "一根削尖的炭条。  他在蓝皮账本的"
 }
 ],
 "exact_total": 0,
-"self_total": 28
+"self_total": 14
 },
 "161": {
 "exact": [],
@@ -4169,6 +4264,12 @@
 "ours": "麻纸订成的册子，封皮包着一块靛蓝色的粗布"
 },
 {
+"other": 19,
+"len": 19,
+"notice": false,
+"ours": "麻纸订成的册子，封皮包着一块靛蓝色的粗布"
+},
+{
 "other": 318,
 "len": 19,
 "notice": false,
@@ -4193,13 +4294,19 @@
 "ours": "的册子，封皮包着一块靛蓝色的粗布"
 },
 {
+"other": 77,
+"len": 15,
+"notice": false,
+"ours": "的册子，封皮包着一块靛蓝色的粗布"
+},
+{
 "other": 49,
 "len": 15,
 "notice": false,
 "ours": "的册子，封皮包着一块靛蓝色的粗布"
 },
 {
-"other": 183,
+"other": 277,
 "len": 15,
 "notice": false,
 "ours": "的册子，封皮包着一块靛蓝色的粗布"
@@ -4215,16 +4322,10 @@
 "len": 15,
 "notice": false,
 "ours": "的册子，封皮包着一块靛蓝色的粗布"
-},
-{
-"other": 151,
-"len": 13,
-"notice": false,
-"ours": "麻纸订成的册子，封皮包着一块"
 }
 ],
 "exact_total": 0,
-"self_total": 177
+"self_total": 198
 },
 "163": {
 "exact": [],
@@ -4235,16 +4336,10 @@
 "len": 13,
 "notice": false,
 "ours": "阿史那莫贺抹了一把脸上的泥"
-},
-{
-"other": 77,
-"len": 13,
-"notice": false,
-"ours": "牛黑子嘿嘿一笑，露出一口黄牙"
 }
 ],
 "exact_total": 0,
-"self_total": 26
+"self_total": 13
 },
 "164": {
 "exact": [],
@@ -4293,6 +4388,12 @@
 "ours": "的蓝皮账本。那是他用麻纸订的册子，封皮包着一块靛蓝"
 },
 {
+"other": 77,
+"len": 23,
+"notice": false,
+"ours": "的蓝皮账本。那是他用麻纸订的册子，封皮包着一块靛蓝"
+},
+{
 "other": 22,
 "len": 22,
 "notice": false,
@@ -4305,7 +4406,7 @@
 "ours": "那是他用麻纸订的册子，封皮包着一块靛蓝"
 },
 {
-"other": 183,
+"other": 277,
 "len": 18,
 "notice": false,
 "ours": "那是他用麻纸订的册子，封皮包着一块靛蓝"
@@ -4315,16 +4416,10 @@
 "len": 18,
 "notice": false,
 "ours": "那是他用麻纸订的册子，封皮包着一块靛蓝"
-},
-{
-"other": 123,
-"len": 18,
-"notice": false,
-"ours": "用麻纸订的册子，封皮包着一块靛蓝粗布，边"
 }
 ],
 "exact_total": 0,
-"self_total": 524
+"self_total": 529
 },
 "165": {
 "exact": [],
@@ -4393,6 +4488,12 @@
 "ours": "用麻纸订成的册子，封皮包着一块靛蓝"
 },
 {
+"other": 19,
+"len": 16,
+"notice": false,
+"ours": "用麻纸订成的册子，封皮包着一块靛蓝"
+},
+{
 "other": 271,
 "len": 16,
 "notice": false,
@@ -4451,16 +4552,10 @@
 "len": 13,
 "notice": false,
 "ours": "的册子，封皮包着一块靛蓝粗布"
-},
-{
-"other": 22,
-"len": 13,
-"notice": false,
-"ours": "的册子，封皮包着一块靛蓝粗布"
 }
 ],
 "exact_total": 0,
-"self_total": 169
+"self_total": 172
 },
 "167": {
 "exact": [],
@@ -4486,12 +4581,6 @@
 "ours": "薛仁贵咧嘴一笑，露出一口白牙"
 },
 {
-"other": 276,
-"len": 13,
-"notice": false,
-"ours": "薛仁贵咧嘴一笑，露出一口白牙"
-},
-{
 "other": 287,
 "len": 13,
 "notice": false,
@@ -4499,7 +4588,7 @@
 }
 ],
 "exact_total": 0,
-"self_total": 53
+"self_total": 40
 },
 "169": {
 "exact": [],
@@ -4634,6 +4723,12 @@
 "sent": [],
 "self": [
 {
+"other": 160,
+"len": 14,
+"notice": false,
+"ours": "一根削尖的炭条。他在蓝皮账本的"
+},
+{
 "other": 117,
 "len": 13,
 "notice": false,
@@ -4647,7 +4742,7 @@
 }
 ],
 "exact_total": 0,
-"self_total": 26
+"self_total": 40
 },
 "175": {
 "exact": [],
@@ -4704,6 +4799,12 @@
 "ours": "那本包着靛蓝粗布的蓝皮账本"
 },
 {
+"other": 281,
+"len": 13,
+"notice": false,
+"ours": "那本包着靛蓝粗布的蓝皮账本"
+},
+{
 "other": 222,
 "len": 13,
 "notice": false,
@@ -4717,7 +4818,7 @@
 }
 ],
 "exact_total": 0,
-"self_total": 117
+"self_total": 130
 },
 "177": {
 "exact": [],
@@ -4757,6 +4858,12 @@
 "sent": [],
 "self": [
 {
+"other": 281,
+"len": 21,
+"notice": false,
+"ours": "从怀里掏出那本包着靛蓝粗布的蓝皮账本。  账本里"
+},
+{
 "other": 223,
 "len": 15,
 "notice": false,
@@ -4794,7 +4901,7 @@
 }
 ],
 "exact_total": 0,
-"self_total": 80
+"self_total": 101
 },
 "180": {
 "exact": [],
@@ -4850,6 +4957,12 @@
 "ours": "那本包着靛蓝粗布的蓝皮账本"
 },
 {
+"other": 281,
+"len": 13,
+"notice": false,
+"ours": "那本包着靛蓝粗布的蓝皮账本"
+},
+{
 "other": 222,
 "len": 13,
 "notice": false,
@@ -4863,7 +4976,7 @@
 }
 ],
 "exact_total": 0,
-"self_total": 117
+"self_total": 130
 },
 "182": {
 "exact": [],
@@ -4875,82 +4988,9 @@
 "183": {
 "exact": [],
 "sent": [],
-"self": [
-{
-"other": 43,
-"len": 22,
-"notice": false,
-"ours": "那是他用麻纸订的册子。  封皮包着一块靛蓝色的粗布"
-},
-{
-"other": 31,
-"len": 22,
-"notice": false,
-"ours": "那是他用麻纸订的册子。  封皮包着一块靛蓝色的粗布"
-},
-{
-"other": 40,
-"len": 19,
-"notice": false,
-"ours": "那是他用麻纸订的册子。  封皮包着一块靛蓝色"
-},
-{
-"other": 49,
-"len": 19,
-"notice": false,
-"ours": "用麻纸订的册子。  封皮包着一块靛蓝色的粗布"
-},
-{
-"other": 186,
-"len": 19,
-"notice": false,
-"ours": "用麻纸订的册子。  封皮包着一块靛蓝色的粗布"
-},
-{
-"other": 164,
-"len": 18,
-"notice": false,
-"ours": "那是他用麻纸订的册子。  封皮包着一块靛蓝"
-},
-{
-"other": 210,
-"len": 18,
-"notice": false,
-"ours": "那是他用麻纸订的册子。  封皮包着一块靛蓝"
-},
-{
-"other": 22,
-"len": 18,
-"notice": false,
-"ours": "那是他用麻纸订的册子。  封皮包着一块靛蓝"
-},
-{
-"other": 60,
-"len": 18,
-"notice": false,
-"ours": "那是他用麻纸订的册子。  封皮包着一块靛蓝"
-},
-{
-"other": 148,
-"len": 15,
-"notice": false,
-"ours": "用麻纸订的册子。  封皮包着一块靛蓝"
-},
-{
-"other": 123,
-"len": 15,
-"notice": false,
-"ours": "用麻纸订的册子。  封皮包着一块靛蓝"
-},
-{
-"other": 162,
-"len": 15,
-"notice": false,
-"ours": "的册子。  封皮包着一块靛蓝色的粗布"
-}
-],
+"self": [],
 "exact_total": 0,
-"self_total": 218
+"self_total": 0
 },
 "184": {
 "exact": [],
@@ -5051,7 +5091,13 @@
 "ours": "用麻纸订的册子，封皮包着一块靛蓝色的粗布"
 },
 {
-"other": 183,
+"other": 77,
+"len": 19,
+"notice": false,
+"ours": "用麻纸订的册子，封皮包着一块靛蓝色的粗布"
+},
+{
+"other": 277,
 "len": 19,
 "notice": false,
 "ours": "用麻纸订的册子，封皮包着一块靛蓝色的粗布"
@@ -5103,16 +5149,10 @@
 "len": 15,
 "notice": false,
 "ours": "用麻纸订的册子，封皮包着一块靛蓝"
-},
-{
-"other": 162,
-"len": 15,
-"notice": false,
-"ours": "的册子，封皮包着一块靛蓝色的粗布"
 }
 ],
 "exact_total": 0,
-"self_total": 202
+"self_total": 206
 },
 "187": {
 "exact": [],
@@ -5266,6 +5306,12 @@
 "sent": [],
 "self": [
 {
+"other": 245,
+"len": 15,
+"notice": false,
+"ours": "陆兴汉手中的炭条在纸上划出一道"
+},
+{
 "other": 189,
 "len": 15,
 "notice": false,
@@ -5285,7 +5331,7 @@
 }
 ],
 "exact_total": 0,
-"self_total": 42
+"self_total": 57
 },
 "193": {
 "exact": [],
@@ -5370,12 +5416,6 @@
 "ours": "薛仁贵咧嘴一笑，露出一口白牙"
 },
 {
-"other": 276,
-"len": 13,
-"notice": false,
-"ours": "薛仁贵咧嘴一笑，露出一口白牙"
-},
-{
 "other": 287,
 "len": 13,
 "notice": false,
@@ -5383,7 +5423,7 @@
 }
 ],
 "exact_total": 0,
-"self_total": 53
+"self_total": 40
 },
 "197": {
 "exact": [],
@@ -5634,6 +5674,12 @@
 "ours": "蓝皮账本。那是他用麻纸订的册子，封皮包着一块靛蓝"
 },
 {
+"other": 77,
+"len": 22,
+"notice": false,
+"ours": "蓝皮账本。那是他用麻纸订的册子，封皮包着一块靛蓝"
+},
+{
 "other": 22,
 "len": 22,
 "notice": false,
@@ -5646,7 +5692,7 @@
 "ours": "那是他用麻纸订的册子，封皮包着一块靛蓝"
 },
 {
-"other": 183,
+"other": 277,
 "len": 18,
 "notice": false,
 "ours": "那是他用麻纸订的册子，封皮包着一块靛蓝"
@@ -5680,16 +5726,10 @@
 "len": 15,
 "notice": false,
 "ours": "用麻纸订的册子，封皮包着一块靛蓝"
-},
-{
-"other": 142,
-"len": 14,
-"notice": false,
-"ours": "陆兴汉站起身，拍了拍屁股上的土"
 }
 ],
 "exact_total": 0,
-"self_total": 224
+"self_total": 232
 },
 "211": {
 "exact": [],
@@ -5713,7 +5753,7 @@
 "other": 280,
 "len": 14,
 "notice": false,
-"ours": "陆兴汉接过竹筒，手指触碰到冰冷"
+"ours": "陆兴汉接过竹筒。  手指触碰到冰冷"
 }
 ],
 "exact_total": 0,
@@ -5784,14 +5824,26 @@
 "sent": [],
 "self": [
 {
+"other": 264,
+"len": 15,
+"notice": false,
+"ours": "从怀里掏出那本蓝皮账本。  封皮上的"
+},
+{
 "other": 216,
 "len": 14,
 "notice": false,
-"ours": "阿史那莫贺的声音从侧翼传来，他"
+"ours": "阿史那莫贺的声音从侧翼传来。  他"
+},
+{
+"other": 311,
+"len": 13,
+"notice": false,
+"ours": "里掏出那本蓝皮账本。  封皮上的"
 }
 ],
 "exact_total": 0,
-"self_total": 14
+"self_total": 42
 },
 "218": {
 "exact": [],
@@ -5893,6 +5945,12 @@
 "ours": "那本包着靛蓝粗布的蓝皮账本"
 },
 {
+"other": 281,
+"len": 13,
+"notice": false,
+"ours": "那本包着靛蓝粗布的蓝皮账本"
+},
+{
 "other": 223,
 "len": 13,
 "notice": false,
@@ -5900,12 +5958,18 @@
 }
 ],
 "exact_total": 0,
-"self_total": 113
+"self_total": 126
 },
 "223": {
 "exact": [],
 "sent": [],
 "self": [
+{
+"other": 281,
+"len": 15,
+"notice": false,
+"ours": "掏出那本包着靛蓝粗布的蓝皮账本"
+},
 {
 "other": 179,
 "len": 15,
@@ -5944,7 +6008,7 @@
 }
 ],
 "exact_total": 0,
-"self_total": 80
+"self_total": 95
 },
 "224": {
 "exact": [],
@@ -6191,6 +6255,12 @@
 "ours": "陆兴汉放下炭条，揉了揉发酸的眼"
 },
 {
+"other": 28,
+"len": 14,
+"notice": false,
+"ours": "他把账本合上，靛蓝色的粗布封皮"
+},
+{
 "other": 35,
 "len": 14,
 "notice": false,
@@ -6204,7 +6274,7 @@
 }
 ],
 "exact_total": 0,
-"self_total": 111
+"self_total": 125
 },
 "236": {
 "exact": [],
@@ -6261,12 +6331,6 @@
 "ours": "那本封皮包着靛蓝粗布的蓝皮账本"
 },
 {
-"other": 245,
-"len": 15,
-"notice": false,
-"ours": "那本封皮包着靛蓝粗布的蓝皮账本"
-},
-{
 "other": 155,
 "len": 15,
 "notice": false,
@@ -6286,7 +6350,7 @@
 }
 ],
 "exact_total": 0,
-"self_total": 159
+"self_total": 144
 },
 "239": {
 "exact": [],
@@ -6303,6 +6367,12 @@
 "len": 16,
 "notice": false,
 "ours": "包着一块靛蓝色的粗布，边缘已经磨得"
+},
+{
+"other": 77,
+"len": 14,
+"notice": false,
+"ours": "包着一块靛蓝色的粗布，边缘已经"
 },
 {
 "other": 240,
@@ -6342,7 +6412,7 @@
 }
 ],
 "exact_total": 0,
-"self_total": 115
+"self_total": 129
 },
 "240": {
 "exact": [],
@@ -6353,10 +6423,16 @@
 "len": 14,
 "notice": false,
 "ours": "扣在青石板上，发出沉闷的磕哒声"
+},
+{
+"other": 29,
+"len": 13,
+"notice": false,
+"ours": "用麻纸订成的册子，封皮包了一"
 }
 ],
 "exact_total": 0,
-"self_total": 14
+"self_total": 27
 },
 "241": {
 "exact": [],
@@ -6384,9 +6460,9 @@
 "self": [
 {
 "other": 26,
-"len": 13,
+"len": 15,
 "notice": false,
-"ours": "那本封皮包着靛蓝粗布的账本"
+"ours": "拿起那本封皮包着靛蓝粗布的账本"
 },
 {
 "other": 226,
@@ -6402,7 +6478,7 @@
 }
 ],
 "exact_total": 0,
-"self_total": 39
+"self_total": 41
 },
 "243": {
 "exact": [],
@@ -6467,52 +6543,16 @@
 "sent": [],
 "self": [
 {
-"other": 136,
+"other": 246,
+"len": 17,
+"notice": false,
+"ours": "合上蓝皮账本，指尖划过靛蓝色的粗布。  他"
+},
+{
+"other": 192,
 "len": 15,
 "notice": false,
-"ours": "那本封皮包着靛蓝粗布的蓝皮账本"
-},
-{
-"other": 106,
-"len": 15,
-"notice": false,
-"ours": "那本封皮包着靛蓝粗布的蓝皮账本"
-},
-{
-"other": 269,
-"len": 15,
-"notice": false,
-"ours": "那本封皮包着靛蓝粗布的蓝皮账本"
-},
-{
-"other": 238,
-"len": 15,
-"notice": false,
-"ours": "那本封皮包着靛蓝粗布的蓝皮账本"
-},
-{
-"other": 113,
-"len": 15,
-"notice": false,
-"ours": "那本封皮包着靛蓝粗布的蓝皮账本"
-},
-{
-"other": 155,
-"len": 15,
-"notice": false,
-"ours": "那本封皮包着靛蓝粗布的蓝皮账本"
-},
-{
-"other": 46,
-"len": 14,
-"notice": false,
-"ours": "陆兴汉的声音很平，没有任何起伏"
-},
-{
-"other": 145,
-"len": 13,
-"notice": false,
-"ours": "封皮包着靛蓝粗布的蓝皮账本"
+"ours": "陆兴汉手中的炭条在纸上划出一道"
 },
 {
 "other": 189,
@@ -6522,12 +6562,18 @@
 }
 ],
 "exact_total": 0,
-"self_total": 130
+"self_total": 45
 },
 "246": {
 "exact": [],
 "sent": [],
 "self": [
+{
+"other": 245,
+"len": 17,
+"notice": false,
+"ours": "合上蓝皮账本，指尖划过靛蓝色的粗布。  他"
+},
 {
 "other": 243,
 "len": 14,
@@ -6554,7 +6600,7 @@
 }
 ],
 "exact_total": 0,
-"self_total": 55
+"self_total": 72
 },
 "247": {
 "exact": [],
@@ -6587,6 +6633,12 @@
 "sent": [],
 "self": [
 {
+"other": 115,
+"len": 15,
+"notice": false,
+"ours": "伸手摸向怀里的蓝皮账本，指尖触碰"
+},
+{
 "other": 112,
 "len": 14,
 "notice": false,
@@ -6606,7 +6658,7 @@
 }
 ],
 "exact_total": 0,
-"self_total": 41
+"self_total": 56
 },
 "249": {
 "exact": [],
@@ -6652,6 +6704,12 @@
 "ours": "陆兴汉站起身，拍了拍膝盖上的泥"
 },
 {
+"other": 24,
+"len": 13,
+"notice": false,
+"ours": "头，手里捏着那本蓝皮账本。账本"
+},
+{
 "other": 241,
 "len": 13,
 "notice": false,
@@ -6671,7 +6729,7 @@
 }
 ],
 "exact_total": 0,
-"self_total": 82
+"self_total": 95
 },
 "253": {
 "exact": [],
@@ -6737,12 +6795,6 @@
 "ours": "着一截削尖的炭条，在粗糙的麻纸上"
 },
 {
-"other": 129,
-"len": 14,
-"notice": false,
-"ours": "陆兴汉合上账本，发出一声沉闷的"
-},
-{
 "other": 94,
 "len": 13,
 "notice": false,
@@ -6762,7 +6814,7 @@
 }
 ],
 "exact_total": 0,
-"self_total": 84
+"self_total": 70
 },
 "258": {
 "exact": [],
@@ -6880,12 +6932,6 @@
 "sent": [],
 "self": [
 {
-"other": 268,
-"len": 24,
-"notice": false,
-"ours": "从怀里掏出那本蓝皮账本。  封皮上的靛蓝粗布已经被汗水"
-},
-{
 "other": 311,
 "len": 19,
 "notice": false,
@@ -6896,6 +6942,12 @@
 "len": 16,
 "notice": false,
 "ours": "那本蓝皮账本。  封皮上的靛蓝粗布已经"
+},
+{
+"other": 217,
+"len": 15,
+"notice": false,
+"ours": "从怀里掏出那本蓝皮账本。  封皮上的"
 },
 {
 "other": 90,
@@ -6953,7 +7005,7 @@
 }
 ],
 "exact_total": 0,
-"self_total": 186
+"self_total": 177
 },
 "265": {
 "exact": [],
@@ -7007,28 +7059,10 @@
 "sent": [],
 "self": [
 {
-"other": 264,
-"len": 24,
-"notice": false,
-"ours": "从怀里掏出那本蓝皮账本。  封皮上的靛蓝粗布已经被汗水"
-},
-{
-"other": 311,
-"len": 19,
-"notice": false,
-"ours": "里掏出那本蓝皮账本。  封皮上的靛蓝粗布已经"
-},
-{
-"other": 301,
-"len": 16,
-"notice": false,
-"ours": "那本蓝皮账本。  封皮上的靛蓝粗布已经"
-},
-{
-"other": 90,
+"other": 320,
 "len": 15,
 "notice": false,
-"ours": "蓝皮账本。  封皮上的靛蓝粗布已经被"
+"ours": "蓝皮账本。  封皮上的靛蓝色粗布已经"
 },
 {
 "other": 186,
@@ -7037,34 +7071,10 @@
 "ours": "陆兴汉站起身，拍了拍膝盖上的泥土"
 },
 {
-"other": 319,
-"len": 14,
-"notice": false,
-"ours": "那本蓝皮账本。  封皮上的靛蓝粗布"
-},
-{
-"other": 309,
-"len": 14,
-"notice": false,
-"ours": "蓝皮账本。  封皮上的靛蓝粗布已经"
-},
-{
 "other": 252,
 "len": 14,
 "notice": false,
 "ours": "陆兴汉站起身，拍了拍膝盖上的泥"
-},
-{
-"other": 154,
-"len": 13,
-"notice": false,
-"ours": "蓝皮账本。  封皮上的靛蓝粗布已"
-},
-{
-"other": 55,
-"len": 13,
-"notice": false,
-"ours": "蓝皮账本。  封皮上的靛蓝粗布已"
 },
 {
 "other": 278,
@@ -7080,7 +7090,7 @@
 }
 ],
 "exact_total": 0,
-"self_total": 183
+"self_total": 70
 },
 "269": {
 "exact": [],
@@ -7117,12 +7127,6 @@
 "ours": "那本封皮包着靛蓝粗布的蓝皮账本"
 },
 {
-"other": 245,
-"len": 15,
-"notice": false,
-"ours": "那本封皮包着靛蓝粗布的蓝皮账本"
-},
-{
 "other": 145,
 "len": 13,
 "notice": false,
@@ -7130,7 +7134,7 @@
 }
 ],
 "exact_total": 0,
-"self_total": 105
+"self_total": 90
 },
 "270": {
 "exact": [],
@@ -7150,6 +7154,12 @@
 "ours": "是用麻纸订成的册子，封皮包着一块靛蓝色的粗布。  边"
 },
 {
+"other": 19,
+"len": 21,
+"notice": false,
+"ours": "是用麻纸订成的册子，封皮包着一块靛蓝色的粗布"
+},
+{
 "other": 162,
 "len": 19,
 "notice": false,
@@ -7162,16 +7172,22 @@
 "ours": "麻纸订成的册子，封皮包着一块靛蓝色的粗布"
 },
 {
-"other": 49,
+"other": 57,
+"len": 18,
+"notice": false,
+"ours": "订成的册子，封皮包着一块靛蓝色的粗布。  边"
+},
+{
+"other": 77,
 "len": 18,
 "notice": false,
 "ours": "的册子，封皮包着一块靛蓝色的粗布。  边缘已"
 },
 {
-"other": 57,
-"len": 17,
+"other": 49,
+"len": 18,
 "notice": false,
-"ours": "订成的册子，封皮包着一块靛蓝色的粗布"
+"ours": "的册子，封皮包着一块靛蓝色的粗布。  边缘已"
 },
 {
 "other": 166,
@@ -7186,7 +7202,7 @@
 "ours": "的册子，封皮包着一块靛蓝色的粗布"
 },
 {
-"other": 183,
+"other": 277,
 "len": 15,
 "notice": false,
 "ours": "的册子，封皮包着一块靛蓝色的粗布"
@@ -7202,22 +7218,10 @@
 "len": 15,
 "notice": false,
 "ours": "的册子，封皮包着一块靛蓝色的粗布"
-},
-{
-"other": 71,
-"len": 15,
-"notice": false,
-"ours": "封皮包着一块靛蓝色的粗布。  边缘已"
-},
-{
-"other": 151,
-"len": 13,
-"notice": false,
-"ours": "麻纸订成的册子，封皮包着一块"
 }
 ],
 "exact_total": 0,
-"self_total": 199
+"self_total": 211
 },
 "272": {
 "exact": [],
@@ -7277,65 +7281,94 @@
 "276": {
 "exact": [],
 "sent": [],
-"self": [
-{
-"other": 98,
-"len": 13,
-"notice": false,
-"ours": "薛仁贵咧嘴一笑，露出一口白牙"
-},
-{
-"other": 196,
-"len": 13,
-"notice": false,
-"ours": "薛仁贵咧嘴一笑，露出一口白牙"
-},
-{
-"other": 168,
-"len": 13,
-"notice": false,
-"ours": "薛仁贵咧嘴一笑，露出一口白牙"
-},
-{
-"other": 287,
-"len": 13,
-"notice": false,
-"ours": "薛仁贵咧嘴一笑，露出一口白牙"
-}
-],
+"self": [],
 "exact_total": 0,
-"self_total": 52
+"self_total": 0
 },
 "277": {
 "exact": [],
 "sent": [],
 "self": [
 {
-"other": 278,
-"len": 17,
+"other": 43,
+"len": 22,
 "notice": false,
-"ours": "本蓝皮账本上的缺口能跟这些走私货单"
+"ours": "那是他用麻纸订的册子，封皮包着一块靛蓝色的粗布"
 },
 {
-"other": 126,
-"len": 14,
+"other": 77,
+"len": 22,
 "notice": false,
-"ours": "陆兴汉的声音不大，却透着股狠劲"
+"ours": "那是他用麻纸订的册子，封皮包着一块靛蓝色的粗布"
+},
+{
+"other": 31,
+"len": 22,
+"notice": false,
+"ours": "那是他用麻纸订的册子，封皮包着一块靛蓝色的粗布"
+},
+{
+"other": 40,
+"len": 19,
+"notice": false,
+"ours": "那是他用麻纸订的册子，封皮包着一块靛蓝色"
+},
+{
+"other": 49,
+"len": 19,
+"notice": false,
+"ours": "用麻纸订的册子，封皮包着一块靛蓝色的粗布"
+},
+{
+"other": 186,
+"len": 19,
+"notice": false,
+"ours": "用麻纸订的册子，封皮包着一块靛蓝色的粗布"
+},
+{
+"other": 164,
+"len": 18,
+"notice": false,
+"ours": "那是他用麻纸订的册子，封皮包着一块靛蓝"
+},
+{
+"other": 210,
+"len": 18,
+"notice": false,
+"ours": "那是他用麻纸订的册子，封皮包着一块靛蓝"
+},
+{
+"other": 22,
+"len": 18,
+"notice": false,
+"ours": "那是他用麻纸订的册子，封皮包着一块靛蓝"
+},
+{
+"other": 60,
+"len": 18,
+"notice": false,
+"ours": "那是他用麻纸订的册子，封皮包着一块靛蓝"
+},
+{
+"other": 148,
+"len": 15,
+"notice": false,
+"ours": "用麻纸订的册子，封皮包着一块靛蓝"
+},
+{
+"other": 123,
+"len": 15,
+"notice": false,
+"ours": "用麻纸订的册子，封皮包着一块靛蓝"
 }
 ],
 "exact_total": 0,
-"self_total": 31
+"self_total": 225
 },
 "278": {
 "exact": [],
 "sent": [],
 "self": [
-{
-"other": 277,
-"len": 17,
-"notice": false,
-"ours": "本蓝皮账本上的缺口能跟这些走私货单"
-},
 {
 "other": 218,
 "len": 14,
@@ -7401,10 +7434,16 @@
 "len": 13,
 "notice": false,
 "ours": "陆兴汉站起身，拍了拍膝盖上的"
+},
+{
+"other": 252,
+"len": 13,
+"notice": false,
+"ours": "陆兴汉站起身，拍了拍膝盖上的"
 }
 ],
 "exact_total": 0,
-"self_total": 161
+"self_total": 157
 },
 "279": {
 "exact": [],
@@ -7437,9 +7476,52 @@
 "281": {
 "exact": [],
 "sent": [],
-"self": [],
+"self": [
+{
+"other": 179,
+"len": 21,
+"notice": false,
+"ours": "从怀里掏出那本包着靛蓝粗布的蓝皮账本。  账本里"
+},
+{
+"other": 223,
+"len": 15,
+"notice": false,
+"ours": "掏出那本包着靛蓝粗布的蓝皮账本"
+},
+{
+"other": 176,
+"len": 13,
+"notice": false,
+"ours": "那本包着靛蓝粗布的蓝皮账本"
+},
+{
+"other": 304,
+"len": 13,
+"notice": false,
+"ours": "那本包着靛蓝粗布的蓝皮账本"
+},
+{
+"other": 181,
+"len": 13,
+"notice": false,
+"ours": "那本包着靛蓝粗布的蓝皮账本"
+},
+{
+"other": 310,
+"len": 13,
+"notice": false,
+"ours": "那本包着靛蓝粗布的蓝皮账本"
+},
+{
+"other": 222,
+"len": 13,
+"notice": false,
+"ours": "那本包着靛蓝粗布的蓝皮账本"
+}
+],
 "exact_total": 0,
-"self_total": 0
+"self_total": 101
 },
 "282": {
 "exact": [],
@@ -7506,6 +7588,12 @@
 "ours": "传令下去。”  陆兴汉的声音不大，却"
 },
 {
+"other": 168,
+"len": 13,
+"notice": false,
+"ours": "薛仁贵咧嘴一笑，露出一口白牙"
+},
+{
 "other": 98,
 "len": 13,
 "notice": false,
@@ -7516,22 +7604,10 @@
 "len": 13,
 "notice": false,
 "ours": "薛仁贵咧嘴一笑，露出一口白牙"
-},
-{
-"other": 168,
-"len": 13,
-"notice": false,
-"ours": "薛仁贵咧嘴一笑，露出一口白牙"
-},
-{
-"other": 276,
-"len": 13,
-"notice": false,
-"ours": "薛仁贵咧嘴一笑，露出一口白牙"
 }
 ],
 "exact_total": 0,
-"self_total": 110
+"self_total": 97
 },
 "288": {
 "exact": [],
@@ -7668,12 +7744,6 @@
 "ours": "那本蓝皮账本。封皮上的靛蓝粗布已经"
 },
 {
-"other": 268,
-"len": 16,
-"notice": false,
-"ours": "那本蓝皮账本。封皮上的靛蓝粗布已经"
-},
-{
 "other": 319,
 "len": 14,
 "notice": false,
@@ -7711,7 +7781,7 @@
 }
 ],
 "exact_total": 0,
-"self_total": 131
+"self_total": 115
 },
 "302": {
 "exact": [],
@@ -7776,6 +7846,12 @@
 "ours": "那本包着靛蓝粗布的蓝皮账本"
 },
 {
+"other": 281,
+"len": 13,
+"notice": false,
+"ours": "那本包着靛蓝粗布的蓝皮账本"
+},
+{
 "other": 223,
 "len": 13,
 "notice": false,
@@ -7783,7 +7859,7 @@
 }
 ],
 "exact_total": 0,
-"self_total": 79
+"self_total": 92
 },
 "305": {
 "exact": [],
@@ -7842,12 +7918,6 @@
 "ours": "蓝皮账本，封皮上的靛蓝粗布已经"
 },
 {
-"other": 268,
-"len": 14,
-"notice": false,
-"ours": "蓝皮账本，封皮上的靛蓝粗布已经"
-},
-{
 "other": 301,
 "len": 14,
 "notice": false,
@@ -7873,7 +7943,7 @@
 }
 ],
 "exact_total": 0,
-"self_total": 128
+"self_total": 114
 },
 "310": {
 "exact": [],
@@ -7904,6 +7974,12 @@
 "ours": "那本包着靛蓝粗布的蓝皮账本"
 },
 {
+"other": 281,
+"len": 13,
+"notice": false,
+"ours": "那本包着靛蓝粗布的蓝皮账本"
+},
+{
 "other": 222,
 "len": 13,
 "notice": false,
@@ -7917,7 +7993,7 @@
 }
 ],
 "exact_total": 0,
-"self_total": 78
+"self_total": 91
 },
 "311": {
 "exact": [],
@@ -7925,12 +8001,6 @@
 "self": [
 {
 "other": 264,
-"len": 19,
-"notice": false,
-"ours": "里掏出那本蓝皮账本。  封皮上的靛蓝粗布已经"
-},
-{
-"other": 268,
 "len": 19,
 "notice": false,
 "ours": "里掏出那本蓝皮账本。  封皮上的靛蓝粗布已经"
@@ -7960,6 +8030,12 @@
 "ours": "蓝皮账本。  封皮上的靛蓝粗布已经"
 },
 {
+"other": 217,
+"len": 13,
+"notice": false,
+"ours": "里掏出那本蓝皮账本。  封皮上的"
+},
+{
 "other": 154,
 "len": 13,
 "notice": false,
@@ -7973,7 +8049,7 @@
 }
 ],
 "exact_total": 0,
-"self_total": 124
+"self_total": 118
 },
 "312": {
 "exact": [],
@@ -7984,16 +8060,10 @@
 "len": 13,
 "notice": false,
 "ours": "那个包着靛蓝粗布的蓝皮账本"
-},
-{
-"other": 62,
-"len": 13,
-"notice": false,
-"ours": "在账本的最后一页写下了一个"
 }
 ],
 "exact_total": 0,
-"self_total": 26
+"self_total": 13
 },
 "313": {
 "exact": [],
@@ -8068,6 +8138,18 @@
 "sent": [],
 "self": [
 {
+"other": 57,
+"len": 26,
+"notice": false,
+"ours": "订成的册子，封皮包着一块靛蓝色的粗布，边角已经磨得发白。  他"
+},
+{
+"other": 19,
+"len": 24,
+"notice": false,
+"ours": "账本。  那是用麻纸订成的册子，封皮包着一块靛蓝色的粗布"
+},
+{
 "other": 271,
 "len": 22,
 "notice": false,
@@ -8092,16 +8174,16 @@
 "ours": "麻纸订成的册子，封皮包着一块靛蓝色的粗布"
 },
 {
-"other": 57,
-"len": 17,
-"notice": false,
-"ours": "订成的册子，封皮包着一块靛蓝色的粗布"
-},
-{
 "other": 166,
 "len": 16,
 "notice": false,
 "ours": "用麻纸订成的册子，封皮包着一块靛蓝"
+},
+{
+"other": 77,
+"len": 16,
+"notice": false,
+"ours": "的册子，封皮包着一块靛蓝色的粗布，边"
 },
 {
 "other": 49,
@@ -8116,7 +8198,7 @@
 "ours": "的册子，封皮包着一块靛蓝色的粗布"
 },
 {
-"other": 183,
+"other": 277,
 "len": 15,
 "notice": false,
 "ours": "的册子，封皮包着一块靛蓝色的粗布"
@@ -8126,22 +8208,10 @@
 "len": 15,
 "notice": false,
 "ours": "的册子，封皮包着一块靛蓝色的粗布"
-},
-{
-"other": 31,
-"len": 15,
-"notice": false,
-"ours": "的册子，封皮包着一块靛蓝色的粗布"
-},
-{
-"other": 148,
-"len": 13,
-"notice": false,
-"ours": "着那本蓝皮账本。  那是用麻纸订"
 }
 ],
 "exact_total": 0,
-"self_total": 201
+"self_total": 222
 },
 "319": {
 "exact": [],
@@ -8172,12 +8242,6 @@
 "ours": "那本蓝皮账本。  封皮上的靛蓝粗布"
 },
 {
-"other": 268,
-"len": 14,
-"notice": false,
-"ours": "那本蓝皮账本。  封皮上的靛蓝粗布"
-},
-{
 "other": 301,
 "len": 14,
 "notice": false,
@@ -8197,14 +8261,21 @@
 }
 ],
 "exact_total": 0,
-"self_total": 126
+"self_total": 112
 },
 "320": {
 "exact": [],
 "sent": [],
-"self": [],
+"self": [
+{
+"other": 268,
+"len": 15,
+"notice": false,
+"ours": "蓝皮账本，封皮上的靛蓝色粗布已经"
+}
+],
 "exact_total": 0,
-"self_total": 0
+"self_total": 15
 }
 },
 "settings": [
@@ -8273,29 +8344,48 @@
 "structure_llm": [
 {
 "group": "开篇三章正文",
-"score": 0,
+"score": 1,
 "pairs": [],
 "dropped_pairs": 0,
-"advice": "身份背景与竞品重合属历史公有领域，不构成融梗。建议强化主角“战术逻辑”与“战场管理”的独特性，与竞品的“单纯战斗”或“工业建设”路线拉开差异。",
-"model": "gemini#2/gemma-4-26b-a4b-it",
+"advice": "目前片段仅在历史背景（贞观十九年辽东）上与竞品重合，属于题材共性，情节逻辑与人物关系具有独立性，无需修改。",
+"model": "gemini/gemma-4-31b-it",
 "note": ""
 },
 {
 "group": "datang/novel/outline/vol1.md",
-"score": 0,
-"pairs": [],
+"score": 3,
+"pairs": [
+{
+"ref": "hanzu",
+"ours": "刚被嫡兄陆承业塞进最危险的前沿洼地",
+"theirs": "本不够年纪的他活生生被家里推去入丁",
+"why": "均采用“家庭内部恶意推入军营”作为起始冲突。"
+},
+{
+"ref": "hanzu",
+"ours": "三天后，该旅伤兵无一人因创口溃烂发热而死",
+"theirs": "提取青霉素",
+"why": "均通过引入现代医疗卫生常识解决军伤问题从而立功。"
+},
+{
+"ref": "hanzu",
+"ours": "升陆兴汉为旅帅",
+"theirs": "韩指挥使",
+"why": "情节顺序均为：入营→技术突破（医疗）→快速升官。"
+}
+],
 "dropped_pairs": 0,
-"advice": "继续保持现有原创剧情，重点围绕主角在冷兵器战场利用现代后勤学、算学和基础工业知识破局，保持历史背景与主角精细化算账的独特性。",
-"model": "gemini/gemini-3.5-flash-lite",
+"advice": "将医疗突破改为纯物流/算学突破，削弱“家庭推丁”的冲突，强化“物流调度”的人设差异。",
+"model": "gemini/gemma-4-31b-it",
 "note": ""
 },
 {
 "group": "datang/novel/outline/vol2.md",
-"score": 0,
+"score": 1,
 "pairs": [],
 "dropped_pairs": 0,
-"advice": "我方小说聚焦于主角在辽东安市城冬营的生存基建、防疫以及利用战功反击洛阳门阀的剧情，与竞品的冲突点和情节走向完全不同，无需修改。",
-"model": "gemini/gemini-3.5-flash-lite",
+"advice": "医疗防疫情节属于“技术流/知识碾压”类题材套路，不构成侵权。建议加强“蓝皮账本”这一理财/核算设定的独特性，将防疫与物资配给、损耗核算深度绑定，形成差异化标签。",
+"model": "gemini#2/gemma-4-26b-a4b-it",
 "note": ""
 },
 {
@@ -8303,26 +8393,26 @@
 "score": 0,
 "pairs": [],
 "dropped_pairs": 0,
-"advice": "我方大纲为原创历史军事政略向内容，聚焦陆兴汉在辽东前线的后勤、军事调度及朝堂博弈（如推荐刘仁轨、整顿水军、应对粮草克扣等），与竞品在桥段设计、核心冲突及人物走向上均无实质雷同，无需修改。",
-"model": "gemini#2/gemini-3.5-flash-lite",
+"advice": "目前片段侧重军事物流与工兵工程，与竞品的权谋、工业革命或种田敛财路线有明显区分，无需修改。",
+"model": "gemini/gemma-4-31b-it",
 "note": ""
 },
 {
 "group": "datang/novel/outline/vol4.md",
-"score": 2,
+"score": 0,
 "pairs": [],
 "dropped_pairs": 0,
-"advice": "作品虽然题材同为贞观年间征伐高句丽并涉及平壤战事，但具体情节、人物设置（陆兴汉、高延寿等）及桥段推进具有独创性，未发现对竞品的逐字抄袭或直接融梗，保持现有风格即可。",
-"model": "gemini#2/gemini-3.5-flash-lite",
+"advice": "我方小说聚焦于陆兴汉在贞观二十年东征高句丽后期的后勤调度（如蓝皮账本、暴雨运粮）及战术细节（如望远镜观察、火药爆破、策反高延寿），与竞品在人物设定、核心金手指及具体事件线上有本质区别，属于历史题材的合理创作，无需修改。",
+"model": "gemini/gemini-3.5-flash-lite",
 "note": ""
 },
 {
 "group": "datang/novel/outline/vol5.md",
-"score": 4,
+"score": 0,
 "pairs": [],
-"dropped_pairs": 3,
-"advice": "尽量减少在情节节点处出现‘统计物资→发现短缺→主角用现代常识（或冷门技术）变出物资’的循环，增加主角个人性格特征在处理冲突时的权重，避免陷入‘后勤管家’的单一模板。",
-"model": "gemini/gemini-3.1-flash-lite",
+"dropped_pairs": 0,
+"advice": "当前章节片段未检测到与竞品有实质性的情节、桥段或对白照搬，保持目前的原创历史种田与后勤政治博弈风格即可。",
+"model": "gemini/gemini-3.5-flash-lite",
 "note": ""
 },
 {
@@ -8330,8 +8420,8 @@
 "score": 0,
 "pairs": [],
 "dropped_pairs": 0,
-"advice": "本段情节聚焦于远征海战的后勤与技术改良（水密隔舱、硬帆、远洋口粮），与竞品在人物设定（远征军官vs底层士兵/皇子/博士）及具体情节链条上无实质性重合，属于同题材下的正常创作。",
-"model": "gemini/gemma-4-31b-it",
+"advice": "当前章节为人设和历史背景相同的原创大航海与谍战剧情，暂未发现与竞品产生具体的字词句雷同，请继续保持自主创作。",
+"model": "gemini/gemini-3.5-flash-lite",
 "note": ""
 },
 {
@@ -8339,31 +8429,33 @@
 "score": 0,
 "pairs": [],
 "dropped_pairs": 0,
-"advice": "当前侧重“后勤精算”与“航海技术”差异化明显，请继续保持这种通过具体数据和管理逻辑解决战争问题的路径，避免转向大规模工业基建，以免与《大唐：从破灭高句丽开始！》撞车。",
-"model": "gemini/gemma-4-26b-a4b-it",
+"advice": "我方作品聚焦于航海后勤、战船硬帆、蓝皮账本精算、以商制兵和经济战，情节逻辑和竞品差异显著，保持当前独特的“后勤经济战”风格即可。",
+"model": "gemini/gemini-3.5-flash-lite",
 "note": ""
 },
 {
 "group": "datang/novel/outline/vol8.md",
-"score": 3,
-"pairs": [
-{
-"ref": "xuzhenguan",
-"ours": "陆兴汉率领舰队在极端逆风环境下，强令全体船员执行极限航行。",
-"theirs": "辽泽撤退救人（绑腿、羊皮筏）→进长安",
-"why": "均包含贞观十九年后的绝境行军，但核心事件与逻辑不同。"
-}
-],
+"score": 0,
+"pairs": [],
 "dropped_pairs": 0,
-"advice": "本片段核心在于权谋变局（太宗驾崩、海东布局），建议强化陆兴汉与新帝的政治互信，淡化单纯的“赶路”情节，避免与《我在大唐续贞观》中单纯的“护驾”路线重合。",
-"model": "gemini/gemini-3.1-flash-lite",
+"advice": "当前我方章节聚焦于历史大事件（贞观二十三年太宗驾崩、李治即位、政治权谋交替），属于历史大势与网文标准朝堂争权剧情，没有直接抓取竞品的具体台词或特有桥段。继续保持原创情节设计与独特的“算账”量化风格即可。",
+"model": "gemini/gemini-3.5-flash-lite",
 "note": ""
 }
 ],
 "queue": {
+"77": {
+"why": [
+"与本书第43,164,60章重复254字（最长27字）"
+],
+"rewrite": [
+"的蓝皮账本。那是他用麻纸订的册子，封皮包着一块靛蓝色的粗布",
+"用麻纸订的册子，封皮包着一块靛蓝色的粗布，边缘已经"
+]
+},
 "164": {
 "why": [
-"与本书第165,60,210章重复524字（最长126字）"
+"与本书第165,60,210章重复529字（最长126字）"
 ],
 "rewrite": [
 "说啥了？”牛黑子凑过来。陆兴汉眯起眼睛辨认了一下，低声冷笑。  “他说，这个算账的魔鬼，比渊盖苏文还难缠。”  金春秋说完，头也不回地钻进了等候的马车。马车轮轴转动，卷起一阵尘土。  “魔鬼？”牛黑子愣了一下，“啥意思？”  陆兴汉没有回答。他转过身，看着大殿里空荡荡的座位，心里那本复杂的账目又多了一笔无法算清的项",
@@ -8394,14 +8486,16 @@
 40,
 43,
 60,
+77,
 164,
-183,
-210
+210,
+277
 ]
 },
 {
 "text": "麻纸订成的册子，封皮包着一块靛蓝色的粗布",
 "chapters": [
+19,
 42,
 151,
 162,
@@ -8411,8 +8505,9 @@
 ]
 },
 {
-"text": "订成的册子，封皮包着一块靛蓝色的粗布",
+"text": "订成的册子，封皮包着一块靛蓝色的粗布，边",
 "chapters": [
+19,
 42,
 57,
 162,
@@ -8422,41 +8517,71 @@
 ]
 },
 {
-"text": "账本。  那是他用麻纸订的册子，封皮包着一块靛蓝粗布",
+"text": "账本，那是他用麻纸订的册子，封皮包着一块靛蓝粗布",
 "chapters": [
 22,
 43,
 60,
+77,
 164,
 210
+]
+},
+{
+"text": "封皮包着一块靛蓝色的粗布，边缘已经",
+"chapters": [
+49,
+57,
+71,
+77,
+271,
+318
+]
+},
+{
+"text": "蓝皮账本。那是他用麻纸订的册子，封皮包着一块靛蓝粗布",
+"chapters": [
+43,
+60,
+77,
+164,
+210
+]
+},
+{
+"text": "用麻纸订成的册子，封皮包着一块靛蓝色的粗布",
+"chapters": [
+19,
+166,
+271,
+318
+]
+},
+{
+"text": "的蓝皮账本，那是他用麻纸订的册子，封皮包着一块靛蓝色的粗布",
+"chapters": [
+43,
+60,
+77,
+164
+]
+},
+{
+"text": "是用麻纸订的册子，封皮包着一块靛蓝色的粗布，边缘已经",
+"chapters": [
+49,
+123,
+148,
+186
 ]
 },
 {
 "text": "那本蓝皮账本。  封皮上的靛蓝粗布已经",
 "chapters": [
 264,
-268,
 301,
 311,
 319
-]
-},
-{
-"text": "蓝皮账本，那是他用麻纸订的册子，封皮包着一块靛蓝色的粗布",
-"chapters": [
-43,
-60,
-164,
-210
-]
-},
-{
-"text": "是用麻纸订的册子，封皮包着一块靛蓝色的粗布，边",
-"chapters": [
-49,
-123,
-148,
-186
 ]
 }
 ]
