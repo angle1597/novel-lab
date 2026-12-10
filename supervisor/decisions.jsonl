@@ -423,3 +423,6 @@
 {"at": "2026-12-10 07:29", "rule": "R6 车道忙", "fact": "qiusheng.yml 有 1 个 run 在跑/排队", "action": "不派", "result": "细纲未齐卷[7, 8]"}
 {"at": "2026-12-10 07:29", "rule": "R6 车道空闲但有活→派", "fact": "qiusheng.yml#repair：细纲 hold 13 章待重做", "action": "dispatch {'mode': 'repair'}", "result": "已触发"}
 {"at": "2026-12-10 07:30", "rule": "R8 同一错误连续2次→上报第二层", "fact": "supervisor.yml：alt:Run set -euo pipefail", "action": "reports.json 新增 supervisor.yml:48412968263:48422341489", "result": ""}
+{"at": "2026-12-10 08:17", "rule": "R9 闸门", "fact": "qiusheng/WRITE_ENABLED 不存在", "action": "不写正文", "result": ""}
+{"at": "2026-12-10 08:17", "rule": "R6 车道忙", "fact": "datang-main.yml 有 1 个 run 在跑/排队", "action": "不派", "result": "缺章0、待修可修24、未复核卷[]"}
+{"at": "2026-12-10 08:17", "rule": "R6 车道忙", "fact": "qiusheng.yml 有 2 个 run 在跑/排队", "action": "不派", "result": "细纲 hold 39 章待重做"}
