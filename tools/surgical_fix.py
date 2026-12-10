@@ -200,29 +200,32 @@ def vote(n, old, passed, gen_fams, deadline, tag):
     p = f"""下面是《大唐》第{n}章同一处问题的几个修改方案。你是挑剔的番茄老读者，选读起来最自然、最像人写的、和上下文最顺的一个。只输出一个字母（{'/'.join(labels)}）。
 """ + "\n\n".join(diffs)
     _fams = [f for f in ("modelscope", "groq", "gemini", "zai") if f != "modelscope" or getattr(L, "MS", None)]   # 魔搭封禁期不当评委
-    judges = [f for f in _fams if f not in gen_fams] or _fams[:2]
-    ballots = []; old_pref = os.environ.get("LLM_PREFER")
+    # 12-11 01:30：候选常来自 gemini+zai（groq 日额度熔断时落回 gemini），异族评委只剩 groq，groq 一熔断整票作废。
+    # 改两段：先异族评委；一票没有时退到同族评委（不弃票，结果里标“同族”），仍不行才取改动最小。
+    strict = [f for f in _fams if f not in gen_fams]
+    loose = [f for f in _fams if f in gen_fams]
+    ballots = []; how_note = ""; old_pref = os.environ.get("LLM_PREFER")
     try:
-        for j in judges[:3]:
-            os.environ["LLM_PREFER"] = j
-            try:
-                # 12-10 18:20：LLM_PREFER 只调顺序，评委族熔断时会落回出方案的同族（多是 gemini）被跳过，
-                # 4 个补丁全是“评委都不可用”。改用 keep 把链限定在评委这一族，每位评委最多等 2 分钟。
-                r = L.generate(p, role="track", deadline=min(deadline, time.time() + 120), tag=f"{tag}_vote_{j}", min_len=1,
-                               keep=lambda pv, mm, j=j: pv == j)
-            except Exception as e:
-                if type(e).__name__ != "LLMUnavailable": raise
-                continue
-            if fam(r.get("model")) in gen_fams and len(judges) > 1: continue   # 评委必须异族
-            m = re.search(r"[A-C]", r["text"].upper())
-            if m and m.group(0) in labels: ballots.append(m.group(0))
+        for stage, judges in (("", strict), ("同族", loose)):
+            if ballots: break
+            for j in judges[:3]:
+                os.environ["LLM_PREFER"] = j
+                try:
+                    r = L.generate(p, role="track", deadline=min(deadline, time.time() + 120), tag=f"{tag}_vote_{j}", min_len=1,
+                                   keep=lambda pv, mm, j=j: pv == j)
+                except Exception as e:
+                    if type(e).__name__ != "LLMUnavailable": raise
+                    log(f"第{n}章 评委 {j} 不可用：{e}"); continue
+                if not stage and fam(r.get("model")) in gen_fams: continue   # 异族阶段：评委必须异族
+                m = re.search(r"[A-C]", r["text"].upper())
+                if m and m.group(0) in labels: ballots.append(m.group(0)); how_note = stage
     finally:
         if old_pref is None: os.environ.pop("LLM_PREFER", None)
         else: os.environ["LLM_PREFER"] = old_pref
     if not ballots:
         i = min(range(len(passed)), key=lambda k: passed[k]["changed"]); return i, "评委都不可用，取改动最小"
     win = max(labels, key=lambda x: (ballots.count(x), -passed[labels.index(x)]["changed"]))
-    return labels.index(win), f"投票 {''.join(ballots)}"
+    return labels.index(win), f"{how_note}投票 {''.join(ballots)}"
 
 def save_patch(n, old, new, meta):
     os.makedirs(PATCHES, exist_ok=True)
