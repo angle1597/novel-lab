@@ -31,8 +31,8 @@
    "alerted": ""
   },
   "full-reader": {
-   "sig": "038ed5fe35",
-   "since": 1796862098.4863703,
+   "sig": "1208ef3d8d",
+   "since": 1796865182.1796386,
    "fail_sig": "",
    "fails": 0,
    "seen_fail": 0,
@@ -41,8 +41,8 @@
    "alerted": ""
   },
   "datang-main": {
-   "sig": "f409f72ac3",
-   "since": 1796862098.9719405,
+   "sig": "f3d009cad6",
+   "since": 1796865182.6380866,
    "fail_sig": "",
    "fails": 0,
    "seen_fail": 0,

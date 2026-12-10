@@ -9,3 +9,4 @@
 - 2026-12-10 06:39｜walk 疑点0/真0/待裁0｜已抽340章 走查0遍｜待重修24条(repair 24)｜通读读到40/320(第1遍)｜冷读45章｜召回65%｜补丁0｜story-walk=在跑 cold-reader=在跑(无进展133分) eval-recall=success full-reader=在跑 datang-main=在跑｜动作：cold-reader：run 48406520084 在跑 86 分钟、133 分钟无新产出，已取消 → 重派 默认参数
 - 2026-12-10 07:30｜walk 疑点0/真0/待裁0｜已抽340章 走查0遍｜待重修24条(repair 25)｜通读读到40/320(第1遍)｜冷读45章｜召回65%｜补丁0｜story-walk=在跑(无进展51分) cold-reader=在跑(无进展184分) eval-recall=success(无进展51分) full-reader=在跑(无进展51分) datang-main=在跑
 - 2026-12-10 08:21｜walk 疑点0/真0/待裁0｜已抽340章 走查0遍｜待重修25条(repair 25)｜通读读到80/320(第1遍)｜冷读45章｜召回65%｜补丁0｜story-walk=在跑(无进展102分) cold-reader=success(无进展236分) eval-recall=success(无进展102分) full-reader=在跑 datang-main=在跑
+- 2026-12-10 09:13｜walk 疑点0/真0/待裁0｜已抽340章 走查0遍｜待重修27条(repair 28)｜通读读到120/320(第1遍)｜冷读45章｜召回65%｜补丁0｜story-walk=在跑(无进展154分) cold-reader=success(无进展287分) eval-recall=success(无进展154分) full-reader=在跑 datang-main=在跑
