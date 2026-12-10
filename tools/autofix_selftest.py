@@ -7,7 +7,7 @@ def add(a, b):
 
 
 def main():
-    total = add(1, 2
+    total = add(1, 2)
     print(f"selftest ok {total}")
 
 
