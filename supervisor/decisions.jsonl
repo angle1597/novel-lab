@@ -970,3 +970,10 @@
 {"at": "2026-12-11 04:58", "rule": "R0 STOP", "fact": "wuye/STOP 存在", "action": "跳过", "result": ""}
 {"at": "2026-12-11 04:58", "rule": "R0 STOP", "fact": "qiusheng/STOP 存在", "action": "跳过", "result": ""}
 {"at": "2026-12-11 04:58", "rule": "R6 车道忙", "fact": "datang-main.yml 有 1 个 run 在跑/排队", "action": "不派", "result": "缺章0、待修可修49、未复核卷[]"}
+{"at": "2026-12-11 05:12", "rule": "R0 STOP", "fact": "wuye/STOP 存在", "action": "卡章也不处理", "result": ""}
+{"at": "2026-12-11 05:12", "rule": "R1 卡章→换模型族重写1次", "fact": "datang 第253章 repair：复核后质检仍未过：对白：引号外出现第一/二人称4句（如：苏我赤狛坐在营帐正中，面前是一盏温热的清酒。｜对他来说，大唐的军", "action": "批换族（groq,zai,modelscope）", "result": ""}
+{"at": "2026-12-11 05:12", "rule": "R1 卡章→换模型族重写1次", "fact": "datang 第255章 repair：复核后质检仍未过：对白：引号外出现第一/二人称4句（如：陆大人，您的棋盘布得太快了。｜苏我赤狛的伏兵被分成了三块。），多", "action": "批换族（groq,zai,modelscope）", "result": ""}
+{"at": "2026-12-11 05:12", "rule": "R1 卡章→换模型族重写1次", "fact": "datang 第257章 repair：复核后质检仍未过：对白：引号外出现第一/二人称6句（如：平日里只能在苏我赤狛这等大豪族面前低头，帮着｜按照苏我赤狛的人数", "action": "批换族（groq,zai,modelscope）", "result": ""}
+{"at": "2026-12-11 05:12", "rule": "R0 STOP", "fact": "wuye/STOP 存在", "action": "跳过", "result": ""}
+{"at": "2026-12-11 05:12", "rule": "R0 STOP", "fact": "qiusheng/STOP 存在", "action": "跳过", "result": ""}
+{"at": "2026-12-11 05:12", "rule": "R6 车道忙", "fact": "datang-main.yml 有 1 个 run 在跑/排队", "action": "不派", "result": "缺章0、待修可修42、未复核卷[]"}
