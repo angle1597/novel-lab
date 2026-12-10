@@ -1,11 +1,11 @@
 {
  "workflow": "full-reader",
  "part": "",
- "chapter": 176,
- "done": 1,
+ "chapter": 183,
+ "done": 8,
  "note": "",
- "time": "2026-12-10 10:44:41",
- "ts": 1796870681,
+ "time": "2026-12-10 10:59:52",
+ "ts": 1796871592,
  "run_id": "48458682078",
  "job": "read"
 }
