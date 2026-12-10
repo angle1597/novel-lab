@@ -1717,3 +1717,62 @@
 [12-11 05:11:55] ===== 待修队列 第267章 第1次（完整复核）：连贯对账：官职倒退：第249章“陆兴汉没去捡。他看着手指上沾满的黑色碳粉，指甲缝里嵌着一道洗不掉的划痕。”与第267章“陆兴汉站在离岸不远的高岗上，指缝里捏着那
 [12-11 05:11:57] 模型 rv267_j0 → gemini/gemini-3.1-flash-lite finish=STOP
 [12-11 05:11:57] 第267章 评分10 字数3033 通过；
+[12-11 05:11:58] ===== 待修队列 第268章 第1次（完整复核）：连贯对账：官职倒退：第249章“陆兴汉没去捡。他看着手指上沾满的黑色碳粉，指甲缝里嵌着一道洗不掉的划痕。”与第268章“陆兴汉站在营地的高台上，手里捏着那根已经
+[12-11 05:12:03] 模型 rv268_j0 → gemini/gemini-3.1-flash-lite finish=STOP
+[12-11 05:19:36] 第268章 质检第1轮未过：['叙述第一人称', '对白：引号外出现第一/二人称16句（如：一名浑身是血的苏我氏亲信跌跌撞撞冲进来，跪伏｜偏殿深处的阴影里，苏我赤狛死死攥着一把淬了剧），多半是漏了引号的对白，补上全角“”']
+[12-11 05:19:42] 模型 rq268_p0_0_j0 → gemini#2/gemini-3.1-flash-lite finish=STOP
+[12-11 05:19:49] 模型 rq268_qt0_0_j0 → gemini/gemini-3.1-flash-lite finish=STOP
+[12-11 05:19:51] 模型 rq268_qt0_12_j0 → gemini/gemini-3.1-flash-lite finish=STOP
+[12-11 05:19:57] 模型 rq268_qt0_24_j0 → gemini/gemini-3.1-flash-lite finish=STOP
+[12-11 05:20:06] 模型 rq268_qt0_36_j0 → gemini/gemini-3.1-flash-lite finish=STOP
+[12-11 05:20:11] 模型 rq268_qt0_48_j0 → gemini/gemini-3.1-flash-lite finish=STOP
+[12-11 05:20:17] 模型 rq268_qt0_60_j0 → gemini/gemini-3.1-flash-lite finish=STOP
+[12-11 05:20:23] 模型 rq268_qt0_72_j0 → gemini/gemini-3.1-flash-lite finish=STOP
+[12-11 05:20:26] 模型 rq268_qt0_84_j0 → gemini/gemini-3.1-flash-lite finish=STOP
+[12-11 05:20:34] 模型 rq268_qt0_96_j0 → gemini/gemini-3.1-flash-lite finish=STOP
+[12-11 05:20:40] 模型 rq268_qt0_108_j0 → gemini/gemini-3.1-flash-lite finish=STOP
+[12-11 05:20:47] 模型 rq268_qt0_120_j0 → gemini/gemini-3.1-flash-lite finish=STOP
+[12-11 05:20:52] 模型 rq268_qt0_132_j0 → gemini/gemini-3.1-flash-lite finish=STOP
+[12-11 05:20:58] 模型 rq268_qt0_144_j0 → gemini/gemini-3.1-flash-lite finish=STOP
+[12-11 05:21:03] 模型 rq268_qt0_156_j0 → gemini/gemini-3.1-flash-lite finish=STOP
+[12-11 05:21:08] 模型 rq268_qt0_168_j0 → gemini/gemini-3.1-flash-lite finish=STOP
+[12-11 05:21:14] 模型 rq268_qt0_180_j0 → gemini/gemini-3.1-flash-lite finish=STOP
+[12-11 05:21:25] 模型 rq268_e0_edit0 → gemini#2/gemini-3.1-flash-lite finish=STOP
+[12-11 05:21:25] 第268章 修改稿缩水 3521→3038，不收
+[12-11 05:21:25] 第268章 质检第2轮未过：['叙述第一人称', '对白：引号外出现第一/二人称16句（如：一名浑身是血的苏我氏亲信跌跌撞撞冲进来，跪伏｜偏殿深处的阴影里，苏我赤狛死死攥着一把淬了剧），多半是漏了引号的对白，补上全角“”']
+[12-11 05:21:30] 模型 rq268_qt1_0_j0 → gemini#2/gemini-3.1-flash-lite finish=STOP
+[12-11 05:21:34] 模型 rq268_qt1_12_j0 → gemini#2/gemini-3.1-flash-lite finish=STOP
+[12-11 05:21:45] 模型 rq268_qt1_24_j0 → gemini#2/gemini-3.1-flash-lite finish=STOP
+[12-11 05:21:50] 模型 rq268_qt1_36_j0 → gemini#2/gemini-3.1-flash-lite finish=STOP
+[12-11 05:21:54] 模型 rq268_qt1_48_j0 → gemini#2/gemini-3.1-flash-lite finish=STOP
+[12-11 05:22:00] 模型 rq268_qt1_60_j0 → gemini#2/gemini-3.1-flash-lite finish=STOP
+[12-11 05:22:04] 模型 rq268_qt1_72_j0 → gemini#2/gemini-3.1-flash-lite finish=STOP
+[12-11 05:22:09] 模型 rq268_qt1_84_j0 → gemini#2/gemini-3.1-flash-lite finish=STOP
+[12-11 05:22:13] 模型 rq268_qt1_96_j0 → gemini#2/gemini-3.1-flash-lite finish=STOP
+[12-11 05:22:20] 模型 rq268_qt1_108_j0 → gemini/gemini-3.1-flash-lite finish=STOP
+[12-11 05:22:26] 模型 rq268_qt1_120_j0 → gemini/gemini-3.1-flash-lite finish=STOP
+[12-11 05:22:33] 模型 rq268_qt1_132_j0 → gemini/gemini-3.1-flash-lite finish=STOP
+[12-11 05:22:38] 模型 rq268_qt1_144_j0 → gemini/gemini-3.1-flash-lite finish=STOP
+[12-11 05:22:45] 模型 rq268_qt1_156_j0 → gemini/gemini-3.1-flash-lite finish=STOP
+[12-11 05:22:51] 模型 rq268_qt1_168_j0 → gemini/gemini-3.1-flash-lite finish=STOP
+[12-11 05:22:56] 模型 rq268_qt1_180_j0 → gemini/gemini-3.1-flash-lite finish=STOP
+[12-11 05:23:07] 模型 rq268_e1_edit0 → gemini/gemini-3.1-flash-lite finish=STOP
+[12-11 05:23:07] 第268章 质检第3轮未过：['叙述第一人称', '对白：引号外出现第一/二人称16句（如：一名浑身是血的苏我氏亲信跌跌撞撞冲进来，跪伏｜偏殿深处的阴影里，苏我赤狛死死攥着一把淬了剧），多半是漏了引号的对白，补上全角“”']
+[12-11 05:23:15] 模型 rq268_qt2_0_j0 → gemini/gemini-3.1-flash-lite finish=STOP
+[12-11 05:23:22] 模型 rq268_qt2_12_j0 → gemini#2/gemini-3.1-flash-lite-preview finish=STOP
+[12-11 05:23:30] 模型 rq268_qt2_24_j0 → gemini#2/gemini-3.1-flash-lite-preview finish=STOP
+[12-11 05:23:35] 模型 rq268_qt2_36_j0 → gemini#2/gemini-3.1-flash-lite-preview finish=STOP
+[12-11 05:23:39] 模型 rq268_qt2_48_j0 → gemini#2/gemini-3.1-flash-lite-preview finish=STOP
+[12-11 05:23:44] 模型 rq268_qt2_60_j0 → gemini#2/gemini-3.1-flash-lite-preview finish=STOP
+[12-11 05:23:49] 模型 rq268_qt2_72_j0 → gemini#2/gemini-3.1-flash-lite finish=STOP
+[12-11 05:23:56] 模型 rq268_qt2_84_j0 → gemini#2/gemini-3.1-flash-lite finish=STOP
+[12-11 05:24:01] 模型 rq268_qt2_96_j0 → gemini#2/gemini-3.1-flash-lite finish=STOP
+[12-11 05:24:09] 模型 rq268_qt2_108_j0 → gemini#2/gemini-3.1-flash-lite finish=STOP
+[12-11 05:24:16] 模型 rq268_qt2_120_j0 → gemini#2/gemini-3.1-flash-lite finish=STOP
+[12-11 05:24:20] 模型 rq268_qt2_132_j0 → gemini#2/gemini-3.1-flash-lite finish=STOP
+[12-11 05:24:26] 模型 rq268_qt2_144_j0 → gemini#2/gemini-3.1-flash-lite finish=STOP
+[12-11 05:24:31] 模型 rq268_qt2_156_j0 → gemini#2/gemini-3.1-flash-lite finish=STOP
+[12-11 05:24:38] 模型 rq268_qt2_168_j0 → gemini#2/gemini-3.1-flash-lite finish=STOP
+[12-11 05:24:43] 模型 rq268_qt2_180_j0 → gemini#2/gemini-3.1-flash-lite finish=STOP
+[12-11 05:24:52] 模型 rq268_e2_edit0 → gemini#2/gemini-3.1-flash-lite finish=STOP
+[12-11 05:24:52] 第268章 评分9 字数3474→3506 已修；苏我赤狛在第268章写死，但细纲第269、270章仍要他出场，以细纲为准；引号外出现第一/二人称15句（如：一名浑身是血的苏我氏亲信跌跌撞撞冲进来，跪伏｜；部分动作描写（如赤狛吼叫与亲信退下）略显机械，过渡到战乱场面的节奏可以更紧凑。
