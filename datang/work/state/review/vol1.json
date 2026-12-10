@@ -734,15 +734,17 @@
   "index": 95
  },
  "38": {
-  "score": null,
-  "chars_before": 3923,
-  "issues": [],
-  "fixed": false,
-  "at": "2026-12-09 00:12",
-  "qc_fixed": [
-   "合并碎段/去重句",
-   "逐段修4段"
+  "score": 10,
+  "chars_before": 3867,
+  "issues": [
+   {
+    "type": "硬检",
+    "desc": "字数过多：3867字，删过场与重复，压到3800以内",
+    "how": ""
+   }
   ],
+  "fixed": false,
+  "at": "2026-12-10 23:49",
   "qc_ok": true,
   "qc_left": "",
   "index": 90
