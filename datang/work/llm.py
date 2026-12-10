@@ -65,9 +65,9 @@ def _nvmodels():
         ids = [x["id"] for x in json.load(urllib.request.urlopen(req, timeout=20)).get("data", [])]
     except Exception as e:
         sys.stderr.write(f"[llm] NVIDIA 模型目录拉取失败：{e}\n"); return []
-    want = ("deepseek", "qwen3", "kimi", "glm", "minimax")
+    want = ("kimi", "deepseek", "glm", "qwen3", "minimax", "nemotron-3-ultra")
     bad = ("embed", "rerank", "vl", "coder", "guard", "reward", "math", "distill")
-    return [m for w in want for m in ids if w in m.lower() and not any(b in m.lower() for b in bad)][:6]
+    return [m for w in want for m in ids if w in m.lower() and not any(b in m.lower() for b in bad)][:8]
 
 def chains():
     names = _gmodels() if G else []
