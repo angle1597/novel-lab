@@ -13,6 +13,7 @@ G, Q, O, Z = (os.getenv(k) for k in ("GEMINI_API_KEY", "GROQ_API_KEY", "OPENROUT
 # 按 LLM_LANE 错开首选 key；一个 key 429/日额度熔断后同一模型自动换另一个 key。KEY_2 为空时与单 key 行为完全一致。
 GSLOTS = [(i, k) for i, k in ((1, G), (2, os.getenv("GEMINI_API_KEY_2"))) if k]
 G = G or (GSLOTS[0][1] if GSLOTS else None)   # 只配了 KEY_2 时也能列模型、进链
+GH = os.getenv("GH_MODELS_TOKEN")   # 2026-12-10 GitHub Models（Actions 自带 GITHUB_TOKEN + permissions models: read，免费、按账号日额度）
 MS = os.getenv("MODELSCOPE_API_KEY")   # 魔搭 api-inference（Qwen 系每日免费额度）；没配 secret 就不进链
 # 2026-12-08 体检：secret 里混了中文/空格（探针实测 OpenRouter 报 latin-1 编码错）就整家跳过，并显性报出来
 def _ascii_key(name, v):
@@ -69,8 +70,9 @@ def chains():
     GQ = [("groq", "openai/gpt-oss-120b"), ("groq", "qwen/qwen3.8-27b")] if Q else []
     OR = [("openrouter", m) for m in ("google/gemma-4-31b-it:free", "nvidia/nemotron-3-ultra-550b-a55b:free", "google/gemma-4-26b-a4b-it:free")] if O else []
     MSC = [("modelscope", m) for m in ("ZhipuAI/GLM-5.2", "deepseek-ai/DeepSeek-V4-Pro-0813", "Qwen/Qwen3.5-397B-A17B", "Qwen/Qwen3.8-27B")] if MS else []
-    base = {"plan": GF + GL + GE + MSC + GQ + ZA + OR, "draft": GL + GE + MSC + GF + GQ + ZA + OR,
-            "fix": GE + GL + MSC + GQ + ZA + OR, "track": GE + GL + GQ + MSC + ZA + OR}
+    GHM = [("ghmodels", m) for m in ("openai/gpt-4.1", "deepseek/DeepSeek-V3-0324", "openai/gpt-4.1-mini")] if GH else []
+    base = {"plan": GF + GL + GE + MSC + GHM + GQ + ZA + OR, "draft": GL + GE + MSC + GHM + GF + GQ + ZA + OR,
+            "fix": GE + GL + MSC + GHM + GQ + ZA + OR, "track": GE + GL + GQ + MSC + GHM + ZA + OR}
     # 分路错峰（2026-12-08）：写作并行 6–7 路，每路按 LLM_LANE 把 draft/fix/track 链按“提供方”轮转起点，
     # 让各路首选不同的模型/密钥，避免同一分钟一起撞同一家的限流；熔断后照常顺链往下切。
     lane = int(os.getenv("LLM_LANE") or 0)
@@ -127,7 +129,7 @@ def _gemini(m, prompt, json_mode, gkey=None):
 
 def _oai(base, key, m, prompt, json_mode, extra=None):
     body = {"model": m, "messages": [{"role": "user", "content": prompt}], "temperature": 0.9,
-            "max_tokens": (16384 if "qwen" in m else 32768) if ("gpt-oss" in m or "glm" in m or "qwen" in m) else 8192}   # 2026-12-08 Groq qwen3.8-27b 上限 16384，32768 每次都 400
+            "max_tokens": (16384 if "qwen" in m else 32768) if ("gpt-oss" in m or "glm" in m or "qwen" in m) else (4000 if m.startswith(("openai/", "deepseek/")) else 8192)}   # 12-10 GitHub Models 免费档输出上限 4000；2026-12-08 Groq qwen3.8-27b 上限 16384，32768 每次都 400
     if json_mode: body["response_format"] = {"type": "json_object"}
     d = _post(base + "/chat/completions", body, {"Authorization": f"Bearer {key}", **(extra or {})})
     ch = d["choices"][0]
@@ -137,6 +139,7 @@ def _oai(base, key, m, prompt, json_mode, extra=None):
 
 def _call(prov, m, prompt, json_mode, gkey=None):
     if prov == "gemini": return _gemini(m, prompt, json_mode, gkey)
+    if prov == "ghmodels": return _oai("https://models.github.ai/inference", GH, m, prompt, json_mode)
     if prov == "modelscope": return _oai("https://api-inference.modelscope.cn/v1", MS, m, prompt, json_mode)
     if prov == "openrouter" and not m.endswith(":free"): raise ValueError(f"拒绝非免费 OpenRouter 模型 {m}")
     if prov == "zai": return _oai("https://api.z.ai/api/paas/v4", Z, m, prompt, json_mode)
