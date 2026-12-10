@@ -4,3 +4,6 @@
 [12-10 01:10:22] llm ok state_fix16_2 gemini/gemma-4-26b-a4b-it 227秒（被截断，重试）
 [12-10 01:13:18] llm ok state_fix16_2 gemini/gemma-4-26b-a4b-it 175秒（被截断，重试）
 [12-10 01:16:20] llm ok state_fix16_2 gemini#2/gemma-4-31b-it 182秒
+[12-10 01:20:59] llm ok state_fix17_0 gemini/gemma-4-26b-a4b-it 137秒
+[12-10 01:23:17] llm ok state_fix17_1 gemini/gemma-4-26b-a4b-it 137秒
+[12-10 01:25:28] llm ok state_fix17_2 gemini/gemma-4-31b-it 130秒
