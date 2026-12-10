@@ -24042,14 +24042,6 @@
 },
 "runs": [
 {
-"at": "2026-12-08 15:39",
-"extracted": 13,
-"failed": 189,
-"issues": 0,
-"pending_confirm": 0,
-"unavailable": "全部模型熔断，最早恢复时间晚于 deadline"
-},
-{
 "at": "2026-12-08 16:40",
 "extracted": 208,
 "failed": 0,
@@ -24419,6 +24411,14 @@
 },
 {
 "at": "2026-12-10 10:20",
+"extracted": 0,
+"failed": 0,
+"issues": 27,
+"pending_confirm": 0,
+"unavailable": null
+},
+{
+"at": "2026-12-10 11:51",
 "extracted": 0,
 "failed": 0,
 "issues": 27,
@@ -29493,7 +29493,7 @@
 ]
 },
 "last_check": {
-"at": "2026-12-10 10:20",
+"at": "2026-12-10 11:51",
 "checked": [],
 "failed": [],
 "upto": 320
