@@ -43,7 +43,9 @@ def _push(name, rec):
     ident = ["-c", "user.name=hark-bot", "-c", "user.email=hark-bot@users.noreply.github.com"]
     last = ""
     for i in range(6):
-        _must(_git("fetch", "-q", "--depth=1", "origin", "main", cwd=wt), "fetch")
+        # 12-10 18:50：不能 --depth=1。worktree 与 run 工作区共用 .git/shallow，--depth=1 会把 origin/main 截成无父提交，
+        # 之后 safe_push 的 rebase 找不到共同祖先，把 job 起点提交当“整棵树快照”重放，JSON 状态和心跳被回退到旧版（d7f81910）。
+        _must(_git("fetch", "-q", "origin", "main", cwd=wt), "fetch")
         _must(_git("checkout", "-q", "--detach", "-f", "FETCH_HEAD", cwd=wt), "checkout")
         _write(wt, name, rec)
         _must(_git("add", "-A", "ops/heartbeat", cwd=wt), "add")

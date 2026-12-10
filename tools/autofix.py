@@ -51,6 +51,14 @@ def get_error(a):
     from common import api, job_log
     jobs = api(f"/actions/runs/{a.run_id}/jobs?per_page=100").get("jobs", [])
     bad = [j for j in jobs if j.get("conclusion") in ("failure", "timed_out")]
+    if not bad and a.note.startswith("监工空转体检"):
+        # 12-10 18:50：空转体检派来的 run 没有失败 job（不报错、白烧额度），改取已结束 job 里的空转证据行
+        tail = ""
+        for j in [j for j in jobs if j.get("status") == "completed" and j["name"].split(" ")[0] in ("queue", "review", "write")][:2]:
+            ev = [re.sub(r"^\S+Z ", "", l) for l in job_log(j["id"]).splitlines() if re.search(r"评委都不可用|\[llm\] (empty|fail) |Traceback|Error", l)]
+            tail += f"=== job {j['name']}（空转证据）===\n" + "\n".join(ev[-150:]) + "\n"
+        if not tail.strip(): raise SystemExit(f"run {a.run_id} 没有失败 job，也没找到空转证据")
+        return tail[-12000:], "逻辑空转"
     if not bad: raise SystemExit(f"run {a.run_id} 没有失败的 job，不需要修")
     tail = ""
     for j in bad[:2]:

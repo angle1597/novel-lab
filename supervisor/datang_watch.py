@@ -170,6 +170,7 @@ def spin_check(st, rs, cfg, name, dry, acts):
     今天两个真 bug（短回复被丢、评委落回同族）都是这种：不报错、有心跳、额度白烧。"""
     seen = st.setdefault("spin_seen", [])
     for r in rs[:4]:
+        if r.get("conclusion") == "cancelled": continue   # 12-10 18:50：已取消的旧 run 跑的是旧代码，体检它只会重复报已修的 bug
         for j in jobs_of(r["id"]):
             if j.get("status") != "completed" or j["id"] in seen or not j["name"].split(" ")[0] in ("queue", "review", "write"): continue
             seen.append(j["id"]); del seen[:-300]

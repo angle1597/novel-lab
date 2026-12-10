@@ -112,6 +112,12 @@ def resolve(top, p, own):
     return r.returncode == 0
 
 
+def connected(top, br):
+    if git("merge-base", f"origin/{br}", "HEAD", cwd=top).returncode: return False
+    rl = git("rev-list", "--parents", f"origin/{br}..HEAD", cwd=top).stdout.split("\n")
+    return all(len(l.split()) >= 2 for l in rl if l.strip())
+
+
 def rebase_onto(top, ref, own):
     env = {"GIT_EDITOR": "true"}
     r = git("rebase", "--autostash", ref, cwd=top, env=env)
@@ -163,6 +169,12 @@ def main(argv=None):
         else:
             ahead = git("rev-list", "--count", f"origin/{br}..HEAD", cwd=top).stdout.strip()
             if ahead == "0": return 0
+            # 12-10 18:50：浅克隆被截断时（origin/main 与 HEAD 无共同祖先，或待重放提交里有无父提交），rebase 会把整棵树当一个提交重放，
+            # 把别的 job 已推的 JSON 状态回退成旧快照（d7f81910/8862d802）。先加深历史；仍接不上就显性失败，绝不推。
+            if not connected(top, br):
+                git("fetch", "-q", "--deepen=500", "origin", br, cwd=top)
+                if not connected(top, br):
+                    print(f"::error::safe_push：本地提交与 origin/{br} 接不上（浅克隆截断），拒绝重放整棵树", file=sys.stderr); return 1
             ok, why = rebase_onto(top, f"origin/{br}", own)
             if not ok: err = "rebase：" + why
             elif git("grep", "-lE", "^(<<<<<<<|>>>>>>>) (Updated upstream|Stashed changes|HEAD)", "HEAD", "--", "*.json", "*.md", "*.py", "*.txt", cwd=top).stdout.strip():
