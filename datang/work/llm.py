@@ -15,6 +15,7 @@ GSLOTS = [(i, k) for i, k in ((1, G), (2, os.getenv("GEMINI_API_KEY_2"))) if k]
 G = G or (GSLOTS[0][1] if GSLOTS else None)   # 只配了 KEY_2 时也能列模型、进链
 NV = os.getenv("NVIDIA_API_KEY")   # 2026-12-10 NVIDIA build.nvidia.com 免费 key（没配 secret 就不进链）；GitHub Models 已于 2026-07-30 退役，别再接
 MS = os.getenv("MODELSCOPE_API_KEY")   # 魔搭 api-inference（Qwen 系每日免费额度）；没配 secret 就不进链
+MSM = ("ZhipuAI/GLM-5.2", "deepseek-ai/DeepSeek-V4-Pro-0813", "Qwen/Qwen3.5-397B-A17B", "deepseek-ai/DeepSeek-V4.1-Flash-1017", "Qwen/Qwen3.5-122B-A10B", "Qwen/Qwen3.8-27B", "Qwen/Qwen3.8-Flash-Next", "Qwen/Qwen3.5-35B-A3B")   # 魔搭模型表（12-10 18:00 提出来，余额用完整家熔断用）
 # 2026-12-08 体检：secret 里混了中文/空格（探针实测 OpenRouter 报 latin-1 编码错）就整家跳过，并显性报出来
 def _ascii_key(name, v):
     if v and (not v.isascii() or any(c.isspace() for c in v.strip()) or v != v.strip()):
@@ -80,7 +81,7 @@ def chains():
     ZA = [("zai", "glm-4.7-flash")] if Z else []
     GQ = [("groq", "openai/gpt-oss-120b"), ("groq", "qwen/qwen3.8-27b")] if Q else []
     OR = [("openrouter", m) for m in ("google/gemma-4-31b-it:free", "nvidia/nemotron-3-ultra-550b-a55b:free", "google/gemma-4-26b-a4b-it:free")] if O else []
-    MSC = [("modelscope", m) for m in ("ZhipuAI/GLM-5.2", "deepseek-ai/DeepSeek-V4-Pro-0813", "Qwen/Qwen3.5-397B-A17B", "deepseek-ai/DeepSeek-V4.1-Flash-1017", "Qwen/Qwen3.5-122B-A10B", "Qwen/Qwen3.8-27B", "Qwen/Qwen3.8-Flash-Next", "Qwen/Qwen3.5-35B-A3B")] if MS else []
+    MSC = [("modelscope", m) for m in MSM] if MS else []
     GHM = [("nvidia", m) for m in _nvmodels()] if NV else []
     base = {"plan": GF + GL + GE + MSC + GHM + GQ + ZA + OR, "draft": GL + GE + MSC + GHM + GF + GQ + ZA + OR,
             "fix": GE + GL + MSC + GHM + GQ + ZA + OR, "track": GE + GL + GQ + MSC + GHM + ZA + OR}
@@ -164,6 +165,11 @@ def _classify(prov, key, code, body):
         daily = "perday" in low.replace("_", "").replace(" ", "") or "per day" in low or "daily" in low or "tpd" in low or "rpd" in low
         if prov == "gemini" and daily: return _trip(key, _gemini_reset_secs(), "Gemini 日额度用完，熔到北京16:00重置")
         if daily or (prov == "zai" and ("1113" in body or "1308" in body or "1310" in body)): return _trip(key, 3600, f"{prov} 日额度/余额")
+        # 12-10 18:00：魔搭 429 "insufficient balance" 是当天免费额度用完，不是每分钟限流；原来熔 60 秒，
+        # 每次调用把 8 个魔搭模型挨个撞一遍（17:18、17:25 整条链白跑），改为魔搭整家熔 1 小时
+        if prov == "modelscope" and ("insufficient balance" in low or "balance" in low):
+            for mm in MSM: _trip(f"modelscope/{mm}", 3600, "魔搭余额/日额度用完，整家熔 1 小时")
+            return
         return _trip(key, 60, "每分钟限额")
     if code in (401, 403):
         if prov == "groq" and "1010" in body: return _trip(key, 3600, "Groq 1010（UA 被拦）")

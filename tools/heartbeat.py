@@ -65,6 +65,7 @@ def beat(workflow, chapter, part="", note=""):
     """每处理完一章调用一次。workflow=工作流名（story-walk/full-reader/cold-reader/datang-main），part=分片/卷号（矩阵 job 各写各的文件）。"""
     if os.getenv("GITHUB_ACTIONS") != "true" and os.getenv("HEARTBEAT_FORCE") != "1": return
     _S["n"] += 1
+    _S["last"] = (workflow, chapter, part)
     now = time.time()
     if not (_S["last_push"] == 0 or _S["n"] % EVERY == 0 or now - _S["last_push"] >= MAX_GAP): return
     name = workflow + (f".{part}" if str(part) != "" else "")
@@ -72,3 +73,14 @@ def beat(workflow, chapter, part="", note=""):
            "time": _bj(), "ts": int(now), "run_id": os.getenv("GITHUB_RUN_ID", ""), "job": os.getenv("GITHUB_JOB", "")}
     _push(name, rec)
     _S["last_push"] = now
+
+
+def pulse(note=""):
+    """2026-12-10 18:00：单章内部的长步骤（手术刀每收一个补丁、每问一轮）也跳一下，沿用上一次 beat 的工作流/章/分片。
+    限流时一章修 6 个问题可超 50 分钟，只在章末跳会被监工按“45 分钟无心跳”误杀，整章补丁跟着丢（16:18/16:35/17:09 三个 run 都这样）。
+    只在距上次推送 ≥15 分钟时真推（beat 自带节流）；从没 beat 过就不跳。"""
+    last = _S.get("last")
+    if not last: return
+    workflow, chapter, part = last
+    _S["n"] -= 1   # 不算完成一章
+    beat(workflow, chapter, part=part, note=note)

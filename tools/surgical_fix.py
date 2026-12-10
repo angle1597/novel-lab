@@ -17,6 +17,7 @@
 接口：fix(n, text, issues, tag) → (新正文或 None, 记录 dict)。issues 为 review.py 的问题单（dict: type/desc/how）。
 命令行试跑：python3 tools/surgical_fix.py --ch 5 [--dry]（读 work/state/repair/005.json 的 reason 当问题单）"""
 import argparse, datetime, difflib, json, os, re, sys, time
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); import heartbeat as HB   # 12-10 18:00 章内心跳
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DT = os.path.join(ROOT, "datang")
@@ -271,6 +272,7 @@ def fix(n, text, issues, tag="sf", deadline=None):
         meta = f"{issue.get('type', '')}｜{info['model']}｜{info['vote']}｜改{info['changed']}字｜第{info['round']}轮｜{info['walk']}"
         rec["patches"].append(save_patch(n, cur, t, meta)); rec["fixed"].append({"issue": str(issue.get("desc", ""))[:60], **{k: v for k, v in info.items() if k != "tried"}})
         log(f"第{n}章 补丁收下：{meta}")
+        HB.pulse(f"第{n}章手术刀补丁{len(rec['patches'])}")   # 12-10 18:00 章内心跳，防长章被监工误杀
         cur = t
     # 累计改动再兜一次：整章合计改动不超过 2×15%，超了就只当失败（避免“手术刀”累积成重写）
     if cur != text and changed_chars(text, cur) > 2 * MAX_RATIO * len(text):
