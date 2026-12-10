@@ -190,7 +190,7 @@ jobs:
     timeout-minutes: 110
     strategy:
       fail-fast: false
-      max-parallel: 2   # 12-10 15:30 四路同时抢同一批 key 全在限流里打转、一章都修不完，减到 2 路
+      max-parallel: 4   # 12-10 19:35 回到 4 路：15:30 的“全在限流里打转”实为短回复被当空丢的 bug（8d47976 已修），LLM_LANE 按卷分摊模型族
       matrix:
         vol: ${{ fromJSON(needs.prep.outputs.qvols) }}
     steps:
