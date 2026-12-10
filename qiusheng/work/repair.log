@@ -219,3 +219,15 @@
 [12-10 02:26:25] 第314章细纲修复：通过
 [12-10 02:28:33] llm ok detail_repair_315_0 zai/glm-4.5-flash 128秒
 [12-10 02:28:33] 第315章细纲修复：通过
+[12-10 02:30:24] llm ok detail_repair_316_0 zai/glm-4.5-flash 109秒
+[12-10 02:30:24] 第316章细纲修复：通过
+[12-10 02:31:44] llm ok detail_repair_317_0 zai/glm-4.5-flash 79秒
+[12-10 02:31:44] 第317章细纲修复：通过
+[12-10 02:33:12] llm ok detail_repair_318_0 zai/glm-4.5-flash 88秒
+[12-10 02:33:12] 第318章细纲修复：通过
+[12-10 02:34:56] llm ok detail_repair_319_0 zai/glm-4.5-flash 104秒
+[12-10 02:37:32] llm ok detail_repair_319_1 zai/glm-4.5-flash 155秒
+[12-10 02:38:39] llm ok detail_repair_319_2 gemini/gemma-4-26b-a4b-it 67秒
+[12-10 02:38:39] 第319章细纲修复：3轮仍剩1条，放行并记待精修
+[12-10 02:41:04] llm ok detail_repair_320_0 zai/glm-4.5-flash 144秒
+[12-10 02:41:04] 第320章细纲修复：通过
