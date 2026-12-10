@@ -7,7 +7,7 @@ import llm
 P = "用一句中文回答：长安在今天的哪个城市？"
 tests = []
 if llm.MS: tests.append(("modelscope", "ZhipuAI/GLM-5.2", None))
-if llm.GH: tests.append(("ghmodels", "openai/gpt-4.1", None)); tests.append(("ghmodels", "deepseek/DeepSeek-V3-0324", None))
+if llm.NV: tests += [("nvidia", m, None) for m in llm._nvmodels()[:3]]
 if llm.O: tests.append(("openrouter", "google/gemma-4-31b-it:free", None))
 k2 = os.getenv("GEMINI_API_KEY_2")
 if k2: tests.append(("gemini#2", "gemma-4-31b-it", k2))
