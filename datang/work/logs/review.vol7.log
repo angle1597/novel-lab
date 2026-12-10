@@ -1505,3 +1505,30 @@
 [12-11 01:15:08] ===== 待修队列 第251章 第1次（完整复核）：连贯对账：官职倒退：第249章“陆兴汉没去捡。他看着手指上沾满的黑色碳粉，指甲缝里嵌着一道洗不掉的划痕。”与第251章“陆副总管传令！先拿下高地，守住缺口！不要
 [12-11 01:15:10] 模型 rv251_j0 → gemini/gemini-3.5-flash-lite finish=STOP
 [12-11 01:15:10] 第251章 评分10 字数3569 通过；
+[12-11 01:15:12] ===== 待修队列 第253章 第1次（完整复核）：连贯性审查（提前写死）｜原队列：复核后质检仍未过：对白：引号外出现第一/二人称4句（如：苏我赤狛坐在营帐正中，面前是一盏温热的清酒。｜对他来说，大唐的军队是远方
+[12-11 01:15:17] 模型 rv253_j0 → gemini#2/gemini-flash-lite-latest finish=STOP
+[12-11 01:19:29] 第253章 质检第1轮未过：['对白：引号外出现第一/二人称4句（如：苏我赤狛坐在营帐正中，面前是一盏温热的清酒。｜对他来说，大唐的军队是远方的阴影，但苏我赤狛），多半是漏了引号的对白，补上全角“”']
+[12-11 01:19:39] 模型 rq253_p0_0_j0 → gemini#2/gemini-3.5-flash-lite finish=STOP
+[12-11 01:19:49] 模型 rq253_qt0_0_j0 → gemini/gemini-3.5-flash-lite finish=STOP
+[12-11 01:19:51] 模型 rq253_qt0_12_j0 → gemini/gemini-3.5-flash-lite finish=STOP
+[12-11 01:20:05] 模型 rq253_qt0_24_j0 → gemini/gemini-3.5-flash-lite finish=STOP
+[12-11 01:20:25] 模型 rq253_qt0_36_j0 → gemini#2/gemini-flash-lite-latest finish=STOP
+[12-11 01:20:28] 模型 rq253_qt0_48_j0 → gemini#2/gemini-flash-lite-latest finish=STOP
+[12-11 01:20:31] 模型 rq253_qt0_60_j0 → gemini#2/gemini-flash-lite-latest finish=STOP
+[12-11 01:20:31] 第253章 质检第2轮未过：['对白：引号外出现第一/二人称4句（如：苏我赤狛坐在营帐正中，面前是一盏温热的清酒。｜对他来说，大唐的军队是远方的阴影，但苏我赤狛），多半是漏了引号的对白，补上全角“”']
+[12-11 01:20:36] 模型 rq253_p1_0_j0 → gemini#2/gemini-flash-lite-latest finish=STOP
+[12-11 01:22:29] 模型 rq253_qt1_0_j0 → gemini#2/gemma-4-31b-it finish=STOP
+[12-11 01:24:03] 模型 rq253_qt1_12_j0 → gemini#2/gemini-flash-lite-latest finish=STOP
+[12-11 01:24:05] 模型 rq253_qt1_24_j0 → gemini/gemini-3.5-flash-lite finish=STOP
+[12-11 01:24:07] 模型 rq253_qt1_36_j0 → gemini/gemini-3.5-flash-lite finish=STOP
+[12-11 01:24:08] 模型 rq253_qt1_48_j0 → gemini/gemini-3.5-flash-lite finish=STOP
+[12-11 01:24:09] 模型 rq253_qt1_60_j0 → gemini/gemini-3.5-flash-lite finish=STOP
+[12-11 01:24:09] 第253章 质检第3轮未过：['对白：引号外出现第一/二人称4句（如：苏我赤狛坐在营帐正中，面前是一盏温热的清酒。｜对他来说，大唐的军队是远方的阴影，但苏我赤狛），多半是漏了引号的对白，补上全角“”']
+[12-11 01:24:10] 模型 rq253_p2_0_j0 → gemini/gemini-3.5-flash-lite finish=STOP
+[12-11 01:24:12] 模型 rq253_qt2_0_j0 → gemini/gemini-3.5-flash-lite finish=STOP
+[12-11 01:24:13] 模型 rq253_qt2_12_j0 → gemini/gemini-3.5-flash-lite finish=STOP
+[12-11 01:24:15] 模型 rq253_qt2_24_j0 → gemini/gemini-3.5-flash-lite finish=STOP
+[12-11 01:24:21] 模型 rq253_qt2_36_j0 → gemini/gemini-3.5-flash-lite finish=STOP
+[12-11 01:24:23] 模型 rq253_qt2_48_j0 → gemini/gemini-3.5-flash-lite finish=STOP
+[12-11 01:24:23] 模型 rq253_qt2_60_j0 → gemini/gemini-3.5-flash-lite finish=STOP
+[12-11 01:24:24] 第253章 评分10 字数3357→3377 已修；亲信在第253章写死，但细纲第268章仍要他出场，以细纲为准；引号外出现第一/二人称4句（如：苏我赤狛坐在营帐正中，面前是一盏温热的清酒。｜对
