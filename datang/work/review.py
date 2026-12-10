@@ -71,6 +71,15 @@ def main():
         HB.beat("datang-main", n, part=f"review{k}")
     finish_vol(k, st, lo, hi)
 
+def save_surgical(n, k, text, t2, rec, rq):
+    """12-10 21:50：整章重写/后续步骤遇到 LLMUnavailable 时，把已过门禁+对账的手术刀补丁先落盘提交再往上抛，不让补丁跟着丢。"""
+    pats = rec.get("surgical", {}).get("patches") or []
+    if not t2 or not pats: return
+    c2, li2 = local_issues(t2); _, li = local_issues(text)
+    if not (core.in_hard(c2) and len(li2) <= len(li)): log(f"第{n}章 模型不可用，手术刀稿字数/硬检不过，不收"); return
+    wr(core.ch_path(n), t2); log(f"第{n}章 模型不可用，先收手术刀补丁 {len(pats)} 个")
+    core.commit(f"datang 复核第{n}章（仍在待修）·待修队列第{rq}次·手术刀（模型不可用先收补丁）", [core.ch_path(n), f"work/logs/review.vol{k}.log", f"{cfg.STATE}/repair/{n:03d}.json"] + list(pats))
+
 def review_one(n, k, st, sp, rp, light=False, rq=0, reason=""):
     """复核一章。light=True：只做收稿质检修整（qc_repair，逐段小修），不调审稿模型。返回 False 表示审稿 JSON 失败、下轮再来。"""
     if True:
@@ -112,9 +121,17 @@ def review_one(n, k, st, sp, rp, light=False, rq=0, reason=""):
                 if not t_sf and not sf_rec["failed"]: left = sf_iss
             elif sf_iss:
                 left = issues
+            dl_left = float(os.getenv("DATANG_DEADLINE") or 0) - time.time()
+            if t2 and left and os.getenv("DATANG_DEADLINE") and dl_left < 15 * 60:
+                # 12-10 21:50：离 deadline 不到 15 分钟还去整章重写，模型一熔断就抛 LLMUnavailable，已收下的手术刀补丁连同正文全丢
+                # （run 48528949268 queue3 第81章 3 个补丁、90 分钟白干）。这时先收补丁，剩下的问题留给下一轮。
+                log(f"第{n}章 离 deadline {int(dl_left // 60)} 分钟，跳过整章重写，先收手术刀补丁"); left = []
             if left or (not sf_iss and not on and (rv.get("verdict") != "ok" or int(rv.get("score") or 0) < 8)):
                 base_t = t2 or text
-                t_full = ops.edit_full(n, base_t, core.title_of(n), "按问题单修改：\n" + json.dumps(left or issues, ensure_ascii=False, indent=1)[:5000], f"rv{n}", core.outline_of(n) or "")
+                try:
+                    t_full = ops.edit_full(n, base_t, core.title_of(n), "按问题单修改：\n" + json.dumps(left or issues, ensure_ascii=False, indent=1)[:5000], f"rv{n}", core.outline_of(n) or "")
+                except core.llm.LLMUnavailable:
+                    save_surgical(n, k, text, t2, rec, rq); raise
                 if t_full: t2 = t_full; rec["whole_rewrite"] = True; log(f"第{n}章 手术刀未修成 {len(left)} 条，整章重写并标记")
             if t2:
                 if core.count_chars(t2) < cfg.TARGET[0]: t2 = ops.extend(n, t2, core.title_of(n), core.outline_of(n), f"rv{n}")
@@ -128,7 +145,11 @@ def review_one(n, k, st, sp, rp, light=False, rq=0, reason=""):
         if on: orig.mark(n, rec["fixed"]); rec["orig"] = "已换写法" if rec["fixed"] else "修稿未采用"
         if cn: cont.mark(n, rec["fixed"]); rec["continuity"] = "已按连贯性问题单修" if rec["fixed"] else "连贯性修稿未采用"
         cur = rd(core.ch_path(n))
-        t3, ok3, probs3, idx3, did3 = ops.qc_repair(n, cur, core.title_of(n), f"rq{n}", core.outline_of(n) or "", rounds=3)
+        try:
+            t3, ok3, probs3, idx3, did3 = ops.qc_repair(n, cur, core.title_of(n), f"rq{n}", core.outline_of(n) or "", rounds=3)
+        except core.llm.LLMUnavailable:
+            if rec.get("fixed"): save_surgical(n, k, text, cur, rec, rq)   # 正文已写回，提交它和补丁
+            raise
         if t3 != cur and (ok3 or len(probs3) < len(core.qc(cur, n)[1])): wr(core.ch_path(n), t3); rec["qc_fixed"] = did3
         rp_n = f"{cfg.STATE}/repair/{n:03d}.json"
         cs = ops.ch_state(n); cs.update({"check_ok": ok3, "final": ok3, "index": idx3, "chars": core.count_chars(rd(core.ch_path(n)))}); ops.save_ch_state(n, cs)
