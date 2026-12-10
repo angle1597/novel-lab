@@ -379,15 +379,11 @@
   "index": 97
  },
  "133": {
-  "score": 9,
-  "chars_before": 3310,
+  "score": 10,
+  "chars_before": 3300,
   "issues": [],
   "fixed": false,
-  "at": "2026-12-08 20:49",
-  "qc_fixed": [
-   "合并碎段/去重句",
-   "逐段修4段"
-  ],
+  "at": "2026-12-10 23:10",
   "qc_ok": true,
   "qc_left": "",
   "index": 90
