@@ -751,23 +751,10 @@
  },
  "39": {
   "score": 9,
-  "chars_before": 3596,
-  "issues": [
-   {
-    "type": "连贯性·兵力倒退",
-    "desc": "陆兴汉第34章麾下1200人，第39章无故只剩500人",
-    "quote": "五百唐军骑兵像一把烧红的烙铁，插进了高句丽军的腹地。",
-    "how": "写清其余兵马去向（分兵/留守/战损），或按1200人写"
-   }
-  ],
-  "fixed": true,
-  "at": "2026-12-09 23:42",
-  "chars_after": 3334,
-  "deai": null,
-  "continuity": "已按连贯性问题单修",
-  "qc_fixed": [
-   "逐段修2段"
-  ],
+  "chars_before": 3328,
+  "issues": [],
+  "fixed": false,
+  "at": "2026-12-10 23:49",
   "qc_ok": true,
   "qc_left": "",
   "index": 92
