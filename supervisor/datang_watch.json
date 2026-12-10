@@ -5,11 +5,11 @@
    "since": 1796866196.978137,
    "fail_sig": "ledger/ledger",
    "fails": 1,
-   "seen_fail": 48448875264,
-   "k": 3,
-   "dispatched": 1796875357.122183,
+   "seen_fail": 48424171931,
+   "k": 2,
+   "dispatched": 1796866198.706077,
    "alerted": "",
-   "fail_kind": "限流",
+   "fail_kind": "",
    "scale": 1.0
   },
   "cold-reader": {
@@ -68,5 +68,5 @@
   "e14019612d9a89408bef986e09e7c07d5be97a1a": true,
   "a753d0346d1c46739831e39341bd5974e46e6108": true
  },
- "line_sig": "53d4c605d4d8"
+ "line_sig": "1684dd360d7a"
 }
