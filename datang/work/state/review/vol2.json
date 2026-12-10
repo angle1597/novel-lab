@@ -953,14 +953,10 @@
  },
  "79": {
   "score": 10,
-  "chars_before": 3153,
+  "chars_before": 3145,
   "issues": [],
   "fixed": false,
-  "at": "2026-12-08 17:03",
-  "qc_fixed": [
-   "合并碎段/去重句",
-   "逐段修5段"
-  ],
+  "at": "2026-12-10 17:48",
   "qc_ok": true,
   "qc_left": "",
   "index": 96
