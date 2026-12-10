@@ -408,28 +408,11 @@
   "index": 97
  },
  "250": {
-  "score": 9,
-  "chars_before": 3603,
-  "issues": [
-   {
-    "type": "连贯性·通顺",
-    "desc": "重复啰嗦：正文中间突然出现章节标题且场景完全回溯，导致内容严重重复。（本章通顺分4）",
-    "quote": "第二百五十章 箭矢与账册\n陆兴汉蹲在湿冷的沙滩上",
-    "how": "删除从“第二百五十章”开始的所有重复段落。"
-   }
-  ],
-  "fixed": true,
-  "at": "2026-12-10 21:35",
-  "surgical": {
-   "fixed": 1,
-   "failed": 0,
-   "patches": [
-    "work/review/patches/250-1210-215147.diff"
-   ]
-  },
-  "chars_after": 3641,
-  "deai": null,
-  "continuity": "已按连贯性问题单修",
+  "score": 10,
+  "chars_before": 3641,
+  "issues": [],
+  "fixed": false,
+  "at": "2026-12-11 01:15",
   "qc_ok": true,
   "qc_left": "",
   "index": 96
