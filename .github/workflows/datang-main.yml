@@ -185,7 +185,7 @@ jobs:
     timeout-minutes: 110
     strategy:
       fail-fast: false
-      max-parallel: 4
+      max-parallel: 2   # 12-10 15:30 四路同时抢同一批 key 全在限流里打转、一章都修不完，减到 2 路
       matrix:
         vol: ${{ fromJSON(needs.prep.outputs.qvols) }}
     steps:

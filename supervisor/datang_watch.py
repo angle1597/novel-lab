@@ -33,7 +33,7 @@ PROG = P("ops", "datang_理顺进度.md")
 ALERTS = P("watchdog", "alerts.md")
 HB_DIR = P("ops", "heartbeat")
 STALL_MIN, QUEUE_MIN, COOLDOWN_MIN, FAIL_MAX = 45, 30, 30, 3
-PREFERS = ["groq,zai", "zai,groq", "gemini", ""]   # 换模型族轮换（llm.py 的 LLM_PREFER）
+PREFERS = ["modelscope,groq", "groq,modelscope", "gemini", "zai,groq"]   # 12-10 15:30 魔搭接通后进轮换；Z.ai 并发1，不再放首位   # 换模型族轮换（llm.py 的 LLM_PREFER）
 ACTIVE = ("queued", "in_progress", "waiting", "pending", "requested")
 # hb_jobs：会跳心跳的 job 名前缀；base：重派参数；scale：超时缩批时按比例缩的数值参数
 LANES = {
