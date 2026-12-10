@@ -84,11 +84,11 @@
   "11785e370980af2adbb6db7834b0426380c450c7": true,
   "6e4f62e9cb3190157fd42bb3ed14bc975c87d414": true
  },
- "line_sig": "2531c4f2670b",
+ "line_sig": "7f0234070f6e",
  "autofix_day": "2026-12-11",
  "prod": {
-  "val": "66|74",
-  "since": 1796923597.5071921,
+  "val": "70|74",
+  "since": 1796924622.0944836,
   "alerted": 0
  },
  "spin_seen": [
