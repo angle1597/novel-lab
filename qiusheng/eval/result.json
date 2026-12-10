@@ -1,5 +1,5 @@
 {
- "at": "2026-12-10 10:47",
+ "at": "2026-12-10 08:35",
  "seeds": 10,
  "hit": [
   "D1",
@@ -20,8 +20,8 @@
   "K1",
   "K2"
  ],
- "recall": 1.0,
- "false_pos": 0,
- "base_issues": 35,
- "pass": true
+ "recall": 0.5,
+ "false_pos": 3,
+ "base_issues": 37,
+ "pass": false
 }
