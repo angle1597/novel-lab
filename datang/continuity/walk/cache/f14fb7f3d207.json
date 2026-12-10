@@ -1,0 +1,65 @@
+{
+ "v": 1,
+ "n": 246,
+ "fp": "f14fb7f3d207",
+ "at": "2026-12-10 06:54",
+ "model": "gemini#2/gemma-4-26b-a4b-it",
+ "dropped": 0,
+ "total": 6,
+ "time": [],
+ "people": [
+  {
+   "name": "陆兴汉",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "陆兴汉站在一个临时搭建的木台上。他手里捏着一截削尖的炭条，低头在蓝皮账本上记录着什么。",
+   "pos": 0.068
+  },
+  {
+   "name": "牛黑子",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "在木台周围，牛黑子带着几个白衣营的士兵。他们手里拎着横刀，盯着每一个靠近的倭国人。",
+   "pos": 0.088
+  },
+  {
+   "name": "刘仁轨",
+   "present": true,
+   "status": "活",
+   "title": "水军大将",
+   "title_change": "无",
+   "quote": "刘仁轨走上木台。他眉头微皱，目光落在那些被诱惑得眼眶发红的商人身上。",
+   "pos": 0.182
+  },
+  {
+   "name": "崔砚",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "十六岁的崔砚赶紧凑上来，手里抱着一叠裁切好的麻纸。",
+   "pos": 0.384
+  }
+ ],
+ "troops": [],
+ "events": [
+  {
+   "kind": "其他",
+   "target": "对马港口",
+   "now": true,
+   "quote": "接下来的两个时辰里，对马港口变成了个诡异的交易场。",
+   "pos": 0.445
+  }
+ ],
+ "foreshadow": [
+  {
+   "quote": "他在那里储存了大量的火油，准备在你们进入水道时，一次性全部点燃。",
+   "note": "筑紫北岸有火油陷阱",
+   "pos": 0.972
+  }
+ ]
+}

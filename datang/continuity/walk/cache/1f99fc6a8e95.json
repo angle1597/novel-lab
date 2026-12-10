@@ -1,0 +1,97 @@
+{
+ "v": 1,
+ "n": 217,
+ "fp": "1f99fc6a8e95",
+ "at": "2026-12-10 06:52",
+ "model": "gemini#2/gemma-4-31b-it",
+ "dropped": 0,
+ "total": 10,
+ "time": [],
+ "people": [
+  {
+   "name": "薛仁贵",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "薛仁贵的身影在漫天硝烟中如同白色的闪电",
+   "pos": 0.007
+  },
+  {
+   "name": "牛黑子",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "牛黑子抹了一把脸上的汗和飞溅的海水",
+   "pos": 0.059
+  },
+  {
+   "name": "崔砚",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "崔砚在旗舰上大喊，声音被海风撕扯得破碎",
+   "pos": 0.305
+  },
+  {
+   "name": "陆兴汉",
+   "present": true,
+   "status": "活",
+   "title": "队正",
+   "title_change": "无",
+   "quote": "“队正！白衣营那边……伤得太重了！”",
+   "pos": 0.464
+  },
+  {
+   "name": "刘仁轨",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "刘仁轨此时正站在主甲板上，面色铁青",
+   "pos": 0.591
+  },
+  {
+   "name": "阿史那莫贺",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "阿史那莫贺的声音从侧翼传来",
+   "pos": 0.707
+  },
+  {
+   "name": "倭国指挥官",
+   "present": true,
+   "status": "死",
+   "title": "",
+   "title_change": "无",
+   "quote": "薛仁贵用力一抽，将头颅直接斩下",
+   "pos": 0.41
+  }
+ ],
+ "troops": [],
+ "events": [
+  {
+   "kind": "其他",
+   "target": "白江口海战",
+   "now": true,
+   "quote": "他用极重的力道，重重地写下了两个字。大捷。",
+   "pos": 0.972
+  }
+ ],
+ "foreshadow": [
+  {
+   "quote": "这更像是一场预谋已久的、带着国库级别的战争掠夺",
+   "note": "倭国掠夺规模异常",
+   "pos": 0.802
+  },
+  {
+   "quote": "他注意到，在刚才那名被抓获的倭国军官的腰间，挂着一个不起眼的漆金小袋子",
+   "note": "军官随身物品有线索",
+   "pos": 0.989
+  }
+ ]
+}

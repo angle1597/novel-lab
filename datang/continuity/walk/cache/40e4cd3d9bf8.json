@@ -1,0 +1,80 @@
+{
+ "v": 1,
+ "n": 235,
+ "fp": "40e4cd3d9bf8",
+ "at": "2026-12-10 06:53",
+ "model": "gemini/gemma-4-31b-it",
+ "dropped": 0,
+ "total": 8,
+ "time": [],
+ "people": [
+  {
+   "name": "陆兴汉",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "陆兴汉坐在案头，指尖捻着一根削尖的炭条。",
+   "pos": 0.046
+  },
+  {
+   "name": "门客",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "那门客被反绑在粗糙的木柱上，嘴里的布团刚被拽下",
+   "pos": 0.033
+  },
+  {
+   "name": "崔砚",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "崔砚拿着毛笔，在纸上飞快地誊录。",
+   "pos": 0.245
+  },
+  {
+   "name": "阿史那莫贺",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "就在这时，厢房门被推开，阿史那莫贺一身寒气地闯了进来。",
+   "pos": 0.342
+  },
+  {
+   "name": "老牙侩",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "老牙侩早已在阴影中候着，一个佝偻的身影，手里拿着一根长烟杆。",
+   "pos": 0.691
+  }
+ ],
+ "troops": [
+  {
+   "commander": "薛仁贵",
+   "count": 500,
+   "scope": "全军",
+   "reason": "战损",
+   "quote": "薛仁贵麾下如今只剩五百人。",
+   "pos": 0.374
+  }
+ ],
+ "events": [],
+ "foreshadow": [
+  {
+   "quote": "我要在霸水演武之前，把郑家在洛阳和并州的根，一根一根地刨出来。",
+   "note": "霸水演武前摧毁郑家",
+   "pos": 0.467
+  },
+  {
+   "quote": "陆兴汉在账本的空白处写下“江南木料”四个字，并在旁边打了一个问号。",
+   "note": "郑家在江南木料有动作",
+   "pos": 0.835
+  }
+ ]
+}

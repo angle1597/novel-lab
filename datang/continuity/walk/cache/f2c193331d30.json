@@ -1,0 +1,84 @@
+{
+ "v": 1,
+ "n": 245,
+ "fp": "f2c193331d30",
+ "at": "2026-12-10 06:52",
+ "model": "gemini/gemma-4-31b-it",
+ "dropped": 0,
+ "total": 9,
+ "time": [],
+ "people": [
+  {
+   "name": "陆兴汉",
+   "present": true,
+   "status": "活",
+   "title": "行军副总管",
+   "title_change": "无",
+   "quote": "白衣营的士兵分列两旁，目光低垂，不敢直视行军副总管。",
+   "pos": 0.02
+  },
+  {
+   "name": "俘虏",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "俘虏被反绑在两截粗糙的木桩之间。",
+   "pos": 0.033
+  },
+  {
+   "name": "李勣",
+   "present": true,
+   "status": "活",
+   "title": "辽东道行军大总管",
+   "title_change": "无",
+   "quote": "这位辽东道行军大总管穿着一件简单的玄色披风。",
+   "pos": 0.43
+  },
+  {
+   "name": "阿史那莫贺",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "在他身侧，阿史那莫贺如灰色石雕般伫立。",
+   "pos": 0.592
+  }
+ ],
+ "troops": [
+  {
+   "commander": "大唐",
+   "count": 30000,
+   "scope": "全军",
+   "reason": "无",
+   "quote": "三万名精锐分在船队与滩头，没有一个是来作客的。",
+   "pos": 0.195
+  }
+ ],
+ "events": [
+  {
+   "kind": "其他",
+   "target": "苏我赤狛",
+   "now": true,
+   "quote": "现在告诉我苏我赤狛的真实意图。",
+   "pos": 0.221
+  }
+ ],
+ "foreshadow": [
+  {
+   "quote": "在筑紫的几个关键港口，他埋了大量的火油桶和水下桩。",
+   "note": "筑紫水道陷阱",
+   "pos": 0.346
+  },
+  {
+   "quote": "对马到筑紫这条线，半年内能织出一张暗网。",
+   "note": "莫贺建立情报网",
+   "pos": 0.803
+  },
+  {
+   "quote": "在筑紫水道的标注旁写下两个字：“诱敌”。",
+   "note": "陆兴汉反击计划",
+   "pos": 0.904
+  }
+ ]
+}
