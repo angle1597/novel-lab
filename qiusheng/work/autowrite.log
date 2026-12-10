@@ -15,3 +15,7 @@
 [12-10 02:01:49] llm ok state_fix25_1 gemini/gemma-4-26b-a4b-it 174秒（被截断，重试）
 [12-10 02:07:36] llm 不可用 state_fix25_1：到 deadline
 [12-10 02:07:36] 所有模型失败，停止
+[12-10 02:50:06] llm ok state_fix25_0 gemini/gemma-4-26b-a4b-it 174秒（被截断，重试）
+[12-10 02:53:36] llm ok state_fix25_0 gemini#2/gemma-4-26b-a4b-it 209秒（被截断，重试）
+[12-10 03:01:23] llm ok state_fix25_0 gemini#2/gemma-4-31b-it 466秒
+[12-10 03:12:26] llm ok state_fix25_1 gemini/gemma-4-31b-it 504秒
