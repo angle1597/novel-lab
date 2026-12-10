@@ -22,5 +22,13 @@
   "vol": 7,
   "prefer": "groq,zai,modelscope",
   "at": "2026-12-11 05:12"
+ },
+ "datang:270": {
+  "book": "datang",
+  "n": 270,
+  "kind": "repair",
+  "vol": 7,
+  "prefer": "groq,zai,modelscope",
+  "at": "2026-12-11 07:54"
  }
 }
