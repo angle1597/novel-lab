@@ -1560,3 +1560,57 @@
 [12-11 01:48:47] ===== 待修队列 第256章 第1次（完整复核）：连贯对账：官职倒退：第249章“陆兴汉没去捡。他看着手指上沾满的黑色碳粉，指甲缝里嵌着一道洗不掉的划痕。”与第256章“这个年轻的行军副总管，此时此刻站在炭火旁
 [12-11 01:48:48] 模型 rv256_j0 → gemini/gemini-3.5-flash-lite finish=STOP
 [12-11 01:48:48] 第256章 评分10 字数3262 通过；
+[12-11 01:48:50] ===== 待修队列 第257章 第1次（完整复核）：复核后质检仍未过：对白：引号外出现第一/二人称6句（如：在当地的等级制度里，他这种规模的豪族只能算作｜按照当地的地理环境和苏我赤狛的人数，对方的库），多半是漏了
+[12-11 01:48:51] 模型 rv257_j0 → gemini/gemini-3.5-flash-lite finish=STOP
+[12-11 01:48:51] 第257章 质检第1轮未过：['对白：引号外出现第一/二人称6句（如：在当地的等级制度里，他这种规模的豪族只能算作｜按照当地的地理环境和苏我赤狛的人数，对方的库），多半是漏了引号的对白，补上全角“”']
+[12-11 01:48:58] 模型 rq257_p0_0_j0 → gemini/gemini-3.5-flash-lite finish=STOP
+[12-11 01:49:00] 模型 rq257_qt0_0_j0 → gemini/gemini-3.5-flash-lite finish=STOP
+[12-11 01:49:01] 模型 rq257_qt0_12_j0 → gemini/gemini-3.5-flash-lite finish=STOP
+[12-11 01:49:03] 模型 rq257_qt0_24_j0 → gemini/gemini-3.5-flash-lite finish=STOP
+[12-11 01:49:06] 模型 rq257_qt0_36_j0 → gemini/gemini-3.5-flash-lite finish=STOP
+[12-11 01:49:16] 模型 rq257_qt0_48_j0 → gemini/gemini-3.5-flash-lite finish=STOP
+[12-11 01:49:18] 模型 rq257_qt0_60_j0 → gemini/gemini-3.5-flash-lite finish=STOP
+[12-11 01:49:19] 模型 rq257_qt0_72_j0 → gemini/gemini-3.5-flash-lite finish=STOP
+[12-11 01:49:21] 模型 rq257_qt0_84_j0 → gemini/gemini-3.5-flash-lite finish=STOP
+[12-11 01:49:21] 模型 rq257_qt0_96_j0 → gemini/gemini-3.5-flash-lite finish=STOP
+[12-11 01:49:23] 模型 rq257_qt0_108_j0 → gemini/gemini-3.5-flash-lite finish=STOP
+[12-11 01:49:35] 模型 rq257_qt0_120_j0 → gemini/gemini-flash-lite-latest finish=STOP
+[12-11 01:49:37] 模型 rq257_qt0_132_j0 → gemini/gemini-flash-lite-latest finish=STOP
+[12-11 01:49:39] 模型 rq257_qt0_144_j0 → gemini/gemini-flash-lite-latest finish=STOP
+[12-11 01:49:40] 模型 rq257_qt0_156_j0 → gemini/gemini-flash-lite-latest finish=STOP
+[12-11 01:51:00] 模型 rq257_qt0_168_j0 → zai/glm-4.5-flash finish=stop
+[12-11 01:51:00] 第257章 质检第2轮未过：['对白：引号外出现第一/二人称6句（如：在当地的等级制度里，他这种规模的豪族只能算作｜按照当地的地理环境和苏我赤狛的人数，对方的库），多半是漏了引号的对白，补上全角“”']
+[12-11 01:51:06] 模型 rq257_p1_0_j0 → gemini/gemini-3.5-flash-lite finish=STOP
+[12-11 01:51:41] 模型 rq257_qt1_0_j0 → gemini/gemini-3.1-flash-lite finish=STOP
+[12-11 01:51:46] 模型 rq257_qt1_12_j0 → gemini/gemini-flash-lite-latest finish=STOP
+[12-11 01:51:47] 模型 rq257_qt1_24_j0 → gemini/gemini-flash-lite-latest finish=STOP
+[12-11 01:51:55] 模型 rq257_qt1_36_j0 → gemini/gemini-flash-lite-latest finish=STOP
+[12-11 01:51:56] 模型 rq257_qt1_48_j0 → gemini/gemini-flash-lite-latest finish=STOP
+[12-11 01:51:57] 模型 rq257_qt1_60_j0 → gemini/gemini-flash-lite-latest finish=STOP
+[12-11 01:51:58] 模型 rq257_qt1_72_j0 → gemini/gemini-flash-lite-latest finish=STOP
+[12-11 01:53:43] 模型 rq257_qt1_84_j0 → zai/glm-4.5-flash finish=stop
+[12-11 01:53:50] 模型 rq257_qt1_96_j0 → gemini/gemini-3.5-flash-lite finish=STOP
+[12-11 01:53:58] 模型 rq257_qt1_108_j0 → gemini/gemini-3.5-flash-lite finish=STOP
+[12-11 01:54:02] 模型 rq257_qt1_120_j0 → gemini/gemini-3.5-flash-lite finish=STOP
+[12-11 01:54:03] 模型 rq257_qt1_132_j0 → gemini/gemini-3.5-flash-lite finish=STOP
+[12-11 01:54:04] 模型 rq257_qt1_144_j0 → gemini/gemini-3.5-flash-lite finish=STOP
+[12-11 01:54:10] 模型 rq257_qt1_156_j0 → gemini/gemini-3.5-flash-lite finish=STOP
+[12-11 01:54:12] 模型 rq257_qt1_168_j0 → gemini/gemini-3.5-flash-lite finish=STOP
+[12-11 01:54:12] 第257章 质检第3轮未过：['对白：引号外出现第一/二人称6句（如：在当地的等级制度里，他这种规模的豪族只能算作｜按照当地的地理环境和苏我赤狛的人数，对方的库），多半是漏了引号的对白，补上全角“”']
+[12-11 01:54:13] 模型 rq257_p2_0_j0 → gemini/gemini-3.5-flash-lite finish=STOP
+[12-11 01:54:20] 模型 rq257_qt2_0_j0 → gemini/gemini-3.5-flash-lite finish=STOP
+[12-11 01:54:26] 模型 rq257_qt2_12_j0 → gemini/gemini-3.5-flash-lite finish=STOP
+[12-11 01:54:49] 模型 rq257_qt2_24_j0 → gemini/gemini-3.5-flash-lite finish=STOP
+[12-11 01:54:50] 模型 rq257_qt2_36_j0 → gemini/gemini-3.5-flash-lite finish=STOP
+[12-11 01:54:51] 模型 rq257_qt2_48_j0 → gemini/gemini-3.5-flash-lite finish=STOP
+[12-11 01:54:58] 模型 rq257_qt2_60_j0 → gemini/gemini-3.5-flash-lite finish=STOP
+[12-11 01:54:59] 模型 rq257_qt2_72_j0 → gemini/gemini-3.5-flash-lite finish=STOP
+[12-11 01:55:00] 模型 rq257_qt2_84_j0 → gemini/gemini-3.5-flash-lite finish=STOP
+[12-11 01:55:05] 模型 rq257_qt2_96_j0 → gemini/gemini-3.5-flash-lite finish=STOP
+[12-11 01:55:06] 模型 rq257_qt2_108_j0 → gemini/gemini-3.5-flash-lite finish=STOP
+[12-11 01:55:09] 模型 rq257_qt2_120_j0 → gemini/gemini-3.5-flash-lite finish=STOP
+[12-11 01:56:09] 模型 rq257_qt2_132_j0 → gemini/gemini-flash-lite-latest finish=STOP
+[12-11 01:56:10] 模型 rq257_qt2_144_j0 → gemini/gemini-flash-lite-latest finish=STOP
+[12-11 01:56:11] 模型 rq257_qt2_156_j0 → gemini/gemini-flash-lite-latest finish=STOP
+[12-11 01:57:26] 模型 rq257_qt2_168_j0 → gemini#2/gemma-4-31b-it finish=STOP
+[12-11 01:57:26] 第257章 评分9 字数4013 修稿未采用；字数过多：4013字，删过场与重复，压到3800以内；引号外出现第一/二人称6句（如：在当地的等级制度里，他这种规模的豪族只能算作｜按
