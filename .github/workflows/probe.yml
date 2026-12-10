@@ -21,4 +21,5 @@ jobs:
           for v in MODELSCOPE_API_KEY OPENROUTER_API_KEY GEMINI_API_KEY_2; do
             x="${!v}"; echo "- $v：长度 ${#x}，$(printf '%s' "$x" | LC_ALL=C grep -q '[^ -~]' && echo 含非ASCII字符 || echo 纯ASCII)，首尾空白：$([ "$x" != "$(echo -n "$x" | xargs)" ] && echo 有 || echo 无)" | tee -a "$GITHUB_STEP_SUMMARY"
           done
+          curl -s -i -m 60 https://models.github.ai/inference/chat/completions -H "Authorization: Bearer $GH_MODELS_TOKEN" -H "Content-Type: application/json" -d '{"model":"openai/gpt-4.1","messages":[{"role":"user","content":"hi"}],"max_tokens":20}' | head -c 700 | tee -a "$GITHUB_STEP_SUMMARY"; echo
           python3 work/probe.py 2>&1 | tee -a "$GITHUB_STEP_SUMMARY"
