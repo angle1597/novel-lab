@@ -1958,3 +1958,39 @@
 [12-11 07:13:16] 模型 rq268_qt2_168_j0 → gemini#2/gemini-3.1-flash-lite finish=STOP
 [12-11 07:13:24] 模型 rq268_e2_edit0 → gemini/gemini-3.1-flash-lite-preview finish=STOP
 [12-11 07:13:24] 第268章 评分9 字数3506→3488 已修；苏我赤狛在第268章写死，但细纲第269、270章仍要他出场，以细纲为准；引号外出现第一/二人称16句（如：一名浑身是血的苏我氏亲信跌跌撞撞冲进来，跪伏｜；在描述苏我赤狛死亡时，正文提到中大兄皇子用刀杀死赤狛，与本章细纲中赤狛被‘曾经效
+[12-11 07:13:26] ===== 待修队列 第270章 第2次（完整复核）：复核后质检仍未过：对白：引号外出现第一/二人称4句（如：广场西北角的走廊下，几十名苏我氏的亲信死士正｜苏我氏的一名残部首领被薛仁贵像拧破麻袋一样从），多半是漏了
+[12-11 07:13:27] 模型 rv270_j0 → gemini/gemini-3.1-flash-lite-preview finish=STOP
+[12-11 07:13:27] 第270章 质检第1轮未过：['对白：引号外出现第一/二人称4句（如：广场西北角的走廊下，几十名苏我氏的亲信死士正｜苏我氏的一名残部首领被薛仁贵像拧破麻袋一样从），多半是漏了引号的对白，补上全角“”']
+[12-11 07:13:27] 模型 rq270_p0_0_j0 → gemini/gemini-3.1-flash-lite-preview finish=STOP
+[12-11 07:13:29] 模型 rq270_qt0_0_j0 → gemini/gemini-3.1-flash-lite-preview finish=STOP
+[12-11 07:13:32] 模型 rq270_qt0_12_j0 → gemini/gemini-3.1-flash-lite-preview finish=STOP
+[12-11 07:13:34] 模型 rq270_qt0_24_j0 → gemini/gemini-3.1-flash-lite-preview finish=STOP
+[12-11 07:13:35] 模型 rq270_qt0_36_j0 → gemini/gemini-3.1-flash-lite-preview finish=STOP
+[12-11 07:13:39] 模型 rq270_qt0_48_j0 → gemini/gemini-3.1-flash-lite-preview finish=STOP
+[12-11 07:13:40] 模型 rq270_qt0_60_j0 → gemini/gemini-3.1-flash-lite finish=STOP
+[12-11 07:13:41] 模型 rq270_qt0_72_j0 → gemini/gemini-3.1-flash-lite finish=STOP
+[12-11 07:13:42] 模型 rq270_qt0_84_j0 → gemini/gemini-3.1-flash-lite finish=STOP
+[12-11 07:13:45] 模型 rq270_qt0_96_j0 → gemini/gemini-3.1-flash-lite finish=STOP
+[12-11 07:13:45] 第270章 质检第2轮未过：['对白：引号外出现第一/二人称4句（如：广场西北角的走廊下，几十名苏我氏的亲信死士正｜苏我氏的一名残部首领被薛仁贵像拧破麻袋一样从），多半是漏了引号的对白，补上全角“”']
+[12-11 07:13:45] 模型 rq270_p1_0_j0 → gemini/gemini-3.1-flash-lite finish=STOP
+[12-11 07:13:48] 模型 rq270_qt1_0_j0 → gemini/gemini-3.1-flash-lite finish=STOP
+[12-11 07:13:49] 模型 rq270_qt1_12_j0 → gemini/gemini-3.1-flash-lite finish=STOP
+[12-11 07:13:51] 模型 rq270_qt1_24_j0 → gemini/gemini-3.1-flash-lite finish=STOP
+[12-11 07:13:53] 模型 rq270_qt1_36_j0 → gemini/gemini-3.1-flash-lite finish=STOP
+[12-11 07:13:54] 模型 rq270_qt1_48_j0 → gemini/gemini-3.1-flash-lite finish=STOP
+[12-11 07:13:56] 模型 rq270_qt1_60_j0 → gemini/gemini-3.1-flash-lite-preview finish=STOP
+[12-11 07:13:57] 模型 rq270_qt1_72_j0 → gemini/gemini-3.1-flash-lite-preview finish=STOP
+[12-11 07:16:57] 模型 rq270_qt1_84_j0 → gemini/gemma-4-31b-it finish=STOP
+[12-11 07:16:58] 模型 rq270_qt1_96_j0 → gemini#2/gemini-3.1-flash-lite finish=STOP
+[12-11 07:16:58] 第270章 质检第3轮未过：['对白：引号外出现第一/二人称4句（如：广场西北角的走廊下，几十名苏我氏的亲信死士正｜苏我氏的一名残部首领被薛仁贵像拧破麻袋一样从），多半是漏了引号的对白，补上全角“”']
+[12-11 07:16:59] 模型 rq270_p2_0_j0 → gemini#2/gemini-3.1-flash-lite finish=STOP
+[12-11 07:17:01] 模型 rq270_qt2_0_j0 → gemini#2/gemini-3.1-flash-lite finish=STOP
+[12-11 07:17:02] 模型 rq270_qt2_12_j0 → gemini#2/gemini-3.1-flash-lite finish=STOP
+[12-11 07:17:03] 模型 rq270_qt2_24_j0 → gemini#2/gemini-3.1-flash-lite finish=STOP
+[12-11 07:17:04] 模型 rq270_qt2_36_j0 → gemini#2/gemini-3.1-flash-lite finish=STOP
+[12-11 07:17:05] 模型 rq270_qt2_48_j0 → gemini#2/gemini-3.1-flash-lite finish=STOP
+[12-11 07:17:07] 模型 rq270_qt2_60_j0 → gemini#2/gemini-3.1-flash-lite finish=STOP
+[12-11 07:17:09] 模型 rq270_qt2_72_j0 → gemini#2/gemini-3.1-flash-lite finish=STOP
+[12-11 07:17:11] 模型 rq270_qt2_84_j0 → gemini#2/gemini-3.1-flash-lite finish=STOP
+[12-11 07:17:12] 模型 rq270_qt2_96_j0 → gemini#2/gemini-3.1-flash-lite finish=STOP
+[12-11 07:17:12] 第270章 评分10 字数3110 修稿未采用；引号外出现第一/二人称4句（如：广场西北角的走廊下，几十名苏我氏的亲信死士正｜苏
