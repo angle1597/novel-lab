@@ -20545,14 +20545,6 @@
 },
 "runs": [
 {
-"at": "2026-12-09 04:19",
-"extracted": 40,
-"failed": 0,
-"issues": 49,
-"pending_confirm": 0,
-"unavailable": null
-},
-{
 "at": "2026-12-09 04:47",
 "extracted": 16,
 "failed": 0,
@@ -20922,6 +20914,14 @@
 },
 {
 "at": "2026-12-10 15:27",
+"extracted": 0,
+"failed": 0,
+"issues": 38,
+"pending_confirm": 0,
+"unavailable": null
+},
+{
+"at": "2026-12-10 16:20",
 "extracted": 0,
 "failed": 0,
 "issues": 38,
@@ -23130,7 +23130,7 @@
 ]
 },
 "last_check": {
-"at": "2026-12-10 15:27",
+"at": "2026-12-10 16:20",
 "checked": [],
 "failed": [],
 "upto": 320
