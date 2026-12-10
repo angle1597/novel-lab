@@ -4,12 +4,12 @@
    "sig": "e61f04fc43",
    "since": 1796866196.978137,
    "fail_sig": "ledger/ledger",
-   "fails": 1,
+   "fails": 0,
    "seen_fail": 48529570369,
    "k": 3,
    "dispatched": 1796911252.8456993,
    "alerted": "",
-   "fail_kind": "限流",
+   "fail_kind": "",
    "scale": 1.0
   },
   "cold-reader": {
@@ -83,11 +83,11 @@
   "9fcdb443ce68ba764fc0dd8a376ec1e19bdfc516": true,
   "11785e370980af2adbb6db7834b0426380c450c7": true
  },
- "line_sig": "69736d11182b",
+ "line_sig": "7f946e67fdcf",
  "autofix_day": "2026-12-10",
  "prod": {
-  "val": "52|64",
-  "since": 1796917423.1448743,
+  "val": "53|101",
+  "since": 1796918352.0979931,
   "alerted": 0
  },
  "spin_seen": [
@@ -113,7 +113,8 @@
   149091451361,
   149091451521,
   149255891493,
-  149255891551
+  149255891551,
+  149255891472
  ],
  "spin_alerted": {
   "datang-main": "“评委都不可用”"
