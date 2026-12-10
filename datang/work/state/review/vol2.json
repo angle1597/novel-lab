@@ -629,15 +629,11 @@
   "index": 89
  },
  "68": {
-  "score": 9,
-  "chars_before": 3439,
+  "score": 10,
+  "chars_before": 3419,
   "issues": [],
   "fixed": false,
-  "at": "2026-12-08 16:43",
-  "qc_fixed": [
-   "合并碎段/去重句",
-   "逐段修3段"
-  ],
+  "at": "2026-12-10 17:48",
   "qc_ok": true,
   "qc_left": "",
   "index": 94
