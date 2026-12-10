@@ -1,0 +1,81 @@
+{
+ "day": 66,
+ "day_quote": "",
+ "people": [
+  {
+   "name": "宗铖",
+   "status": "在场",
+   "where": "过山车场",
+   "injury": "",
+   "quote": "宗铖坐进车厢。他身体僵硬。"
+  },
+  {
+   "name": "鲍大川",
+   "status": "在场",
+   "where": "过山车场",
+   "injury": "",
+   "quote": "鲍大川正趴在轨道旁，焊枪喷出蓝白色的火花。"
+  }
+ ],
+ "acts": [
+  {
+   "name": "宗铖",
+   "quote": "宗铖坐进车厢。他身体僵硬。"
+  },
+  {
+   "name": "鲍大川",
+   "quote": "鲍大川掏出一块新牌。他用铁锤哐哐两下敲上去。"
+  }
+ ],
+ "facilities": [
+  {
+   "name": "过山车",
+   "level": 2,
+   "state": "正常",
+   "quote": "青禾乐园 过山车 型号QH-45 等级2"
+  }
+ ],
+ "resources": [
+  {
+   "name": "钢材",
+   "value": null,
+   "change": -12,
+   "why": "过山车升级加装压缩空气弹射舱",
+   "quote": "材料消耗：钢板12kg（规格Q235）"
+  }
+ ],
+ "items": [
+  {
+   "name": "检修本",
+   "holder": "宗铖",
+   "state": "记录了升级与试乘参数",
+   "quote": "他掏出检修本，翻开新的一页。"
+  }
+ ],
+ "events": [
+  {
+   "name": "过山车QH-45升级与试乘",
+   "keys": [
+    "过山车",
+    "弹射舱",
+    "宗铖"
+   ],
+   "once": true,
+   "quote": "车厢像被巨型弹簧狠狠弹出去。"
+  }
+ ],
+ "foreshadow_new": [
+  {
+   "quote": "叶尖却齐刷刷指向同一个方向"
+  }
+ ],
+ "foreshadow_closed": [],
+ "secrets_new": [],
+ "reveals": [],
+ "uses_knowledge": [],
+ "staff": {},
+ "dropped": [],
+ "fp": "7103aabe0178",
+ "n": 99,
+ "at": "2026-12-10 08:02"
+}
