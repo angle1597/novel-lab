@@ -1658,3 +1658,24 @@
 [12-11 05:03:45] 模型 rq253_qt2_48_j0 → gemini#2/gemini-3.1-flash-lite finish=STOP
 [12-11 05:03:46] 模型 rq253_qt2_60_j0 → gemini#2/gemini-3.1-flash-lite finish=STOP
 [12-11 05:03:47] 第253章 评分9 字数3377→3415 已修；引号外出现第一/二人称4句（如：苏我赤狛坐在营帐正中，面前是一盏温热的清酒。｜对；本章正文开头虽提到陆兴汉，但对于第252章结尾提到的一艘‘平底渔船’和高句丽暗号
+[12-11 05:03:48] ===== 待修队列 第255章 第2次（完整复核）：复核后质检仍未过：对白：引号外出现第一/二人称4句（如：陆大人，您的棋盘布得太快了。｜苏我赤狛的伏兵被分成了三块。），多半是漏了引号的对白，补上全角“”
+[12-11 05:03:50] 模型 rv255_j0 → gemini#2/gemini-3.1-flash-lite finish=STOP
+[12-11 05:06:12] 第255章 质检第1轮未过：['对白：引号外出现第一/二人称4句（如：陆大人，您的棋盘布得太快了。｜苏我赤狛的伏兵被分成了三块。），多半是漏了引号的对白，补上全角“”']
+[12-11 05:06:17] 模型 rq255_p0_0_j0 → gemini#2/gemini-3.1-flash-lite finish=STOP
+[12-11 05:06:24] 模型 rq255_qt0_0_j0 → gemini#2/gemini-3.1-flash-lite finish=STOP
+[12-11 05:06:44] 模型 rq255_qt0_12_j0 → gemini/gemini-3.1-flash-lite finish=STOP
+[12-11 05:06:53] 模型 rq255_qt0_24_j0 → gemini/gemini-3.1-flash-lite finish=STOP
+[12-11 05:06:58] 模型 rq255_qt0_36_j0 → gemini/gemini-3.1-flash-lite finish=STOP
+[12-11 05:06:59] 第255章 质检第2轮未过：['对白：引号外出现第一/二人称4句（如：陆大人，您的棋盘布得太快了。｜苏我赤狛的伏兵被分成了三块。），多半是漏了引号的对白，补上全角“”']
+[12-11 05:07:21] 模型 rq255_p1_0_j0 → gemini/gemini-3.1-flash-lite finish=STOP
+[12-11 05:07:26] 模型 rq255_qt1_0_j0 → gemini/gemini-3.1-flash-lite finish=STOP
+[12-11 05:07:30] 模型 rq255_qt1_12_j0 → gemini/gemini-3.1-flash-lite finish=STOP
+[12-11 05:07:38] 模型 rq255_qt1_24_j0 → gemini/gemini-3.1-flash-lite finish=STOP
+[12-11 05:07:41] 模型 rq255_qt1_36_j0 → gemini/gemini-3.1-flash-lite finish=STOP
+[12-11 05:07:41] 第255章 质检第3轮未过：['对白：引号外出现第一/二人称4句（如：陆大人，您的棋盘布得太快了。｜苏我赤狛的伏兵被分成了三块。），多半是漏了引号的对白，补上全角“”']
+[12-11 05:07:45] 模型 rq255_p2_0_j0 → gemini/gemini-3.1-flash-lite finish=STOP
+[12-11 05:07:52] 模型 rq255_qt2_0_j0 → gemini/gemini-3.1-flash-lite finish=STOP
+[12-11 05:07:58] 模型 rq255_qt2_12_j0 → gemini/gemini-3.1-flash-lite finish=STOP
+[12-11 05:08:01] 模型 rq255_qt2_24_j0 → gemini#2/gemini-3.1-flash-lite finish=STOP
+[12-11 05:08:06] 模型 rq255_qt2_36_j0 → gemini#2/gemini-3.1-flash-lite finish=STOP
+[12-11 05:08:06] 第255章 评分9 字数3288→3323 已修；引号外出现第一/二人称4句（如：陆大人，您的棋盘布得太快了。｜苏我赤狛的伏兵被分；在战斗描写中，牛黑子扛树木堵缺口这一情节虽然生动，但应注意士兵在泥沼战中的负重感
