@@ -801,18 +801,10 @@
  },
  "279": {
   "score": 10,
-  "chars_before": 3840,
-  "issues": [
-   {
-    "type": "硬检",
-    "desc": "字数过多：3840字，删过场与重复，压到3800以内",
-    "how": ""
-   }
-  ],
-  "fixed": true,
-  "at": "2026-12-09 20:01",
-  "chars_after": 3687,
-  "deai": null,
+  "chars_before": 3687,
+  "issues": [],
+  "fixed": false,
+  "at": "2026-12-11 07:17",
   "qc_ok": true,
   "qc_left": "",
   "index": 95
