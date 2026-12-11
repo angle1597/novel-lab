@@ -724,17 +724,22 @@
     "how": ""
    }
   ],
-  "fixed": false,
-  "at": "2026-12-12 03:46",
+  "fixed": true,
+  "at": "2026-12-12 04:18",
   "surgical": {
-   "fixed": 0,
-   "failed": 4,
-   "patches": []
+   "fixed": 2,
+   "failed": 2,
+   "patches": [
+    "work/review/patches/284-1212-043031.diff",
+    "work/review/patches/284-1212-043923.diff"
+   ]
   },
-  "continuity": "连贯性修稿未采用",
+  "chars_after": 3663,
+  "deai": null,
+  "continuity": "已按连贯性问题单修",
   "qc_ok": false,
   "qc_left": "重复：整句重复 “大唐行军副总管陆兴汉，奉旨受降。”｜陆兴汉向前迈了一步，声音并不激昂，却冷得像冰，“｜若还有人觉得难波的盐价不够高，大可再行试探。”",
-  "index": 90
+  "index": 89
  },
  "285": {
   "score": 9,

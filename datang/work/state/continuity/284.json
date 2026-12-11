@@ -1,4 +1,5 @@
 {
  "sig": "9f96e58a8899",
- "tries": 1
+ "tries": 2,
+ "sig_done": "9f96e58a8899"
 }
