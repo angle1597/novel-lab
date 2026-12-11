@@ -36,25 +36,31 @@
     "why": "申请换族后 3 小时没人做"
    },
    "253": {
-    "stage": "alt_requested",
+    "stage": "released",
     "at": 1796937177.7867782,
     "kind": "repair",
     "vol": 7,
-    "prefer": "groq,zai,modelscope"
+    "prefer": "groq,zai,modelscope",
+    "released_at": "2026-12-11 08:41",
+    "why": "申请换族后 3 小时没人做"
    },
    "255": {
-    "stage": "alt_requested",
+    "stage": "released",
     "at": 1796937177.7867992,
     "kind": "repair",
     "vol": 7,
-    "prefer": "groq,zai,modelscope"
+    "prefer": "groq,zai,modelscope",
+    "released_at": "2026-12-11 08:41",
+    "why": "申请换族后 3 小时没人做"
    },
    "257": {
-    "stage": "alt_requested",
+    "stage": "released",
     "at": 1796937177.7868123,
     "kind": "repair",
     "vol": 7,
-    "prefer": "groq,zai,modelscope"
+    "prefer": "groq,zai,modelscope",
+    "released_at": "2026-12-11 08:41",
+    "why": "申请换族后 3 小时没人做"
    },
    "270": {
     "stage": "alt_requested",
@@ -1025,5 +1031,5 @@
   149602810377,
   149602810907
  ],
- "updated_bj": "2026-12-11 07:54"
+ "updated_bj": "2026-12-11 08:41"
 }
