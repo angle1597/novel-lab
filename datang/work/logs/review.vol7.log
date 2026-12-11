@@ -2387,3 +2387,24 @@
 [12-11 17:10:42] 模型 rq253_qt2_180_j0 → gemini#2/gemini-3.5-flash-lite finish=STOP
 [12-11 17:10:43] 模型 rq253_qt2_192_j0 → gemini#2/gemini-3.5-flash-lite finish=STOP
 [12-11 17:10:44] 第253章 评分9 字数3482→3480 已修；亲信在第253章写死，但细纲第268章仍要他出场，以细纲为准；前后句不接：叙述风格突变为摘要式，与前后细节描写断层。（本章通顺分7）；引号外出现第一/二人称3句（如：苏我赤狛坐在营帐正中。｜再利用假情报说南边的筑紫
+[12-11 17:10:47] ===== 待修队列 第255章 第2次（完整复核）：复核后质检仍未过：对白：引号外出现第一/二人称4句（如：陆大人，您的棋盘布得太快了。｜苏我赤狛的伏兵被分成了三块。），多半是漏了引号的对白，补上全角“”
+[12-11 17:10:47] 模型 rv255_j0 → gemini#2/gemini-3.5-flash-lite finish=STOP
+[12-11 17:10:47] 第255章 质检第1轮未过：['对白：引号外出现第一/二人称4句（如：陆大人，您的棋盘布得太快了。｜苏我赤狛的伏兵被分成了三块。），多半是漏了引号的对白，补上全角“”']
+[12-11 17:10:48] 模型 rq255_p0_0_j0 → gemini#2/gemini-3.5-flash-lite finish=STOP
+[12-11 17:10:50] 模型 rq255_qt0_0_j0 → gemini#2/gemini-3.5-flash-lite finish=STOP
+[12-11 17:10:52] 模型 rq255_qt0_12_j0 → gemini#2/gemini-3.5-flash-lite finish=STOP
+[12-11 17:10:53] 模型 rq255_qt0_24_j0 → gemini#2/gemini-3.5-flash-lite finish=STOP
+[12-11 17:10:57] 模型 rq255_qt0_36_j0 → gemini#2/gemini-3.5-flash-lite finish=STOP
+[12-11 17:10:57] 第255章 质检第2轮未过：['对白：引号外出现第一/二人称4句（如：陆大人，您的棋盘布得太快了。｜苏我赤狛的伏兵被分成了三块。），多半是漏了引号的对白，补上全角“”']
+[12-11 17:10:58] 模型 rq255_p1_0_j0 → gemini/gemini-3.5-flash-lite finish=STOP
+[12-11 17:11:00] 模型 rq255_qt1_0_j0 → gemini/gemini-3.5-flash-lite finish=STOP
+[12-11 17:11:02] 模型 rq255_qt1_12_j0 → gemini/gemini-3.5-flash-lite finish=STOP
+[12-11 17:11:04] 模型 rq255_qt1_24_j0 → gemini/gemini-3.5-flash-lite finish=STOP
+[12-11 17:11:05] 模型 rq255_qt1_36_j0 → gemini/gemini-3.5-flash-lite finish=STOP
+[12-11 17:11:06] 第255章 质检第3轮未过：['对白：引号外出现第一/二人称4句（如：陆大人，您的棋盘布得太快了。｜苏我赤狛的伏兵被分成了三块。），多半是漏了引号的对白，补上全角“”']
+[12-11 17:11:07] 模型 rq255_p2_0_j0 → gemini/gemini-3.5-flash-lite finish=STOP
+[12-11 17:11:09] 模型 rq255_qt2_0_j0 → gemini/gemini-3.5-flash-lite finish=STOP
+[12-11 17:11:10] 模型 rq255_qt2_12_j0 → gemini/gemini-3.5-flash-lite finish=STOP
+[12-11 17:11:14] 模型 rq255_qt2_24_j0 → gemini/gemini-3.5-flash-lite finish=STOP
+[12-11 17:11:15] 模型 rq255_qt2_36_j0 → gemini/gemini-3.5-flash-lite finish=STOP
+[12-11 17:11:16] 第255章 评分10 字数3323 修稿未采用；引号外出现第一/二人称4句（如：陆大人，您的棋盘布得太快了。｜苏我赤狛的伏兵被分
