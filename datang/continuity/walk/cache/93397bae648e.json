@@ -1,0 +1,105 @@
+{
+ "v": 1,
+ "n": 284,
+ "fp": "93397bae648e",
+ "at": "2026-12-11 22:07",
+ "model": "groq/openai/gpt-oss-120b",
+ "dropped": 0,
+ "total": 11,
+ "time": [],
+ "people": [
+  {
+   "name": "陆兴汉",
+   "present": true,
+   "status": "活",
+   "title": "行军副总管",
+   "title_change": "无",
+   "quote": "大唐行军副总管陆兴汉，奉旨受降。",
+   "pos": 0.104
+  },
+  {
+   "name": "李勣",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "李勣按着腰间佩刀，冷哼了一声。",
+   "pos": 0.178
+  },
+  {
+   "name": "孝德天皇",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "孝德天皇身躯微颤，向前挪了半步。",
+   "pos": 0.132
+  },
+  {
+   "name": "中大兄皇子",
+   "present": true,
+   "status": "活",
+   "title": "皇子",
+   "title_change": "无",
+   "quote": "中大兄皇子跨前一步，挡在孝德天皇身前。",
+   "pos": 0.157
+  },
+  {
+   "name": "薛仁贵",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "不知死活。薛仁贵的声音冷冽如霜。",
+   "pos": 0.336
+  },
+  {
+   "name": "老卒",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "这世道，盐能换命，豆子却换不来水喝。",
+   "pos": 0.589
+  }
+ ],
+ "troops": [
+  {
+   "commander": "薛仁贵",
+   "count": 12,
+   "scope": "分队",
+   "reason": "战损",
+   "quote": "昨夜登城的有十二人，守受降台的三十人",
+   "pos": 0.497
+  },
+  {
+   "commander": "薛仁贵",
+   "count": 30,
+   "scope": "分队",
+   "reason": "战损",
+   "quote": "昨夜登城的有十二人，守受降台的三十人",
+   "pos": 0.497
+  }
+ ],
+ "events": [
+  {
+   "kind": "受降",
+   "target": "难波城",
+   "now": true,
+   "quote": "受降！李勣沉声开口，声音压过海浪声。",
+   "pos": 0.392
+  }
+ ],
+ "foreshadow": [
+  {
+   "quote": "若是不签，明日起，大唐水师战船封锁水路。",
+   "note": "海上封锁",
+   "pos": 0.229
+  },
+  {
+   "quote": "这世道，盐能换命，豆子却换不来水喝。",
+   "note": "盐铁危机",
+   "pos": 0.589
+  }
+ ]
+}
