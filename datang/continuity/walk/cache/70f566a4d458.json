@@ -1,0 +1,157 @@
+{
+ "v": 1,
+ "n": 104,
+ "fp": "70f566a4d458",
+ "at": "2026-12-12 06:39",
+ "model": "zai/glm-4.5-flash",
+ "dropped": 0,
+ "total": 18,
+ "time": [
+  {
+   "quote": "现在正是七月",
+   "reign": "贞观",
+   "year": 0,
+   "month": 7,
+   "now": true,
+   "pos": 0.044
+  }
+ ],
+ "people": [
+  {
+   "name": "陆承业",
+   "present": true,
+   "status": "活",
+   "title": "辎重校尉",
+   "title_change": "无",
+   "quote": "陆承业拔出腰刀，大喊：'结阵！都别慌！'",
+   "pos": 0.172
+  },
+  {
+   "name": "牛黑子",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "牛黑子挥舞着扁担，冲上去砍翻了一个敌兵",
+   "pos": 0.268
+  },
+  {
+   "name": "阿莫拔",
+   "present": true,
+   "status": "重伤",
+   "title": "百夫长",
+   "title_change": "无",
+   "quote": "阿莫拔捂着伤口笑了，声音嘶哑地喊道",
+   "pos": 0.375
+  },
+  {
+   "name": "高延寿",
+   "present": true,
+   "status": "重伤",
+   "title": "",
+   "title_change": "无",
+   "quote": "高延寿捂着脖子，喷出一口血，踉跄着倒在地上",
+   "pos": 0.451
+  },
+  {
+   "name": "薛仁贵",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "一个穿着白衣的身影从烟雾里冲出来",
+   "pos": 0.569
+  },
+  {
+   "name": "陆兴汉",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "陆兴汉骑着快马，带着一队精锐撕开灌木丛冲到了山道中央",
+   "pos": 0.734
+  },
+  {
+   "name": "传令兵",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "一名传令兵骑马飞奔而至，大声喊道：'都尉！北门方向又有异动'",
+   "pos": 0.823
+  }
+ ],
+ "troops": [
+  {
+   "commander": "陆承业",
+   "count": 60,
+   "scope": "分队",
+   "reason": "无",
+   "quote": "牛黑子带着三十个步卒和三十个民夫",
+   "pos": 0.077
+  },
+  {
+   "commander": "阿莫拔",
+   "count": 300,
+   "scope": "分队",
+   "reason": "无",
+   "quote": "高句丽人冲着这支辎重队来了，人数至少有三百人",
+   "pos": 0.211
+  },
+  {
+   "commander": "陆兴汉",
+   "count": "未知",
+   "scope": "分队",
+   "reason": "无",
+   "quote": "陆兴汉骑着快马，带着一队精锐撕开灌木丛",
+   "pos": 0.731
+  }
+ ],
+ "events": [
+  {
+   "kind": "其他",
+   "target": "伏击",
+   "now": true,
+   "quote": "牛黑子大喊：'敌袭！'",
+   "pos": 0.138
+  },
+  {
+   "kind": "其他",
+   "target": "火灾",
+   "now": true,
+   "quote": "火苗已经烧到了木架子底下的油布，烟雾腾地冒了起来",
+   "pos": 0.468
+  },
+  {
+   "kind": "其他",
+   "target": "救援",
+   "now": true,
+   "quote": "一声弓弦震动的巨响炸开，那支带着火苗的箭被硬生生地射飞了",
+   "pos": 0.554
+  },
+  {
+   "kind": "其他",
+   "target": "反扑",
+   "now": true,
+   "quote": "北门方向又有异动，敌军残部在集结，准备从东侧山道反扑",
+   "pos": 0.828
+  }
+ ],
+ "foreshadow": [
+  {
+   "quote": "薛仁贵说：'还在后面指挥呢。他说如果这边出事，他就带人从山上冲下来，跟你们同归于尽。'",
+   "note": "九郎有伏兵",
+   "pos": 0.634
+  },
+  {
+   "quote": "一名传令兵骑马飞奔而至，大声喊道：'都尉！北门方向又有异动，敌军残部在集结，准备从东侧山道反扑！'",
+   "note": "敌军反扑计划",
+   "pos": 0.828
+  },
+  {
+   "quote": "无数高句丽士兵从山坡上滚落下来，手里拿着特制的火油箭。",
+   "note": "火油箭再次袭击",
+   "pos": 0.964
+  }
+ ]
+}

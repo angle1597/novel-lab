@@ -1,0 +1,53 @@
+{
+ "v": 1,
+ "n": 48,
+ "fp": "6ce39712a8fc",
+ "at": "2026-12-12 06:38",
+ "model": "zai/glm-4.5-flash",
+ "dropped": 1,
+ "total": 6,
+ "time": [],
+ "people": [
+  {
+   "name": "陆兴汉",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "陆兴汉正坐在案前。",
+   "pos": 0.033
+  },
+  {
+   "name": "陆承业",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "陆承业掀开牛皮帐帘的时候",
+   "pos": 0.009
+  }
+ ],
+ "troops": [
+  {
+   "commander": "李勣",
+   "count": 5000,
+   "scope": "分队",
+   "reason": "无",
+   "quote": "李勣大总管有五千精锐步骑在辽西屯田。",
+   "pos": 0.648
+  }
+ ],
+ "events": [],
+ "foreshadow": [
+  {
+   "quote": "这账，你想算清楚吗？",
+   "note": "威胁粮道",
+   "pos": 0.68
+  },
+  {
+   "quote": "安东都护府急件！",
+   "note": "重要信息",
+   "pos": 1.0
+  }
+ ]
+}
