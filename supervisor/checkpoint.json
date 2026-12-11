@@ -63,11 +63,13 @@
     "why": "申请换族后 3 小时没人做"
    },
    "270": {
-    "stage": "alt_requested",
+    "stage": "released",
     "at": 1796946863.2083616,
     "kind": "repair",
     "vol": 7,
-    "prefer": "groq,zai,modelscope"
+    "prefer": "groq,zai,modelscope",
+    "released_at": "2026-12-11 09:53",
+    "why": "换族重写仍未过：审稿 JSON 失败"
    }
   },
   "wuye": {
@@ -1031,5 +1033,5 @@
   149663638156,
   149663638675
  ],
- "updated_bj": "2026-12-11 09:36"
+ "updated_bj": "2026-12-11 09:53"
 }
