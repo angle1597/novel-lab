@@ -2068,3 +2068,30 @@
 [12-11 08:34:05] 模型 rq253_qt0_36_j0 → gemini/gemma-4-31b-it finish=MAX_TOKENS
 [12-11 08:34:05] rq253_qt0_36 JSON 解析失败（第1次）：'```json\n{\n  "74": "赤狛的手猛地攥紧了太刀柄。火药味。那种在大唐军队中，只有在动用了大规模火器或颗粒火药时才会散发出来的、极其刺鼻且难以掩盖的味道。",\n  "76": "如果对方已经察觉到了伏击，或者没被假情报骗过去，那'
 [12-11 08:41:05] 第253章 模型不可用，先收手术刀补丁 1 个
+[12-11 09:06:16] ===== 待修队列 第253章 第1次（完整复核）：连贯性审查（提前写死、通顺）
+[12-11 09:06:23] 模型 rv253_j0 → gemini/gemini-3.1-flash-lite finish=STOP
+[12-11 09:15:53] 第253章 质检第1轮未过：['禁用/句式：禁用词「一抹」×1', '对白：引号外出现第一/二人称4句（如：苏我赤狛坐在营帐正中，面前是一盏温热的清酒。｜对他来说，大唐的军队是远方的阴影，但苏我赤狛），多半是漏了引号的对白，补上全角“”', '去味指数81<85']
+[12-11 09:16:05] 模型 rq253_p0_0_j0 → gemini#2/gemini-3.1-flash-lite-preview finish=STOP
+[12-11 09:16:07] 模型 rq253_qt0_0_j0 → gemini#2/gemini-3.1-flash-lite-preview finish=STOP
+[12-11 09:16:10] 模型 rq253_qt0_12_j0 → gemini#2/gemini-3.1-flash-lite-preview finish=STOP
+[12-11 09:16:11] 模型 rq253_qt0_24_j0 → gemini#2/gemini-3.1-flash-lite-preview finish=STOP
+[12-11 09:16:17] 模型 rq253_qt0_36_j0 → gemini#2/gemini-3.1-flash-lite-preview finish=STOP
+[12-11 09:16:18] 模型 rq253_qt0_48_j0 → gemini#2/gemini-3.1-flash-lite-preview finish=STOP
+[12-11 09:16:24] 模型 rq253_qt0_60_j0 → gemini#2/gemini-3.1-flash-lite-preview finish=STOP
+[12-11 09:16:24] 第253章 质检第2轮未过：['对白：引号外出现第一/二人称4句（如：苏我赤狛坐在营帐正中，面前是一盏温热的清酒。｜对他来说，大唐的军队是远方的阴影，但苏我赤狛），多半是漏了引号的对白，补上全角“”']
+[12-11 09:16:35] 模型 rq253_p1_0_j0 → gemini#2/gemini-3.1-flash-lite-preview finish=STOP
+[12-11 09:16:37] 模型 rq253_qt1_0_j0 → gemini#2/gemini-3.1-flash-lite-preview finish=STOP
+[12-11 09:16:40] 模型 rq253_qt1_12_j0 → gemini#2/gemini-3.1-flash-lite-preview finish=STOP
+[12-11 09:16:52] 模型 rq253_qt1_24_j0 → gemini#2/gemini-3.1-flash-lite-preview finish=STOP
+[12-11 09:16:54] 模型 rq253_qt1_36_j0 → gemini#2/gemini-3.1-flash-lite-preview finish=STOP
+[12-11 09:17:05] 模型 rq253_qt1_48_j0 → gemini#2/gemini-3.1-flash-lite-preview finish=STOP
+[12-11 09:17:10] 模型 rq253_qt1_60_j0 → gemini#2/gemini-3.1-flash-lite-preview finish=STOP
+[12-11 09:17:10] 第253章 质检第3轮未过：['对白：引号外出现第一/二人称4句（如：苏我赤狛坐在营帐正中，面前是一盏温热的清酒。｜对他来说，大唐的军队是远方的阴影，但苏我赤狛），多半是漏了引号的对白，补上全角“”']
+[12-11 09:17:22] 模型 rq253_p2_0_j0 → gemini#2/gemini-3.1-flash-lite-preview finish=STOP
+[12-11 09:17:29] 模型 rq253_qt2_0_j0 → gemini#2/gemini-3.1-flash-lite-preview finish=STOP
+[12-11 09:17:30] 模型 rq253_qt2_12_j0 → gemini#2/gemini-3.1-flash-lite-preview finish=STOP
+[12-11 09:17:39] 模型 rq253_qt2_24_j0 → gemini#2/gemini-3.1-flash-lite-preview finish=STOP
+[12-11 09:17:42] 模型 rq253_qt2_36_j0 → gemini#2/gemini-3.1-flash-lite-preview finish=STOP
+[12-11 09:17:44] 模型 rq253_qt2_48_j0 → gemini#2/gemini-3.1-flash-lite-preview finish=STOP
+[12-11 09:17:47] 模型 rq253_qt2_60_j0 → gemini/gemini-3.1-flash-lite-preview finish=STOP
+[12-11 09:17:47] 第253章 评分9 字数3555→3638 已修；亲信在第253章写死，但细纲第268章仍要他出场，以细纲为准；前后句不接：前文刚写阵地转移完毕，后文又重述在滩头指挥和转移，时间线逻辑混乱。（；引号外出现第一/二人称4句（如：苏我赤狛坐在营帐正中，面前是一盏温热的清酒。｜对；第253章结尾提到赤狛命令全面设伏，随后提到倭军伏兵被炸伤，虽然符合细纲，但对于
