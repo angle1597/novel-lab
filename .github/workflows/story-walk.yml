@@ -127,10 +127,13 @@ jobs:
         run: |
           for f in "$BOOK/eval/走查召回报告.md" "$BOOK/continuity/walk_report.md" "$BOOK/eval/走查报告.md"; do if [ -f "$f" ]; then sed -n '1,30p' "$f" >> "$GITHUB_STEP_SUMMARY"; echo >> "$GITHUB_STEP_SUMMARY"; fi; done
           echo '### 裁决模型调用错误（末尾）' >> "$GITHUB_STEP_SUMMARY"; touch /tmp/llm.err; awk '/fail|熔断|不可用/' /tmp/llm.err | tail -n 10 | cut -c1-220 >> "$GITHUB_STEP_SUMMARY"
+      - name: repetition
+        if: ${{ always() && env.MODE == 'full' }}
+        run: python3 tools/repetition_audit.py --book $BOOK --enqueue && sed -n '1,12p' $BOOK/continuity/repetition_report.md >> "$GITHUB_STEP_SUMMARY"
       - name: save
         if: always()
         run: |
-          P=""; for f in "$BOOK/continuity/walk" "$BOOK/continuity/walk_report.md" "$BOOK/eval" "$BOOK/work/state/repair" "$BOOK/work/review/待重修.txt"; do [ -e "$f" ] && P="$P $f"; done
+          P=""; for f in "$BOOK/continuity/repetition_report.md" "$BOOK/continuity/walk" "$BOOK/continuity/walk_report.md" "$BOOK/eval" "$BOOK/work/state/repair" "$BOOK/work/review/待重修.txt"; do [ -e "$f" ] && P="$P $f"; done
           git add -A $P
           git diff --cached --quiet && { echo "没有可提交的产出" >> "$GITHUB_STEP_SUMMARY"; exit 1; }
           git commit -qm "故事走查 $BOOK $MODE"
