@@ -1,0 +1,69 @@
+{
+ "v": 1,
+ "n": 268,
+ "fp": "47510b58cebd",
+ "at": "2026-12-11 21:33",
+ "model": "gemini#2/gemini-3.5-flash-lite",
+ "dropped": 0,
+ "total": 6,
+ "time": [],
+ "people": [
+  {
+   "name": "中大兄",
+   "present": true,
+   "status": "活",
+   "title": "皇子",
+   "title_change": "无",
+   "quote": "长柄丰碕宫内供奉神明的偏殿里，沉香烟雾被急乱的脚步声冲开。浓烟缭绕间，中大兄皇子的眼睛很冷。",
+   "pos": 0.014
+  },
+  {
+   "name": "中臣镰足",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "中臣镰足垂手立在门后，半张脸隐在阴影里。",
+   "pos": 0.053
+  },
+  {
+   "name": "苏我赤狛",
+   "present": true,
+   "status": "重伤",
+   "title": "",
+   "title_change": "无",
+   "quote": "苏我赤狛满脸是血，重伤瘫坐在血泊中，看着那些曾经效忠于他的卫队将兵刃对准自己，终于明白，他输掉的不只是这场博弈，还有苏我氏百年的气数。",
+   "pos": 1.0
+  },
+  {
+   "name": "陆兴汉",
+   "present": true,
+   "status": "活",
+   "title": "总管大人",
+   "title_change": "无",
+   "quote": "陆兴汉站在营地的高台上，手里捏着一根炭条。",
+   "pos": 0.466
+  },
+  {
+   "name": "崔砚",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "崔砚从侧面跑过来，厚底皮靴踩在湿泥上，发出噗嗤噗嗤的响声。",
+   "pos": 0.481
+  },
+  {
+   "name": "薛礼",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "薛礼立刻跃身而出，单膝跪地。",
+   "pos": 0.548
+  }
+ ],
+ "troops": [],
+ "events": [],
+ "foreshadow": []
+}

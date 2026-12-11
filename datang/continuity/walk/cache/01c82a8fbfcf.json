@@ -1,0 +1,71 @@
+{
+ "v": 1,
+ "n": 305,
+ "fp": "01c82a8fbfcf",
+ "at": "2026-12-11 21:33",
+ "model": "gemini#2/gemini-3.1-flash-lite",
+ "dropped": 0,
+ "total": 7,
+ "time": [
+  {
+   "quote": "时值贞观二十二年五月，难波的梅雨刚过。",
+   "reign": "贞观",
+   "year": 22,
+   "month": 5,
+   "now": true,
+   "pos": 0.506
+  }
+ ],
+ "people": [
+  {
+   "name": "陆兴汉",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "陆兴汉手里正握着削了一半的炭条，蓝皮账本摊在几案上。",
+   "pos": 0.036
+  },
+  {
+   "name": "崔砚",
+   "present": true,
+   "status": "活",
+   "title": "都督府参军",
+   "title_change": "无",
+   "quote": "崔砚跪在冰冷的青砖地上，手中的家族腰牌发出清脆的碎裂声。",
+   "pos": 0.013
+  },
+  {
+   "name": "裴蘅",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "裴蘅端着一只漆木托盘站在门口。",
+   "pos": 0.34
+  }
+ ],
+ "troops": [
+  {
+   "commander": "陆兴汉",
+   "count": 5000,
+   "scope": "全军",
+   "reason": "无",
+   "quote": "海东如今有唐军驻军及被收编的协作部队五千人",
+   "pos": 0.718
+  }
+ ],
+ "events": [],
+ "foreshadow": [
+  {
+   "quote": "他们准备在下周的御前会议上，联合十七位言官，弹劾都护",
+   "note": "朝堂弹劾危机",
+   "pos": 0.552
+  },
+  {
+   "quote": "崔砚听得眼中放出光来：“都护这是以退为进？”",
+   "note": "对阵门阀的计策",
+   "pos": 0.746
+  }
+ ]
+}

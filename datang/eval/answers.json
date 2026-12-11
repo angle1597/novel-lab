@@ -162,8 +162,8 @@
      ]
     }
    ],
-   "src_fp": "0a2625d12fca",
-   "seeded_fp": "c283786f7651"
+   "src_fp": "04770a082380",
+   "seeded_fp": "a27521561dcf"
   },
   {
    "id": "R3",
@@ -259,7 +259,7 @@
    "id": "T4",
    "type": "时间倒流",
    "chapter": 305,
-   "after_para": 19,
+   "after_para": 24,
    "text": "时值贞观二十二年五月，难波的梅雨刚过。",
    "why": "前文第299章已是贞观二十三年七月",
    "accept": [
@@ -270,8 +270,8 @@
      ]
     }
    ],
-   "src_fp": "9e335d70678d",
-   "seeded_fp": "9f8de04243a9"
+   "src_fp": "b408959c24e1",
+   "seeded_fp": "01c82a8fbfcf"
   },
   {
    "id": "E1",

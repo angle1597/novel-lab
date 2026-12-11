@@ -1,0 +1,42 @@
+{
+ "v": 1,
+ "n": 253,
+ "fp": "a77e0c31d72d",
+ "at": "2026-12-11 21:33",
+ "model": "gemini#2/gemini-3.5-flash-lite",
+ "dropped": 0,
+ "total": 3,
+ "time": [],
+ "people": [
+  {
+   "name": "苏我赤狛",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "苏我赤狛坐在营帐正中。",
+   "pos": 0.006
+  },
+  {
+   "name": "陆兴汉",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "筑紫滩头附近的唐军营地里，陆兴汉蹲在火堆旁。",
+   "pos": 0.182
+  },
+  {
+   "name": "崔砚",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "崔砚蹲在旁边，手里捧着一叠刚整理好的麻纸。",
+   "pos": 0.229
+  }
+ ],
+ "troops": [],
+ "events": [],
+ "foreshadow": []
+}

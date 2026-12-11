@@ -1,0 +1,78 @@
+{
+ "v": 1,
+ "n": 303,
+ "fp": "ed6a59eec860",
+ "at": "2026-12-11 21:33",
+ "model": "gemini#2/gemini-3.1-flash-lite",
+ "dropped": 0,
+ "total": 8,
+ "time": [],
+ "people": [
+  {
+   "name": "陆兴汉",
+   "present": true,
+   "status": "活",
+   "title": "都护",
+   "title_change": "无",
+   "quote": "陆兴汉端坐在案几前，手里握着一根松木削成的炭条。",
+   "pos": 0.024
+  },
+  {
+   "name": "阿史那莫贺",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "阿史那莫贺闪身进屋，反手将门关死。",
+   "pos": 0.045
+  },
+  {
+   "name": "牛黑子",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "牛黑子！陆兴汉喊道。",
+   "pos": 0.981
+  }
+ ],
+ "troops": [
+  {
+   "commander": "阿史那莫贺",
+   "count": 3000,
+   "scope": "全军",
+   "reason": "无",
+   "quote": "我那三千归化突厥部众，如今还扣在幽州和营州的城外。",
+   "pos": 0.154
+  },
+  {
+   "commander": "牛黑子",
+   "count": 30,
+   "scope": "分队",
+   "reason": "无",
+   "quote": "带三十名白衣营精锐，三更过半去锁死南门郑家私宅！",
+   "pos": 0.988
+  }
+ ],
+ "events": [
+  {
+   "kind": "其他",
+   "target": "南门郑家私宅",
+   "now": true,
+   "quote": "带三十名白衣营精锐，三更过半去锁死南门郑家私宅！",
+   "pos": 0.988
+  }
+ ],
+ "foreshadow": [
+  {
+   "quote": "郑景隆如果抓住了这个漏洞，随时能扣上一顶私吞军帑、勾结外敌的帽子。",
+   "note": "郑家对陆兴汉的政治威胁",
+   "pos": 0.542
+  },
+  {
+   "quote": "今夜长安城不太平。",
+   "note": "长安即将发生冲突",
+   "pos": 0.946
+  }
+ ]
+}

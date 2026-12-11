@@ -1,0 +1,78 @@
+{
+ "v": 1,
+ "n": 200,
+ "fp": "a27521561dcf",
+ "at": "2026-12-11 21:33",
+ "model": "gemini/gemini-3.5-flash-lite",
+ "dropped": 0,
+ "total": 7,
+ "time": [
+  {
+   "quote": "唐军水师大营今年调用的两千石海运麻布、三千斤生铁，还有各折冲府的粮饷底子，都在这盘子里。",
+   "reign": "贞观",
+   "year": 19,
+   "month": 0,
+   "now": true,
+   "pos": 0.12
+  }
+ ],
+ "people": [
+  {
+   "name": "陆兴汉",
+   "present": true,
+   "status": "活",
+   "title": "队正",
+   "title_change": "无",
+   "quote": "队正陆兴汉领了命，转身出了大帐。",
+   "pos": 0.442
+  },
+  {
+   "name": "金春秋",
+   "present": true,
+   "status": "活",
+   "title": "新罗相国",
+   "title_change": "无",
+   "quote": "新罗相国金春秋垂着头坐在对面",
+   "pos": 0.042
+  },
+  {
+   "name": "金庾信",
+   "present": true,
+   "status": "活",
+   "title": "金将军",
+   "title_change": "无",
+   "quote": "金庾信披着重甲站在金春秋身侧",
+   "pos": 0.051
+  },
+  {
+   "name": "牛黑子",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "牛黑子抱着横刀站在门廊阴影里",
+   "pos": 0.299
+  },
+  {
+   "name": "崔砚",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "崔砚双手捧着牛皮筒，额头上渗出一层细密的汗珠。",
+   "pos": 0.449
+  },
+  {
+   "name": "刘仁轨",
+   "present": true,
+   "status": "活",
+   "title": "水军副总管",
+   "title_change": "无",
+   "quote": "那是水军副总管刘仁轨在集结船队夜训的信号。",
+   "pos": 0.616
+  }
+ ],
+ "troops": [],
+ "events": [],
+ "foreshadow": []
+}

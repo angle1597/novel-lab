@@ -1,0 +1,74 @@
+{
+ "v": 1,
+ "n": 284,
+ "fp": "52fdbc691a25",
+ "at": "2026-12-11 21:33",
+ "model": "gemini/gemini-3.1-flash-lite",
+ "dropped": 0,
+ "total": 7,
+ "time": [],
+ "people": [
+  {
+   "name": "陆兴汉",
+   "present": true,
+   "status": "活",
+   "title": "行军副总管",
+   "title_change": "无",
+   "quote": "大唐行军副总管陆兴汉，奉旨受降。",
+   "pos": 0.11
+  },
+  {
+   "name": "李勣",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "李勣按着腰间佩刀，冷哼了一声。",
+   "pos": 0.188
+  },
+  {
+   "name": "孝德天皇",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "孝德天皇身躯微颤，向前挪了半步。",
+   "pos": 0.139
+  },
+  {
+   "name": "中大兄皇子",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "中大兄皇子跨前一步，挡在孝德天皇身前。",
+   "pos": 0.166
+  },
+  {
+   "name": "薛仁贵",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "“不知死活。”薛仁贵的声音冷冽如霜。",
+   "pos": 0.355
+  }
+ ],
+ "troops": [],
+ "events": [
+  {
+   "kind": "受降",
+   "target": "难波长柄丰碕宫",
+   "now": true,
+   "quote": "随着盟约签署，难波港的关税、盐铁专营权及海路管辖权，悉数归于大唐都督府名下。",
+   "pos": 0.501
+  }
+ ],
+ "foreshadow": [
+  {
+   "quote": "报！副总管，难波码头刚靠岸了一艘挂着长安礼部官衔的商船，说是……带了宫里最新的敕令，指名要您亲启。",
+   "note": "长安送来紧急敕令",
+   "pos": 0.97
+  }
+ ]
+}
