@@ -1,12 +1,12 @@
 {
- "updated_bj": "2026-12-12 04:11",
+ "updated_bj": "2026-12-12 04:19",
  "pipelines": {
   "datang-main": {
-   "last_success_bj": "2026-12-12 03:45",
-   "last_run_bj": "2026-12-12 03:45",
+   "last_success_bj": "2026-12-12 04:17",
+   "last_run_bj": "2026-12-12 04:17",
    "state": "running",
    "active_runs": [
-    48861590378
+    48867179817
    ],
    "stuck": false,
    "stuck_reason": null,
@@ -76,11 +76,11 @@
    "consecutive_failures_2": false
   },
   "watchdog": {
-   "last_success_bj": "2026-12-12 04:11",
-   "last_run_bj": "2026-12-12 04:11",
+   "last_success_bj": "2026-12-12 04:19",
+   "last_run_bj": "2026-12-12 04:19",
    "state": "running",
    "active_runs": [
-    48866094118
+    48867592718
    ],
    "stuck": false,
    "stuck_reason": null,
