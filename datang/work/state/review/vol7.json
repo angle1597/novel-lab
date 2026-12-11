@@ -696,31 +696,35 @@
   "index": 91
  },
  "282": {
-  "score": 9,
-  "chars_before": 3021,
+  "score": 10,
+  "chars_before": 3048,
   "issues": [
+   {
+    "type": "连贯性·通顺",
+    "desc": "重复啰嗦：该段对话在章节末尾完全重复出现两次（本章通顺分3）",
+    "quote": "“都督府的牌匾立起来了，这心里的关口，你打算什么时候去拆？”",
+    "how": "删除重复的段落"
+   },
+   {
+    "type": "连贯性·通顺",
+    "desc": "重复啰嗦：从老秦头汇报地基到崔砚汇报户籍的整段剧情重复出现了两次（本章通顺分3）",
+    "quote": "副总管，木匾挂正了，但这牌楼底下的地基还得夯实",
+    "how": "删除重复的剧情块"
+   },
    {
     "type": "硬检",
     "desc": "重复段落占比21%，删除重复内容",
     "how": ""
-   },
-   {
-    "type": "setting",
-    "desc": "The dialogue indicates a conflict between 'building a base' and 'confronting the enemy', though managed well through the tension of the salt and iron blockade.",
-    "how": "No changes needed; the pacing effectively bridges the administrative cleanup with the impending final ultimatum."
    }
   ],
-  "fixed": true,
-  "at": "2026-12-11 07:20",
+  "fixed": false,
+  "at": "2026-12-11 18:58",
   "surgical": {
-   "fixed": 1,
-   "failed": 0,
-   "patches": [
-    "work/review/patches/282-1211-073322.diff"
-   ]
+   "fixed": 0,
+   "failed": 2,
+   "patches": []
   },
-  "chars_after": 3048,
-  "deai": null,
+  "continuity": "连贯性修稿未采用",
   "qc_ok": false,
   "qc_left": "重复：整句重复 老秦头抹了一把脸上的雨水，走过来闷声说道。｜他那只空荡的袖管在风中晃荡，显得格外突兀。｜陆兴汉没抬头，声音冷硬，“用碎石填，不够就去港口",
   "index": 96
