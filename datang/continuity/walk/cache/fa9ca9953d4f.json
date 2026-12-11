@@ -1,0 +1,85 @@
+{
+ "v": 1,
+ "n": 127,
+ "fp": "fa9ca9953d4f",
+ "at": "2026-12-11 13:07",
+ "model": "gemini/gemma-4-31b-it",
+ "dropped": 0,
+ "total": 9,
+ "time": [
+  {
+   "quote": "十月十二日，一封加急回信抵达营地",
+   "reign": "",
+   "year": 0,
+   "month": 10,
+   "now": true,
+   "pos": 0.734
+  }
+ ],
+ "people": [
+  {
+   "name": "陆兴汉",
+   "present": true,
+   "status": "活",
+   "title": "游击将军",
+   "title_change": "无",
+   "quote": "报！游击将军！城西方向发现异动",
+   "pos": 0.98
+  },
+  {
+   "name": "崔砚",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "崔砚从怀里掏出一封信，那信封上的火漆印章被雨水打湿了一半",
+   "pos": 0.023
+  },
+  {
+   "name": "老秦头",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "老秦头走过来，抹了一把脸上的雨水，声音低沉",
+   "pos": 0.563
+  },
+  {
+   "name": "斥候",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "一名斥候满身泥泞地冲进来，手里拿着一卷被血染红的羊皮纸",
+   "pos": 0.976
+  }
+ ],
+ "troops": [
+  {
+   "commander": "",
+   "count": 100000,
+   "scope": "全军",
+   "reason": "无",
+   "quote": "在他周围是十万大军，是绝对的武力",
+   "pos": 0.852
+  }
+ ],
+ "events": [],
+ "foreshadow": [
+  {
+   "quote": "我们要在他抵达之前，把平壤城西墙炸开一个口子",
+   "note": "计划爆破平壤城西墙",
+   "pos": 0.947
+  },
+  {
+   "quote": "截杀现场留下了一封密信，似乎是平壤城内某位偏将写的",
+   "note": "城内偏将可能投诚",
+   "pos": 0.993
+  },
+  {
+   "quote": "想要摆脱绳索，唯一的办法就是把绳子变成剑",
+   "note": "陆兴汉将反击长安门阀",
+   "pos": 0.894
+  }
+ ]
+}

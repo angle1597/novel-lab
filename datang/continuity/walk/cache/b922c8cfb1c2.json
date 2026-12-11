@@ -1,0 +1,79 @@
+{
+ "v": 1,
+ "n": 48,
+ "fp": "b922c8cfb1c2",
+ "at": "2026-12-11 13:12",
+ "model": "gemini/gemma-4-26b-a4b-it",
+ "dropped": 0,
+ "total": 8,
+ "time": [],
+ "people": [
+  {
+   "name": "陆兴汉",
+   "present": true,
+   "status": "活",
+   "title": "果毅都尉",
+   "title_change": "无",
+   "quote": "陆兴汉正坐在案前。那本蓝皮账本大敞着。",
+   "pos": 0.037
+  },
+  {
+   "name": "陆承业",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "陆承业掀开牛皮帐帘的时候，夹着冰渣的夜风跟着灌进来。",
+   "pos": 0.013
+  },
+  {
+   "name": "牛黑子",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "牛黑子在外面粗声大气地训斥着偷懒的火兵。",
+   "pos": 0.119
+  },
+  {
+   "name": "阿史那莫贺",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "阿史那莫贺带着几个突厥斥候从侧面掠过。",
+   "pos": 0.393
+  }
+ ],
+ "troops": [
+  {
+   "commander": "李勣",
+   "count": 5000,
+   "scope": "全军",
+   "reason": "无",
+   "quote": "李勣大总管有五千精锐步骑在辽西屯田。",
+   "pos": 0.688
+  },
+  {
+   "commander": "未说明",
+   "count": 100000,
+   "scope": "全军",
+   "reason": "无",
+   "quote": "安市城外十万大军的生死。",
+   "pos": 0.627
+  }
+ ],
+ "events": [],
+ "foreshadow": [
+  {
+   "quote": "洛阳老宅那边，我去周旋。",
+   "note": "陆承业决定前往洛阳",
+   "pos": 0.497
+  },
+  {
+   "quote": "在那片洁白的麻纸上，他用极稳的笔触，写下了第一行字。",
+   "note": "陆兴汉开始记录新账本",
+   "pos": 1.0
+  }
+ ]
+}

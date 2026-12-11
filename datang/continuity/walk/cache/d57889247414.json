@@ -1,0 +1,114 @@
+{
+ "v": 1,
+ "n": 104,
+ "fp": "d57889247414",
+ "at": "2026-12-11 13:09",
+ "model": "gemini/gemma-4-31b-it",
+ "dropped": 0,
+ "total": 12,
+ "time": [
+  {
+   "quote": "现在正是七月，山风一吹，枯枝败叶哗啦啦响。",
+   "reign": "",
+   "year": 0,
+   "month": 7,
+   "now": true,
+   "pos": 0.058
+  }
+ ],
+ "people": [
+  {
+   "name": "陆承业",
+   "present": true,
+   "status": "活",
+   "title": "辎重校尉",
+   "title_change": "无",
+   "quote": "他现在是辎重校尉，这趟负责向一线运送箭矢补给。",
+   "pos": 0.075
+  },
+  {
+   "name": "牛黑子",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "牛黑子在后面喊，声音顺着风飘过来，带着点沙哑。",
+   "pos": 0.128
+  },
+  {
+   "name": "阿莫拔",
+   "present": true,
+   "status": "重伤",
+   "title": "",
+   "title_change": "无",
+   "quote": "一声脆响，阿莫拔捂着肩膀惨叫一声，倒在地上。",
+   "pos": 0.432
+  },
+  {
+   "name": "高延寿",
+   "present": true,
+   "status": "重伤",
+   "title": "",
+   "title_change": "无",
+   "quote": "高延寿被后面射来的一支流矢射中了脖子。",
+   "pos": 0.551
+  },
+  {
+   "name": "薛仁贵",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "一个穿着白衣的身影从烟雾里冲出来。那人身形挺拔，手里提着长戟。",
+   "pos": 0.7
+  },
+  {
+   "name": "陆兴汉",
+   "present": true,
+   "status": "活",
+   "title": "都尉",
+   "title_change": "无",
+   "quote": "陆兴汉骑着一匹快马，带着一队精锐，撕开灌木丛冲到了山道中央。",
+   "pos": 0.885
+  }
+ ],
+ "troops": [
+  {
+   "commander": "陆承业",
+   "count": 60,
+   "scope": "分队",
+   "reason": "无",
+   "quote": "后面跟着牛黑子，带着三十个步卒和三十个民夫。",
+   "pos": 0.088
+  },
+  {
+   "commander": "阿莫拔",
+   "count": 300,
+   "scope": "分队",
+   "reason": "无",
+   "quote": "陆承业看了一眼，至少有三百人。",
+   "pos": 0.276
+  }
+ ],
+ "events": [
+  {
+   "kind": "其他",
+   "target": "辎重队",
+   "now": true,
+   "quote": "高句丽人冲着这支辎重队来了，人数不少。",
+   "pos": 0.271
+  }
+ ],
+ "foreshadow": [
+  {
+   "quote": "他们在试探我们的侧翼强度。",
+   "note": "敌军试探侧翼",
+   "pos": 0.96
+  },
+  {
+   "quote": "北门方向又有异动，敌军残部在集结，准备从东侧山道反扑！",
+   "note": "敌军准备反扑",
+   "pos": 0.992
+  }
+ ]
+}

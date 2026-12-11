@@ -1,0 +1,70 @@
+{
+ "v": 1,
+ "n": 274,
+ "fp": "a5a19bb85d08",
+ "at": "2026-12-11 13:20",
+ "model": "gemini/gemma-4-31b-it",
+ "dropped": 0,
+ "total": 7,
+ "time": [],
+ "people": [
+  {
+   "name": "李勣",
+   "present": true,
+   "status": "活",
+   "title": "大总管",
+   "title_change": "无",
+   "quote": "李勣将那份厚厚的《扶桑互市条陈》重重砸在案几上",
+   "pos": 0.008
+  },
+  {
+   "name": "陆兴汉",
+   "present": true,
+   "status": "活",
+   "title": "副总管",
+   "title_change": "无",
+   "quote": "陆兴汉站在帐下，额角渗出一层细密的冷汗",
+   "pos": 0.063
+  },
+  {
+   "name": "老秦头",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "老秦头正蹲在帐外的石墩子上，怀里抱着一只缺口的瓦罐",
+   "pos": 0.568
+  },
+  {
+   "name": "崔砚",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "崔砚抱着一叠公文，连路都顾不得看，一路小跑过来",
+   "pos": 0.706
+  }
+ ],
+ "troops": [],
+ "events": [
+  {
+   "kind": "其他",
+   "target": "陆兴汉",
+   "now": true,
+   "quote": "兵部调令明确要求：即日起暂停海东互市划界",
+   "pos": 0.865
+  }
+ ],
+ "foreshadow": [
+  {
+   "quote": "这两天难波宫外头多了不少陌生面孔，看着不像是本地的豪族",
+   "note": "南边陌生面孔出现",
+   "pos": 0.688
+  },
+  {
+   "quote": "那八千石大米分明是被新罗人暗中劫走的，现在倒成了咱们私藏财宝的铁证",
+   "note": "失踪大米成为陷阱",
+   "pos": 0.899
+  }
+ ]
+}

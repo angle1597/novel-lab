@@ -1,0 +1,57 @@
+{
+ "v": 1,
+ "n": 204,
+ "fp": "f19663f030d0",
+ "at": "2026-12-11 13:07",
+ "model": "gemini#2/gemma-4-31b-it",
+ "dropped": 0,
+ "total": 5,
+ "time": [],
+ "people": [
+  {
+   "name": "陆承业",
+   "present": true,
+   "status": "活",
+   "title": "旅帅",
+   "title_change": "无",
+   "quote": "陆旅帅，酒我不喝。",
+   "pos": 0.863
+  },
+  {
+   "name": "崔砚",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "崔砚站在锅边，手里端着一个粗瓷碗。",
+   "pos": 0.215
+  },
+  {
+   "name": "未名",
+   "present": true,
+   "status": "活",
+   "title": "兵部的信使",
+   "title_change": "无",
+   "quote": "我是长安来的，兵部的信使！",
+   "pos": 0.404
+  },
+  {
+   "name": "秦老",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "旁边传来一声咳嗽。老秦头披着一件破羊皮袄",
+   "pos": 0.855
+  }
+ ],
+ "troops": [],
+ "events": [],
+ "foreshadow": [
+  {
+   "quote": "这批船要是不能在半月内下水，九郎在海上的屁股就得挨刀。",
+   "note": "造船进度关乎陆兴汉生死",
+   "pos": 0.333
+  }
+ ]
+}

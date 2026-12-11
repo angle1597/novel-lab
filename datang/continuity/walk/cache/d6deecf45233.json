@@ -1,0 +1,89 @@
+{
+ "v": 1,
+ "n": 263,
+ "fp": "d6deecf45233",
+ "at": "2026-12-11 13:12",
+ "model": "groq/openai/gpt-oss-120b",
+ "dropped": 2,
+ "total": 11,
+ "time": [],
+ "people": [
+  {
+   "name": "陆兴汉",
+   "present": true,
+   "status": "活",
+   "title": "副总管",
+   "title_change": "无",
+   "quote": "陆……陆副总管！王宣根本顾不上喝汤",
+   "pos": 0.232
+  },
+  {
+   "name": "老秦头",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "老秦头用独臂拎着一把油脂刷子",
+   "pos": 0.028
+  },
+  {
+   "name": "牛黑子",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "牛黑子扯着嗓门高喊，带着几个步卒搬来三个大木桶",
+   "pos": 0.043
+  },
+  {
+   "name": "崔砚",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "崔砚蹲在石头边上，手里捏着削尖的炭条",
+   "pos": 0.07
+  },
+  {
+   "name": "王宣",
+   "present": true,
+   "status": "活",
+   "title": "羽林骑曹",
+   "title_change": "无",
+   "quote": "这人他认识，是兵部的羽林骑曹王宣",
+   "pos": 0.173
+  },
+  {
+   "name": "李勣",
+   "present": true,
+   "status": "活",
+   "title": "大总管",
+   "title_change": "无",
+   "quote": "李勣穿着一身寻常的羊皮大氅走进来",
+   "pos": 0.617
+  }
+ ],
+ "troops": [
+  {
+   "commander": "薛仁贵",
+   "count": 108,
+   "scope": "分队",
+   "reason": "无",
+   "quote": "薛仁贵的白衣营还有一百零八个精锐步卒",
+   "pos": 0.55
+  }
+ ],
+ "events": [],
+ "foreshadow": [
+  {
+   "quote": "只要诏书一到，军中那些折冲府的校尉们谁敢动？",
+   "note": "诏书到影响",
+   "pos": 0.595
+  },
+  {
+   "quote": "只要我们在朝廷诏书送到之前，把难波宫踩在脚下",
+   "note": "提前夺城",
+   "pos": 0.709
+  }
+ ]
+}

@@ -1,0 +1,83 @@
+{
+ "v": 1,
+ "n": 237,
+ "fp": "528b37c06225",
+ "at": "2026-12-11 13:10",
+ "model": "gemini#2/gemma-4-31b-it",
+ "dropped": 0,
+ "total": 8,
+ "time": [
+  {
+   "quote": "贞观二十二年十月，阴雨连绵的长安城，笼罩在一股湿冷的霉气里",
+   "reign": "贞观",
+   "year": 22,
+   "month": 10,
+   "now": true,
+   "pos": 0.009
+  }
+ ],
+ "people": [
+  {
+   "name": "赵三",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "负责抓捕的差役领头叫赵三，这人在御史台干了十年",
+   "pos": 0.032
+  },
+  {
+   "name": "管家",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "郑府的管家还没来得及阻拦，就被两名差役按在了泥地里",
+   "pos": 0.063
+  },
+  {
+   "name": "郑家家主",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "郑家家主身穿一件紫袍，手里提着一根楠木拐杖，缓步走了出来",
+   "pos": 0.164
+  },
+  {
+   "name": "郑景隆",
+   "present": true,
+   "status": "活",
+   "title": "兵部侍郎",
+   "title_change": "无",
+   "quote": "郑景隆从后院转出来时，正好看到赵三从袋子里抓出一把海米",
+   "pos": 0.354
+  },
+  {
+   "name": "陆兴汉",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "陆兴汉站在街角的阴影里，压低了斗笠",
+   "pos": 0.416
+  }
+ ],
+ "troops": [],
+ "events": [
+  {
+   "kind": "其他",
+   "target": "郑景隆",
+   "now": true,
+   "quote": "两名精干的差役已经围了上去，粗暴地将郑景隆的双臂反剪在身后",
+   "pos": 0.553
+  }
+ ],
+ "foreshadow": [
+  {
+   "quote": "关于对马海域三艘艨艟失踪的消息",
+   "note": "三艘艨艟在海域失踪",
+   "pos": 0.992
+  }
+ ]
+}

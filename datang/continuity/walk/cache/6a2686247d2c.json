@@ -1,0 +1,114 @@
+{
+ "v": 1,
+ "n": 42,
+ "fp": "6a2686247d2c",
+ "at": "2026-12-11 13:08",
+ "model": "gemini/gemma-4-31b-it",
+ "dropped": 0,
+ "total": 12,
+ "time": [
+  {
+   "quote": "十一月中旬将至。若在暴风雪到来前无法完工，千余人将化作活鬼。",
+   "reign": "",
+   "year": 0,
+   "month": 11,
+   "now": true,
+   "pos": 0.384
+  }
+ ],
+ "people": [
+  {
+   "name": "陆兴汉",
+   "present": true,
+   "status": "活",
+   "title": "都尉",
+   "title_change": "无",
+   "quote": "陆兴汉没有给他们寒暄的时间，直接将一份简陋的图纸摊在桌上。",
+   "pos": 0.025
+  },
+  {
+   "name": "老秦头",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "老秦头正用残存的右臂拄着一柄沉重的铁铲，身体微微前倾",
+   "pos": 0.039
+  },
+  {
+   "name": "牛黑子",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "牛黑子领着一队人马赶来，携着铁镐与凿子，面色阴沉。",
+   "pos": 0.26
+  },
+  {
+   "name": "崔砚",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "陆兴汉没有理会他的困惑，转向奔来报道的崔砚。",
+   "pos": 0.309
+  },
+  {
+   "name": "李勣",
+   "present": true,
+   "status": "活",
+   "title": "大总管",
+   "title_change": "无",
+   "quote": "大总管李勣端坐在青马上，气势逼人。",
+   "pos": 0.548
+  },
+  {
+   "name": "赵校尉",
+   "present": true,
+   "status": "活",
+   "title": "校尉",
+   "title_change": "无",
+   "quote": "赵校尉率先迈出步子。他走到地窨子边缘",
+   "pos": 0.816
+  }
+ ],
+ "troops": [
+  {
+   "commander": "陆兴汉",
+   "count": 10000,
+   "scope": "全军",
+   "reason": "无",
+   "quote": "他必须锁住万把人的热量，确保冬季生存。",
+   "pos": 0.254
+  },
+  {
+   "commander": "陆兴汉",
+   "count": 1200,
+   "scope": "分队",
+   "reason": "无",
+   "quote": "一千二百人住帐，每日消耗的炭火与干柴数量惊人。",
+   "pos": 0.231
+  }
+ ],
+ "events": [
+  {
+   "kind": "其他",
+   "target": "地窨子",
+   "now": true,
+   "quote": "经过两日两夜的忙碌，首间地窨子勉强成形。",
+   "pos": 0.436
+  }
+ ],
+ "foreshadow": [
+  {
+   "quote": "若风寒导致的兵力流失持续增加，存活之数跌至四成以下，明春将难守安城。",
+   "note": "兵力不足导致明春难守安城",
+   "pos": 0.248
+  },
+  {
+   "quote": "你若能让这万把人全须全尾熬过这冬，老夫回长安亲自替你表功。",
+   "note": "熬过冬天可获李勣表功",
+   "pos": 1.0
+  }
+ ]
+}

@@ -1,0 +1,65 @@
+{
+ "v": 1,
+ "n": 269,
+ "fp": "8fb4fcca4e73",
+ "at": "2026-12-11 13:15",
+ "model": "gemini/gemma-4-31b-it",
+ "dropped": 0,
+ "total": 6,
+ "time": [],
+ "people": [
+  {
+   "name": "陆兴汉",
+   "present": true,
+   "status": "活",
+   "title": "副总管",
+   "title_change": "无",
+   "quote": "阿史那莫贺压低声音提醒道：‘副总管，路不对，我闻到了人味儿’",
+   "pos": 0.169
+  },
+  {
+   "name": "薛仁贵",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "薛仁贵正用鹿皮反复擦拭长弓的弓弦。那是牛角胶缠的弦",
+   "pos": 0.088
+  },
+  {
+   "name": "阿史那莫贺",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "阿史那莫贺的声音从后面传来。这突厥汉子耳朵尖，此刻正缩着脖子",
+   "pos": 0.16
+  },
+  {
+   "name": "牛黑子",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "此时，在几里外的后方大营，牛黑子正顶着风雪忙活",
+   "pos": 0.402
+  }
+ ],
+ "troops": [],
+ "events": [
+  {
+   "kind": "攻占",
+   "target": "难波宫外郭",
+   "now": true,
+   "quote": "陆兴汉低声说：‘这里已经是自家地盘，走水路进来了，现在该走旱路。’",
+   "pos": 0.799
+  }
+ ],
+ "foreshadow": [
+  {
+   "quote": "他对着内城的火光低声道：‘天亮之前。’",
+   "note": "计划天亮前攻占内城",
+   "pos": 1.0
+  }
+ ]
+}

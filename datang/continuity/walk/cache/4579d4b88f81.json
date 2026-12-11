@@ -1,0 +1,57 @@
+{
+ "v": 1,
+ "n": 79,
+ "fp": "4579d4b88f81",
+ "at": "2026-12-11 13:19",
+ "model": "gemini#2/gemma-4-31b-it",
+ "dropped": 0,
+ "total": 5,
+ "time": [],
+ "people": [
+  {
+   "name": "陆兴汉",
+   "present": true,
+   "status": "活",
+   "title": "都尉",
+   "title_change": "无",
+   "quote": "陆兴汉站在码头的高处，披着契苾何力送的紫貂大氅",
+   "pos": 0.047
+  },
+  {
+   "name": "崔砚",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "崔砚手里攥着一叠刚誊录好的文书，站在陆兴汉身后汇报",
+   "pos": 0.094
+  },
+  {
+   "name": "薛仁贵",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "薛仁贵。他今日套着紧身皮甲，长发利落地扎在脑后",
+   "pos": 0.413
+  },
+  {
+   "name": "李勣",
+   "present": true,
+   "status": "活",
+   "title": "辽东道行军大总管",
+   "title_change": "无",
+   "quote": "李勣骑着一匹高大的乌骓马，正向这边的码头走来",
+   "pos": 0.6
+  }
+ ],
+ "troops": [],
+ "events": [],
+ "foreshadow": [
+  {
+   "quote": "三个月后，我要让郑景隆在长安的账本里，看到一笔他这辈子都算不通的账。",
+   "note": "陆兴汉计划在三月后算计郑景隆",
+   "pos": 1.0
+  }
+ ]
+}

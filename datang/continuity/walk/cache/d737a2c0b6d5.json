@@ -1,0 +1,92 @@
+{
+ "v": 1,
+ "n": 305,
+ "fp": "d737a2c0b6d5",
+ "at": "2026-12-11 13:18",
+ "model": "gemini/gemma-4-31b-it",
+ "dropped": 0,
+ "total": 10,
+ "time": [
+  {
+   "quote": "深秋的雨点细密地敲打着陆府的窗棂",
+   "reign": "",
+   "year": 0,
+   "month": 0,
+   "now": true,
+   "pos": 0.005
+  }
+ ],
+ "people": [
+  {
+   "name": "陆兴汉",
+   "present": true,
+   "status": "活",
+   "title": "长史",
+   "title_change": "新授",
+   "quote": "长史，吏部那边出了变故",
+   "pos": 0.926
+  },
+  {
+   "name": "崔砚",
+   "present": true,
+   "status": "活",
+   "title": "参军",
+   "title_change": "无",
+   "quote": "崔参军的话我都听见了",
+   "pos": 0.407
+  },
+  {
+   "name": "裴蘅",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "裴蘅端着一只漆木托盘站在门口",
+   "pos": 0.356
+  }
+ ],
+ "troops": [
+  {
+   "commander": "陆兴汉",
+   "count": 5000,
+   "scope": "全军",
+   "reason": "无",
+   "quote": "海东如今有唐军驻军及被收编的协作部队五千人",
+   "pos": 0.746
+  },
+  {
+   "commander": "崔砚",
+   "count": 30,
+   "scope": "分队",
+   "reason": "分兵",
+   "quote": "莫贺在城外留了三十个骑卒，专门听你调遣",
+   "pos": 0.81
+  }
+ ],
+ "events": [
+  {
+   "kind": "其他",
+   "target": "陆兴汉与崔砚",
+   "now": true,
+   "quote": "崔砚，从此刻起，你我不分主仆，只分同袍",
+   "pos": 1.0
+  }
+ ],
+ "foreshadow": [
+  {
+   "quote": "准备在下周的御前会议上，联合十七位言官，弹劾都护",
+   "note": "崔氏计划在御前会议弹劾陆兴汉",
+   "pos": 0.572
+  },
+  {
+   "quote": "带上那件补好的战袍。有些伤痕留着，比擦干净更有分量",
+   "note": "战袍将作为进宫见帝的政治筹码",
+   "pos": 0.905
+  },
+  {
+   "quote": "是让他们把脚伸进来，再把鞋留下来",
+   "note": "陆兴汉计划诱敌深入再反击",
+   "pos": 0.784
+  }
+ ]
+}

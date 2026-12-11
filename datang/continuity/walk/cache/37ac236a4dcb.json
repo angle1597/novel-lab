@@ -1,0 +1,98 @@
+{
+ "v": 1,
+ "n": 253,
+ "fp": "37ac236a4dcb",
+ "at": "2026-12-11 13:08",
+ "model": "gemini#2/gemma-4-31b-it",
+ "dropped": 0,
+ "total": 10,
+ "time": [],
+ "people": [
+  {
+   "name": "苏我赤狛",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "苏我赤狛坐在营帐正中，面前是一盏温热的清酒。",
+   "pos": 0.008
+  },
+  {
+   "name": "陆兴汉",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "陆兴汉蹲在火堆旁，手里拿着一根削尖的炭条，在靛蓝粗布包着的蓝皮账本上划着",
+   "pos": 0.212
+  },
+  {
+   "name": "崔砚",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "崔砚蹲在旁边，手里捧着一叠刚整理好的麻纸",
+   "pos": 0.251
+  },
+  {
+   "name": "莫贺",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "莫贺带着人在北边的林子边上巡逻。",
+   "pos": 0.277
+  },
+  {
+   "name": "牛黑子",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "他在给伤员搬运新的草木灰",
+   "pos": 0.308
+  },
+  {
+   "name": "亲信",
+   "present": true,
+   "status": "死",
+   "title": "",
+   "title_change": "无",
+   "quote": "他没有犹豫，反手将太刀精准地刺入对方的喉咙。",
+   "pos": 0.623
+  },
+  {
+   "name": "薛仁贵",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "薛仁贵早借着烟雾遮蔽，率部精准封死了所有退路。",
+   "pos": 0.958
+  }
+ ],
+ "troops": [
+  {
+   "commander": "陆兴汉",
+   "count": 63,
+   "scope": "分队",
+   "reason": "战损",
+   "quote": "伤员……六十三人。",
+   "pos": 0.218
+  }
+ ],
+ "events": [],
+ "foreshadow": [
+  {
+   "quote": "他注意到，一个正在搬运木桶的士兵，靴子后跟沾着奇怪的粉末。",
+   "note": "陆兴汉预判伏击",
+   "pos": 0.324
+  },
+  {
+   "quote": "风向变了。风打起旋，将浓厚的烟雾重新往他自己的营地方向推。",
+   "note": "日方伏击失效",
+   "pos": 0.88
+  }
+ ]
+}

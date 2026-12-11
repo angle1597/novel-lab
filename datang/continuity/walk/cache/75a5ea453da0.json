@@ -1,0 +1,101 @@
+{
+ "v": 1,
+ "n": 214,
+ "fp": "75a5ea453da0",
+ "at": "2026-12-11 13:08",
+ "model": "gemini#2/gemma-4-31b-it",
+ "dropped": 0,
+ "total": 10,
+ "time": [
+  {
+   "quote": "远在东海白江口的联合舰队大营内，六月的闷热令人窒息",
+   "reign": "",
+   "year": 0,
+   "month": 6,
+   "now": true,
+   "pos": 0.918
+  }
+ ],
+ "people": [
+  {
+   "name": "陆兴汉",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "陆兴汉蹲在甲板一角，手里捏着半截削尖的炭条",
+   "pos": 0.039
+  },
+  {
+   "name": "老秦头",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "老秦头光着脊梁，背上满是海盐粒磨出的红印",
+   "pos": 0.019
+  },
+  {
+   "name": "薛仁贵",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "薛仁贵正领着一队白衣兵卒操练",
+   "pos": 0.272
+  },
+  {
+   "name": "牛黑子",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "一个铁塔般的汉子奔来，满脸憨厚",
+   "pos": 0.574
+  },
+  {
+   "name": "崔砚",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "崔砚正趴在桌案前，面前摆着几堆算筹",
+   "pos": 0.699
+  },
+  {
+   "name": "刘仁轨",
+   "present": true,
+   "status": "活",
+   "title": "大将军",
+   "title_change": "无",
+   "quote": "刘仁轨立在甲板高处，黑甲在灯火下泛着光",
+   "pos": 0.954
+  }
+ ],
+ "troops": [
+  {
+   "commander": "大唐",
+   "count": 30000,
+   "scope": "全军",
+   "reason": "无",
+   "quote": "这次远征大唐只出动了三万人，剩下的多是新罗辅兵",
+   "pos": 0.473
+  }
+ ],
+ "events": [
+  {
+   "kind": "其他",
+   "target": "白江口中心",
+   "now": false,
+   "quote": "明日正午之前，咱们要杀进白江口中心",
+   "pos": 0.981
+  }
+ ],
+ "foreshadow": [
+  {
+   "quote": "莫贺在那边发现了倭人的死船。船底烂得一塌糊涂，上面钉的就是这种钉子",
+   "note": "倭船结构脆弱且为百济造",
+   "pos": 0.832
+  }
+ ]
+}

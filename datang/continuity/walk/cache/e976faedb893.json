@@ -1,0 +1,102 @@
+{
+ "v": 1,
+ "n": 5,
+ "fp": "e976faedb893",
+ "at": "2026-12-11 13:10",
+ "model": "gemini/gemma-4-31b-it",
+ "dropped": 0,
+ "total": 11,
+ "time": [
+  {
+   "quote": "那是大业八年，还是十一月。",
+   "reign": "大业",
+   "year": 8,
+   "month": 11,
+   "now": false,
+   "pos": 0.19
+  }
+ ],
+ "people": [
+  {
+   "name": "陆兴汉",
+   "present": true,
+   "status": "活",
+   "title": "队正",
+   "title_change": "无",
+   "quote": "陆兴汉把那个蓝皮账本摊在膝盖上",
+   "pos": 0.005
+  },
+  {
+   "name": "老秦头",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "进来的正是老秦头。老头子没打伞",
+   "pos": 0.102
+  },
+  {
+   "name": "裴蘅",
+   "present": true,
+   "status": "活",
+   "title": "医官",
+   "title_change": "无",
+   "quote": "裴蘅站在门口，身上披着件蓑衣",
+   "pos": 0.548
+  },
+  {
+   "name": "崔砚",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "崔砚也来了，他帮着搬运工具",
+   "pos": 0.777
+  },
+  {
+   "name": "牛黑子",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "“中！”牛黑子在一旁喊道",
+   "pos": 0.873
+  },
+  {
+   "name": "温简",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "温简不知什么时候走了出来",
+   "pos": 0.964
+  }
+ ],
+ "troops": [],
+ "events": [
+  {
+   "kind": "其他",
+   "target": "改良粮车试验",
+   "now": true,
+   "quote": "一声巨响，车轴在重压下发出哀鸣",
+   "pos": 0.895
+  }
+ ],
+ "foreshadow": [
+  {
+   "quote": "温简那双老鼠眼背后，肯定藏着见不得光的东西。",
+   "note": "温简贪腐且阴险",
+   "pos": 0.085
+  },
+  {
+   "quote": "我这就去军法处告你！",
+   "note": "裴蘅可能举报主角",
+   "pos": 0.712
+  },
+  {
+   "quote": "看来，这车轴的质量，还要再‘改良’一下才行。",
+   "note": "车轴改良仍有隐患",
+   "pos": 1.0
+  }
+ ]
+}

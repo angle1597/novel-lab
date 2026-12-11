@@ -1,0 +1,92 @@
+{
+ "v": 1,
+ "n": 41,
+ "fp": "6e077d3af97a",
+ "at": "2026-12-11 13:07",
+ "model": "gemini/gemma-4-31b-it",
+ "dropped": 0,
+ "total": 9,
+ "time": [
+  {
+   "quote": "在这极寒的十一月，半个月的补给延迟就足以",
+   "reign": "贞观",
+   "year": 19,
+   "month": 11,
+   "now": true,
+   "pos": 0.581
+  }
+ ],
+ "people": [
+  {
+   "name": "陆兴汉",
+   "present": true,
+   "status": "活",
+   "title": "都尉",
+   "title_change": "无",
+   "quote": "崔砚从外面跑进来，手里拿着那本被冻得发皱的蓝皮账本。他担忧地问：都尉",
+   "pos": 0.82
+  },
+  {
+   "name": "崔砚",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "算筹拨出的缺口，让崔砚冻得发紫的手指颤了颤",
+   "pos": 0.018
+  },
+  {
+   "name": "牛黑子",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "他叫住了守在门口的牛黑子",
+   "pos": 0.239
+  },
+  {
+   "name": "火长",
+   "present": true,
+   "status": "死",
+   "title": "火长",
+   "title_change": "无",
+   "quote": "直接将其拖出去斩首示众。鲜血溅在雪地上",
+   "pos": 0.427
+  },
+  {
+   "name": "斥候",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "一个浑身湿透的斥候踉跄着冲进粮库",
+   "pos": 0.548
+  }
+ ],
+ "troops": [
+  {
+   "commander": "陆兴汉",
+   "count": 5000,
+   "scope": "全军",
+   "reason": "无",
+   "quote": "按照五千人的编制，每人每日的口粮配额",
+   "pos": 0.081
+  }
+ ],
+ "events": [
+  {
+   "kind": "其他",
+   "target": "补给线",
+   "now": true,
+   "quote": "外围雪橇队回信，运粮道被积雪全线压塌，补给线断了",
+   "pos": 1.0
+  }
+ ],
+ "foreshadow": [
+  {
+   "quote": "崔砚低声道：重伤昏迷，目前还吊着一口气。",
+   "note": "重伤火长的后续",
+   "pos": 0.987
+  }
+ ]
+}

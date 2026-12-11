@@ -1,0 +1,103 @@
+{
+ "v": 1,
+ "n": 275,
+ "fp": "d41301781b6f",
+ "at": "2026-12-11 13:21",
+ "model": "gemini/gemma-4-31b-it",
+ "dropped": 0,
+ "total": 11,
+ "time": [
+  {
+   "quote": "贞观二十三年二月，难波宫清算。",
+   "reign": "贞观",
+   "year": 23,
+   "month": 2,
+   "now": true,
+   "pos": 0.713
+  }
+ ],
+ "people": [
+  {
+   "name": "陆兴汉",
+   "present": true,
+   "status": "活",
+   "title": "副总管",
+   "title_change": "无",
+   "quote": "陆兴汉走进库门，身后跟着崔砚和白衣营军卒",
+   "pos": 0.022
+  },
+  {
+   "name": "崔砚",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "崔砚应了一声，从怀里取出那本用靛蓝粗布裹着封皮的账册",
+   "pos": 0.047
+  },
+  {
+   "name": "秦五斤",
+   "present": true,
+   "status": "活",
+   "title": "工匠营领队",
+   "title_change": "新授",
+   "quote": "由工匠营领队秦五斤封存，待东归之日，由都督府官船护送",
+   "pos": 0.731
+  },
+  {
+   "name": "苏我管事",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "难波宫的管事缩在角落里，是苏我赤狛的远亲",
+   "pos": 0.06
+  },
+  {
+   "name": "牛黑子",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "那管事发出绝望的嚎叫，试图冲上来，却被牛黑子一脚踹回了墙角",
+   "pos": 0.278
+  },
+  {
+   "name": "薛仁贵",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "一队白衣营精锐校尉在薛仁贵的率领下切入小院",
+   "pos": 0.374
+  }
+ ],
+ "troops": [
+  {
+   "commander": "金春秋",
+   "count": 3000,
+   "scope": "全军",
+   "reason": "无",
+   "quote": "新罗使者金春秋，带着三千精兵，已经到了难波宫南面五十里的葛城",
+   "pos": 0.853
+  }
+ ],
+ "events": [],
+ "foreshadow": [
+  {
+   "quote": "既然他自己送上门来，那就在这扶桑的土地上，把所有的账一次算个干净",
+   "note": "与金春秋清算旧账",
+   "pos": 0.897
+  },
+  {
+   "quote": "北面是郑氏的利刃，南面是新罗的毒牙",
+   "note": "郑氏与新罗的政治压力",
+   "pos": 0.956
+  },
+  {
+   "quote": "既然他们喜欢藏，咱们就一寸一寸地把这岛子翻过来",
+   "note": "调查西国豪族铁矿",
+   "pos": 0.813
+  }
+ ]
+}

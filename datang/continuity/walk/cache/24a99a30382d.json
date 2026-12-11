@@ -1,0 +1,83 @@
+{
+ "v": 1,
+ "n": 54,
+ "fp": "24a99a30382d",
+ "at": "2026-12-11 13:14",
+ "model": "gemini/gemma-4-31b-it",
+ "dropped": 0,
+ "total": 8,
+ "time": [
+  {
+   "quote": "贞观二十年一月初十，清晨。",
+   "reign": "贞观",
+   "year": 20,
+   "month": 1,
+   "now": true,
+   "pos": 0.004
+  }
+ ],
+ "people": [
+  {
+   "name": "陆兴汉",
+   "present": true,
+   "status": "活",
+   "title": "都尉",
+   "title_change": "无",
+   "quote": "陆兴汉披着那件紫貂大氅，在大营外围巡视。",
+   "pos": 0.024
+  },
+  {
+   "name": "老秦头",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "老秦头缩着仅剩的右臂，蹲在营房的支撑柱旁。",
+   "pos": 0.043
+  },
+  {
+   "name": "崔砚",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "不远处的崔砚正在和牛黑子清点入营的木柴。",
+   "pos": 0.236
+  },
+  {
+   "name": "牛黑子",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "牛黑子也凑过来，手里紧握着横刀，粗声粗气地建议道",
+   "pos": 0.34
+  }
+ ],
+ "troops": [
+  {
+   "commander": "崔砚",
+   "count": 20,
+   "scope": "分队",
+   "reason": "分兵",
+   "quote": "带上二十个火长，立刻去营地外围，在几个关键点上撒细沙。",
+   "pos": 0.26
+  }
+ ],
+ "events": [
+  {
+   "kind": "其他",
+   "target": "安市冬营土墙",
+   "now": true,
+   "quote": "一段土墙毫无征兆地向内塌陷，向下没入一个黑洞洞的深坑。",
+   "pos": 0.379
+  }
+ ],
+ "foreshadow": [
+  {
+   "quote": "一条潜行于冻土之下的弧形路径逐渐清晰，这条路径巧妙地绕过了外围巡逻最勤的区域，直指冬营的粮仓。",
+   "note": "敌军地道目标为粮仓",
+   "pos": 0.862
+  }
+ ]
+}

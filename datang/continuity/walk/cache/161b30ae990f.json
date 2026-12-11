@@ -1,0 +1,68 @@
+{
+ "v": 1,
+ "n": 102,
+ "fp": "161b30ae990f",
+ "at": "2026-12-11 13:07",
+ "model": "gemini#2/gemma-4-31b-it",
+ "dropped": 0,
+ "total": 6,
+ "time": [
+  {
+   "quote": "“现在是戌时三刻。”陆兴汉低声道。",
+   "reign": "",
+   "year": 0,
+   "month": 0,
+   "now": true,
+   "pos": 0.166
+  }
+ ],
+ "people": [
+  {
+   "name": "陆兴汉",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "陆兴汉一个箭步蹿上前，右手死死扣住铁罐的边缘，左手猛地撑在泥坑边上。",
+   "pos": 0.011
+  },
+  {
+   "name": "老秦头",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "老秦头还在剧烈地咳嗽，整个人蜷缩成一只煮熟的虾米，脸上的血色褪得干净。",
+   "pos": 0.033
+  },
+  {
+   "name": "薛仁贵",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "只见一个白色的身影像幽灵一样，悄无声息地出现在他身后三步之处。薛仁贵。",
+   "pos": 0.285
+  }
+ ],
+ "troops": [
+  {
+   "commander": "陆兴汉",
+   "count": 30,
+   "scope": "分队",
+   "reason": "无",
+   "quote": "在那漆黑的城墙根下，潜伏着几十个工匠兵。他们像一群夜行地鼠",
+   "pos": 0.179
+  }
+ ],
+ "events": [
+  {
+   "kind": "其他",
+   "target": "乌骨城门",
+   "now": true,
+   "quote": "城门左侧的支撑轴被彻底撕裂，一个巨大的、约莫三尺宽的锯齿状裂缝",
+   "pos": 0.576
+  }
+ ],
+ "foreshadow": []
+}

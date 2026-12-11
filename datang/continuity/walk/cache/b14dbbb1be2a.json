@@ -1,0 +1,58 @@
+{
+ "v": 1,
+ "n": 47,
+ "fp": "b14dbbb1be2a",
+ "at": "2026-12-11 13:10",
+ "model": "gemini#2/gemma-4-31b-it",
+ "dropped": 0,
+ "total": 6,
+ "time": [],
+ "people": [
+  {
+   "name": "陆兴汉",
+   "present": true,
+   "status": "活",
+   "title": "都尉",
+   "title_change": "无",
+   "quote": "都尉，粮料司刚才送来的公文，说是要紧急批复。",
+   "pos": 0.259
+  },
+  {
+   "name": "崔砚",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "崔砚的声音在风雪里显得有些拘谨。",
+   "pos": 0.252
+  },
+  {
+   "name": "牛黑子",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "牛黑子在带着亲卫查夜，靴子踩在雪地上发出咯吱咯吱的声响。",
+   "pos": 0.769
+  }
+ ],
+ "troops": [],
+ "events": [],
+ "foreshadow": [
+  {
+   "quote": "他要赎身，还要买地。他打算动用这几个月在辽东积攒的全部战功赏金",
+   "note": "计划用钱赎回生母",
+   "pos": 0.233
+  },
+  {
+   "quote": "明日，先找陆承业。哪怕是个麻烦，也得先把他拉上船。",
+   "note": "计划拉拢陆承业",
+   "pos": 0.814
+  },
+  {
+   "quote": "这些账，他一笔都没记在公家名册上。全都藏在这本蓝皮账本的暗格里。",
+   "note": "拥有私下的秘密资金",
+   "pos": 0.931
+  }
+ ]
+}

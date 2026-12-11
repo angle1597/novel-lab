@@ -1,0 +1,94 @@
+{
+ "v": 1,
+ "n": 313,
+ "fp": "cc521eb05243",
+ "at": "2026-12-11 13:19",
+ "model": "gemini#2/gemma-4-31b-it",
+ "dropped": 0,
+ "total": 10,
+ "time": [
+  {
+   "quote": "贞观二十三年十二月，洛阳城外。",
+   "reign": "贞观",
+   "year": 23,
+   "month": 12,
+   "now": true,
+   "pos": 0.004
+  }
+ ],
+ "people": [
+  {
+   "name": "陆兴汉",
+   "present": true,
+   "status": "活",
+   "title": "大都护",
+   "title_change": "无",
+   "quote": "当年的庶子，如今穿着正三品大都护的官袍。",
+   "pos": 0.138
+  },
+  {
+   "name": "牛黑子",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "“到了。”车厢外传来牛黑子的声音。",
+   "pos": 0.06
+  },
+  {
+   "name": "陆承业",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "嫡兄陆承业换了身崭新的直裰，脸色苍白，眼神躲闪。",
+   "pos": 0.109
+  },
+  {
+   "name": "文氏",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "文氏坐在屏风后的榻上，正用手帕抹着眼角。",
+   "pos": 0.156
+  },
+  {
+   "name": "裴蘅",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "进了偏厅，裴蘅正守在一张屏风旁。",
+   "pos": 0.15
+  },
+  {
+   "name": "崔砚",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "崔砚的身影在门外闪过，他快步走进来",
+   "pos": 0.453
+  }
+ ],
+ "troops": [],
+ "events": [],
+ "foreshadow": [
+  {
+   "quote": "郑景隆动用门下省扣发了咱们回程的粮饷",
+   "note": "郑景隆试图通过扣粮停职陆兴汉",
+   "pos": 0.467
+  },
+  {
+   "quote": "他们想用账目做文章，我就用账本压死他们",
+   "note": "陆兴汉准备利用账本反击权斗",
+   "pos": 0.547
+  },
+  {
+   "quote": "那关外转运仓的烂账，咱们也该顺路清一清了",
+   "note": "计划清理关外转运仓烂账",
+   "pos": 0.958
+  }
+ ]
+}

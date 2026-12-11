@@ -1,0 +1,61 @@
+{
+ "v": 1,
+ "n": 117,
+ "fp": "c112463f6b76",
+ "at": "2026-12-11 13:13",
+ "model": "gemini/gemma-4-31b-it",
+ "dropped": 0,
+ "total": 6,
+ "time": [],
+ "people": [
+  {
+   "name": "陆兴汉",
+   "present": true,
+   "status": "活",
+   "title": "都尉",
+   "title_change": "无",
+   "quote": "陆兴汉大步走出营帐，晨风在耳边呼啸。",
+   "pos": 0.005
+  },
+  {
+   "name": "老秦头",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "工匠营的炉火烧得正旺，赤红色的火光将老秦头那张饱经风霜、满是皱纹的脸映得通红。",
+   "pos": 0.022
+  },
+  {
+   "name": "薛仁贵",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "薛仁贵推开营门走进来，被这股热浪逼得退了半步。",
+   "pos": 0.158
+  }
+ ],
+ "troops": [],
+ "events": [
+  {
+   "kind": "其他",
+   "target": "乌骨城",
+   "now": true,
+   "quote": "随着号角声的传遍，大军在晨曦中迅速响应。",
+   "pos": 0.907
+  }
+ ],
+ "foreshadow": [
+  {
+   "quote": "这十二架投石机将成为平壤城下最恐怖的噩梦。",
+   "note": "即将进攻平壤",
+   "pos": 0.77
+  },
+  {
+   "quote": "报！都尉！三号火药仓的封泥裂了，有两箱颗粒药在漏粉！",
+   "note": "火药仓出现泄露",
+   "pos": 1.0
+  }
+ ]
+}

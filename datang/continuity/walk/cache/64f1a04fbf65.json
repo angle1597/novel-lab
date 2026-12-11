@@ -1,0 +1,79 @@
+{
+ "v": 1,
+ "n": 292,
+ "fp": "64f1a04fbf65",
+ "at": "2026-12-11 13:10",
+ "model": "gemini#2/gemma-4-31b-it",
+ "dropped": 0,
+ "total": 8,
+ "time": [],
+ "people": [
+  {
+   "name": "陆兴汉",
+   "present": true,
+   "status": "活",
+   "title": "镇东大都护",
+   "title_change": "无",
+   "quote": "此前在朝中，陆兴汉手中拿着的是刻着镇东大都护府几个字的铜印",
+   "pos": 0.228
+  },
+  {
+   "name": "李治",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "李治穿着一件素色的常服，脸色惨白，眼圈通红",
+   "pos": 0.045
+  },
+  {
+   "name": "李世民",
+   "present": true,
+   "status": "死",
+   "title": "",
+   "title_change": "无",
+   "quote": "李世民躺在榻上，已经没了气息",
+   "pos": 0.025
+  },
+  {
+   "name": "长孙无忌",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "话音刚落，长孙无忌走进了殿内",
+   "pos": 0.281
+  },
+  {
+   "name": "牛黑子",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "看到一个满身风尘的大汉正站在路边接应。是牛黑子",
+   "pos": 0.468
+  }
+ ],
+ "troops": [],
+ "events": [
+  {
+   "kind": "其他",
+   "target": "李世民",
+   "now": true,
+   "quote": "李世民躺在榻上，已经没了气息。",
+   "pos": 0.025
+  }
+ ],
+ "foreshadow": [
+  {
+   "quote": "这枚印信绝非简单的赏赐。李世民把它交给他，是让他去当一把刀",
+   "note": "利用私印在海东抗衡门阀",
+   "pos": 0.339
+  },
+  {
+   "quote": "除了咱们的海东军，那边还来了几波长安的监军",
+   "note": "营地中出现监军，潜伏危机",
+   "pos": 1.0
+  }
+ ]
+}

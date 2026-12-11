@@ -1,0 +1,104 @@
+{
+ "v": 1,
+ "n": 14,
+ "fp": "4b07fd5ec413",
+ "at": "2026-12-11 13:11",
+ "model": "gemini/gemma-4-31b-it",
+ "dropped": 0,
+ "total": 11,
+ "time": [],
+ "people": [
+  {
+   "name": "陆兴汉",
+   "present": true,
+   "status": "活",
+   "title": "队正",
+   "title_change": "无",
+   "quote": "陆兴汉站起身。把蓝皮账本塞进怀里内衬，贴着冰凉的皮肉。",
+   "pos": 0.244
+  },
+  {
+   "name": "牛黑子",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "牛黑子抱着折冲府配发的大铁锤蹲在门口。",
+   "pos": 0.035
+  },
+  {
+   "name": "老秦头",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "老秦头坐在角落里。手里握着把生了锈的挫刀",
+   "pos": 0.052
+  },
+  {
+   "name": "阿史那莫贺",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "阿史那莫贺从阴影里跨步进来。",
+   "pos": 0.155
+  },
+  {
+   "name": "崔砚",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "崔砚坐在旁边的小木凳上。手里握着个秃了毫的狼毫笔",
+   "pos": 0.211
+  },
+  {
+   "name": "账房",
+   "present": true,
+   "status": "死",
+   "title": "",
+   "title_change": "无",
+   "quote": "正是温简手下那个贴身账房。那厮脖子上缠着一条麻绳，舌头吐出老长",
+   "pos": 0.418
+  }
+ ],
+ "troops": [
+  {
+   "commander": "陆兴汉",
+   "count": 20,
+   "scope": "分队",
+   "reason": "无",
+   "quote": "二十个并州老兵哗啦拉栓上刀。跟着陆兴汉直奔西营角落",
+   "pos": 0.263
+  }
+ ],
+ "events": [
+  {
+   "kind": "其他",
+   "target": "偏仓",
+   "now": true,
+   "quote": "营外的偏仓忽然燃起熊熊大火。火舌舔舐着堆放的干草",
+   "pos": 0.896
+  },
+  {
+   "kind": "其他",
+   "target": "粮仓正门",
+   "now": true,
+   "quote": "一支通体漆黑、足有海碗粗的狼牙巨箭穿透夜空...直直钉穿了粮仓正门",
+   "pos": 0.985
+  }
+ ],
+ "foreshadow": [
+  {
+   "quote": "莫贺端详了一眼，没把东西交给随行的士兵。他悄悄将金牌塞进马鞍内衬",
+   "note": "莫贺私藏高句丽金牌",
+   "pos": 0.637
+  },
+  {
+   "quote": "记录了唐军在安市城下筑土山的每日换防时刻表，标注了高句丽北部耨萨",
+   "note": "唐军换防情报泄露",
+   "pos": 0.866
+  }
+ ]
+}

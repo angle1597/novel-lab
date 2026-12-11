@@ -1,0 +1,110 @@
+{
+ "v": 1,
+ "n": 320,
+ "fp": "c1e3847acdaa",
+ "at": "2026-12-11 13:21",
+ "model": "gemini#2/gemma-4-31b-it",
+ "dropped": 0,
+ "total": 11,
+ "time": [],
+ "people": [
+  {
+   "name": "陆兴汉",
+   "present": true,
+   "status": "活",
+   "title": "镇东大都护",
+   "title_change": "无",
+   "quote": "裴济在一旁拍了拍陆兴汉的肩膀...更是大唐的镇东大都护",
+   "pos": 0.81
+  },
+  {
+   "name": "陆承业",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "陆承业穿着一身崭新的圆领袍，腰间挂着玉带，正站在大门口迎宾。",
+   "pos": 0.132
+  },
+  {
+   "name": "牛黑子",
+   "present": true,
+   "status": "活",
+   "title": "亲卫头领",
+   "title_change": "无",
+   "quote": "黑子现在是亲卫头领了，老秦头有了自己的工坊",
+   "pos": 0.61
+  },
+  {
+   "name": "老秦头",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "老秦头盘腿坐在角落的石阶上，怀里紧紧揣着一把新造的连弩机关。",
+   "pos": 0.281
+  },
+  {
+   "name": "薛仁贵",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "薛仁贵被一群勋贵子弟围着敬酒，他面色如常。",
+   "pos": 0.329
+  },
+  {
+   "name": "文氏",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "文氏坐在高堂之上，正由裴济帮忙整理着大婚的礼服。",
+   "pos": 0.365
+  },
+  {
+   "name": "裴济",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "裴济在一旁拍了拍陆兴汉的肩膀，声音低沉而有力。",
+   "pos": 0.812
+  },
+  {
+   "name": "裴蘅",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "裴蘅一身大红嫁衣，由侍女扶着走入堂中。",
+   "pos": 0.436
+  }
+ ],
+ "troops": [
+  {
+   "commander": "陆兴汉",
+   "count": 5000,
+   "scope": "分队",
+   "reason": "无",
+   "quote": "特意调派随行参加婚礼的五千亲卫，此刻正驻守在洛阳新宅外。",
+   "pos": 0.989
+  }
+ ],
+ "events": [
+  {
+   "kind": "其他",
+   "target": "陆兴汉与裴蘅大婚",
+   "now": true,
+   "quote": "两人并排站定，在众人的注视下，三拜礼成。",
+   "pos": 0.45
+  }
+ ],
+ "foreshadow": [
+  {
+   "quote": "一名亲兵忽然急匆匆闯入，面色凝重。他递上一封密信，低声道：“将军，扶桑那边出事了。”",
+   "note": "扶桑突发意外",
+   "pos": 0.974
+  }
+ ]
+}

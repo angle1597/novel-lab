@@ -1,0 +1,76 @@
+{
+ "v": 1,
+ "n": 80,
+ "fp": "a594dedf6cb3",
+ "at": "2026-12-11 13:21",
+ "model": "gemini#2/gemma-4-31b-it",
+ "dropped": 1,
+ "total": 9,
+ "time": [],
+ "people": [
+  {
+   "name": "陆兴汉",
+   "present": true,
+   "status": "活",
+   "title": "都尉",
+   "title_change": "无",
+   "quote": "陆兴汉负手站在城垛旁，靴底踩着一层薄薄的、混着泥水的青砖。",
+   "pos": 0.022
+  },
+  {
+   "name": "裴蘅",
+   "present": true,
+   "status": "活",
+   "title": "医官",
+   "title_change": "无",
+   "quote": "她穿着一件利落的青色医官服，外面加了件厚实的棉袍，发髻束得紧紧的。",
+   "pos": 0.161
+  },
+  {
+   "name": "崔砚",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "崔砚小跑着上了城墙，额头上渗出了细密的汗珠，在冷风里冒着白烟。",
+   "pos": 0.454
+  },
+  {
+   "name": "牛黑子",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "牛黑子那魁梧的身影在人群中格外显眼。他一边嚼着干硬的胡饼",
+   "pos": 0.623
+  },
+  {
+   "name": "莫贺",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "莫贺带着他的突厥斥候队，像是一道灰色的闪电，在营帐与码头之间穿梭",
+   "pos": 0.64
+  }
+ ],
+ "troops": [],
+ "events": [],
+ "foreshadow": [
+  {
+   "quote": "郑景隆想看我断粮，不是一天两天了。",
+   "note": "郑景隆克扣军粮的敌意",
+   "pos": 0.242
+  },
+  {
+   "quote": "鸭绿水前方的沼泽有五里宽。……过河时马匹有四成会陷入泥坑",
+   "note": "过河时的地形损耗风险",
+   "pos": 0.824
+  },
+  {
+   "quote": "此时急报传来，敌军主力已在鸭绿水沿岸设伏。",
+   "note": "鸭绿水沿岸有敌军埋伏",
+   "pos": 0.996
+  }
+ ]
+}

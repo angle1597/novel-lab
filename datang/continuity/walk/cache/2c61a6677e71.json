@@ -1,0 +1,48 @@
+{
+ "v": 1,
+ "n": 304,
+ "fp": "2c61a6677e71",
+ "at": "2026-12-11 13:15",
+ "model": "gemini/gemma-4-31b-it",
+ "dropped": 0,
+ "total": 4,
+ "time": [
+  {
+   "quote": "八月的长安雨水连绵，修业坊这处老旧的官署屋顶渗水",
+   "reign": "贞观",
+   "year": 23,
+   "month": 8,
+   "now": true,
+   "pos": 0.028
+  }
+ ],
+ "people": [
+  {
+   "name": "陆兴汉",
+   "present": true,
+   "status": "活",
+   "title": "都护",
+   "title_change": "无",
+   "quote": "陆兴汉站在一旁，手里捏着自己削尖的炭条",
+   "pos": 0.125
+  },
+  {
+   "name": "老秦头",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "老秦头那双布满裂纹、像老树皮一样的手",
+   "pos": 0.006
+  }
+ ],
+ "troops": [],
+ "events": [],
+ "foreshadow": [
+  {
+   "quote": "那我就跟他在全朝大臣面前，把郑家三十年来的每一笔血债都盘个清清楚楚！",
+   "note": "朝堂清算郑景隆与郑氏",
+   "pos": 0.825
+  }
+ ]
+}

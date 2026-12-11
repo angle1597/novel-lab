@@ -1,0 +1,110 @@
+{
+ "v": 1,
+ "n": 284,
+ "fp": "eb239f8c1211",
+ "at": "2026-12-11 13:28",
+ "model": "gemini#2/gemma-4-31b-it",
+ "dropped": 0,
+ "total": 11,
+ "time": [],
+ "people": [
+  {
+   "name": "陆兴汉",
+   "present": true,
+   "status": "活",
+   "title": "大唐行军副总管",
+   "title_change": "无",
+   "quote": "大唐行军副总管陆兴汉，奉旨受降。",
+   "pos": 0.108
+  },
+  {
+   "name": "李勣",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "李勣按着腰间佩刀，冷哼了一声。",
+   "pos": 0.185
+  },
+  {
+   "name": "孝德天皇",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "孝德天皇身躯微颤，向前挪了半步。",
+   "pos": 0.137
+  },
+  {
+   "name": "中大兄皇子",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "中大兄皇子跨前一步，挡在孝德天皇身前。",
+   "pos": 0.164
+  },
+  {
+   "name": "薛仁贵",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "薛仁贵的声音冷冽如霜。",
+   "pos": 0.349
+  },
+  {
+   "name": "牛黑子",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "陆兴汉接过铜镜，随手递给身后的牛黑子。",
+   "pos": 0.442
+  },
+  {
+   "name": "老卒",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "一个满脸灰土的老卒正蹲在墙根下",
+   "pos": 0.599
+  },
+  {
+   "name": "亲兵",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "一个亲兵匆匆跑上前来，神色慌张。",
+   "pos": 0.951
+  }
+ ],
+ "troops": [
+  {
+   "commander": "薛仁贵",
+   "count": 42,
+   "scope": "分队",
+   "reason": "战损",
+   "quote": "昨夜登城的有十二人，守受降台的三十人",
+   "pos": 0.517
+  }
+ ],
+ "events": [
+  {
+   "kind": "受降",
+   "target": "扶桑",
+   "now": true,
+   "quote": "随着盟约签署，难波港的关税、盐铁专营权及海路管辖权，悉数归于大唐都督府名下。",
+   "pos": 0.493
+  }
+ ],
+ "foreshadow": [
+  {
+   "quote": "带了宫里最新的敕令，指名要您亲启。",
+   "note": "宫中急令提前到达",
+   "pos": 0.981
+  }
+ ]
+}
