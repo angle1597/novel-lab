@@ -222,10 +222,7 @@ def parse_time(bk, x):
         if m:
             y = cn_num(m.group(2)); mo = cn_num(m.group(3)) if m.group(3) else 0
             if y: return (eras[m.group(1)] + y) * 13 + (mo or 0), bool(mo)
-    try:
-        era = str(x.get("reign") or ""); y = int(x.get("year") or 0); mo = int(x.get("month") or 0)
-    except (TypeError, ValueError): return None
-    if era in eras and y: return (eras[era] + y) * 13 + mo, bool(mo)
+    # 12-11 19:10：原句没写出“年号+年”就不记账。只写“八月”“正月初”的句子，模型常把年份猜回上一年，造成成批假“时间倒流”。
     return None
 
 def tstr(t): return f"{t // 13}年{t % 13}月" if t % 13 else f"{t // 13}年"
@@ -265,6 +262,9 @@ def walk(bk, recs):
             if not nm or tier is None: continue
             chg = str(p.get("title_change", ""))
             if chg == "贬": rank[nm] = (tier, n, p.get("quote", ""), p.get("title")); continue
+            tt = re.sub(r"\s+", "", str(p.get("title") or "")); tt = tt.rsplit("府", 1)[1] if "府" in tt[:-1] else tt
+            if nm in rank and tier <= rank[nm][0] - 2 and tt and tt not in re.sub(r"\s+", "", str(p.get("quote") or "")):
+                continue   # 12-11 19:10：原句里根本没有这个官名（模型张冠李戴），不算倒退，也不记账
             if nm in rank and tier <= rank[nm][0] - 2:
                 o = rank[nm]; C("官职倒退", n, p.get("quote"), o[1], o[2], f"{nm}第{o[1]}章已是{o[3]}，第{n}章称作/授{p.get('title')}，无贬职交代")
                 continue
