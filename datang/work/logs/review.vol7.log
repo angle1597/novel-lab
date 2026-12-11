@@ -2547,3 +2547,63 @@
 [12-11 18:08:51] 模型 rv280_cmp1 → gemini/gemini-3.6-flash finish=STOP
 [12-11 18:08:51] 第280章 压缩稿被输出门拦下：出现禁用词：算盘
 [12-11 18:08:51] 第280章 评分9 字数3935→3841 已修；重复啰嗦：本章将同一场谈判场景重复写了两遍，先概括后详述，严重啰嗦（本章通顺分4；字数过多：3935字，删过场与重复，压到3800以内
+[12-11 18:29:02] ===== 待修队列 第253章 第1次（完整复核）：连贯性审查（提前写死、通顺）｜原队列：复核后质检仍未过：对白：引号外出现第一/二人称3句（如：苏我赤狛坐在营帐正中。｜再利用假情报说南边的筑紫港已经被我们的人控
+[12-11 18:29:03] 模型 rv253_j0 → gemini#2/gemini-3.5-flash-lite finish=STOP
+[12-11 18:40:39] 第253章 质检第1轮未过：['对白：引号外出现第一/二人称3句（如：苏我赤狛坐在营帐正中。｜再利用假情报说南边的筑紫港已经被我们的人控制），多半是漏了引号的对白，补上全角“”']
+[12-11 18:40:42] 模型 rq253_p0_0_j0 → gemini#2/gemini-3.5-flash-lite finish=STOP
+[12-11 18:40:51] 模型 rq253_qt0_0_j0 → gemini#2/gemini-3.5-flash-lite finish=STOP
+[12-11 18:40:52] 模型 rq253_qt0_12_j0 → gemini#2/gemini-3.5-flash-lite finish=STOP
+[12-11 18:40:53] 模型 rq253_qt0_24_j0 → gemini/gemini-3.5-flash-lite finish=STOP
+[12-11 18:40:54] 模型 rq253_qt0_36_j0 → gemini/gemini-3.5-flash-lite finish=STOP
+[12-11 18:41:06] 模型 rq253_qt0_48_j0 → gemini/gemini-flash-lite-latest finish=STOP
+[12-11 18:41:07] 模型 rq253_qt0_60_j0 → gemini/gemini-flash-lite-latest finish=STOP
+[12-11 18:41:08] 模型 rq253_qt0_72_j0 → gemini/gemini-flash-lite-latest finish=STOP
+[12-11 18:41:09] 模型 rq253_qt0_84_j0 → gemini/gemini-flash-lite-latest finish=STOP
+[12-11 18:41:10] 模型 rq253_qt0_96_j0 → gemini/gemini-flash-lite-latest finish=STOP
+[12-11 18:41:11] 模型 rq253_qt0_108_j0 → gemini/gemini-flash-lite-latest finish=STOP
+[12-11 18:41:12] 模型 rq253_qt0_120_j0 → gemini/gemini-flash-lite-latest finish=STOP
+[12-11 18:41:13] 模型 rq253_qt0_132_j0 → gemini/gemini-flash-lite-latest finish=STOP
+[12-11 18:41:14] 模型 rq253_qt0_144_j0 → gemini/gemini-flash-lite-latest finish=STOP
+[12-11 18:41:15] 模型 rq253_qt0_156_j0 → gemini/gemini-flash-lite-latest finish=STOP
+[12-11 18:41:16] 模型 rq253_qt0_168_j0 → gemini/gemini-flash-lite-latest finish=STOP
+[12-11 18:42:47] 模型 rq253_qt0_180_j0 → gemini#2/gemma-4-31b-it finish=STOP
+[12-11 18:42:49] 模型 rq253_qt0_192_j0 → gemini#2/gemini-3.5-flash-lite finish=STOP
+[12-11 18:42:49] 第253章 质检第2轮未过：['对白：引号外出现第一/二人称3句（如：苏我赤狛坐在营帐正中。｜再利用假情报说南边的筑紫港已经被我们的人控制），多半是漏了引号的对白，补上全角“”']
+[12-11 18:42:49] 模型 rq253_p1_0_j0 → gemini#2/gemini-3.5-flash-lite finish=STOP
+[12-11 18:42:51] 模型 rq253_qt1_0_j0 → gemini#2/gemini-3.5-flash-lite finish=STOP
+[12-11 18:42:52] 模型 rq253_qt1_12_j0 → gemini/gemini-3.5-flash-lite finish=STOP
+[12-11 18:42:53] 模型 rq253_qt1_24_j0 → gemini/gemini-3.5-flash-lite finish=STOP
+[12-11 18:42:54] 模型 rq253_qt1_36_j0 → gemini/gemini-3.5-flash-lite finish=STOP
+[12-11 18:42:58] 模型 rq253_qt1_48_j0 → gemini#2/gemini-flash-lite-latest finish=STOP
+[12-11 18:43:00] 模型 rq253_qt1_60_j0 → gemini/gemini-flash-lite-latest finish=STOP
+[12-11 18:43:01] 模型 rq253_qt1_72_j0 → gemini/gemini-flash-lite-latest finish=STOP
+[12-11 18:43:02] 模型 rq253_qt1_84_j0 → gemini/gemini-flash-lite-latest finish=STOP
+[12-11 18:45:25] 模型 rq253_qt1_96_j0 → gemini#2/gemma-4-31b-it finish=STOP
+[12-11 18:45:26] 模型 rq253_qt1_108_j0 → gemini#2/gemini-3.5-flash-lite finish=STOP
+[12-11 18:45:28] 模型 rq253_qt1_120_j0 → gemini#2/gemini-3.5-flash-lite finish=STOP
+[12-11 18:45:29] 模型 rq253_qt1_132_j0 → gemini/gemini-3.5-flash-lite finish=STOP
+[12-11 18:45:30] 模型 rq253_qt1_144_j0 → gemini/gemini-3.5-flash-lite finish=STOP
+[12-11 18:45:32] 模型 rq253_qt1_156_j0 → gemini/gemini-3.5-flash-lite finish=STOP
+[12-11 18:45:33] 模型 rq253_qt1_168_j0 → gemini/gemini-3.5-flash-lite finish=STOP
+[12-11 18:47:40] 模型 rq253_qt1_180_j0 → gemini/gemma-4-31b-it finish=STOP
+[12-11 18:47:49] 模型 rq253_qt1_192_j0 → gemini/gemini-3.5-flash-lite finish=STOP
+[12-11 18:47:49] 第253章 质检第3轮未过：['对白：引号外出现第一/二人称3句（如：苏我赤狛坐在营帐正中。｜再利用假情报说南边的筑紫港已经被我们的人控制），多半是漏了引号的对白，补上全角“”']
+[12-11 18:47:50] 模型 rq253_p2_0_j0 → gemini/gemini-3.5-flash-lite finish=STOP
+[12-11 18:47:50] 模型 rq253_qt2_0_j0 → gemini/gemini-3.5-flash-lite finish=STOP
+[12-11 18:47:51] 模型 rq253_qt2_12_j0 → gemini/gemini-3.5-flash-lite finish=STOP
+[12-11 18:48:02] 模型 rq253_qt2_24_j0 → gemini#2/gemini-flash-lite-latest finish=STOP
+[12-11 18:50:53] 模型 rq253_qt2_36_j0 → gemini#2/gemma-4-26b-a4b-it finish=STOP
+[12-11 18:51:03] 模型 rq253_qt2_48_j0 → gemini#2/gemini-3.5-flash-lite finish=STOP
+[12-11 18:51:06] 模型 rq253_qt2_60_j0 → gemini/gemini-3.5-flash-lite finish=STOP
+[12-11 18:51:07] 模型 rq253_qt2_72_j0 → gemini/gemini-3.5-flash-lite finish=STOP
+[12-11 18:51:15] 模型 rq253_qt2_84_j0 → gemini/gemini-3.5-flash-lite finish=STOP
+[12-11 18:51:16] 模型 rq253_qt2_96_j0 → gemini/gemini-3.5-flash-lite finish=STOP
+[12-11 18:51:21] 模型 rq253_qt2_108_j0 → gemini#2/gemini-flash-lite-latest finish=STOP
+[12-11 18:51:29] 模型 rq253_qt2_120_j0 → gemini#2/gemini-flash-lite-latest finish=STOP
+[12-11 18:51:30] 模型 rq253_qt2_132_j0 → gemini#2/gemini-flash-lite-latest finish=STOP
+[12-11 18:51:38] 模型 rq253_qt2_144_j0 → gemini/gemini-flash-lite-latest finish=STOP
+[12-11 18:51:48] 模型 rq253_qt2_156_j0 → gemini/gemini-flash-lite-latest finish=STOP
+[12-11 18:51:53] 模型 rq253_qt2_168_j0 → gemini/gemini-flash-lite-latest finish=STOP
+[12-11 18:55:42] 模型 rq253_qt2_180_j0 → gemini#2/gemma-4-26b-a4b-it finish=STOP
+[12-11 18:55:43] 模型 rq253_qt2_192_j0 → gemini#2/gemini-3.5-flash-lite finish=STOP
+[12-11 18:55:43] 第253章 评分9 字数3480→3512 已修；亲信在第253章写死，但细纲第268章仍要他出场，以细纲为准；前后句不接：叙述风格突然变为大纲式总结，与前后场景严重脱节。（本章通顺分6）；指代不清：逻辑矛盾，前文是焚林诱敌，此处突然变为掩护撤离且称其为残部。（本章通顺；引号外出现第一/二人称3句（如：苏我赤狛坐在营帐正中。｜再利用假情报说南边的筑紫
