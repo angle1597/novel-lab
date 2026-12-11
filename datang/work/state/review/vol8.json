@@ -771,11 +771,11 @@
   "index": 88
  },
  "312": {
-  "score": 9,
+  "score": 10,
   "chars_before": 3615,
   "issues": [],
   "fixed": false,
-  "at": "2026-12-11 10:11",
+  "at": "2026-12-11 18:00",
   "qc_ok": true,
   "qc_left": "",
   "index": 92
