@@ -388,5 +388,11 @@
   "note": "第319章 监工换族重写修稿队列：已修",
   "at": "2026-12-10 01:16",
   "prefer": "groq,zai,modelscope"
+ },
+ "datang:270": {
+  "fixed": false,
+  "note": "审稿 JSON 失败",
+  "at": "2026-12-11 09:53",
+  "prefer": "groq,zai,modelscope"
  }
 }
