@@ -1,1 +1,10 @@
-{}
+{
+ "datang:305": {
+  "book": "datang",
+  "n": 305,
+  "kind": "repair",
+  "vol": 8,
+  "prefer": "groq,zai,modelscope",
+  "at": "2026-12-11 10:18"
+ }
+}

@@ -70,6 +70,13 @@
     "prefer": "groq,zai,modelscope",
     "released_at": "2026-12-11 09:53",
     "why": "换族重写仍未过：审稿 JSON 失败"
+   },
+   "305": {
+    "stage": "alt_requested",
+    "at": 1796955523.4562092,
+    "kind": "repair",
+    "vol": 8,
+    "prefer": "groq,zai,modelscope"
    }
   },
   "wuye": {
@@ -1033,5 +1040,5 @@
   149663638156,
   149663638675
  ],
- "updated_bj": "2026-12-11 10:02"
+ "updated_bj": "2026-12-11 10:18"
 }
