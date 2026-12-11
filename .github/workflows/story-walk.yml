@@ -40,6 +40,7 @@ jobs:
       go: ${{ steps.g.outputs.go }}
     steps:
       - uses: actions/checkout@v4
+        with: {fetch-depth: 50}
       - id: g
         env: {GH_TOKEN: "${{ github.token }}"}
         run: |
@@ -48,7 +49,11 @@ jobs:
             # 定时只做“修完再走一遍”：有 LOOP 标记、修稿车道空闲才走
             if [ ! -f "$BOOK/continuity/walk/LOOP" ]; then echo "go=0" >> "$GITHUB_OUTPUT"; echo "- 无 LOOP 标记，不走" >> "$GITHUB_STEP_SUMMARY"; exit 0; fi
             RR=$(gh run list -w datang-main.yml --json status -q '[.[]|select(.status=="in_progress" or .status=="queued")]|length')
-            if [ "$RR" != "0" ]; then echo "go=0" >> "$GITHUB_OUTPUT"; echo "- 修稿车道还在跑，下个整点再看" >> "$GITHUB_STEP_SUMMARY"; exit 0; fi
+            # 12-11 修：datang-main 会连轴续跑（fix1 每轮 5 小时），只等空闲会让走查饿死（12-10 23:52 后一遍没走）。
+            # 上次完整走查超过 3 小时就不等了，修稿边跑边走（safe_push 处理并发提交，下一遍按指纹重抽改过的章）。
+            LAST=$(git log -1 --format=%ct -- "$BOOK/continuity/walk_report.md" 2>/dev/null || echo 0); AGE=$(( ($(date +%s) - ${LAST:-0}) / 60 ))
+            if [ "$RR" != "0" ] && [ "$AGE" -lt 180 ]; then echo "go=0" >> "$GITHUB_OUTPUT"; echo "- 修稿车道还在跑，上次走查 ${AGE} 分钟前，下个整点再看" >> "$GITHUB_STEP_SUMMARY"; exit 0; fi
+            [ "$RR" != "0" ] && echo "- 修稿车道在跑，但上次走查已 ${AGE} 分钟，照走" >> "$GITHUB_STEP_SUMMARY"
           fi
           echo "go=1" >> "$GITHUB_OUTPUT"
           echo "- book=$BOOK mode=$MODE chain=$CHAIN" >> "$GITHUB_STEP_SUMMARY"
