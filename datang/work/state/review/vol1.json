@@ -22,18 +22,20 @@
     "how": "改为“感叹泥泞艰辛”"
    }
   ],
-  "fixed": false,
-  "at": "2026-12-11 16:53",
+  "fixed": true,
+  "at": "2026-12-11 18:28",
   "surgical": {
    "fixed": 3,
    "failed": 0,
    "patches": [
-    "work/review/patches/001-1211-170005.diff",
-    "work/review/patches/001-1211-170403.diff",
-    "work/review/patches/001-1211-171224.diff"
+    "work/review/patches/001-1211-183624.diff",
+    "work/review/patches/001-1211-184456.diff",
+    "work/review/patches/001-1211-185031.diff"
    ]
   },
-  "continuity": "连贯性修稿未采用",
+  "chars_after": 3770,
+  "deai": null,
+  "continuity": "已按连贯性问题单修",
   "qc_ok": true,
   "qc_left": "",
   "index": 94
