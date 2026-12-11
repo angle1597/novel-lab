@@ -2498,3 +2498,39 @@
 [12-11 17:44:53] ===== 待修队列 第269章 第1次（完整复核）：连贯对账：官职倒退：第249章“陆兴汉没去捡。他看着手指上沾满的黑色碳粉，指甲缝里嵌着一道洗不掉的划痕。”与第269章“阿史那莫贺压低声音提醒道：‘副总管，路不
 [12-11 17:44:53] 模型 rv269_j0 → gemini#2/gemini-3.5-flash-lite finish=STOP
 [12-11 17:44:53] 第269章 评分10 字数3501 通过；
+[12-11 17:44:56] ===== 待修队列 第270章 第1次（完整复核）：连贯对账：官职倒退：第249章“陆兴汉没去捡。他看着手指上沾满的黑色碳粉，指甲缝里嵌着一道洗不掉的划痕。”与第270章“陆兴汉跨过门槛，踩着泥泞走到广场正中”矛
+[12-11 17:44:57] 模型 rv270_j0 → gemini#2/gemini-3.5-flash-lite finish=STOP
+[12-11 17:44:57] 第270章 质检第1轮未过：['对白：引号外出现第一/二人称6句（如：广场西北角的走廊下，几十名苏我氏的亲信死士正｜苏我氏的一名残部首领被薛仁贵像拧破麻袋一样从），多半是漏了引号的对白，补上全角“”']
+[12-11 17:44:58] 模型 rq270_p0_0_j0 → gemini#2/gemini-3.5-flash-lite finish=STOP
+[12-11 17:44:59] 模型 rq270_qt0_0_j0 → gemini#2/gemini-3.5-flash-lite finish=STOP
+[12-11 17:45:01] 模型 rq270_qt0_12_j0 → gemini/gemini-3.5-flash-lite finish=STOP
+[12-11 17:45:02] 模型 rq270_qt0_24_j0 → gemini/gemini-3.5-flash-lite finish=STOP
+[12-11 17:49:42] 模型 rq270_qt0_36_j0 → gemini#2/gemini-flash-lite-latest finish=STOP
+[12-11 17:49:43] 模型 rq270_qt0_48_j0 → gemini#2/gemini-3.5-flash-lite finish=STOP
+[12-11 17:49:45] 模型 rq270_qt0_60_j0 → gemini/gemini-3.5-flash-lite finish=STOP
+[12-11 17:49:46] 模型 rq270_qt0_72_j0 → gemini/gemini-3.5-flash-lite finish=STOP
+[12-11 17:49:47] 模型 rq270_qt0_84_j0 → gemini/gemini-3.5-flash-lite finish=STOP
+[12-11 17:49:49] 模型 rq270_qt0_96_j0 → gemini/gemini-3.5-flash-lite finish=STOP
+[12-11 17:49:49] 第270章 质检第2轮未过：['对白：引号外出现第一/二人称6句（如：广场西北角的走廊下，几十名苏我氏的亲信死士正｜苏我氏的一名残部首领被薛仁贵像拧破麻袋一样从），多半是漏了引号的对白，补上全角“”']
+[12-11 17:49:49] 模型 rq270_p1_0_j0 → gemini/gemini-3.5-flash-lite finish=STOP
+[12-11 17:49:50] 模型 rq270_qt1_0_j0 → gemini/gemini-3.5-flash-lite finish=STOP
+[12-11 17:49:52] 模型 rq270_qt1_12_j0 → gemini/gemini-3.5-flash-lite finish=STOP
+[12-11 17:49:53] 模型 rq270_qt1_24_j0 → gemini/gemini-3.5-flash-lite finish=STOP
+[12-11 17:49:54] 模型 rq270_qt1_36_j0 → gemini/gemini-3.5-flash-lite finish=STOP
+[12-11 17:49:55] 模型 rq270_qt1_48_j0 → gemini/gemini-3.5-flash-lite finish=STOP
+[12-11 17:49:59] 模型 rq270_qt1_60_j0 → gemini#2/gemini-flash-lite-latest finish=STOP
+[12-11 17:50:01] 模型 rq270_qt1_72_j0 → gemini/gemini-flash-lite-latest finish=STOP
+[12-11 17:51:36] 模型 rq270_qt1_84_j0 → gemini#2/gemma-4-31b-it finish=STOP
+[12-11 17:51:37] 模型 rq270_qt1_96_j0 → gemini#2/gemini-3.5-flash-lite finish=STOP
+[12-11 17:51:37] 第270章 质检第3轮未过：['对白：引号外出现第一/二人称6句（如：广场西北角的走廊下，几十名苏我氏的亲信死士正｜苏我氏的一名残部首领被薛仁贵像拧破麻袋一样从），多半是漏了引号的对白，补上全角“”']
+[12-11 17:51:38] 模型 rq270_p2_0_j0 → gemini#2/gemini-3.5-flash-lite finish=STOP
+[12-11 17:51:39] 模型 rq270_qt2_0_j0 → gemini#2/gemini-3.5-flash-lite finish=STOP
+[12-11 17:51:40] 模型 rq270_qt2_12_j0 → gemini#2/gemini-3.5-flash-lite finish=STOP
+[12-11 17:51:41] 模型 rq270_qt2_24_j0 → gemini#2/gemini-3.5-flash-lite finish=STOP
+[12-11 17:51:44] 模型 rq270_qt2_36_j0 → gemini/gemini-3.5-flash-lite finish=STOP
+[12-11 17:51:47] 模型 rq270_qt2_48_j0 → gemini#2/gemini-3.1-flash-lite finish=STOP
+[12-11 17:53:05] 模型 rq270_qt2_60_j0 → gemini/gemma-4-31b-it finish=STOP
+[12-11 17:54:45] 模型 rq270_qt2_72_j0 → gemini/gemma-4-31b-it finish=STOP
+[12-11 17:54:46] 模型 rq270_qt2_84_j0 → gemini#2/gemini-3.5-flash-lite finish=STOP
+[12-11 17:54:47] 模型 rq270_qt2_96_j0 → gemini#2/gemini-3.5-flash-lite finish=STOP
+[12-11 17:54:48] 第270章 评分10 字数3167 修稿未采用；引号外出现第一/二人称6句（如：广场西北角的走廊下，几十名苏我氏的亲信死士正｜苏
