@@ -97,11 +97,13 @@
     "prefer": "groq,zai,modelscope"
    },
    "282": {
-    "stage": "alt_requested",
+    "stage": "released",
     "at": 1797004058.2727985,
     "kind": "repair",
     "vol": 7,
-    "prefer": "groq,zai,modelscope"
+    "prefer": "groq,zai,modelscope",
+    "released_at": "2026-12-12 03:07",
+    "why": "申请换族后 3 小时没人做"
    }
   },
   "wuye": {
@@ -1065,5 +1067,5 @@
   150158156520,
   150199442617
  ],
- "updated_bj": "2026-12-12 02:21"
+ "updated_bj": "2026-12-12 03:07"
 }

@@ -1396,3 +1396,8 @@
 {"at": "2026-12-12 02:21", "rule": "R7 额度用尽→切下一个免费源", "fact": "groq/openai/gpt-oss-120b groq 日额度/余额（datang-main.yml run 48834290996）", "action": "记 quota.json，到 2026-12-12 02:31 前所有 run 跳过", "result": ""}
 {"at": "2026-12-12 02:21", "rule": "R7 额度用尽→切下一个免费源", "fact": "groq/qwen/qwen3.8-27b groq 日额度/余额（datang-main.yml run 48834290996）", "action": "记 quota.json，到 2026-12-12 02:58 前所有 run 跳过", "result": ""}
 {"at": "2026-12-12 02:21", "rule": "R7 额度用尽→切下一个免费源", "fact": "groq/openai/gpt-oss-120b groq 日额度/余额（datang-main.yml run 48834290996）", "action": "记 quota.json，到 2026-12-12 02:34 前所有 run 跳过", "result": ""}
+{"at": "2026-12-12 03:07", "rule": "R3 换族仍不过→放行", "fact": "datang 第282章 申请换族后 3 小时没人做", "action": "写入监工放行清单，下一章继续", "result": "已放行"}
+{"at": "2026-12-12 03:07", "rule": "R0 STOP", "fact": "wuye/STOP 存在", "action": "卡章也不处理", "result": ""}
+{"at": "2026-12-12 03:07", "rule": "R0 STOP", "fact": "wuye/STOP 存在", "action": "跳过", "result": ""}
+{"at": "2026-12-12 03:07", "rule": "R0 STOP", "fact": "qiusheng/STOP 存在", "action": "跳过", "result": ""}
+{"at": "2026-12-12 03:07", "rule": "R6 车道忙", "fact": "datang-main.yml 有 1 个 run 在跑/排队", "action": "不派", "result": "缺章0、待修可修2、未复核卷[]"}
