@@ -2408,3 +2408,30 @@
 [12-11 17:11:14] 模型 rq255_qt2_24_j0 → gemini/gemini-3.5-flash-lite finish=STOP
 [12-11 17:11:15] 模型 rq255_qt2_36_j0 → gemini/gemini-3.5-flash-lite finish=STOP
 [12-11 17:11:16] 第255章 评分10 字数3323 修稿未采用；引号外出现第一/二人称4句（如：陆大人，您的棋盘布得太快了。｜苏我赤狛的伏兵被分
+[12-11 17:11:17] ===== 待修队列 第257章 第2次（完整复核）：复核后质检仍未过：对白：引号外出现第一/二人称6句（如：平日里只能在苏我赤狛这等大豪族面前低头，帮着｜按照苏我赤狛的人数，对方的库存撑死只能撑五天），多半是漏了
+[12-11 17:11:54] 模型 rv257_j0 → gemini#2/gemini-3.1-flash-lite finish=STOP
+[12-11 17:20:39] 第257章 质检第1轮未过：['对白：引号外出现第一/二人称6句（如：平日里只能在苏我赤狛这等大豪族面前低头，帮着｜按照苏我赤狛的人数，对方的库存撑死只能撑五天），多半是漏了引号的对白，补上全角“”']
+[12-11 17:20:45] 模型 rq257_p0_0_j0 → gemini#2/gemini-3.1-flash-lite finish=STOP
+[12-11 17:20:52] 模型 rq257_qt0_0_j0 → gemini#2/gemini-3.1-flash-lite finish=STOP
+[12-11 17:21:55] 模型 rq257_qt0_12_j0 → gemini/gemini-3.1-flash-lite finish=STOP
+[12-11 17:22:04] 模型 rq257_qt0_24_j0 → gemini/gemini-3.1-flash-lite finish=STOP
+[12-11 17:22:23] 模型 rq257_qt0_36_j0 → gemini/gemini-3.1-flash-lite finish=STOP
+[12-11 17:22:25] 模型 rq257_qt0_48_j0 → gemini/gemini-3.5-flash-lite finish=STOP
+[12-11 17:22:26] 模型 rq257_qt0_60_j0 → gemini/gemini-3.5-flash-lite finish=STOP
+[12-11 17:22:26] 第257章 质检第2轮未过：['对白：引号外出现第一/二人称6句（如：平日里只能在苏我赤狛这等大豪族面前低头，帮着｜按照苏我赤狛的人数，对方的库存撑死只能撑五天），多半是漏了引号的对白，补上全角“”']
+[12-11 17:22:30] 模型 rq257_p1_0_j0 → gemini/gemini-3.5-flash-lite finish=STOP
+[12-11 17:23:07] 模型 rq257_qt1_0_j0 → gemini#2/gemini-3.1-flash-lite finish=STOP
+[12-11 17:23:57] 模型 rq257_qt1_12_j0 → gemini/gemini-3.1-flash-lite-preview finish=STOP
+[12-11 17:24:03] 模型 rq257_qt1_24_j0 → gemini#2/gemini-3.5-flash-lite finish=STOP
+[12-11 17:24:10] 模型 rq257_qt1_36_j0 → gemini#2/gemini-flash-lite-latest finish=STOP
+[12-11 17:24:16] 模型 rq257_qt1_48_j0 → gemini/gemini-flash-lite-latest finish=STOP
+[12-11 17:24:17] 模型 rq257_qt1_60_j0 → gemini/gemini-flash-lite-latest finish=STOP
+[12-11 17:24:17] 第257章 质检第3轮未过：['对白：引号外出现第一/二人称6句（如：平日里只能在苏我赤狛这等大豪族面前低头，帮着｜按照苏我赤狛的人数，对方的库存撑死只能撑五天），多半是漏了引号的对白，补上全角“”']
+[12-11 17:24:21] 模型 rq257_p2_0_j0 → gemini/gemini-flash-lite-latest finish=STOP
+[12-11 17:25:54] 模型 rq257_qt2_0_j0 → gemini#2/gemma-4-31b-it finish=STOP
+[12-11 17:25:55] 模型 rq257_qt2_12_j0 → gemini#2/gemini-3.5-flash-lite finish=STOP
+[12-11 17:25:57] 模型 rq257_qt2_24_j0 → gemini#2/gemini-3.5-flash-lite finish=STOP
+[12-11 17:25:58] 模型 rq257_qt2_36_j0 → gemini#2/gemini-3.5-flash-lite finish=STOP
+[12-11 17:26:00] 模型 rq257_qt2_48_j0 → gemini#2/gemini-3.5-flash-lite finish=STOP
+[12-11 17:26:04] 模型 rq257_qt2_60_j0 → gemini/gemini-3.5-flash-lite finish=STOP
+[12-11 17:26:04] 第257章 评分9 字数3141→3142 已修；引号外出现第一/二人称6句（如：平日里只能在苏我赤狛这等大豪族面前低头，帮着｜按；部分描写略带AI惯用的辞藻堆砌，如“眼中爆发出疯狂的希望”和“利益与恐惧交织的光
