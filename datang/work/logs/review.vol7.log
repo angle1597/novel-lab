@@ -2204,3 +2204,24 @@
 [12-11 16:22:09] 模型 rq253_qt2_180_j0 → gemini/gemini-3.5-flash-lite finish=STOP
 [12-11 16:22:10] 模型 rq253_qt2_192_j0 → gemini/gemini-3.5-flash-lite finish=STOP
 [12-11 16:22:10] 第253章 评分3 字数3649→3482 已修；亲信在第253章写死，但细纲第268章仍要他出场，以细纲为准；重复啰嗦：与后文“陆兴汉在滩头厉声指挥”高度重复（本章通顺分6）；指代不清：地点在指挥所内但行为却在滩头，前后矛盾（本章通顺分6）；前后句不接：文风突然变为大纲式概括，与前文叙事不接（本章通顺分6）
+[12-11 16:22:12] ===== 待修队列 第255章 第1次（完整复核）：连贯对账：官职倒退：第249章“陆兴汉没去捡。他看着手指上沾满的黑色碳粉，指甲缝里嵌着一道洗不掉的划痕。”与第255章“报！副总管！在清理俘虏时，抓到了苏我赤狛
+[12-11 16:22:14] 模型 rv255_j0 → gemini/gemini-3.5-flash-lite finish=STOP
+[12-11 16:22:14] 第255章 质检第1轮未过：['对白：引号外出现第一/二人称4句（如：陆大人，您的棋盘布得太快了。｜苏我赤狛的伏兵被分成了三块。），多半是漏了引号的对白，补上全角“”']
+[12-11 16:22:15] 模型 rq255_p0_0_j0 → gemini/gemini-3.5-flash-lite finish=STOP
+[12-11 16:22:17] 模型 rq255_qt0_0_j0 → gemini/gemini-3.5-flash-lite finish=STOP
+[12-11 16:22:22] 模型 rq255_qt0_12_j0 → gemini#2/gemini-3.1-flash-lite finish=STOP
+[12-11 16:22:24] 模型 rq255_qt0_24_j0 → gemini#2/gemini-3.1-flash-lite finish=STOP
+[12-11 16:22:30] 模型 rq255_qt0_36_j0 → gemini#2/gemini-3.1-flash-lite finish=STOP
+[12-11 16:22:31] 第255章 质检第2轮未过：['对白：引号外出现第一/二人称4句（如：陆大人，您的棋盘布得太快了。｜苏我赤狛的伏兵被分成了三块。），多半是漏了引号的对白，补上全角“”']
+[12-11 16:22:54] 模型 rq255_p1_0_j0 → gemini#2/gemini-3.1-flash-lite finish=STOP
+[12-11 16:22:58] 模型 rq255_qt1_0_j0 → gemini#2/gemini-3.1-flash-lite finish=STOP
+[12-11 16:23:48] 模型 rq255_qt1_12_j0 → gemini#2/gemini-3.1-flash-lite finish=STOP
+[12-11 16:23:50] 模型 rq255_qt1_24_j0 → gemini#2/gemini-3.5-flash-lite finish=STOP
+[12-11 16:23:51] 模型 rq255_qt1_36_j0 → gemini#2/gemini-3.5-flash-lite finish=STOP
+[12-11 16:23:52] 第255章 质检第3轮未过：['对白：引号外出现第一/二人称4句（如：陆大人，您的棋盘布得太快了。｜苏我赤狛的伏兵被分成了三块。），多半是漏了引号的对白，补上全角“”']
+[12-11 16:23:54] 模型 rq255_p2_0_j0 → gemini#2/gemini-3.5-flash-lite finish=STOP
+[12-11 16:23:55] 模型 rq255_qt2_0_j0 → gemini#2/gemini-3.5-flash-lite finish=STOP
+[12-11 16:23:57] 模型 rq255_qt2_12_j0 → gemini#2/gemini-3.5-flash-lite finish=STOP
+[12-11 16:23:59] 模型 rq255_qt2_24_j0 → gemini#2/gemini-3.5-flash-lite finish=STOP
+[12-11 16:24:01] 模型 rq255_qt2_36_j0 → gemini#2/gemini-3.5-flash-lite finish=STOP
+[12-11 16:24:01] 第255章 评分9 字数3323 修稿未采用；引号外出现第一/二人称4句（如：陆大人，您的棋盘布得太快了。｜苏我赤狛的伏兵被分
