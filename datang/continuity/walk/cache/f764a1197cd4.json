@@ -1,0 +1,67 @@
+{
+ "v": 1,
+ "n": 204,
+ "fp": "f764a1197cd4",
+ "at": "2026-12-12 04:53",
+ "model": "gemini#2/gemini-3.5-flash-lite",
+ "dropped": 0,
+ "total": 7,
+ "time": [
+  {
+   "quote": "贞观二十二年四月，在远离海域的泗沘郊外，陆承业正守在自己的工坊中。",
+   "reign": "贞观",
+   "year": 22,
+   "month": 4,
+   "now": true,
+   "pos": 0.878
+  }
+ ],
+ "people": [
+  {
+   "name": "陆承业",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "陆承业没穿甲，赤裸的上身肌肉随着挥斧的动作起伏。",
+   "pos": 0.027
+  },
+  {
+   "name": "崔砚",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "崔砚站在锅边，手里端着一个粗瓷碗。",
+   "pos": 0.203
+  },
+  {
+   "name": "老秦头",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "老秦头披着一件破羊皮袄，正用一只独眼盯着船底的龙骨。",
+   "pos": 0.812
+  }
+ ],
+ "troops": [],
+ "events": [],
+ "foreshadow": [
+  {
+   "quote": "不把路铺死，九郎就会掉进海里。一旦九郎掉进海里，这大唐的龙旗，就得飘到哪儿算儿。",
+   "note": "担心陆兴汉安危",
+   "pos": 0.891
+  },
+  {
+   "quote": "必须将当地豪强的私兵强行抽调过来。",
+   "note": "将强调私兵造船",
+   "pos": 0.942
+  },
+  {
+   "quote": "若对方不肯配合，就直接将他们的家眷押到工坊来干活。",
+   "note": "拟押家眷逼豪强",
+   "pos": 0.952
+  }
+ ]
+}

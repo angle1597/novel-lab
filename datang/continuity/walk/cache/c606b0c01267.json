@@ -1,0 +1,62 @@
+{
+ "v": 1,
+ "n": 282,
+ "fp": "c606b0c01267",
+ "at": "2026-12-12 04:54",
+ "model": "gemini#2/gemini-3.5-flash-lite",
+ "dropped": 0,
+ "total": 6,
+ "time": [],
+ "people": [
+  {
+   "name": "陆兴汉",
+   "present": true,
+   "status": "活",
+   "title": "副总管",
+   "title_change": "无",
+   "quote": "陆兴汉站在泥泞中，手里握着一根炭条，正蹲在路边的一张粗麻纸上勾勒着难波湾的航道草图。",
+   "pos": 0.035
+  },
+  {
+   "name": "老秦头",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "“副总管，木匾挂正了，但这牌楼底下的地基还得夯实，昨夜里雨大，底下全是虚泥。”老秦头抹了一把脸上的雨水，走过来闷声说道。",
+   "pos": 0.07
+  },
+  {
+   "name": "崔砚",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "崔砚抱着一摞厚厚的账册从议事厅跑出来，靴底踏着积水，溅起一身泥点。",
+   "pos": 0.149
+  },
+  {
+   "name": "李勣",
+   "present": true,
+   "status": "活",
+   "title": "大总管",
+   "title_change": "无",
+   "quote": "李勣缓步从屏风后走出来，神色平静，手里握着一叠刚转送来的兵部公文。",
+   "pos": 0.458
+  }
+ ],
+ "troops": [],
+ "events": [],
+ "foreshadow": [
+  {
+   "quote": "保证五日之内，在难波湾外围把那三座石塔立起来。",
+   "note": "五日内建三座石塔",
+   "pos": 0.4
+  },
+  {
+   "quote": "大总管，绝路已堵死，该逼他们出宫受降了。",
+   "note": "逼倭国出宫受降",
+   "pos": 0.971
+  }
+ ]
+}

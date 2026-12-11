@@ -1,0 +1,92 @@
+{
+ "v": 1,
+ "n": 284,
+ "fp": "28d3eb36402f",
+ "at": "2026-12-12 04:54",
+ "model": "gemini#2/gemini-3.5-flash-lite",
+ "dropped": 0,
+ "total": 9,
+ "time": [],
+ "people": [
+  {
+   "name": "陆兴汉",
+   "present": true,
+   "status": "活",
+   "title": "大唐行军副总管",
+   "title_change": "无",
+   "quote": "大唐行军副总管陆兴汉，奉旨受降。",
+   "pos": 0.101
+  },
+  {
+   "name": "李勣",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "李勣按着腰间佩刀，冷哼了一声。",
+   "pos": 0.173
+  },
+  {
+   "name": "孝德天皇",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "孝德天皇身躯微颤，向前挪了半步。",
+   "pos": 0.128
+  },
+  {
+   "name": "中大兄皇子",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "中大兄皇子跨前一步，挡在孝德天皇身前。",
+   "pos": 0.153
+  },
+  {
+   "name": "薛仁贵",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "薛仁贵的声音冷冽如霜。",
+   "pos": 0.327
+  },
+  {
+   "name": "牛黑子",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "陆兴汉接过铜镜，随手递给身后的牛黑子。",
+   "pos": 0.413
+  }
+ ],
+ "troops": [
+  {
+   "commander": "薛仁贵",
+   "count": 42,
+   "scope": "分队",
+   "reason": "战损",
+   "quote": "副总管，这是我白衣营弟兄的战损清单，还有昨夜平定叛乱的校尉名录。昨夜登城的有十二人，守受降台的三十人",
+   "pos": 0.47
+  }
+ ],
+ "events": [
+  {
+   "kind": "受降",
+   "target": "难波长柄丰碕宫",
+   "now": true,
+   "quote": "在激烈的利益交锋后，陆兴汉迫使扶桑皇室签署了归顺盟约。",
+   "pos": 0.928
+  }
+ ],
+ "foreshadow": [
+  {
+   "quote": "说是……带了宫里最新的敕令，指名要您亲启。",
+   "note": "长安送来最新敕令",
+   "pos": 0.902
+  }
+ ]
+}

@@ -1,0 +1,71 @@
+{
+ "v": 1,
+ "n": 120,
+ "fp": "ec68f90501aa",
+ "at": "2026-12-12 04:53",
+ "model": "gemini#2/gemini-3.5-flash-lite",
+ "dropped": 0,
+ "total": 7,
+ "time": [
+  {
+   "quote": "第二个名字叫“张大脚”，标着“贞观十九年八月，白岩城下，破城”。",
+   "reign": "贞观",
+   "year": 19,
+   "month": 8,
+   "now": false,
+   "pos": 0.526
+  }
+ ],
+ "people": [
+  {
+   "name": "陆兴汉",
+   "present": true,
+   "status": "活",
+   "title": "游击将军",
+   "title_change": "无",
+   "quote": "陆兴汉将房门掩上，将所有的喧嚣隔绝在窗外。",
+   "pos": 0.009
+  },
+  {
+   "name": "陆承业",
+   "present": true,
+   "status": "活",
+   "title": "辎重校尉",
+   "title_change": "无",
+   "quote": "陆承业推门走进来，手里抱着厚厚一叠新清点的清单。",
+   "pos": 0.099
+  },
+  {
+   "name": "裴蘅",
+   "present": true,
+   "status": "活",
+   "title": "医官",
+   "title_change": "无",
+   "quote": "没过多久，门帘再次被掀开，裴蘅拎着两只红漆药箱走了进来。",
+   "pos": 0.297
+  },
+  {
+   "name": "崔砚",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "崔砚连门都没有敲，一把推开房门摔了进来。",
+   "pos": 0.601
+  }
+ ],
+ "troops": [],
+ "events": [],
+ "foreshadow": [
+  {
+   "quote": "若是没有足够的爆破物，光靠那十二架配重投石机，很难在短时间内撕开缺口。",
+   "note": "爆破物不足攻城难",
+   "pos": 0.681
+  },
+  {
+   "quote": "渊盖苏文在平壤城外的鸭绿水下游与大同江交汇处，利用沉船和铁链拉起了数十道锁江横铁",
+   "note": "平壤水路设死局",
+   "pos": 0.74
+  }
+ ]
+}

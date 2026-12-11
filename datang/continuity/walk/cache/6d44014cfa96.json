@@ -1,0 +1,66 @@
+{
+ "v": 1,
+ "n": 41,
+ "fp": "6d44014cfa96",
+ "at": "2026-12-12 04:53",
+ "model": "gemini#2/gemini-3.5-flash-lite",
+ "dropped": 0,
+ "total": 6,
+ "time": [
+  {
+   "quote": "贞观十九年十月的库存总量，加上张亮水师从卑沙城运来的补充，应该是五万石。",
+   "reign": "贞观",
+   "year": 19,
+   "month": 10,
+   "now": true,
+   "pos": 0.073
+  }
+ ],
+ "people": [
+  {
+   "name": "陆兴汉",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "陆兴汉看着城门外挥舞的红旗，迅速意识到补给线出了问题。",
+   "pos": 0.007
+  },
+  {
+   "name": "崔砚",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "崔砚捏着炭条在蓝皮账本上划下重重一笔，咔哒一声，炭条折断。",
+   "pos": 0.025
+  },
+  {
+   "name": "牛黑子",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "牛黑子穿着一身浆洗得发白的布甲，脸上的胡茬上挂满了晶莹的冰渣。",
+   "pos": 0.24
+  }
+ ],
+ "troops": [
+  {
+   "commander": "陆兴汉",
+   "count": 5000,
+   "scope": "全军",
+   "reason": "无",
+   "quote": "按照五千人的编制，每人每日的口粮配额，加上马匹草料损耗，月消耗量在四千石左右。",
+   "pos": 0.083
+  }
+ ],
+ "events": [],
+ "foreshadow": [
+  {
+   "quote": "报！西边通往补给点的栈道被积雪和冰层压塌了！",
+   "note": "补给栈道被积雪压塌",
+   "pos": 0.553
+  }
+ ]
+}

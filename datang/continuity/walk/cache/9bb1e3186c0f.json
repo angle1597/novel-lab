@@ -1,0 +1,80 @@
+{
+ "v": 1,
+ "n": 75,
+ "fp": "9bb1e3186c0f",
+ "at": "2026-12-12 04:54",
+ "model": "gemini#2/gemini-3.5-flash-lite",
+ "dropped": 0,
+ "total": 8,
+ "time": [],
+ "people": [
+  {
+   "name": "李勣",
+   "present": true,
+   "status": "活",
+   "title": "行军大总管",
+   "title_change": "无",
+   "quote": "李勣低头看了陆兴汉一眼，右手在案几上猛地拍下一纸文书。",
+   "pos": 0.021
+  },
+  {
+   "name": "陆兴汉",
+   "present": true,
+   "status": "活",
+   "title": "折冲都尉",
+   "title_change": "升",
+   "quote": "正四品上，折冲都尉。",
+   "pos": 0.089
+  },
+  {
+   "name": "长孙无忌",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "在一旁沉默许久的长孙无忌忽然冷哼了一声。",
+   "pos": 0.231
+  },
+  {
+   "name": "崔砚",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "崔砚手里还拿着一个小算筹，正低头算着什么，见陆兴汉出来，赶紧凑上来",
+   "pos": 0.438
+  },
+  {
+   "name": "牛黑子",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "牛黑子在旁边听得云里雾里，他只管陆兴汉是不是能给他加餐。",
+   "pos": 0.498
+  }
+ ],
+ "troops": [
+  {
+   "commander": "陆兴汉",
+   "count": 1000,
+   "scope": "全军",
+   "reason": "无",
+   "quote": "陆兴汉在名义上成了折冲都尉，拥有统领千人的权力",
+   "pos": 0.323
+  }
+ ],
+ "events": [],
+ "foreshadow": [
+  {
+   "quote": "如果您能利用折冲都尉的权限，把安市周边的铁矿、林场，以及通过海路走私进来的私粮全部纳入自己的账本",
+   "note": "建立影子粮仓",
+   "pos": 0.586
+  },
+  {
+   "quote": "等春天南下乌骨城时，只要郑景隆在长安稍微拖延一次文书，他手下的千名士兵就会在行军途中因为饥饿而崩溃。",
+   "note": "乌骨城南下之战",
+   "pos": 0.766
+  }
+ ]
+}

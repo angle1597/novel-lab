@@ -1,0 +1,125 @@
+{
+ "v": 1,
+ "n": 53,
+ "fp": "849a313207c2",
+ "at": "2026-12-12 04:53",
+ "model": "gemini#2/gemini-3.5-flash-lite",
+ "dropped": 0,
+ "total": 13,
+ "time": [
+  {
+   "quote": "贞观二十年一月初三，安市城外的风雪刮了整整半宿。",
+   "reign": "贞观",
+   "year": 20,
+   "month": 1,
+   "now": true,
+   "pos": 0.007
+  }
+ ],
+ "people": [
+  {
+   "name": "陆兴汉",
+   "present": true,
+   "status": "活",
+   "title": "安市州粮料使",
+   "title_change": "无",
+   "quote": "陆兴汉穿着一件棉絮硬邦邦的粗布战袍，缩在大木案几前，手里捏着一根自己削尖的黑炭条。",
+   "pos": 0.037
+  },
+  {
+   "name": "崔砚",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "大帐的帘子冷不丁被掀开一条缝，崔砚抱着胳膊闪进帐内。",
+   "pos": 0.093
+  },
+  {
+   "name": "裴蘅",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "裴蘅一手托着漆木托盘，一手捏着帘角走了进来。",
+   "pos": 0.424
+  },
+  {
+   "name": "陆承业",
+   "present": false,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "后半截则是嫡兄陆承业的字迹。",
+   "pos": 0.247
+  },
+  {
+   "name": "莫贺",
+   "present": false,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "那是用横刀柄上的兽纹砸出来的，是莫贺出发前和他约好的记号。",
+   "pos": 0.177
+  },
+  {
+   "name": "文氏",
+   "present": false,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "趁着年节封印前的最后一天，把生母文氏的贱籍给抹掉了。",
+   "pos": 0.289
+  },
+  {
+   "name": "牛黑子",
+   "present": false,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "“过两日我让牛黑子带人去安市城内搜搜高句丽人留下的地窖，看看能不能抠出几袋干姜来。”",
+   "pos": 0.629
+  },
+  {
+   "name": "刘仁轨",
+   "present": false,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "“海路那边，刘仁轨的水师这个月应该能靠岸，到时候让他们多运些生姜和红糖。”",
+   "pos": 0.639
+  },
+  {
+   "name": "郑景隆",
+   "present": false,
+   "status": "活",
+   "title": "尚书省兵部侍郎",
+   "title_change": "无",
+   "quote": "落款处盖着一枚官印：尚书省兵部侍郎郑景隆。",
+   "pos": 0.879
+  }
+ ],
+ "troops": [
+  {
+   "commander": "陆兴汉",
+   "count": 6000,
+   "scope": "全军",
+   "reason": "无",
+   "quote": "他正在算安市州冬营这六千兵马每日的口粮开销。",
+   "pos": 0.049
+  }
+ ],
+ "events": [],
+ "foreshadow": [
+  {
+   "quote": "“海路那边，刘仁轨的水师这个月应该能靠岸，到时候让他们多运些生姜和红糖。”",
+   "note": "刘仁轨水师将运补给",
+   "pos": 0.639
+  },
+  {
+   "quote": "安市州粮料使陆兴汉需于本月中旬前，就地自筹三万石粮草补缺。",
+   "note": "兵部令就地筹粮三万石",
+   "pos": 0.907
+  }
+ ]
+}

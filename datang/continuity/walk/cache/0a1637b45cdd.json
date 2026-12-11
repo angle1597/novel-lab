@@ -1,0 +1,92 @@
+{
+ "v": 1,
+ "n": 104,
+ "fp": "0a1637b45cdd",
+ "at": "2026-12-12 04:53",
+ "model": "gemini#2/gemini-3.5-flash-lite",
+ "dropped": 1,
+ "total": 10,
+ "time": [
+  {
+   "quote": "现在正是七月，山风一吹，枯枝败叶哗啦啦响。",
+   "reign": "",
+   "year": 0,
+   "month": 7,
+   "now": true,
+   "pos": 0.049
+  }
+ ],
+ "people": [
+  {
+   "name": "陆承业",
+   "present": true,
+   "status": "活",
+   "title": "辎重校尉",
+   "title_change": "无",
+   "quote": "他现在是辎重校尉，这趟负责向一线运送箭矢补给。",
+   "pos": 0.064
+  },
+  {
+   "name": "牛黑子",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "牛黑子在后面喊，声音顺着风飘过来，带着点沙哑。",
+   "pos": 0.108
+  },
+  {
+   "name": "高延寿",
+   "present": true,
+   "status": "重伤",
+   "title": "",
+   "title_change": "无",
+   "quote": "高延寿捂着脖子，喷出一口血，踉跄着倒在地上。",
+   "pos": 0.476
+  },
+  {
+   "name": "阿莫拔",
+   "present": true,
+   "status": "重伤",
+   "title": "",
+   "title_change": "无",
+   "quote": "一声脆响，阿莫拔捂着肩膀惨叫一声，倒在地上。",
+   "pos": 0.366
+  },
+  {
+   "name": "陆兴汉",
+   "present": true,
+   "status": "活",
+   "title": "都尉",
+   "title_change": "无",
+   "quote": "陆兴汉骑着快马，带着一队精锐撕开灌木丛冲到了山道中央。",
+   "pos": 0.744
+  }
+ ],
+ "troops": [
+  {
+   "commander": "牛黑子",
+   "count": 30,
+   "scope": "分队",
+   "reason": "无",
+   "quote": "后面跟着牛黑子，带着三十个步卒和三十个民夫。",
+   "pos": 0.075
+  },
+  {
+   "commander": "陆承业",
+   "count": 300,
+   "scope": "分队",
+   "reason": "无",
+   "quote": "陆承业看了一眼，至少有三百人。",
+   "pos": 0.233
+  }
+ ],
+ "events": [],
+ "foreshadow": [
+  {
+   "quote": "如果对方能在这个点再次点燃粮车，唐军的侧翼将彻底崩溃。",
+   "note": "粮车恐被点燃",
+   "pos": 0.93
+  }
+ ]
+}
