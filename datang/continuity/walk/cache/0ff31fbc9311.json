@@ -1,0 +1,92 @@
+{
+ "v": 1,
+ "n": 1,
+ "fp": "0ff31fbc9311",
+ "at": "2026-12-11 19:03",
+ "model": "gemini#2/gemini-3.5-flash-lite",
+ "dropped": 0,
+ "total": 9,
+ "time": [
+  {
+   "quote": "前一刻他还在调度室盯着报表，下一刻就躺在了贞观十九年的辽东前线。",
+   "reign": "贞观",
+   "year": 19,
+   "month": 0,
+   "now": true,
+   "pos": 0.095
+  },
+  {
+   "quote": "今儿是六月二十，雨下个不停。",
+   "reign": "",
+   "year": 0,
+   "month": 6,
+   "now": true,
+   "pos": 0.255
+  }
+ ],
+ "people": [
+  {
+   "name": "陆兴汉",
+   "present": true,
+   "status": "活",
+   "title": "队正",
+   "title_change": "无",
+   "quote": "如今是折冲府的一个队正。",
+   "pos": 0.086
+  },
+  {
+   "name": "崔砚",
+   "present": true,
+   "status": "活",
+   "title": "书手",
+   "title_change": "无",
+   "quote": "是崔砚，队里唯一识字的书手。",
+   "pos": 0.121
+  },
+  {
+   "name": "牛黑子",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "牛黑子从后头挪过来。",
+   "pos": 0.238
+  },
+  {
+   "name": "陆承业",
+   "present": true,
+   "status": "活",
+   "title": "旅帅",
+   "title_change": "无",
+   "quote": "陆承业。他的嫡兄，这支前锋营的旅帅。",
+   "pos": 0.526
+  },
+  {
+   "name": "九郎",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "“旅帅……”九郎在草窠里瞄见那人，吓得牙齿打颤。",
+   "pos": 0.532
+  }
+ ],
+ "troops": [
+  {
+   "commander": "陆兴汉",
+   "count": 31,
+   "scope": "全军",
+   "reason": "战损",
+   "quote": "清点下来，一共三十一人。大唐折冲府满编一队五十人。现在折了一半多。",
+   "pos": 0.224
+  }
+ ],
+ "events": [],
+ "foreshadow": [
+  {
+   "quote": "明日高句丽十五万援军便至。",
+   "note": "十五万高句丽军将至",
+   "pos": 0.811
+  }
+ ]
+}

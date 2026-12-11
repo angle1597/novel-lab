@@ -1,0 +1,98 @@
+{
+ "v": 1,
+ "n": 200,
+ "fp": "04770a082380",
+ "at": "2026-12-11 19:03",
+ "model": "gemini/gemini-3.5-flash-lite",
+ "dropped": 0,
+ "total": 10,
+ "time": [
+  {
+   "quote": "如今长安的圣驾虽然回了翠微宫，但辽东与海东的兵权实打实捏在这些杀伐果断的将领手里。",
+   "reign": "贞观",
+   "year": 19,
+   "month": 0,
+   "now": true,
+   "pos": 0.351
+  }
+ ],
+ "people": [
+  {
+   "name": "陆兴汉",
+   "present": true,
+   "status": "活",
+   "title": "长史",
+   "title_change": "无",
+   "quote": "陆兴汉坐在城楼下搭起的粗木案几旁，面前堆着满满一盘竹质算筹。",
+   "pos": 0.02
+  },
+  {
+   "name": "金春秋",
+   "present": true,
+   "status": "活",
+   "title": "新罗相国",
+   "title_change": "无",
+   "quote": "新罗相国金春秋垂着头坐在对面，藏在宽大袖袍里的双手在发颤。",
+   "pos": 0.047
+  },
+  {
+   "name": "金庾信",
+   "present": true,
+   "status": "活",
+   "title": "金将军",
+   "title_change": "无",
+   "quote": "金庾信披着重甲站在金春秋身侧，按在佩刀刀柄上的指节因为用力而发白。",
+   "pos": 0.057
+  },
+  {
+   "name": "牛黑子",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "牛黑子抱着横刀站在门廊阴影里，冷笑了一声，手里的刀鞘往青砖上一顿",
+   "pos": 0.306
+  },
+  {
+   "name": "崔砚",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "陆兴汉将条约卷起塞进牛皮筒里，推给身侧的崔砚。",
+   "pos": 0.425
+  },
+  {
+   "name": "刘仁轨",
+   "present": true,
+   "status": "活",
+   "title": "水军副总管",
+   "title_change": "无",
+   "quote": "那是水军副总管刘仁轨在集结船队夜训的信号。",
+   "pos": 0.614
+  }
+ ],
+ "troops": [
+  {
+   "commander": "刘仁轨",
+   "count": 0,
+   "scope": "分队",
+   "reason": "无",
+   "quote": "数十艘大唐海防战船静静地泊在水面上，巨大的硬帆像巨兽的翅膀般收拢着。",
+   "pos": 0.538
+  }
+ ],
+ "events": [],
+ "foreshadow": [
+  {
+   "quote": "御史台那边联名上疏，说咱们擅开海疆、靡费无度。",
+   "note": "御史台联名上疏弹劾",
+   "pos": 0.469
+  },
+  {
+   "quote": "筑紫岛那边的倭人豪族可不是百济降兵，他们手里有成批的生铁弯刀和熟悉暗礁的土生水手。",
+   "note": "筑紫岛倭人不好对付",
+   "pos": 0.579
+  }
+ ]
+}

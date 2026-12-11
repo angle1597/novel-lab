@@ -1,0 +1,90 @@
+{
+ "v": 1,
+ "n": 303,
+ "fp": "5e8b19e5ee6b",
+ "at": "2026-12-11 19:09",
+ "model": "gemini/gemma-4-31b-it",
+ "dropped": 0,
+ "total": 9,
+ "time": [],
+ "people": [
+  {
+   "name": "陆兴汉",
+   "present": true,
+   "status": "活",
+   "title": "都护",
+   "title_change": "无",
+   "quote": "陆兴汉端坐在案几前，手里握着一根自己用松木削出来的炭条",
+   "pos": 0.025
+  },
+  {
+   "name": "阿史那莫贺",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "阿史那莫贺闪身进屋，反手将门关死",
+   "pos": 0.045
+  },
+  {
+   "name": "牛黑子",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "牛黑子，带三十名白衣营精锐，务必在雨夜中悄无声息地锁死南门郑家私宅",
+   "pos": 0.947
+  },
+  {
+   "name": "老秦",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "老秦，领十个工匠去西郊货栈灰堆里筛铜",
+   "pos": 0.952
+  }
+ ],
+ "troops": [
+  {
+   "commander": "阿史那莫贺",
+   "count": 3000,
+   "scope": "全军",
+   "reason": "无",
+   "quote": "我那三千归化突厥部众，如今还扣在幽州和营州的城外",
+   "pos": 0.146
+  },
+  {
+   "commander": "牛黑子",
+   "count": 30,
+   "scope": "分队",
+   "reason": "无",
+   "quote": "牛黑子，带三十名白衣营精锐，务必在雨夜中悄无声息地锁死南门郑家私宅",
+   "pos": 0.947
+  },
+  {
+   "commander": "老秦",
+   "count": 10,
+   "scope": "分队",
+   "reason": "无",
+   "quote": "老秦，领十个工匠去西郊货栈灰堆里筛铜",
+   "pos": 0.952
+  }
+ ],
+ "events": [
+  {
+   "kind": "其他",
+   "target": "郑家私宅",
+   "now": true,
+   "quote": "务必在雨夜中悄无声息地锁死南门郑家私宅",
+   "pos": 0.947
+  }
+ ],
+ "foreshadow": [
+  {
+   "quote": "这是一份军械调拨存根！",
+   "note": "郑家通敌私售军备证据",
+   "pos": 0.574
+  }
+ ]
+}

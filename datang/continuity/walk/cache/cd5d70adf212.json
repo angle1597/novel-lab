@@ -1,0 +1,71 @@
+{
+ "v": 1,
+ "n": 315,
+ "fp": "cd5d70adf212",
+ "at": "2026-12-11 19:09",
+ "model": "gemini#2/gemini-flash-lite-latest",
+ "dropped": 0,
+ "total": 7,
+ "time": [
+  {
+   "quote": "从贞观十九年六月起到如今，海东战役，我大唐调拨粮草总计九万五千九百七十石。",
+   "reign": "贞观",
+   "year": 19,
+   "month": 6,
+   "now": true,
+   "pos": 0.269
+  }
+ ],
+ "people": [
+  {
+   "name": "薛仁贵",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "薛仁贵把手里的横刀捅进冻硬的土地里，刀柄震得嗡嗡作响。",
+   "pos": 0.016
+  },
+  {
+   "name": "王德",
+   "present": true,
+   "status": "活",
+   "title": "兵部主事",
+   "title_change": "无",
+   "quote": "领头的叫王德，脸上带着那种看乡下野人的笑意，手里捏着一卷羊皮纸。",
+   "pos": 0.046
+  },
+  {
+   "name": "陆兴汉",
+   "present": true,
+   "status": "活",
+   "title": "镇东大都护",
+   "title_change": "无",
+   "quote": "远处，陆兴汉掀开大帐的帘子。他手里攥着那本靛蓝布封皮的蓝皮账本，指尖捏着一截削好的炭条。",
+   "pos": 0.189
+  },
+  {
+   "name": "牛黑子",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "牛黑子跟在后头，手里提着个装满铜筹的木匣子。",
+   "pos": 0.202
+  }
+ ],
+ "troops": [],
+ "events": [],
+ "foreshadow": [
+  {
+   "quote": "那些门阀在渭水沿岸埋了暗哨，恐怕是想趁着我们离京时，清查我营中的旗号。",
+   "note": "门阀在渭水埋暗哨",
+   "pos": 0.642
+  },
+  {
+   "quote": "关外泾州转运仓的账目，被大理寺连夜封禁了，请您即刻过目。",
+   "note": "泾州转运仓账目被封",
+   "pos": 0.737
+  }
+ ]
+}

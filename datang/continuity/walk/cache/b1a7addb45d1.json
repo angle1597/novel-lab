@@ -1,0 +1,53 @@
+{
+ "v": 1,
+ "n": 48,
+ "fp": "b1a7addb45d1",
+ "at": "2026-12-11 19:03",
+ "model": "gemini#2/gemini-3.5-flash-lite",
+ "dropped": 0,
+ "total": 5,
+ "time": [],
+ "people": [
+  {
+   "name": "陆兴汉",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "陆兴汉正坐在案前。",
+   "pos": 0.034
+  },
+  {
+   "name": "陆承业",
+   "present": true,
+   "status": "活",
+   "title": "折冲都尉",
+   "title_change": "无",
+   "quote": "陆承业掀开牛皮帐帘的时候，夹着冰渣的夜风跟着灌进来。",
+   "pos": 0.013
+  }
+ ],
+ "troops": [
+  {
+   "commander": "李勣",
+   "count": 5000,
+   "scope": "分队",
+   "reason": "无",
+   "quote": "李勣大总管有五千精锐步骑在辽西屯田。",
+   "pos": 0.678
+  }
+ ],
+ "events": [],
+ "foreshadow": [
+  {
+   "quote": "你知不知道自己在干什么？买个人。买个被贬进庄子做苦役的贱籍妇人。",
+   "note": "赎被贬为贱籍的生母",
+   "pos": 0.164
+  },
+  {
+   "quote": "只要这线一断，安市城就会变成一座死城。到时候，十万大唐将士得喝西北风。",
+   "note": "断唐军粮道做筹码",
+   "pos": 0.709
+  }
+ ]
+}

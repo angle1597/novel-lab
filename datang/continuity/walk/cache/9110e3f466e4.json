@@ -1,0 +1,143 @@
+{
+ "v": 1,
+ "n": 40,
+ "fp": "9110e3f466e4",
+ "at": "2026-12-11 19:03",
+ "model": "gemini#2/gemini-3.5-flash-lite",
+ "dropped": 0,
+ "total": 16,
+ "time": [
+  {
+   "quote": "九月十八那场饮恨的班师撤军，被这支在辽东乱窜的偏师，硬生生给拖回了十月。",
+   "reign": "贞观",
+   "year": 19,
+   "month": 10,
+   "now": true,
+   "pos": 0.332
+  }
+ ],
+ "people": [
+  {
+   "name": "陆兴汉",
+   "present": true,
+   "status": "活",
+   "title": "折冲都尉",
+   "title_change": "无",
+   "quote": "陆兴汉坐在城门楼的木墩子上，手里拿着一本蓝皮账册勾勾画画。",
+   "pos": 0.036
+  },
+  {
+   "name": "崔砚",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "崔砚凑过来，鼻头冻得通红。",
+   "pos": 0.079
+  },
+  {
+   "name": "牛黑子",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "旁边牛黑子在忙着补破靴子，麻绳勒得指关节发白，鞋帮子上的线头乱得像鸡窝。",
+   "pos": 0.165
+  },
+  {
+   "name": "李世民",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "李世民一身金甲，在长孙无忌和李勣的簇拥下走上城头最高处。",
+   "pos": 0.355
+  },
+  {
+   "name": "长孙无忌",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "李世民一身金甲，在长孙无忌和李勣的簇拥下走上城头最高处。",
+   "pos": 0.355
+  },
+  {
+   "name": "李勣",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "李世民一身金甲，在长孙无忌和李勣的簇拥下走上城头最高处。",
+   "pos": 0.355
+  },
+  {
+   "name": "莫贺",
+   "present": false,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "牛黑子、崔砚、莫贺、老秦头……这些跟着他从死人堆里爬出来的兄弟，今晚都在暖炕上睡得正香。",
+   "pos": 0.765
+  },
+  {
+   "name": "老秦头",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "营帐那头，伙夫老秦头正在跟人吵架，嗓门大得震天响。",
+   "pos": 0.773
+  }
+ ],
+ "troops": [
+  {
+   "commander": "陆兴汉",
+   "count": 5000,
+   "scope": "全军",
+   "reason": "无",
+   "quote": "多少人觉得这仗打不下去，你倒好，给朕算出了五千人的余量。",
+   "pos": 0.42
+  }
+ ],
+ "events": [
+  {
+   "kind": "攻占",
+   "target": "安市城",
+   "now": true,
+   "quote": "安市城、辽东城、白岩城，这三座坚城如今全插上了唐旗。",
+   "pos": 0.312
+  },
+  {
+   "kind": "攻占",
+   "target": "辽东城",
+   "now": true,
+   "quote": "安市城、辽东城、白岩城，这三座坚城如今全插上了唐旗。",
+   "pos": 0.312
+  },
+  {
+   "kind": "攻占",
+   "target": "白岩城",
+   "now": true,
+   "quote": "安市城、辽东城、白岩城，这三座坚城如今全插上了唐旗。",
+   "pos": 0.312
+  }
+ ],
+ "foreshadow": [
+  {
+   "quote": "正要谢恩，李世民身子一晃，剧烈地咳嗽起来。",
+   "note": "李世民突发重病咳血",
+   "pos": 0.518
+  },
+  {
+   "quote": "落在处的印泥还没干透，那纹样他认得，是长孙无忌的私章。",
+   "note": "长孙无忌密谋陷害",
+   "pos": 0.658
+  },
+  {
+   "quote": "一名快马传令兵正骑着被雪覆盖的战马，在城门外疯狂地挥舞着红色旗语。",
+   "note": "突发紧急军情",
+   "pos": 1.0
+  }
+ ]
+}

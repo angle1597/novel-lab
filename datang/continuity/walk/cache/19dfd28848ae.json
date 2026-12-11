@@ -1,0 +1,109 @@
+{
+ "v": 1,
+ "n": 257,
+ "fp": "19dfd28848ae",
+ "at": "2026-12-11 19:04",
+ "model": "gemini#2/gemini-3.5-flash-lite",
+ "dropped": 0,
+ "total": 11,
+ "time": [],
+ "people": [
+  {
+   "name": "陆兴汉",
+   "present": true,
+   "status": "活",
+   "title": "大将军",
+   "title_change": "无",
+   "quote": "陆兴汉没有看他，正盯着案几上的蓝皮账本，右手拿着削尖的炭条，在麻纸上飞快勾画。",
+   "pos": 0.039
+  },
+  {
+   "name": "岸边",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "一名穿着粗布麻衣的男人，颤颤巍巍地走进了军帐。",
+   "pos": 0.008
+  },
+  {
+   "name": "苏我赤狛",
+   "present": false,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "赤狛大人在北岸的林子里。",
+   "pos": 0.15
+  },
+  {
+   "name": "崔砚",
+   "present": true,
+   "status": "活",
+   "title": "副总管",
+   "title_change": "无",
+   "quote": "崔砚在一旁记录，疑惑地看着陆兴汉：“副总管，您真的相信他？”",
+   "pos": 0.5
+  },
+  {
+   "name": "牛黑子",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "他转过身，对守候在外的牛黑子大声下令：“传我命令！抽调白衣营精锐二十人，由莫贺领队，明日申时正潜入北岸，接出岸边的家眷。",
+   "pos": 0.58
+  },
+  {
+   "name": "莫贺",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "莫贺带着二十名精锐像幽灵般潜入密林，避开主要巡逻路线，在枯枝掩护下悄无声息地接近侧门。",
+   "pos": 0.64
+  },
+  {
+   "name": "薛礼",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "两百名步卒在薛礼率领下，早已在乱石阵中伏击待命。",
+   "pos": 0.648
+  }
+ ],
+ "troops": [
+  {
+   "commander": "莫贺",
+   "count": 20,
+   "scope": "分队",
+   "reason": "分兵",
+   "quote": "我需要从白衣营抽出二十个精锐，在明天申时之前潜入北岸。",
+   "pos": 0.364
+  },
+  {
+   "commander": "薛礼",
+   "count": 200,
+   "scope": "分队",
+   "reason": "分兵",
+   "quote": "同时，让薛礼率领两百名步卒，在后山隐蔽处待命，时辰一到，立刻衔接侧门突击！",
+   "pos": 0.592
+  }
+ ],
+ "events": [
+  {
+   "kind": "受降",
+   "target": "北岸城镇",
+   "now": true,
+   "quote": "报！大将军，城内乱局已起。苏我赤狛部众集结，然有三个小豪族心生惧意，遣人前来请降！",
+   "pos": 1.0
+  }
+ ],
+ "foreshadow": [
+  {
+   "quote": "苏我赤狛试图用恐怖统治，而他，是用利益收买恐惧。",
+   "note": "收买豪族瓦解敌军",
+   "pos": 0.551
+  }
+ ]
+}

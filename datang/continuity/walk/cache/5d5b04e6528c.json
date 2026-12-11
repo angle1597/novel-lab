@@ -1,0 +1,83 @@
+{
+ "v": 1,
+ "n": 217,
+ "fp": "5d5b04e6528c",
+ "at": "2026-12-11 19:04",
+ "model": "gemini#2/gemini-flash-lite-latest",
+ "dropped": 0,
+ "total": 8,
+ "time": [],
+ "people": [
+  {
+   "name": "牛黑子",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "牛黑子抹了一把脸上的汗和飞溅的海水，嗓音像是被砂纸磨过，粗粝得厉害。",
+   "pos": 0.064
+  },
+  {
+   "name": "薛仁贵",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "薛仁贵疾行在甲板上，身影在硝烟中若隐若现。",
+   "pos": 0.259
+  },
+  {
+   "name": "崔砚",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "崔砚在旗舰上大喊，声音被海风撕扯得破碎。",
+   "pos": 0.304
+  },
+  {
+   "name": "陆兴汉",
+   "present": true,
+   "status": "活",
+   "title": "副总管",
+   "title_change": "无",
+   "quote": "陆兴汉侧身看向前方。",
+   "pos": 0.483
+  },
+  {
+   "name": "刘仁轨",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "刘仁轨此时正站在主甲板上，面色铁青。",
+   "pos": 0.591
+  },
+  {
+   "name": "阿史那莫贺",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "阿史那莫贺的声音从侧翼传来。",
+   "pos": 0.707
+  }
+ ],
+ "troops": [],
+ "events": [
+  {
+   "kind": "其他",
+   "target": "白江口",
+   "now": true,
+   "quote": "海面上飘浮着大量破碎的丝绸与残破的木板。空气中弥漫着一股被烤焦的动物油脂味。",
+   "pos": 0.686
+  }
+ ],
+ "foreshadow": [
+  {
+   "quote": "陆兴汉皱了皱眉，盯着上面刻着的纹路。",
+   "note": "倭国军官腰间袋子的纹路有蹊跷",
+   "pos": 1.0
+  }
+ ]
+}

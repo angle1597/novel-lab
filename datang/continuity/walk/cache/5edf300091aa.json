@@ -1,0 +1,79 @@
+{
+ "v": 1,
+ "n": 280,
+ "fp": "5edf300091aa",
+ "at": "2026-12-11 19:10",
+ "model": "gemini/gemma-4-26b-a4b-it",
+ "dropped": 0,
+ "total": 8,
+ "time": [
+  {
+   "quote": "贞观二十三年三月，难波宫。",
+   "reign": "贞观",
+   "year": 23,
+   "month": 3,
+   "now": true,
+   "pos": 0.003
+  }
+ ],
+ "people": [
+  {
+   "name": "陆兴汉",
+   "present": true,
+   "status": "活",
+   "title": "副总管",
+   "title_change": "无",
+   "quote": "陆兴汉坐在案后，靛蓝粗布包皮的账本摊开在面前",
+   "pos": 0.016
+  },
+  {
+   "name": "金春秋",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "金春秋在文书上按印，神色凝重。最后一角红泥印记落下。",
+   "pos": 0.25
+  },
+  {
+   "name": "崔砚",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "崔砚抱着一叠厚厚的公文进来时，步子还有些不稳。",
+   "pos": 0.215
+  },
+  {
+   "name": "亲兵",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "一名亲兵慌慌张张地跑进来，手里提着一个沾满海水的竹筒",
+   "pos": 0.956
+  }
+ ],
+ "troops": [],
+ "events": [
+  {
+   "kind": "其他",
+   "target": "难波西山铜矿权益协议",
+   "now": true,
+   "quote": "金春秋在文书上按印，神色凝重。最后一角红泥印记落下。",
+   "pos": 0.25
+  }
+ ],
+ "foreshadow": [
+  {
+   "quote": "户部郑氏门生，扣留了海东粮道的三成报销，正联名弹劾你虚报筑紫战功，意在清算。",
+   "note": "郑氏门生联名弹劾陆兴汉",
+   "pos": 0.357
+  },
+  {
+   "quote": "唯有“查封”二字，在模糊的墨迹中格外显眼。",
+   "note": "长安传来查封急令",
+   "pos": 1.0
+  }
+ ]
+}

@@ -1,0 +1,84 @@
+{
+ "v": 1,
+ "n": 77,
+ "fp": "55a5c7ee4db7",
+ "at": "2026-12-11 19:03",
+ "model": "gemini#2/gemini-3.5-flash-lite",
+ "dropped": 0,
+ "total": 8,
+ "time": [],
+ "people": [
+  {
+   "name": "陆兴汉",
+   "present": true,
+   "status": "活",
+   "title": "折冲都尉",
+   "title_change": "新授",
+   "quote": "末将，折冲都尉陆兴汉，参见大总管。",
+   "pos": 0.333
+  },
+  {
+   "name": "牛大眼",
+   "present": true,
+   "status": "活",
+   "title": "火长",
+   "title_change": "无",
+   "quote": "第一旅，火长牛大眼，带队五十人，实到四十八。",
+   "pos": 0.112
+  },
+  {
+   "name": "崔砚",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "崔砚蹲在点将台侧后方，手里拿着毛笔，动作极快地在另一份名册上誊录着。",
+   "pos": 0.189
+  },
+  {
+   "name": "赵铁柱",
+   "present": false,
+   "status": "死",
+   "title": "火长",
+   "title_change": "无",
+   "quote": "第二旅，火长赵铁柱，带队五十人，实到四十五。损耗五人，全部阵亡。",
+   "pos": 0.237
+  },
+  {
+   "name": "李勣",
+   "present": true,
+   "status": "活",
+   "title": "大总管",
+   "title_change": "无",
+   "quote": "李勣骑着一匹高大的乌骓马，走进了校场。",
+   "pos": 0.298
+  },
+  {
+   "name": "陆承业",
+   "present": true,
+   "status": "活",
+   "title": "辎重校尉",
+   "title_change": "升",
+   "quote": "现准其由原校尉职调任为辎重校尉，统领后勤转运。",
+   "pos": 0.525
+  }
+ ],
+ "troops": [
+  {
+   "commander": "陆兴汉",
+   "count": 6000,
+   "scope": "全军",
+   "reason": "补充",
+   "quote": "此前你虽任都尉，但多为军中临时委任，如今这枚印信是朝廷正式册封的府印。",
+   "pos": 0.428
+  }
+ ],
+ "events": [],
+ "foreshadow": [
+  {
+   "quote": "如果遇到春汛导致行军迟缓，我们的粮草只能支撑到鸭绿江岸边，没有余量。",
+   "note": "粮草将仅撑到鸭绿江",
+   "pos": 0.825
+  }
+ ]
+}

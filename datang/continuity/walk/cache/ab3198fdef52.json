@@ -1,0 +1,62 @@
+{
+ "v": 1,
+ "n": 38,
+ "fp": "ab3198fdef52",
+ "at": "2026-12-11 19:03",
+ "model": "gemini#2/gemini-3.5-flash-lite",
+ "dropped": 0,
+ "total": 6,
+ "time": [],
+ "people": [
+  {
+   "name": "陆兴汉",
+   "present": true,
+   "status": "活",
+   "title": "陆都尉",
+   "title_change": "无",
+   "quote": "陆都尉，你那酒蒸馏出来，可是给那些校尉们留着的。",
+   "pos": 0.278
+  },
+  {
+   "name": "裴蘅",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "裴蘅！你这黄毛丫头要干什么！",
+   "pos": 0.05
+  },
+  {
+   "name": "牛黑子",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "牛黑子，你长得像个驴脸，嘴也比驴硬。",
+   "pos": 0.411
+  },
+  {
+   "name": "裴济",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "连首席医官裴济也在半夜溜到陆兴汉营棚门口",
+   "pos": 0.48
+  }
+ ],
+ "troops": [],
+ "events": [],
+ "foreshadow": [
+  {
+   "quote": "着火了！海边，张亮总管的前哨粮仓起火了！",
+   "note": "前哨粮仓起火",
+   "pos": 0.618
+  },
+  {
+   "quote": "伤员的创口如果碰了这玩意儿的粘液，就算拿烈酒洗三遍也白搭，肉会从里到外烂透。",
+   "note": "黑虫剧毒溃烂",
+   "pos": 0.791
+  }
+ ]
+}
