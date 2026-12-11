@@ -1,11 +1,11 @@
 {
  "workflow": "story-walk",
  "part": "ledger",
- "chapter": 34,
- "done": 1,
+ "chapter": 120,
+ "done": 10,
  "note": "裁决",
- "time": "2026-12-11 19:13:54",
- "ts": 1796987634,
+ "time": "2026-12-11 19:26:58",
+ "ts": 1796988418,
  "run_id": "48769324266",
  "job": "ledger"
 }
