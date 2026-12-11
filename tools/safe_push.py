@@ -179,6 +179,16 @@ def main(argv=None):
                 git("fetch", "-q", "--deepen=500", "origin", br, cwd=top)
                 if not connected(top, br):
                     print(f"::error::safe_push：本地提交与 origin/{br} 接不上（浅克隆截断），拒绝重放整棵树", file=sys.stderr); return 1
+            # 12-11 16:10：job 里新生成的未跟踪缓存（walk/cache/*.json）与远端已跟踪的同名文件撞车，rebase 报 "untracked working tree files would be overwritten"，
+            # datang-main 13:42 run 5次推送全失败，补丁全丢。缓存可再生，撞名的未跟踪缓存直接删，用远端版本。
+            unt = git("ls-files", "-o", "--exclude-standard", "-z", cwd=top).stdout.split("\0")
+            unt = [x for x in unt if x and "/cache/" in x]
+            if unt:
+                remote = set(git("ls-tree", "-r", "--name-only", "-z", f"origin/{br}", cwd=top).stdout.split("\0"))
+                for x in unt:
+                    if x in remote:
+                        try: os.remove(os.path.join(top, x))
+                        except OSError: pass
             ok, why = rebase_onto(top, f"origin/{br}", own)
             if not ok: err = "rebase：" + why
             elif git("grep", "-lE", "^(<<<<<<<|>>>>>>>) (Updated upstream|Stashed changes|HEAD)", "HEAD", "--", "*.json", "*.md", "*.py", "*.txt", cwd=top).stdout.strip():
