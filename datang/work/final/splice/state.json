@@ -1,0 +1,1754 @@
+{
+ "done": {
+  "31": {
+   "fp": "37019da06887",
+   "dup": false,
+   "model": "groq/openai/gpt-oss-120b"
+  },
+  "32": {
+   "fp": "8851a3cf15c3",
+   "dup": false,
+   "model": "groq/openai/gpt-oss-120b"
+  },
+  "33": {
+   "fp": "82a790e2ed8b",
+   "dup": false,
+   "model": "gemini/gemma-4-31b-it"
+  },
+  "34": {
+   "fp": "e023fe73d588",
+   "dup": true,
+   "model": "gemini#2/gemma-4-31b-it",
+   "verified": true,
+   "first": "陆兴汉在心中盘算库存。",
+   "second": "陆兴汉站在安市城头，狂风吹得他身上的旧甲发出铁片碰撞的叮当响。",
+   "end": "城外漫山遍野被白雪覆盖的松林里，隐约亮起了无数点冷幽幽的狼眼。",
+   "why": "重复描写了陆兴汉利用蓝皮账本盘算补给缺口，以及从高句丽降兵中筛选猎户、组建“雪地营”的整个情节过程。"
+  },
+  "35": {
+   "fp": "a7447e4292be",
+   "dup": false,
+   "model": "groq/openai/gpt-oss-120b"
+  },
+  "36": {
+   "fp": "430286ab8e9d",
+   "dup": false,
+   "model": "groq/openai/gpt-oss-120b"
+  },
+  "37": {
+   "fp": "f5782e30e4ae",
+   "dup": false,
+   "model": "groq/qwen/qwen3.8-27b"
+  },
+  "38": {
+   "fp": "ab3198fdef52",
+   "dup": false,
+   "model": "groq/qwen/qwen3.8-27b"
+  },
+  "39": {
+   "fp": "97a57c4312a4",
+   "dup": false,
+   "model": "gemini/gemma-4-31b-it"
+  },
+  "40": {
+   "fp": "2bb440b0fd23",
+   "dup": false,
+   "model": "gemini/gemma-4-31b-it"
+  },
+  "41": {
+   "fp": "420597e6b027",
+   "dup": false,
+   "model": "groq/openai/gpt-oss-120b"
+  },
+  "42": {
+   "fp": "6a2686247d2c",
+   "dup": false,
+   "model": "groq/openai/gpt-oss-120b"
+  },
+  "43": {
+   "fp": "c897f4f96a24",
+   "dup": false,
+   "model": "groq/qwen/qwen3.8-27b"
+  },
+  "44": {
+   "fp": "db44fa7a7e23",
+   "dup": false,
+   "model": "groq/qwen/qwen3.8-27b"
+  },
+  "45": {
+   "fp": "8541d8a80953",
+   "dup": false,
+   "model": "gemini/gemma-4-26b-a4b-it"
+  },
+  "46": {
+   "fp": "2b6c064d2eab",
+   "dup": true,
+   "model": "groq/openai/gpt-oss-120b",
+   "verified": true,
+   "first": "陆兴汉站在雪地里，赤着的左脚已经渐渐失去了知觉。",
+   "second": "陆兴汉站在雪地里，赤着的左脚已经渐渐失去了知觉。",
+   "end": "算这一场宽恕能给接下来的防疫争取多少时间。",
+   "why": "同一段情节被完整重复"
+  },
+  "47": {
+   "fp": "b14dbbb1be2a",
+   "dup": false,
+   "model": "groq/qwen/qwen3.8-27b"
+  },
+  "48": {
+   "fp": "6ce39712a8fc",
+   "dup": false,
+   "model": "groq/qwen/qwen3.8-27b"
+  },
+  "49": {
+   "fp": "419140d8e340",
+   "dup": true,
+   "model": "gemini/gemma-4-26b-a4b-it",
+   "verified": true,
+   "first": "安市营地的除夕，没有灯火，只有冷得扎人的风雪。",
+   "second": "陆兴汉将粗瓷陶碗收回怀前，拇指按在碗沿的缺口处。",
+   "end": "“娘，孩儿的兵和钱，已经出发了。”",
+   "why": "章节后半部分对前半段已通过动作和对话展现过的“蓝皮账本、大蒜藏金、令箭过关、洒酒”等情节进行了总结性的重复叙述，属于典型的两份草稿拼接。"
+  },
+  "50": {
+   "fp": "45a412df136b",
+   "dup": false,
+   "model": "groq/openai/gpt-oss-120b"
+  },
+  "51": {
+   "fp": "6b15a6a757de",
+   "dup": false,
+   "model": "groq/qwen/qwen3.8-27b"
+  },
+  "52": {
+   "fp": "f071ab61d443",
+   "dup": false,
+   "model": "groq/qwen/qwen3.8-27b"
+  },
+  "53": {
+   "fp": "849a313207c2",
+   "dup": false,
+   "model": "gemini/gemma-4-31b-it"
+  },
+  "54": {
+   "fp": "24a99a30382d",
+   "dup": false,
+   "model": "gemini/gemma-4-26b-a4b-it"
+  },
+  "55": {
+   "fp": "e06ec134941d",
+   "dup": false,
+   "model": "groq/openai/gpt-oss-120b"
+  },
+  "56": {
+   "fp": "7fa0fad8ffe5",
+   "dup": false,
+   "model": "groq/openai/gpt-oss-120b"
+  },
+  "57": {
+   "fp": "d667e10e45aa",
+   "dup": false,
+   "model": "groq/qwen/qwen3.8-27b"
+  },
+  "58": {
+   "fp": "306c93162832",
+   "dup": false,
+   "model": "groq/qwen/qwen3.8-27b"
+  },
+  "59": {
+   "fp": "5cccac935baf",
+   "dup": false,
+   "model": "gemini#2/gemma-4-31b-it"
+  },
+  "60": {
+   "fp": "676b4ea83ad9",
+   "dup": false,
+   "model": "groq/openai/gpt-oss-120b"
+  },
+  "61": {
+   "fp": "4db284473eaf",
+   "dup": false,
+   "model": "groq/openai/gpt-oss-120b"
+  },
+  "62": {
+   "fp": "1251b6f6cf97",
+   "dup": false,
+   "model": "groq/qwen/qwen3.8-27b"
+  },
+  "63": {
+   "fp": "1cf3b4b8a100",
+   "dup": false,
+   "model": "groq/qwen/qwen3.8-27b"
+  },
+  "64": {
+   "fp": "d8e9a6efc119",
+   "dup": false,
+   "model": "gemini/gemma-4-26b-a4b-it"
+  },
+  "65": {
+   "fp": "618d3c3f66ef",
+   "dup": false,
+   "model": "groq/openai/gpt-oss-120b"
+  },
+  "66": {
+   "fp": "a99477626ff6",
+   "dup": false,
+   "model": "groq/qwen/qwen3.8-27b"
+  },
+  "67": {
+   "fp": "b680741e244a",
+   "dup": false,
+   "model": "groq/qwen/qwen3.8-27b"
+  },
+  "68": {
+   "fp": "1f83f7e340b6",
+   "dup": false,
+   "model": "gemini/gemma-4-31b-it"
+  },
+  "69": {
+   "fp": "fb707538ba77",
+   "dup": false,
+   "model": "groq/openai/gpt-oss-120b"
+  },
+  "70": {
+   "fp": "ac9e5455b150",
+   "dup": true,
+   "model": "groq/qwen/qwen3.8-27b",
+   "verified": true,
+   "first": "陆兴汉站在死伤遍地的雪原上，抬头看向远方。",
+   "second": "陆兴汉盯着那个数字，在心中盘算着接下来的开销。",
+   "end": "他看着雪地上那些被俘的死士，嘴角微微上扬。“这笔账，平壤那边得给我补回来。”",
+   "why": "章节后半部分（从“陆兴汉盯着那个数字”开始）被错误地重新粘贴了一遍，且内容在“陆兴汉站在死伤遍地的雪原上...”之后出现了逻辑断裂和情节重演，实际上第70章标题"
+  },
+  "71": {
+   "fp": "bd7d6bd541e3",
+   "dup": false,
+   "model": "groq/qwen/qwen3.8-27b"
+  },
+  "72": {
+   "fp": "4435d7e417d3",
+   "dup": true,
+   "model": "gemini/gemma-4-31b-it",
+   "verified": true,
+   "first": "崔砚抱着个大竹筐，小跑着凑过来。",
+   "second": "崔砚把筐子掀开，手指在堆叠的皮袍上轻抚，厚实的兽皮在寒光中显出绒毛的纹理。",
+   "end": "他看着远处消融的积雪，对崔砚说：“马虽少了，但通往南方的路，咱们已经踏平了一半。”",
+   "why": "从清点战利品（皮袍、弯刀）、核算马匹折损（48匹）、申请后方驮驴，到裴蘅医官的需求，这一整段情节在章末被用不同的措辞完全重演了一遍。"
+  },
+  "73": {
+   "fp": "2450ee0c1675",
+   "dup": false,
+   "model": "groq/qwen/qwen3.8-27b"
+  },
+  "74": {
+   "fp": "ece4a4d48ef4",
+   "dup": false,
+   "model": "groq/qwen/qwen3.8-27b"
+  },
+  "75": {
+   "fp": "9bb1e3186c0f",
+   "dup": true,
+   "model": "gemini#2/gemma-4-31b-it",
+   "verified": true,
+   "first": "回到自己的营房，陆兴汉点燃了一盏油灯。",
+   "second": "次日清晨，陆兴汉按令前往中军大帐。",
+   "end": "陆兴汉走出大帐，看着夜空中璀璨的星斗，握紧了怀中的文书，心中明白这只是自己海东征途的又一个新的起点。",
+   "why": "主角在营房内已经完成了关于‘依附朝廷’还是‘建立私粮影子粮仓’的心理斗争，并决定采取冒险方案；结果次日清晨在帐内又将‘标准官员vs赌徒’的同一套心理挣扎重演了一"
+  },
+  "76": {
+   "fp": "9e3405e119ee",
+   "dup": false,
+   "model": "groq/qwen/qwen3.8-27b"
+  },
+  "77": {
+   "fp": "65313c98fddd",
+   "dup": false,
+   "model": "groq/qwen/qwen3.8-27b"
+  },
+  "78": {
+   "fp": "ec8e47b2c9dd",
+   "dup": false,
+   "model": "gemini/gemma-4-31b-it"
+  },
+  "79": {
+   "fp": "4579d4b88f81",
+   "dup": false,
+   "model": "gemini/gemma-4-31b-it"
+  },
+  "80": {
+   "fp": "a594dedf6cb3",
+   "dup": false,
+   "model": "groq/qwen/qwen3.8-27b"
+  },
+  "81": {
+   "fp": "8eb68c819191",
+   "dup": false,
+   "model": "groq/qwen/qwen3.8-27b"
+  },
+  "82": {
+   "fp": "bdaaa89929e2",
+   "dup": false,
+   "model": "gemini#2/gemma-4-31b-it"
+  },
+  "83": {
+   "fp": "3e98314c4b5a",
+   "dup": false,
+   "model": "groq/qwen/qwen3.8-27b"
+  },
+  "84": {
+   "fp": "c8051382ed61",
+   "dup": false,
+   "model": "groq/qwen/qwen3.8-27b"
+  },
+  "85": {
+   "fp": "925a07a269d8",
+   "dup": false,
+   "model": "gemini#2/gemma-4-31b-it"
+  },
+  "86": {
+   "fp": "be82df7675aa",
+   "dup": false,
+   "model": "gemini/gemma-4-31b-it"
+  },
+  "87": {
+   "fp": "55385ba4ec43",
+   "dup": false,
+   "model": "groq/qwen/qwen3.8-27b"
+  },
+  "88": {
+   "fp": "003d035fb32d",
+   "dup": true,
+   "model": "groq/qwen/qwen3.8-27b",
+   "verified": true,
+   "first": "“都尉，这墙砌到一半了。”崔砚跑了过来，手里拿着一卷草图。",
+   "second": "“都尉，这墙砌到一半了。”崔砚跑了过来，手里拿着一卷草图。",
+   "end": "“再在后面挖一条战壕，把腰给藏起来。咱们不需要暴露出去多少身体，只需要露出一双眼睛和一把弓。”崔砚点了点头，转身去安排。",
+   "why": "崔砚汇报墙砌了一半且射击孔太低的场景，以及陆兴汉、牛黑子讨论改进射击孔的对话在文中出现了两次，第二次紧接着第一次之后，内容完全重复。"
+  },
+  "89": {
+   "fp": "bb63654e2f06",
+   "dup": false,
+   "model": "gemini/gemma-4-31b-it"
+  },
+  "90": {
+   "fp": "8e1e23d62efb",
+   "dup": false,
+   "model": "gemini/gemma-4-31b-it"
+  },
+  "91": {
+   "fp": "c0d31a7519d6",
+   "dup": false,
+   "model": "groq/qwen/qwen3.8-27b"
+  },
+  "92": {
+   "fp": "473580af9dee",
+   "dup": false,
+   "model": "groq/qwen/qwen3.8-27b"
+  },
+  "93": {
+   "fp": "7548d5dd6e8a",
+   "dup": false,
+   "model": "gemini/gemma-4-31b-it"
+  },
+  "94": {
+   "fp": "f7fee3197079",
+   "dup": true,
+   "model": "gemini/gemma-4-26b-a4b-it",
+   "verified": true,
+   "first": "深夜的中军大帐里只剩一盏孤灯。",
+   "second": "他在黑暗中维持着坐姿，耳边是帐篷顶布被雨水敲击的闷响。",
+   "end": "“知道了，这就来。”",
+   "why": "章节后半部分以另一种写法，将前半部分关于查账、黑火药心路历程及应对李勣传唤的情节完整重演了一遍。"
+  },
+  "95": {
+   "fp": "084391d5f60a",
+   "dup": false,
+   "model": "groq/qwen/qwen3.8-27b"
+  },
+  "96": {
+   "fp": "47d88f0e2720",
+   "dup": false,
+   "model": "groq/qwen/qwen3.8-27b"
+  },
+  "97": {
+   "fp": "58166ec3b21a",
+   "dup": true,
+   "model": "gemini/gemma-4-26b-a4b-it",
+   "verified": true,
+   "first": "高惠真也不客气，膝行两步，把捧着的东西放在桌面上，一层层展开。",
+   "second": "陆兴汉走到墙边，从墙上取下那把削得极尖的炭条。他把羊皮地图重新铺平，用炭条在乌骨城的地图上画了一个大大的圈，把那个代表泉",
+   "end": "“看来渊盖苏文的后院，比想象的还要热闹。”帐外，一声惊雷炸响，震得帐布抖动了一下。",
+   "why": "研究地图、讨论水源命门并用炭条在图上勾画的情节，在交代完文书和忠诚后，又从拿炭条、铺地图开始重新重演了一遍。"
+  },
+  "98": {
+   "fp": "09661b3a7c7d",
+   "dup": false,
+   "model": "groq/qwen/qwen3.8-27b"
+  },
+  "99": {
+   "fp": "11a5e45529c9",
+   "dup": false,
+   "model": "groq/qwen/qwen3.8-27b"
+  },
+  "100": {
+   "fp": "ba3e59ae3a92",
+   "dup": true,
+   "model": "gemini/gemma-4-31b-it",
+   "verified": true,
+   "first": "医护营里弥漫着浓烈的烈酒味和草药的清香",
+   "second": "“我看你刚从医护营出来，裴医官那边情况如何？”",
+   "end": "“你说得对。新兵能顶上空位，但顶不上老兵的骨气。像老秦头那样的人，只要还能拿刀，就是军中的定海神针。”",
+   "why": "陆兴汉在医护营亲历的治疗细节（烈酒、羊肠线、缝合效果）以及关于“药材成本与士兵生存率/抚恤金”的逻辑论点，在随后的对话中通过向刘仁轨汇报的形式几乎原封不动地重演"
+  },
+  "101": {
+   "fp": "f5b5e0e921a0",
+   "dup": false,
+   "model": "groq/qwen/qwen3.8-27b"
+  },
+  "102": {
+   "fp": "161b30ae990f",
+   "dup": false,
+   "model": "groq/qwen/qwen3.8-27b"
+  },
+  "103": {
+   "fp": "4d0ed8e97141",
+   "dup": false,
+   "model": "gemini/gemma-4-31b-it"
+  },
+  "104": {
+   "fp": "70f566a4d458",
+   "dup": true,
+   "model": "gemini#2/gemma-4-31b-it",
+   "verified": true,
+   "first": "一支带着火苗的羽毛油箭从侧面树林里飞了出来。",
+   "second": "就在这时，林子里再次传来了尖锐的哨声。",
+   "end": "陆承业脸色惨白，眼睁睁看着那把火坠下。",
+   "why": "同一章内两次重复描写了敌军使用“缠着粗麻绳的火油箭”袭击辎重车，且情节流程（火箭飞来 $\rightarrow$ 特写麻绳细节 $\rightarrow$ 陆承业惊"
+  },
+  "105": {
+   "fp": "9446c955b3d5",
+   "dup": false,
+   "model": "groq/qwen/qwen3.8-27b"
+  },
+  "106": {
+   "fp": "da9d9c9dca2d",
+   "dup": false,
+   "model": "groq/qwen/qwen3.8-27b"
+  },
+  "107": {
+   "fp": "dd5bd63cbca9",
+   "dup": false,
+   "model": "gemini/gemma-4-31b-it"
+  },
+  "108": {
+   "fp": "06b35b55d0ea",
+   "dup": false,
+   "model": "gemini/gemma-4-31b-it"
+  },
+  "109": {
+   "fp": "4eb1b173d9b8",
+   "dup": false,
+   "model": "groq/qwen/qwen3.8-27b"
+  },
+  "110": {
+   "fp": "f151bff76ea8",
+   "dup": true,
+   "model": "gemini#2/gemma-4-31b-it",
+   "verified": true,
+   "first": "“子安，你那手‘蓝皮账本’，别光顾着记赢。”",
+   "second": "陆兴汉从腰间解下那本蓝皮账本，靛蓝色的粗布封皮已经被磨得发白，边缘处有些起毛。",
+   "end": "“平壤，我陆子安来了。”他低声念了一遍，声音很快就被风吹散在夜色里。",
+   "why": "帐内对话已经详细交代了关于‘走海路’、‘水密隔舱’、‘烧毁敌方粮草’以及‘金鱼符的压力’等全部计划细节，随后在帐外通过大段心理活动将上述逻辑原封不动地用不同措辞"
+  },
+  "111": {
+   "fp": "cbe31ad39afc",
+   "dup": false,
+   "model": "gemini#2/gemma-4-31b-it"
+  },
+  "112": {
+   "fp": "033299dcd70f",
+   "dup": true,
+   "model": "gemini/gemma-4-31b-it",
+   "verified": true,
+   "first": "乌骨城刚刚修缮好的都督府书房里，透着一股陈年木料腐烂后又被生石灰遮盖的怪味。",
+   "second": "陆兴汉起身走到书架旁，从底层抽出一个陈旧的竹筒匣子。",
+   "end": "陆兴汉将密信反扣在桌上，拿起炭条在蓝皮账本的空白页上重重写下“郑景隆”三个字，随后用红笔打了个大大的叉。",
+   "why": "重复描写了陆兴汉通过将人命量化为抚恤金成本来反击弹劾的情节，且两次都以在账本上写“郑景隆”并打红叉作为收尾。"
+  },
+  "113": {
+   "fp": "595ea06b2512",
+   "dup": false,
+   "model": "gemini/gemma-4-26b-a4b-it"
+  },
+  "114": {
+   "fp": "6f165bbbc458",
+   "dup": false,
+   "model": "gemini#2/gemma-4-26b-a4b-it"
+  },
+  "115": {
+   "fp": "2e972861f7f1",
+   "dup": false,
+   "model": "gemini#2/gemma-4-26b-a4b-it"
+  },
+  "116": {
+   "fp": "e8758ec797ce",
+   "dup": false,
+   "model": "gemini/gemma-4-31b-it"
+  },
+  "117": {
+   "fp": "c112463f6b76",
+   "dup": true,
+   "model": "gemini/gemma-4-26b-a4b-it",
+   "verified": true,
+   "first": "陆兴汉大步走出营帐，晨风在耳边呼啸。",
+   "second": "在全军拔营的号角声尚未彻底覆盖乌骨城之前，陆兴汉最后一次踏入了工匠营。",
+   "end": "“报！都尉！三号火药仓的封泥裂了，有两箱颗粒药在漏粉！”",
+   "why": "陆兴汉在回营帐复盘并休息后，又重演了一遍前往工匠营、拍肩慰问并重复“长安买房”承诺的情节。"
+  },
+  "118": {
+   "fp": "535504679fe5",
+   "dup": true,
+   "model": "gemini/gemini-3.5-flash-lite",
+   "verified": true,
+   "first": "营帐内弥漫着硫磺味。他坐到低矮的木桌前，取出那本蓝皮账本，指尖触到靛蓝粗布封皮，粗糙不平。",
+   "second": "陆兴汉盯着蓝皮账本上那几个亏空数字，嘴角没有上扬，反而冷笑一声。",
+   "end": "炭条在粗糙的麻纸上发出刺耳的摩擦声，将那个名字圈在中间。",
+   "why": "主角写火药配方并交给李勣的情节被重复写了两遍"
+  },
+  "119": {
+   "fp": "b5705fb9ef0d",
+   "dup": false,
+   "model": "gemini#2/gemma-4-31b-it"
+  },
+  "120": {
+   "fp": "ec68f90501aa",
+   "dup": false,
+   "model": "gemini#2/gemma-4-31b-it"
+  },
+  "121": {
+   "fp": "748afbb7e11e",
+   "dup": false,
+   "model": "gemini#2/gemma-4-31b-it"
+  },
+  "122": {
+   "fp": "2ea13db89445",
+   "dup": false,
+   "model": "gemini/gemma-4-31b-it"
+  },
+  "123": {
+   "fp": "0cdc3705ddc9",
+   "dup": false,
+   "model": "gemini#2/gemma-4-31b-it"
+  },
+  "124": {
+   "fp": "f4ea41cc7a33",
+   "dup": false,
+   "model": "gemini/gemma-4-26b-a4b-it"
+  },
+  "125": {
+   "fp": "74a76b8dcec6",
+   "dup": false,
+   "model": "gemini/gemma-4-31b-it"
+  },
+  "126": {
+   "fp": "bf9bef19da9e",
+   "dup": false,
+   "model": "gemini#2/gemma-4-31b-it"
+  },
+  "127": {
+   "fp": "fa9ca9953d4f",
+   "dup": false,
+   "model": "gemini#2/gemma-4-31b-it"
+  },
+  "128": {
+   "fp": "030bcbc5b637",
+   "dup": false,
+   "model": "gemini/gemma-4-26b-a4b-it"
+  },
+  "129": {
+   "fp": "93d5c60426b8",
+   "dup": false,
+   "model": "gemini/gemma-4-26b-a4b-it"
+  },
+  "130": {
+   "fp": "6f94567a8bce",
+   "dup": false,
+   "model": "gemini/gemma-4-31b-it"
+  },
+  "131": {
+   "fp": "30f3f22da559",
+   "dup": false,
+   "model": "gemini/gemma-4-31b-it"
+  },
+  "132": {
+   "fp": "dedb25cbee13",
+   "dup": false,
+   "model": "gemini/gemma-4-31b-it"
+  },
+  "133": {
+   "fp": "5bd5cffbc2a8",
+   "dup": false,
+   "model": "gemini/gemma-4-31b-it"
+  },
+  "134": {
+   "fp": "afe84a778e8f",
+   "dup": false,
+   "model": "gemini#2/gemma-4-26b-a4b-it"
+  },
+  "135": {
+   "fp": "03fbe0e3c774",
+   "dup": false,
+   "model": "gemini/gemma-4-31b-it"
+  },
+  "136": {
+   "fp": "e944b60ba3e0",
+   "dup": false,
+   "model": "gemini/gemma-4-31b-it"
+  },
+  "137": {
+   "fp": "d2578b3b640d",
+   "dup": false,
+   "model": "gemini#2/gemma-4-26b-a4b-it"
+  },
+  "138": {
+   "fp": "57c96b929b9f",
+   "dup": true,
+   "model": "gemini/gemma-4-26b-a4b-it",
+   "verified": true,
+   "first": "平壤行辕的帐篷里，灯火在寒风里跳动。",
+   "second": "第138章 君臣夜谈李勣在陆兴汉肩头停留了许久，才缓缓松开手。",
+   "end": "“这海东的天地，以后就靠你了。”",
+   "why": "章节在情节进行到李勣拍肩结束时，突然通过重复标题再次进入，并用略微不同的措辞重写了关于冷茶、风疾痉挛以及对陆兴汉性格评价的整段收尾情节。"
+  },
+  "139": {
+   "fp": "6fa4f6916b22",
+   "dup": false,
+   "model": "gemini/gemma-4-26b-a4b-it"
+  },
+  "140": {
+   "fp": "fb28308472ed",
+   "dup": false,
+   "model": "gemini/gemma-4-31b-it"
+  },
+  "141": {
+   "fp": "ea6e161a76ae",
+   "dup": false,
+   "model": "gemini/gemma-4-31b-it"
+  },
+  "142": {
+   "fp": "0d25c42ff1e2",
+   "dup": false,
+   "model": "gemini#2/gemma-4-31b-it"
+  },
+  "143": {
+   "fp": "a8e59263dfcd",
+   "dup": true,
+   "model": "gemini#2/gemma-4-31b-it",
+   "verified": true,
+   "first": "刘仁轨将一份揉皱的文书递给陆兴汉",
+   "second": "陆兴汉停下脚步，转过身，示意刘仁轨跟他回审讯室。",
+   "end": "“水路得洗干净，因为我们要去的地方，比平壤远得多。”",
+   "why": "关于“三批船损耗三成”的逻辑分析、“三斤盐”的钓鱼陷阱以及赵德交代“青鸟”和买地的口供，在前半部分已经完整写过一遍，后半部分又以审讯室对话的形式重演了一遍。"
+  },
+  "144": {
+   "fp": "09cf27289a41",
+   "dup": false,
+   "model": "gemini/gemma-4-31b-it"
+  },
+  "145": {
+   "fp": "f65fc17285c0",
+   "dup": true,
+   "model": "gemini/gemma-4-31b-it",
+   "verified": false,
+   "first": "",
+   "second": "正午的太阳被厚重的铅灰色云层压住。",
+   "end": "“你的那些炮仗，能不能在我不冲锋的时候，先帮我把敌人的阵型撕个口子？”",
+   "why": "薛仁贵意识到盾墙难以突破并请求陆兴汉用火药撕开缺口的情节写了两遍，第一遍是简略的快速带过，第二遍则是详细描写突破失败的过程并再次提出相同的请求，像两个版本的草稿"
+  },
+  "146": {
+   "fp": "3c82067a2515",
+   "dup": true,
+   "model": "gemini/gemma-4-31b-it",
+   "verified": false,
+   "first": "我要建一张网。",
+   "second": "",
+   "end": "那就这么定了。",
+   "why": "陆兴汉与莫贺两次商定并决定使用“信鸽”和“快骑”建立情报网，两段情节的人物动作、对话逻辑（提出三种方案-讨论鸽子与快骑-达成一致）几乎完全重演。"
+  },
+  "147": {
+   "fp": "29f0adde2842",
+   "dup": false,
+   "model": "gemini/gemma-4-31b-it"
+  },
+  "148": {
+   "fp": "98f6a7ad7db4",
+   "dup": false,
+   "model": "gemini/gemma-4-31b-it"
+  },
+  "149": {
+   "fp": "de0e988b30f7",
+   "dup": false,
+   "model": "gemini/gemma-4-31b-it"
+  },
+  "150": {
+   "fp": "08ca7f161e68",
+   "dup": false,
+   "model": "gemini/gemma-4-31b-it"
+  },
+  "151": {
+   "fp": "093708a93e38",
+   "dup": false,
+   "model": "gemini/gemma-4-31b-it"
+  },
+  "152": {
+   "fp": "17b399a6978d",
+   "dup": false,
+   "model": "gemini/gemma-4-31b-it"
+  },
+  "153": {
+   "fp": "6c092738ac32",
+   "dup": false,
+   "model": "gemini/gemma-4-31b-it"
+  },
+  "154": {
+   "fp": "520a41332017",
+   "dup": false,
+   "model": "gemini#2/gemma-4-31b-it"
+  },
+  "155": {
+   "fp": "7d5f98b30683",
+   "dup": false,
+   "model": "gemini/gemma-4-31b-it"
+  },
+  "156": {
+   "fp": "dce45906572d",
+   "dup": false,
+   "model": "gemini/gemma-4-31b-it"
+  },
+  "157": {
+   "fp": "2fde13cd98d5",
+   "dup": false,
+   "model": "gemini/gemma-4-31b-it"
+  },
+  "158": {
+   "fp": "7e8ded70607b",
+   "dup": false,
+   "model": "gemini/gemma-4-26b-a4b-it"
+  },
+  "159": {
+   "fp": "e667c21791e1",
+   "dup": true,
+   "model": "gemini#2/gemma-4-26b-a4b-it",
+   "verified": true,
+   "first": "远处跑来一匹快马，马背上坐着陆承业。",
+   "second": "薛仁贵重新整顿好白衣先锋营的队列。",
+   "end": "陆兴汉没有再多说什么，转身朝着长史官署走去。",
+   "why": "关于陆承业带来的野芒草用途、裴蘅对其药效的评价、以及关于郑元轨克扣功劳的对峙情绪，在前后两段情节中几乎原样重演了一遍。"
+  },
+  "160": {
+   "fp": "e1a6e7274ffd",
+   "dup": false,
+   "model": "gemini/gemma-4-31b-it"
+  },
+  "161": {
+   "fp": "fc78b87844f7",
+   "dup": false,
+   "model": "gemini/gemma-4-31b-it"
+  },
+  "162": {
+   "fp": "80a1a5920bbf",
+   "dup": false,
+   "model": "gemini/gemma-4-31b-it"
+  },
+  "163": {
+   "fp": "9e2e379f92ef",
+   "dup": false,
+   "model": "gemini#2/gemma-4-26b-a4b-it"
+  },
+  "164": {
+   "fp": "8122fddd1601",
+   "dup": true,
+   "model": "groq/qwen/qwen3.8-27b",
+   "verified": true,
+   "first": "金春秋脸色青白交替。陆兴汉强硬，李勣默许，这种用理据和武力双重压制的手段，让他根本无法还手。",
+   "second": "金春秋的马车行驶在平壤城外的官道上，车帘掀起，露出一双阴沉的眼睛。",
+   "end": "“算命吗？”陆兴汉轻声重复了一遍这个词，随即将横刀归鞘。",
+   "why": "金春秋一行在大殿内被陆兴汉质问后离开的情节被重复叙述，一次是站立在殿外台阶下被看到，另一次是坐在马车内行驶，且随后的陆兴汉反应（看马车、想账本）也是同一场景的重"
+  },
+  "165": {
+   "fp": "f580795c6131",
+   "dup": true,
+   "model": "gemini#2/gemma-4-26b-a4b-it",
+   "verified": true,
+   "first": "他在桌底下的暗影里，用炭条快速勾勒出一条蜿蜒曲折的线。",
+   "second": "陆兴汉突然走回到桌案前，再次拿起那截炭条。",
+   "end": "“金使君，这条线以内是大唐的草场，过一步，粮价翻倍。”",
+   "why": "结尾处重演了陆兴汉用炭条在桌上画线并强调“粮价翻倍”的情节，且“在金春秋离开前”的描述与前文“大殿里空了”的时空逻辑矛盾，属于典型的草稿拼贴错误。"
+  },
+  "166": {
+   "fp": "f78efbe11a81",
+   "dup": false,
+   "model": "gemini/gemma-4-31b-it"
+  },
+  "167": {
+   "fp": "b6b59f9f9868",
+   "dup": false,
+   "model": "gemini#2/gemma-4-31b-it"
+  },
+  "168": {
+   "fp": "99486a59eee1",
+   "dup": false,
+   "model": "gemini#2/gemma-4-31b-it"
+  },
+  "169": {
+   "fp": "cf8c2db6cb85",
+   "dup": false,
+   "model": "gemini/gemma-4-26b-a4b-it"
+  },
+  "170": {
+   "fp": "6911b1ce7d16",
+   "dup": true,
+   "model": "gemini/gemma-4-26b-a4b-it",
+   "verified": true,
+   "first": "议事厅内的烛火已经燃尽了一半，铜盘里的灯油结成厚厚一层黑垢，映照出地图上错综复杂的半岛山川。",
+   "second": "陆兴汉转过身。",
+   "end": "陆兴汉推开木门。晨光正好洒在金春秋惨白的脸上。",
+   "why": "章后半部分几乎完整重演了前半部分关于“制定行军计划、核算粮草损耗、应对政斗压力”的情节，且结尾出现了逻辑断裂和情节回溯。"
+  },
+  "171": {
+   "fp": "5c35344146e0",
+   "dup": false,
+   "model": "gemini#2/gemma-4-31b-it"
+  },
+  "172": {
+   "fp": "730af074a725",
+   "dup": false,
+   "model": "gemini#2/gemma-4-31b-it"
+  },
+  "173": {
+   "fp": "1d7c49894a8e",
+   "dup": true,
+   "model": "gemini/gemma-4-26b-a4b-it",
+   "verified": true,
+   "first": "裴蘅从木案上拿起一件厚实的行军披风。",
+   "second": "裴蘅把披风摊在地上，指尖划过粗呢纹理，低声念道：“此衣外刷桐油，内里鸭绒，雨雪不侵。”",
+   "end": "陆兴汉回首望向医馆，眼中掠过裴蘅的身影，随后深吸一口江风，声音清朗：“阿蘅，保重。”",
+   "why": "赠送披风、交代药材、移交账本以及牛黑子的内心戏等情节在同一章内重复重演了多次。"
+  },
+  "174": {
+   "fp": "9f1c606cbf74",
+   "dup": false,
+   "model": "gemini/gemma-4-26b-a4b-it"
+  },
+  "175": {
+   "fp": "34fd72152e5d",
+   "dup": false,
+   "model": "gemini/gemma-4-31b-it"
+  },
+  "176": {
+   "fp": "f63680cfbd54",
+   "dup": false,
+   "model": "gemini/gemma-4-31b-it"
+  },
+  "177": {
+   "fp": "28bca8ae39b1",
+   "dup": true,
+   "model": "gemini/gemma-4-26b-a4b-it",
+   "verified": true,
+   "first": "金春秋手里捧着一只镶着假宝石的金杯，脚步虚浮地往主位上凑。",
+   "second": "金春秋站在帅案前，肥胖的身躯因为恐惧而发抖，手里那只假宝石金杯里的劣质酒水溅了几滴在鞋面上。",
+   "end": "金庾信咬着牙没说话，只是死死攥着拳头，指甲陷进肉里，再也生不起半点与大唐叫板的念头。",
+   "why": "新罗使者因讨要城池被陆兴汉和薛仁贵联手威慑并认怂退出的整场交涉戏码重复写了两遍。"
+  },
+  "178": {
+   "fp": "58ac24244ecd",
+   "dup": false,
+   "model": "gemini#2/gemma-4-31b-it"
+  },
+  "179": {
+   "fp": "a2baf693cdba",
+   "dup": false,
+   "model": "gemini#2/gemma-4-31b-it"
+  },
+  "180": {
+   "fp": "36fc10005046",
+   "dup": true,
+   "model": "gemini/gemma-4-26b-a4b-it",
+   "verified": true,
+   "first": "陆兴汉站起身，走到大殿的露台上，看着夜色下漆黑一片的泗沘王城。",
+   "second": "陆兴汉这才转过身，独自走到泗沘王宫的高台上。",
+   "end": "大殿内，原本昂贵的鲸油灯油烧到了尽头，发出最后一声细弱的劈啪声，彻底熄灭了。",
+   "why": "结尾处两次描写陆兴汉登上露台/高台远眺周留城，并重复通过蓝皮账本感叹战争与账目的关系。"
+  },
+  "181": {
+   "fp": "0cff92fd9e6e",
+   "dup": false,
+   "model": "gemini/gemma-4-31b-it"
+  },
+  "182": {
+   "fp": "b0a1260cda6f",
+   "dup": true,
+   "model": "gemini/gemma-4-31b-it",
+   "verified": true,
+   "first": "远处街道上，一群被俘的百济贵族正被屯田兵押解着走过。",
+   "second": "周留城的风雪紧促，如冰刃切割城墙砖石。",
+   "end": "百济至此，已尽入囊中。",
+   "why": "从处理百济贵族俘虏、得知铁器被运往白江口、到陆兴汉决定追缴并走向主府的情节，在章节末尾被完整地重复写了两遍。"
+  },
+  "183": {
+   "fp": "6250489e8f72",
+   "dup": true,
+   "model": "gemini/gemma-4-26b-a4b-it",
+   "verified": true,
+   "first": "陆兴汉指了指账本。",
+   "second": "“金使臣，看来你的记性不如这纸上的账目可靠。”",
+   "end": "“界碑要用最硬的青石刻，一寸也不准往里挪。”",
+   "why": "章内两次重演了陆兴汉就粮草、铁器流向及俘虏归属问题质询并逼迫新罗使者妥协的对峙过程。"
+  },
+  "184": {
+   "fp": "402f9808773b",
+   "dup": false,
+   "model": "gemini/gemma-4-31b-it"
+  },
+  "185": {
+   "fp": "e41179b4e175",
+   "dup": false,
+   "model": "gemini/gemma-4-31b-it"
+  },
+  "186": {
+   "fp": "13c6dc553cf4",
+   "dup": false,
+   "model": "gemini/gemma-4-31b-it"
+  },
+  "187": {
+   "fp": "61285d746dc7",
+   "dup": false,
+   "model": "gemini/gemma-4-31b-it"
+  },
+  "188": {
+   "fp": "596cde3da3af",
+   "dup": false,
+   "model": "gemini/gemma-4-31b-it"
+  },
+  "189": {
+   "fp": "80863514cac3",
+   "dup": false,
+   "model": "gemini#2/gemma-4-31b-it"
+  },
+  "190": {
+   "fp": "ca55d3ea4aff",
+   "dup": false,
+   "model": "gemini#2/gemma-4-31b-it"
+  },
+  "191": {
+   "fp": "92bc19ee8523",
+   "dup": false,
+   "model": "gemini/gemma-4-26b-a4b-it"
+  },
+  "192": {
+   "fp": "41e7d9f904c6",
+   "dup": true,
+   "model": "gemini/gemma-4-31b-it",
+   "verified": true,
+   "first": "千里之外的海东泗沘，春日江风刮过长史府飞檐。",
+   "second": "陆兴汉将那本蓝皮账本平铺在桌上。",
+   "end": "他需要郑景隆在这种错觉中继续推进，直到对方把所有底牌都亮出来。",
+   "why": "陆兴汉分析太原仓三万四千石精米亏空证据、识破郑景隆计谋并决定暂不反击的情节重复写了两遍。"
+  },
+  "193": {
+   "fp": "52c6badef8fb",
+   "dup": true,
+   "model": "gemini/gemma-4-26b-a4b-it",
+   "verified": true,
+   "first": "崔砚把蓝皮账本抱在怀里，封皮上的靛蓝粗布被海风吹得翻卷。",
+   "second": "“九郎，这一批入库的药材，记录仔细些。”",
+   "end": "“我这就让陆承业去办。那小子最近在周留城一带修路，正好运下去。”",
+   "why": "关于“挪用修缮经费买药”以及“安排陆承业去修缮府衙”的对话逻辑与决策过程，在章节的前半部分和后半部分完整重复了两遍。"
+  },
+  "194": {
+   "fp": "4c540557bc77",
+   "dup": true,
+   "model": "gemini/gemma-4-26b-a4b-it",
+   "verified": true,
+   "first": "泗沘城外，春雨泡软原野泥土，犁铧翻动处，红黑壤土透着草木生机。",
+   "second": "犁铧破开黏湿的红黑壤土，发出沉闷的撕裂声，几条蚯蚓被翻滚的湿土带出，在凉春风里扭动。",
+   "end": "陆兴汉的手伸向左边那份清单，指尖触及纸面，又停在半空中，眉头紧皱。",
+   "why": "整章的情节逻辑（展示铁犁、抓捕死士、收买人心、提出防疫策略、夜间查账与药材抉择）完全重演了两遍。"
+  },
+  "195": {
+   "fp": "b3707321efb8",
+   "dup": true,
+   "model": "gemini/gemma-4-31b-it",
+   "verified": true,
+   "first": "“九郎，真要在这页画上句号？”",
+   "second": "崔砚拿出一张裁剪整齐的麻纸，仔细铺在木案中央。",
+   "end": "陆兴汉拿起炭条，在第一页的顶端郑重写下四个大字：东渡专项。",
+   "why": "结算蓝皮账本、讨论兵部/经略司挑不出错以及账本对门阀的威胁这一整套情节在章首（第5-13段）和章末（第24-29段）重复出现，对话逻辑几乎完全一致。"
+  },
+  "196": {
+   "fp": "9dcb4b86df5b",
+   "dup": true,
+   "model": "gemini/gemma-4-31b-it",
+   "verified": true,
+   "first": "刘仁轨说：“薛将军倒是好大的口气。”",
+   "second": "刘仁轨冷眼看着薛仁贵急不可耐的样子，花白的胡须在海风中抖动。",
+   "end": "这番话让薛仁贵和刘仁轨同时陷入沉思。",
+   "why": "同样的情节循环（刘仁轨警告航海之险 $\rightarrow$ 薛仁贵以勇猛反驳 $\rightarrow$ 陆兴汉出面调停并强调海陆协同与后勤的重要性）在同一章中"
+  },
+  "197": {
+   "fp": "d005eb09168f",
+   "dup": false,
+   "model": "gemini#2/gemma-4-31b-it"
+  },
+  "198": {
+   "fp": "5e3020952ea0",
+   "dup": false,
+   "model": "gemini#2/gemma-4-31b-it"
+  },
+  "199": {
+   "fp": "4637bd444d6d",
+   "dup": true,
+   "model": "gemini/gemma-4-26b-a4b-it",
+   "verified": true,
+   "first": "刘仁轨不知何时已经登上了旗舰“远安号”的甲板。",
+   "second": "薛仁贵转身巡视着白衣营的阵列。",
+   "end": "崔砚喘着粗气，看着四周逐渐远陆的船影，声音有些发颤。",
+   "why": "登船检查物资及陆兴汉、崔砚登船的过程被重写了两遍，第二遍是在第一遍基础上扩充后的版本。"
+  },
+  "200": {
+   "fp": "04770a082380",
+   "dup": false,
+   "model": "groq/openai/gpt-oss-120b"
+  },
+  "201": {
+   "fp": "805043faa593",
+   "dup": false,
+   "model": "groq/openai/gpt-oss-120b"
+  },
+  "202": {
+   "fp": "45ee66dab917",
+   "dup": false,
+   "model": "gemini/gemma-4-31b-it"
+  },
+  "203": {
+   "fp": "36192a18cc76",
+   "dup": false,
+   "model": "gemini#2/gemma-4-31b-it"
+  },
+  "204": {
+   "fp": "f764a1197cd4",
+   "dup": true,
+   "model": "gemini/gemma-4-26b-a4b-it",
+   "verified": true,
+   "first": "夜色终于笼罩了泗沘。",
+   "second": "与此同时，泗沘岸边的造船场中，撞木声早已响彻山谷。",
+   "end": "“干活。”他喊了一声，声音在空旷的工坊里回荡，久久不散。",
+   "why": "结尾部分通过“与此同时”重新起笔，以总结式口吻重演了深夜工坊的情境、老秦的对话以及陆承业喝汤的动作。"
+  },
+  "205": {
+   "fp": "e9867885ee1f",
+   "dup": false,
+   "model": "gemini/gemma-4-31b-it"
+  },
+  "206": {
+   "fp": "cf7b1d680f41",
+   "dup": true,
+   "model": "gemini/gemma-4-26b-a4b-it",
+   "verified": true,
+   "first": "郑景隆用算筹拨弄着，算筹撞击在账单上的声音清脆。",
+   "second": "他伸出手指，指着账单上那些密密麻麻的数字。",
+   "end": "“所以才需要这把火。”郑景隆眼底透着阴沉，“我们要让御史台的奏折，不仅提到钱，还要提到那些违规的船只。当贪腐和擅自改动军",
+   "why": "同一段关于通过账单证据拟定“聚敛私财”与“擅改军械”罪名的分析逻辑被重复写了两遍。"
+  },
+  "207": {
+   "fp": "de8b624facfd",
+   "dup": false,
+   "model": "gemini/gemma-4-31b-it"
+  },
+  "208": {
+   "fp": "46b32670e873",
+   "dup": false,
+   "model": "gemini/gemma-4-26b-a4b-it"
+  },
+  "209": {
+   "fp": "c93157a47741",
+   "dup": true,
+   "model": "gemini#2/gemma-4-26b-a4b-it",
+   "verified": true,
+   "first": "半日之后，风雨停了。",
+   "second": "这时，一名斥候跌跌撞撞地跑过来，手中拿着一封被雨水浸透的急报！",
+   "end": "陆兴汉猛然抬头，盯着远方。",
+   "why": "连续两遍描写风暴过后物资（强弩、硫磺）被毁以及蓝皮账本受损（裂口、浸湿）的凄凉感。"
+  },
+  "210": {
+   "fp": "e897bb952796",
+   "dup": false,
+   "model": "gemini#2/gemma-4-31b-it"
+  },
+  "211": {
+   "fp": "217ffa0a0448",
+   "dup": false,
+   "model": "gemini/gemma-4-31b-it"
+  },
+  "212": {
+   "fp": "145023fce0c6",
+   "dup": false,
+   "model": "gemini/gemini-3.5-flash-lite"
+  },
+  "213": {
+   "fp": "1df992252ec6",
+   "dup": false,
+   "model": "gemini/gemini-3.5-flash-lite"
+  },
+  "214": {
+   "fp": "733d76d6cdc6",
+   "dup": false,
+   "model": "gemini/gemini-3.5-flash-lite"
+  },
+  "215": {
+   "fp": "dff41465e73e",
+   "dup": false,
+   "model": "gemini/gemini-3.5-flash-lite"
+  },
+  "216": {
+   "fp": "df162487959f",
+   "dup": true,
+   "model": "gemini/gemini-3.5-flash-lite",
+   "verified": false,
+   "first": "陆兴汉对着身边的将领们吼道：“就在申时一刻！牛黑子，带人守住左舷缺口，不准让他们靠近十步之内！”",
+   "second": "",
+   "end": "陆兴汉看着那些渐渐消失在水底的阴影，只觉得胸腔里在吼着一个词：杀绝。",
+   "why": "两段情节都在写陆兴汉指挥抵御倭国快船的逼近、布置防线及投掷火药罐，细节和动作高度重复"
+  },
+  "217": {
+   "fp": "5d5b04e6528c",
+   "dup": false,
+   "model": "gemini/gemini-3.5-flash-lite"
+  },
+  "218": {
+   "fp": "d6ba352022a1",
+   "dup": false,
+   "model": "gemini/gemini-3.5-flash-lite"
+  },
+  "219": {
+   "fp": "92d018043932",
+   "dup": false,
+   "model": "gemini/gemini-3.5-flash-lite"
+  },
+  "220": {
+   "fp": "78e2b88e108b",
+   "dup": false,
+   "model": "gemini/gemini-3.5-flash-lite"
+  },
+  "221": {
+   "fp": "9947b764b9b7",
+   "dup": false,
+   "model": "gemini/gemini-3.5-flash-lite"
+  },
+  "222": {
+   "fp": "cf832144422a",
+   "dup": true,
+   "model": "gemini/gemini-3.5-flash-lite",
+   "verified": true,
+   "first": "陆兴汉没有立即转身，招了招手，示意刘仁轨和薛仁贵再靠近一步。",
+   "second": "陆兴汉没有立即转身，招了招手，示意刘仁轨和薛仁贵再靠近一步。",
+   "end": "他立在船尾，没有回头看栈桥上伫立的人影，只是紧紧握着腰间的蓝皮账本，手背青筋凸起。",
+   "why": "陆兴汉离别前向刘仁轨交代账本陷阱、向薛仁贵交代慢坡布防、以及宦官催促和登船的情节被重复写了两遍"
+  },
+  "223": {
+   "fp": "a3fc44ed09e6",
+   "dup": false,
+   "model": "gemini/gemini-3.5-flash-lite"
+  },
+  "224": {
+   "fp": "4ada84d2057b",
+   "dup": false,
+   "model": "gemini/gemini-3.5-flash-lite"
+  },
+  "225": {
+   "fp": "242fc6ca1907",
+   "dup": false,
+   "model": "gemini/gemini-3.5-flash-lite"
+  },
+  "226": {
+   "fp": "dde4d1abd788",
+   "dup": false,
+   "model": "gemini/gemini-3.5-flash-lite"
+  },
+  "227": {
+   "fp": "04f8c19e15fd",
+   "dup": false,
+   "model": "gemini/gemini-3.5-flash-lite"
+  },
+  "228": {
+   "fp": "6d26ed2e71a3",
+   "dup": false,
+   "model": "gemini/gemini-3.5-flash-lite"
+  },
+  "229": {
+   "fp": "fec7432220b1",
+   "dup": false,
+   "model": "gemini/gemini-3.5-flash-lite"
+  },
+  "230": {
+   "fp": "a39df2aa59fc",
+   "dup": false,
+   "model": "gemini/gemini-3.5-flash-lite"
+  },
+  "231": {
+   "fp": "52e9e521147d",
+   "dup": true,
+   "model": "gemini/gemini-3.5-flash-lite",
+   "verified": true,
+   "first": "陆兴汉没有立刻回答，他能感觉到对方的目光像两把冰冷的钢刀，正顺着他的脊梁骨缓缓下滑。暖阁里的空气变得沉重，只有那盏宫灯在",
+   "second": "陆兴汉抬起手，将几根散乱的算筹拢在一起。他低声说道：“陛下，末将是记住了风的习惯。在海东驻守三年，末将每天记录潮汐的涨落",
+   "end": "此时任何试图掩饰的拙劣谎言，在李世民面前都毫无意义。他得给出一个能被这个时代接受，能体现出其“勤勉”的解释。",
+   "why": "写了一段李世民质问后陆兴汉的心理与环境描写，随后又用另一段措辞和动作重新写了一遍相同的场景应对。"
+  },
+  "232": {
+   "fp": "845bb495c402",
+   "dup": false,
+   "model": "gemini/gemini-3.5-flash-lite"
+  },
+  "233": {
+   "fp": "45429dd266dd",
+   "dup": false,
+   "model": "gemini/gemini-3.5-flash-lite"
+  },
+  "234": {
+   "fp": "7a9cb805fc93",
+   "dup": false,
+   "model": "gemini/gemini-3.5-flash-lite"
+  },
+  "235": {
+   "fp": "f8b3f9e6bd04",
+   "dup": false,
+   "model": "gemini/gemini-3.5-flash-lite"
+  },
+  "236": {
+   "fp": "cf6c9e4717cc",
+   "dup": true,
+   "model": "gemini/gemini-3.5-flash-lite",
+   "verified": true,
+   "first": "崔砚眼角跳了跳。他没想到郑家人敢在御史台直接动手。",
+   "second": "崔砚在阴影中调整呼吸，胸腔内的心脏剧烈搏动。",
+   "end": "在两名暗哨撞在一起的哀嚎声中，崔砚闪出门外，门闩重重落下。",
+   "why": "崔砚在御史台库房内与郑家暗哨交手搏杀的整个打斗过程被详细地写了两遍"
+  },
+  "237": {
+   "fp": "528b37c06225",
+   "dup": false,
+   "model": "gemini/gemini-3.5-flash-lite"
+  },
+  "238": {
+   "fp": "8de542c068e3",
+   "dup": true,
+   "model": "gemini/gemini-3.5-flash-lite",
+   "verified": true,
+   "first": "陆兴汉将密信摊在桌上，手指在“停工七日”四个字上停留了许久。",
+   "second": "“九郎，郑家这是要把咱们困死在海上。”",
+   "end": "他拿起笔，在蓝皮账本的最后一页划出一道长长的横线，然后写下了一个数字：九。",
+   "why": "后半章重复描写了陆兴汉面对造船木料短缺、存木只能造两艘艨艟的困境，以及与崔砚商讨对策和拨弄算筹的情节，相当于把同一段剧情写了两遍。"
+  },
+  "239": {
+   "fp": "9cad5187a0a8",
+   "dup": false,
+   "model": "gemini/gemma-4-31b-it"
+  },
+  "240": {
+   "fp": "45cd23e325d4",
+   "dup": true,
+   "model": "gemini/gemma-4-31b-it",
+   "verified": true,
+   "first": "陆兴汉坐进马车，将蓝皮账本从怀里掏出。",
+   "second": "他重新翻开蓝皮账本，手指划过第三册的空白页，缓慢地向后翻，直到第一册的最后一页。",
+   "end": "这些算式太轻，像是一阵风就能吹散。",
+   "why": "陆兴汉翻看蓝皮账本第一册末页的七个名字、回忆辽东战场往事、以及对比‘海权计算’与‘长安官场算计’的情节被完整地写了两遍。"
+  },
+  "241": {
+   "fp": "14c8bc039265",
+   "dup": false,
+   "model": "gemini#2/gemma-4-31b-it"
+  },
+  "242": {
+   "fp": "317c8d752505",
+   "dup": false,
+   "model": "groq/qwen/qwen3.8-27b"
+  },
+  "243": {
+   "fp": "1000ea635ce2",
+   "dup": false,
+   "model": "groq/qwen/qwen3.8-27b"
+  },
+  "244": {
+   "fp": "08a3b75ad64c",
+   "dup": false,
+   "model": "gemini#2/gemma-4-31b-it"
+  },
+  "245": {
+   "fp": "f2c193331d30",
+   "dup": false,
+   "model": "gemini/gemma-4-31b-it"
+  },
+  "246": {
+   "fp": "f14fb7f3d207",
+   "dup": false,
+   "model": "gemini/gemma-4-31b-it"
+  },
+  "247": {
+   "fp": "6ad9b07c1c1b",
+   "dup": false,
+   "model": "gemini/gemma-4-31b-it"
+  },
+  "248": {
+   "fp": "bf94c778e989",
+   "dup": false,
+   "model": "gemini/gemma-4-31b-it"
+  },
+  "249": {
+   "fp": "d8664947dc50",
+   "dup": false,
+   "model": "gemini/gemma-4-31b-it"
+  },
+  "250": {
+   "fp": "227e4e7cc049",
+   "dup": false,
+   "model": "gemini#2/gemma-4-31b-it"
+  },
+  "251": {
+   "fp": "50df48d832de",
+   "dup": true,
+   "model": "gemini#2/gemma-4-31b-it",
+   "verified": true,
+   "first": "陆兴汉站在高地的边缘，看着下方的混乱。",
+   "second": "侧翼的乱局中，那名身穿金纹铠甲的敌军指挥官正拼死指挥亲卫在残垣断壁后重新结阵。",
+   "end": "那个曾经不可一世的指挥官，最终只能在远处看着自己的军队在高地上被一点点碾碎。",
+   "why": "同一场戏被写了两遍：均描写了敌军指挥官试图组织预备队回防，薛仁贵执意要冲出去斩首，但被传令兵拦住以确保高地稳固的情节。"
+  },
+  "252": {
+   "fp": "68dd4a495a36",
+   "dup": false,
+   "model": "gemini/gemma-4-31b-it"
+  },
+  "253": {
+   "fp": "a77e0c31d72d",
+   "dup": true,
+   "model": "gemini#2/gemma-4-31b-it",
+   "verified": true,
+   "first": "而在另一边，苏我赤狛的营帐内。",
+   "second": "筑紫豪族暗结盟友，布下死局。",
+   "end": "用滚滚浓烟掩护主力撤离。",
+   "why": "从亲信汇报情报、赤狛处置亲信（捅喉咙）、下令焚林制造浓烟、到陆兴汉察觉异样以及风向转变导致计划失败这一整套情节，在章末被用另一种措辞且逻辑略有出入地重写了一遍，"
+  },
+  "254": {
+   "fp": "4a9d93d5fda5",
+   "dup": false,
+   "model": "gemini#2/gemma-4-31b-it"
+  },
+  "255": {
+   "fp": "292cfcc7ea5c",
+   "dup": true,
+   "model": "gemini/gemma-4-31b-it",
+   "verified": true,
+   "first": "“莫贺！不要死磕，给额把他们往东边赶！”",
+   "second": "陆兴汉留在泥泞的斜坡上，目光死死锁住敌军的流动方向。",
+   "end": "他转身看向金庾信，语气平静：“金将军，加快。趁长安的折子没到，把这片地盘吃了。”",
+   "why": "同一场戏被写了两遍：均描写了陆兴汉利用莫贺留出的缺口将倭军诱导至东面开阔地被围剿，且两段都使用了“一群被驱赶的羊”这一完全相同的比喻，第二遍是在第一遍已经写完战"
+  },
+  "256": {
+   "fp": "423bce824666",
+   "dup": false,
+   "model": "gemini/gemma-4-31b-it"
+  },
+  "257": {
+   "fp": "66a967ee48e3",
+   "dup": true,
+   "model": "gemini/gemma-4-31b-it",
+   "verified": true,
+   "first": "一名穿着粗布麻衣的男人，颤颤巍巍地走进了军帐。",
+   "second": "陆兴汉看着趴在泥地里的岸边，对方眼里满是贪婪与惊恐交织的光芒。",
+   "end": "“想拿册封和贸易权，就得拿投名状来换。”",
+   "why": "章节开头详细描写了陆兴汉用册封、贸易权诱导岸边背叛并达成协议的情节，在经历了中间的行动戏后，结尾处又重复了一遍几乎一模一样的对话逻辑（提及封赏、恐惧苏我赤狛、交"
+  },
+  "258": {
+   "fp": "daf4a7fb0f24",
+   "dup": false,
+   "model": "gemini#2/gemma-4-31b-it"
+  },
+  "259": {
+   "fp": "a1428ba29c2a",
+   "dup": false,
+   "model": "gemini#2/gemma-4-31b-it"
+  },
+  "260": {
+   "fp": "e493c7cd6a28",
+   "dup": false,
+   "model": "gemini/gemma-4-31b-it"
+  },
+  "261": {
+   "fp": "1785a2ffe05e",
+   "dup": false,
+   "model": "gemini/gemma-4-31b-it"
+  },
+  "262": {
+   "fp": "cc1d9abb9007",
+   "dup": false,
+   "model": "gemini/gemma-4-31b-it"
+  },
+  "263": {
+   "fp": "d6deecf45233",
+   "dup": false,
+   "model": "gemini/gemma-4-31b-it"
+  },
+  "264": {
+   "fp": "62cd22c7b9a0",
+   "dup": false,
+   "model": "gemini#2/gemma-4-31b-it"
+  },
+  "265": {
+   "fp": "1cc7aa07f507",
+   "dup": false,
+   "model": "gemini#2/gemma-4-31b-it"
+  },
+  "266": {
+   "fp": "15d7451c279c",
+   "dup": false,
+   "model": "gemini/gemma-4-31b-it"
+  },
+  "267": {
+   "fp": "86252e32ee44",
+   "dup": false,
+   "model": "gemini/gemma-4-31b-it"
+  },
+  "268": {
+   "fp": "b717f581fe01",
+   "dup": false,
+   "model": "gemini/gemma-4-31b-it"
+  },
+  "269": {
+   "fp": "8fb4fcca4e73",
+   "dup": false,
+   "model": "gemini/gemma-4-31b-it"
+  },
+  "270": {
+   "fp": "0b19975a158a",
+   "dup": false,
+   "model": "gemini/gemma-4-31b-it"
+  },
+  "271": {
+   "fp": "b30a55e828dd",
+   "dup": false,
+   "model": "gemini/gemma-4-31b-it"
+  },
+  "272": {
+   "fp": "982e4a47625c",
+   "dup": false,
+   "model": "gemini/gemma-4-31b-it"
+  },
+  "273": {
+   "fp": "19bb72af6a9e",
+   "dup": true,
+   "model": "gemini/gemma-4-31b-it",
+   "verified": true,
+   "first": "难波湾的风带着刺骨的寒意，吹过那排连廊的木质殿宇，大唐绯色旗帜在雪影中肃杀伫立。",
+   "second": "中大兄皇子站于台前，身披绣金袍，抬手示意众官起身。",
+   "end": "“此计当行。”",
+   "why": "册封礼、宣读互市条例、豪族签名画押、天皇接印这整套情节在章节开头和结尾被重复写了两遍。"
+  },
+  "274": {
+   "fp": "a5a19bb85d08",
+   "dup": false,
+   "model": "gemini/gemma-4-31b-it"
+  },
+  "275": {
+   "fp": "459386cd8142",
+   "dup": false,
+   "model": "gemini/gemma-4-31b-it"
+  },
+  "276": {
+   "fp": "043ec7dfc137",
+   "dup": true,
+   "model": "gemini/gemma-4-26b-a4b-it",
+   "verified": true,
+   "first": "在正式前往难波宫迎候金春秋之前，陆兴汉先在难波港的栈桥上，将最后一次商税的核准之账结清。",
+   "second": "陆兴汉站在原地，看着几名书记官把一筐筐银饼抬上马车。",
+   "end": "“末将明白，刚才已经让几个不听话的倭人管事在码头当众卸了三船货，现在这帮人老实得很。”",
+   "why": "章节开头写了一遍在码头通过牛黑子处理商税与筑紫商人的情节；后面又通过薛仁贵之口重写了一遍码头收税、规矩及筑紫商人的背景，两段情节在功能与内容上高度重合。"
+  },
+  "277": {
+   "fp": "94c08ae8da4d",
+   "dup": true,
+   "model": "gemini/gemma-4-31b-it",
+   "verified": true,
+   "first": "中臣镰足离开后，公堂内烛影摇曳。",
+   "second": "待中臣镰足阴沉着脸退下后，公堂内重新恢复了安静。",
+   "end": "陆兴汉合上账本，看了一眼最后一页的兄弟名单。",
+   "why": "中臣镰足离开后的收尾戏份写了两遍，两段都包含了“中臣离开-牛黑子发表粗鲁言论-陆兴汉面对账本思考”的流程，显然是两个不同版本的结尾草稿被直接拼在了同一章里。"
+  },
+  "278": {
+   "fp": "f887608ca8d4",
+   "dup": false,
+   "model": "gemini#2/gemma-4-31b-it"
+  },
+  "279": {
+   "fp": "2ebc6a7436a3",
+   "dup": false,
+   "model": "groq/openai/gpt-oss-120b"
+  },
+  "280": {
+   "fp": "bf8b41661cdf",
+   "dup": true,
+   "model": "gemini/gemma-4-26b-a4b-it",
+   "verified": true,
+   "first": "贞观二十三年三月，难波宫。",
+   "second": "金春秋把手按在羊皮地图上，衣袖擦过木案。",
+   "end": "那是来自长安的消息，每一个字都被海水泡得几乎化开，唯有“查封”二字，在模糊的墨迹中格外显眼。",
+   "why": "同一场关于铜矿利润、土地争端、水路护航及最终签约的完整谈判戏被重写了两遍，且谈判后的后续情节也基本重演。"
+  },
+  "281": {
+   "fp": "3b5c560009fd",
+   "dup": false,
+   "model": "gemini#2/gemma-4-31b-it"
+  },
+  "282": {
+   "fp": "e4fa233cc96d",
+   "dup": false,
+   "model": "gemini#2/gemma-4-31b-it"
+  },
+  "283": {
+   "fp": "a81447b8dfe9",
+   "dup": true,
+   "model": "gemini/gemma-4-31b-it",
+   "verified": true,
+   "first": "陆兴汉翻开蓝皮账本，随手扯出一张草纸。",
+   "second": "宫墙之内，激烈的争吵声透过朱漆大门传到了广场上。",
+   "end": "他们统一望向陆兴汉手中的那本蓝皮账本。",
+   "why": "同一场戏（利用盐铁账本和物资短缺威慑倭国豪族，导致对方心理崩溃并投降）被写了两遍。第一遍通过喊话和局部冲突完成，第二遍又从宫内争吵开始重新描写豪族因缺盐而单膝跪"
+  },
+  "284": {
+   "fp": "ac1fa6be82d8",
+   "dup": false,
+   "model": "gemini/gemma-4-26b-a4b-it"
+  },
+  "285": {
+   "fp": "56b8a287bcea",
+   "dup": true,
+   "model": "gemini#2/gemma-4-31b-it",
+   "verified": true,
+   "first": "回到案前，油灯的光亮被海风吹得忽明忽暗。",
+   "second": "他想起了前几日深夜，他在案前摆开算筹的场景。",
+   "end": "现在看来，这张清单就是那把锁的钥匙，直接将罪名扣在了郑氏头上。",
+   "why": "陆兴汉在案前核算账目、发现第三笔亏空并记录对比密语的情节被写了两遍（第一次是直接描写，第二次是以回忆形式详细重演），内容高度重合。"
+  },
+  "286": {
+   "fp": "4bdbd0b29387",
+   "dup": false,
+   "model": "gemini#2/gemma-4-31b-it"
+  },
+  "287": {
+   "fp": "9b3d909b7b99",
+   "dup": false,
+   "model": "gemini#2/gemma-4-31b-it"
+  },
+  "288": {
+   "fp": "ffadec9a68fc",
+   "dup": false,
+   "model": "gemini/gemma-4-31b-it"
+  },
+  "289": {
+   "fp": "34ddc77dde89",
+   "dup": false,
+   "model": "groq/qwen/qwen3.8-27b"
+  },
+  "290": {
+   "fp": "4c1e3696511e",
+   "dup": false,
+   "model": "gemini/gemma-4-31b-it"
+  },
+  "291": {
+   "fp": "80bf57bda0aa",
+   "dup": false,
+   "model": "gemini#2/gemma-4-31b-it"
+  },
+  "292": {
+   "fp": "b3544e16a31f",
+   "dup": true,
+   "model": "groq/qwen/qwen3.8-27b",
+   "verified": true,
+   "first": "父皇说，长安比辽东冷，比扶桑冷。",
+   "second": "“长安的权谋，比扶桑的战场阴险万倍。”李世民盯着他。",
+   "end": "回忆被冷风吹散。",
+   "why": "同一场戏中，关于李世民临终前警告门阀觊觎海东、要求陆兴汉在海东建立独立屏障并交付枣木私印的情节，前半部分通过李治转述，后半部分又通过陆兴汉回忆李世民原话进行了完"
+  },
+  "293": {
+   "fp": "a3f7ec90f3ba",
+   "dup": false,
+   "model": "groq/qwen/qwen3.8-27b"
+  },
+  "294": {
+   "fp": "ab95b83bfc10",
+   "dup": true,
+   "model": "gemini/gemma-4-31b-it",
+   "verified": true,
+   "first": "“臣，兵部侍郎郑景隆，有本奏。”",
+   "second": "郑景隆并未急于回身，他站在石阶边缘，目光在那些低首的官员身上巡视。",
+   "end": "这种无形的压迫感顺着太极殿的香烟，一点点向着高处的龙椅逼近。",
+   "why": "郑景隆在太极殿提议撤军以及文官们通过眼神达成默契、给新帝施压的情节被写了两遍，且第二遍被错误地拼接在走廊冲突戏之后。"
+  },
+  "295": {
+   "fp": "c6218e7d55c1",
+   "dup": false,
+   "model": "gemini#2/gemma-4-31b-it"
+  },
+  "296": {
+   "fp": "2e3777d013d1",
+   "dup": false,
+   "model": "gemini#2/gemma-4-26b-a4b-it"
+  },
+  "297": {
+   "fp": "a1a593c62f42",
+   "dup": false,
+   "model": "gemini/gemini-3.5-flash-lite"
+  },
+  "298": {
+   "fp": "16e3e1ac7f02",
+   "dup": false,
+   "model": "gemini/gemini-3.5-flash-lite"
+  },
+  "299": {
+   "fp": "ce7d0fca9d33",
+   "dup": false,
+   "model": "gemini/gemini-3.5-flash-lite"
+  },
+  "300": {
+   "fp": "f0fe3a6d16ad",
+   "dup": false,
+   "model": "gemini/gemini-3.5-flash-lite"
+  },
+  "301": {
+   "fp": "2e56da703e16",
+   "dup": true,
+   "model": "gemini/gemini-3.5-flash-lite",
+   "verified": true,
+   "first": "陆兴汉没有辩解，他指尖在案几上摆放的算筹上轻轻拨动。木制的算筹碰撞出清脆的响声，在这死寂的大殿内如同催命符一般。",
+   "second": "陆兴汉拿起案几上的算筹，一根根摆在账本旁边，每摆一根，对应一个截留的仓储点。",
+   "end": "陆兴汉直视着脸色惨白的郑景隆，语气冰冷。“郑侍郎，这笔七个仓的烂账，还要我给你逐一念一遍吗？”",
+   "why": "重复描写了陆兴汉在殿上用算筹和账本对质、质问郑景隆的情节，属于同一场戏的大段重复。"
+  },
+  "302": {
+   "fp": "452378c108af",
+   "dup": false,
+   "model": "gemini/gemini-3.5-flash-lite"
+  },
+  "303": {
+   "fp": "ed6a59eec860",
+   "dup": false,
+   "model": "gemini/gemini-3.5-flash-lite"
+  },
+  "304": {
+   "fp": "2c61a6677e71",
+   "dup": false,
+   "model": "gemini/gemini-3.5-flash-lite"
+  },
+  "305": {
+   "fp": "c0d6a1ec8990",
+   "dup": false,
+   "model": "gemini/gemini-3.5-flash-lite"
+  },
+  "306": {
+   "fp": "22d642522b89",
+   "dup": false,
+   "model": "gemini/gemini-3.5-flash-lite"
+  },
+  "307": {
+   "fp": "80c7a0b0fd06",
+   "dup": false,
+   "model": "gemini/gemini-3.5-flash-lite"
+  },
+  "308": {
+   "fp": "c10469146a3c",
+   "dup": false,
+   "model": "gemini/gemini-3.5-flash-lite"
+  },
+  "309": {
+   "fp": "12cda5ced386",
+   "dup": false,
+   "model": "gemini/gemini-3.5-flash-lite"
+  },
+  "310": {
+   "fp": "5c6349bcafc2",
+   "dup": false,
+   "model": "gemini#2/gemini-3.5-flash-lite"
+  },
+  "311": {
+   "fp": "44aa4b7bce73",
+   "dup": false,
+   "model": "gemini#2/gemini-3.5-flash-lite"
+  },
+  "312": {
+   "fp": "2239baf21cd8",
+   "dup": false,
+   "model": "gemini#2/gemini-3.5-flash-lite"
+  },
+  "313": {
+   "fp": "cc521eb05243",
+   "dup": false,
+   "model": "gemini#2/gemini-3.5-flash-lite"
+  },
+  "314": {
+   "fp": "e3a718cacde6",
+   "dup": true,
+   "model": "gemini#2/gemini-3.5-flash-lite",
+   "verified": true,
+   "first": "陆兴汉将蓝皮账本收回怀中，目光掠过郑景隆铁青的面孔。四周的文官连大气都不敢出，生怕下一个被点出名字的是自己。裴蘅站在阴影",
+   "second": "陆兴汉将蓝皮账本收回怀中，目光掠过郑景隆铁青的面孔。四周的文官连大气都不敢出，生怕下一个被点出名字的是自己。裴蘅站在阴影",
+   "end": "他伸出手，在两张文书之间停滞了片刻。",
+   "why": "后半段情节与对话基本重复了前面陆兴汉与裴蘅、李治的互动及离场细节，属于典型的两稿拼凑重复。"
+  },
+  "315": {
+   "fp": "cd5d70adf212",
+   "dup": false,
+   "model": "gemini#2/gemini-3.5-flash-lite"
+  },
+  "316": {
+   "fp": "47c197b5e25b",
+   "dup": true,
+   "model": "gemini#2/gemini-3.5-flash-lite",
+   "verified": true,
+   "first": "“九郎，洛阳老宅送来的东西，我都核对过了。”",
+   "second": "他将那一叠厚实的麻纸搁在案头。",
+   "end": "“九郎，洛阳那边传回来的底单，我都核对了。”",
+   "why": "陆承业向陆兴汉汇报洛阳礼单及核对账目的情节被连续写了两遍"
+  },
+  "317": {
+   "fp": "a0dde971a276",
+   "dup": true,
+   "model": "gemini#2/gemini-3.5-flash-lite",
+   "verified": true,
+   "first": "回答他正忙着拨弄案上的算筹算筹在木盘里发出清脆的磕碰声每一根的挪动都意味着大唐的一石米一匹绢安化仓在贞",
+   "second": "陆兴汉合上账本，塞入怀中，并未在此多做停留。他走到案几旁，拾起一根算筹，在指尖摩挲。案上排布着数十列算筹，纵横交错间勾勒",
+   "end": "陆兴汉接过包袱，随手将那团焦纸扔在地上。他重新翻开蓝皮账本，那上面记录的仓名清晰如昨。他抬头看向裴蘅，火光映照下，两人的",
+   "why": "中间夹杂了一段长孙无忌的对话和院外剧情后，文章又回到了屋内的查账和拨弄算筹情节，将前面的动作和心理活动重新写了一遍。"
+  },
+  "318": {
+   "fp": "0d958a89c896",
+   "dup": true,
+   "model": "gemini#2/gemini-3.5-flash-lite",
+   "verified": true,
+   "first": "孙伏伽眉头紧锁。",
+   "second": "孙伏伽站在门廊下，面色凝重。",
+   "end": "陆兴汉停下了脚步。",
+   "why": "从孙伏伽眉头紧锁到李勣出场，以及后续的质问、对峙和郑景隆被押解的剧情，在后半段被换了一种说法和部分细节重新写了一遍。"
+  },
+  "319": {
+   "fp": "59f0691532d0",
+   "dup": false,
+   "model": "gemini#2/gemini-3.5-flash-lite"
+  },
+  "320": {
+   "fp": "c1e3847acdaa",
+   "dup": false,
+   "model": "gemini#2/gemini-3.5-flash-lite"
+  }
+ }
+}
