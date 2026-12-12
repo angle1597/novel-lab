@@ -131,7 +131,7 @@ def narration_sub(text, pairs):
     return "".join(out)
 
 def narration_first_person(text):
-    return QUOTE.sub("", core.body_of(text)).count("我")
+    return QUOTE.sub("", core.body_of(text)).replace("苏我", "").count("我")
 
 # ---------------- 模型操作 ----------------
 def clean_piece(raw):
@@ -269,7 +269,7 @@ def target_paras(t, hz=None):
     for i, x in enumerate(paras):
         if i == 0 or not x.strip(): continue
         nar = QUOTE.sub("", x)
-        if any(w and w in x for w in words) or "——" in nar or re.search(cfg.MODERN_RE, x) or nar.count("我") >= 2: out.append(i)
+        if any(w and w in x for w in words) or "——" in nar or re.search(cfg.MODERN_RE, x) or nar.replace("苏我", "").count("我") >= 2: out.append(i)
     return out
 
 def para_fix(n, t, idxs, rule, tag):

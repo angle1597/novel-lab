@@ -184,7 +184,7 @@ def modern_hits(text):
     return hits
 
 def first_person(text):
-    return re.sub(r"“[^”\n]*”", "", body_of(text)).count("我")
+    return re.sub(r"苏我", "", re.sub(r"“[^”\n]*”", "", body_of(text))).count("我")   # 12-12：“苏我氏”的姓不算第一人称
 
 def qc(text, n):
     """返回 (ok, problems:list[str], idx, hz:dict)。"""

@@ -268,7 +268,10 @@ def walk(bk, recs):
             if nm in rank and tier <= rank[nm][0] - 2:
                 o = rank[nm]; C("官职倒退", n, p.get("quote"), o[1], o[2], f"{nm}第{o[1]}章已是{o[3]}，第{n}章称作/授{p.get('title')}，无贬职交代")
                 continue
-            if nm not in rank or tier > rank[nm][0]: rank[nm] = (tier, n, p.get("quote", ""), p.get("title"))
+            if nm not in rank or tier > rank[nm][0]:
+                if nm in rank and tt and tt not in re.sub(r"\s+", "", str(p.get("quote") or "")):
+                    continue   # 12-12 20:50：升职也要原句写出官名才记账（249章“行军大总管有令”是别人，被挂到陆兴汉头上，后面整卷“副总管”全报倒退）
+                rank[nm] = (tier, n, p.get("quote", ""), p.get("title"))
         # 时间（故事日历单调，只认叙述“当前”）
         ts = [(parse_time(bk, x), x) for x in r.get("time", []) if x.get("now") not in (False, "false", "否")]
         ts = [(t, x) for t, x in ts if t]
@@ -316,6 +319,7 @@ def walk(bk, recs):
             except (TypeError, ValueError): continue
             if not nm or c <= 0 or t.get("scope") != "全军": continue
             if not TROOP_UNIT.search(str(t.get("quote", ""))): continue   # “三万石米粮”“十二艘楼船”不是兵力
+            if not troop_num_in_quote(c, str(t.get("quote", ""))): continue   # 12-12：原句里带兵种单位的数字对不上 count（“箭矢三万两千支…战损八百零六人”被记成三万两千人）
             if re.search(r"中军|大军|全军|唐军|我军|各路|诸军", str(t.get("quote", ""))): continue   # 整支大军的规模不是某人麾下（12-11 第9章误报）
             if nm in troops and c < 0.4 * troops[nm][0] and expl.get(nm, 0) < 0.3 * (troops[nm][0] - c):
                 o = troops[nm]; C("兵力骤变", n, t.get("quote"), o[1], o[2], f"{nm}第{o[1]}章麾下{o[0]}人，第{n}章只剩{c}人，前后无战损/分兵交代")
@@ -325,6 +329,28 @@ def walk(bk, recs):
              "troops": {k: [v[0], v[1]] for k, v in troops.items()}, "towns": {k: [v[0], v[1], v[3]] for k, v in towns.items()},
              "time": [tstr(last_t[0]), last_t[1]] if last_t else None}
     return conf, state
+
+def cn_big(s):
+    """“三万两千”“十万”“两百”“3000” → int；认不出返回 None。"""
+    s = (s or "").strip()
+    if not s: return None
+    if s.isdigit(): return int(s)
+    total, sec, num = 0, 0, 0
+    units = {"十": 10, "百": 100, "千": 1000}
+    for ch in s:
+        if ch in CN and ch not in "正元冬腊": num = CN[ch]
+        elif ch in units: sec += (num or 1) * units[ch]; num = 0
+        elif ch == "万": total += (sec + num) * 10000; sec = num = 0
+        elif ch in "余几数": pass
+        else: return None
+    return total + sec + num
+
+def troop_num_in_quote(c, q):
+    for m in TROOP_UNIT.finditer(q):
+        num = re.match(r"[\d一二三四五六七八九十百千万两几数余]+", m.group(0)).group(0)
+        v = cn_big(num.rstrip("余几数"))
+        if v and abs(v - c) <= max(1, c * 0.05): return True
+    return False
 
 # ---- 正文直扫（零模型，12-10 06:45 加）：抽取漏记时兜底。只看叙述（去掉“”里的对白），跳过回忆/假设句 ----
 TROOP_UNIT = re.compile(r"[\d一二三四五六七八九十百千万两几数余]+(?:名|个)?(?:人|兵|卒|骑|军|将士|兵马|水手|甲士|士卒|精锐|弟兄|府兵|步骑|唐军|大军|水卒|水师)")
@@ -409,11 +435,26 @@ def flash_budget(bk):
     if d.get("date") != today(): d = {"date": today(), "used": 0}
     return p, d
 
+def editor_verdict(bk, c):
+    """总编人工裁决（<book>/continuity/editor_verdicts.json）：按 类型+章号(+前文章号) 命中，压过模型裁决。
+    只用来挡住模型反复误判的条目；正文改了、冲突换了说法也照样命中，所以每条要写清 why。"""
+    rules = jload(os.path.join(bk.dir, "continuity", "editor_verdicts.json"), []) or []
+    for r in rules:
+        if r.get("type") != c["type"]: continue
+        if r.get("n") not in (None, c["n"]) : continue
+        if r.get("prev") not in (None, c.get("ref_n")): continue
+        if r.get("who") and r["who"] not in str(c.get("desc", "")): continue
+        return r
+    return None
+
 def adjudicate(bk, conf, recs, verdicts, cap, deadline):
     import llm as L
     left, unavailable = 0, None
     for c in conf:
         k = ckey(c, bk); c["key"] = k
+        ed = editor_verdict(bk, c)
+        if ed:
+            c.update(verdict=ed["verdict"], why="总编裁：" + ed.get("why", ""), fix_chapter=ed.get("fix_chapter") or c["n"], fix=ed.get("fix", ""), judge="Hark总编"); continue
         v = verdicts.get(k)
         if v and (v.get("v") == V_JUDGE or (v.get("v") == 1 and JUDGE_REUSE_V1(c["type"]))) and v.get("verdict") != "待裁决":
             c.update(verdict=v["verdict"], why=v.get("why", ""), fix_chapter=v.get("fix_chapter"), fix=v.get("fix", ""), judge=v.get("model")); continue

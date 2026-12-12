@@ -46,6 +46,7 @@ SENT = re.compile(r"[^。！？!?…]+(?:[。！？!?]|…+)+[”’」』）)]*
 SPEAK = re.compile(r"(?:说|道|问|喊|骂|吼|叫|嚷|答|笑|喝|嘀咕|吩咐|开口)[：:](?!\s*[“「‘])")
 CALL = re.compile(r"(?:^|(?<=[。！？]))(?:喂|嘿|哎哟|哎|喂喂|快点|快走|站住|别动|别装死|闭嘴|住手|来人)[，！。、]")
 PRON = re.compile(r"[我你咱俺您]")
+NAME_MASK = re.compile(r"苏我")   # 12-12：倭国豪族“苏我氏/苏我赤狛”的姓里带“我”，不是第一人称（第253–270章卡死在这条误报上）
 
 def outside(p):
     """段里引号外的文字（去掉“…”「…」『…』和‘…’）。"""
@@ -60,7 +61,7 @@ def quote_issues(text):
         for mm in SPEAK.finditer(p):
             if p[mm.end():].strip(): colon.append(p[max(0, mm.start() - 6): mm.end() + 8])   # 冒号在段末、下一段才是“…”的不算漏引号
         for s in SENT.findall(o):
-            if PRON.search(s) and not re.search(r"自我|我们这|你死我活|你来我往|你追我赶|你一言我一语|忘我|唯我|大我|小我|无我|您好", s):
+            if PRON.search(NAME_MASK.sub("", s)) and not re.search(r"自我|我们这|你死我活|你来我往|你追我赶|你一言我一语|忘我|唯我|大我|小我|无我|您好", s):
                 pron.append(s.strip()[:22])
         for mm in CALL.finditer(o): call.append(o[mm.start(): mm.start() + 14])
     if unbal: out.append(f"对白引号不配对{len(unbal)}段（如：{unbal[0]}…），人物说出口的话必须用全角“”完整括起")
