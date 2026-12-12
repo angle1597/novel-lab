@@ -695,36 +695,23 @@
   "chars_before": 3759,
   "issues": [
    {
-    "type": "连贯性·通顺",
-    "desc": "重复啰嗦：此处开始大规模重复前文已写过的受降场景（本章通顺分2）",
-    "quote": "陆兴汉站在李勣身侧。难波宫内，孝德天皇与中大兄皇子并舰立于丹墀之下。",
-    "how": "删除从此处到“请赏”之间的重复内容"
-   },
-   {
-    "type": "连贯性·通顺",
-    "desc": "前后句不接：叙事风格突然由正文转为大纲式总结（本章通顺分2）",
-    "quote": "在激烈的利益交锋后，陆兴汉迫使扶桑皇室签署了归顺盟约。",
-    "how": "删除末尾的所有总结性段落"
-   },
-   {
     "type": "硬检",
     "desc": "重复段落占比7%，删除重复内容",
     "how": ""
    },
    {
-    "type": "节奏与连贯性",
-    "desc": "结尾处关于‘商船送敕令’的情节与第285章‘扶桑都督府落定与首批商船开航’的逻辑衔接略显紧凑，且亲兵奏报带来的突发敕令在细纲中未提及。",
-    "how": "该细节在后续章回中可作为政治压力处理，本章若不便改动，建议下一章直接过渡至都督府处理该敕令。"
+    "type": "2",
+    "desc": "The text repeats the description of薛仁贵 changing into the bright armor twice in the middle of the text, and mentions the same scene twice.",
+    "how": "Remove the duplicate paragraphs related to薛仁贵's armor change and his plea for credit."
    }
   ],
   "fixed": false,
-  "at": "2026-12-12 11:47",
+  "at": "2026-12-12 11:54",
   "surgical": {
    "fixed": 0,
-   "failed": 3,
+   "failed": 1,
    "patches": []
   },
-  "continuity": "连贯性修稿未采用",
   "qc_ok": false,
   "qc_left": "重复：整句重复 “大唐行军副总管陆兴汉，奉旨受降。”｜陆兴汉向前迈了一步，声音并不激昂，却冷得像冰，“｜若还有人觉得难波的盐价不够高，大可再行试探。”",
   "index": 89
