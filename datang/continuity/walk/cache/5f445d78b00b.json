@@ -1,0 +1,109 @@
+{
+ "v": 1,
+ "n": 284,
+ "fp": "5f445d78b00b",
+ "at": "2026-12-12 20:44",
+ "model": "groq/openai/gpt-oss-120b",
+ "dropped": 0,
+ "total": 12,
+ "time": [],
+ "people": [
+  {
+   "name": "陆兴汉",
+   "present": true,
+   "status": "活",
+   "title": "行军副总管",
+   "title_change": "无",
+   "quote": "大唐行军副总管陆兴汉，奉旨受降。",
+   "pos": 0.151
+  },
+  {
+   "name": "李勣",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "李勣按着腰间佩刀，冷哼了一声。",
+   "pos": 0.235
+  },
+  {
+   "name": "薛仁贵",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "不知死活。”薛仁贵的声音冷冽如霜。",
+   "pos": 0.42
+  },
+  {
+   "name": "孝德天皇",
+   "present": true,
+   "status": "活",
+   "title": "天皇",
+   "title_change": "无",
+   "quote": "孝德天皇身躯微颤，向前挪了半步。",
+   "pos": 0.181
+  },
+  {
+   "name": "中大兄皇子",
+   "present": true,
+   "status": "活",
+   "title": "皇子",
+   "title_change": "无",
+   "quote": "中大兄皇子跨前一步，挡在孝德天皇身前。",
+   "pos": 0.211
+  },
+  {
+   "name": "老卒",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "这世道，盐能换命，豆子却换不来水喝。",
+   "pos": 0.93
+  }
+ ],
+ "troops": [
+  {
+   "commander": "随军司马",
+   "count": 3000,
+   "scope": "全军",
+   "reason": "战损",
+   "quote": "随军司马统计了战损，原本三万的大军因连日征讨损耗了九成，剩下的三千人皆是伤痕累累的精锐。",
+   "pos": 0.074
+  }
+ ],
+ "events": [
+  {
+   "kind": "受降",
+   "target": "难波宫",
+   "now": true,
+   "quote": "大唐行军副总管陆兴汉，奉旨受降。",
+   "pos": 0.151
+  },
+  {
+   "kind": "其他",
+   "target": "主战派豪族",
+   "now": true,
+   "quote": "薛仁贵手中横刀猛地横扫，刀背重重撞在领头者胸口。",
+   "pos": 0.446
+  }
+ ],
+ "foreshadow": [
+  {
+   "quote": "若是不签，明日起，大唐水师战船封锁水路。",
+   "note": "可能封锁海路",
+   "pos": 0.294
+  },
+  {
+   "quote": "难波码头刚靠岸了一艘挂着长安礼部官衔的商船，说是……带了宫里最新的敕令。",
+   "note": "新敕令将至",
+   "pos": 0.967
+  },
+  {
+   "quote": "广场角落的砖缝里，一颗不知名的枯草正艰难地拱开土层。",
+   "note": "暗示潜在动乱",
+   "pos": 0.909
+  }
+ ]
+}
