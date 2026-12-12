@@ -205,6 +205,11 @@ def qc(text, n):
     if "*" in b_: junk.append("Markdown 星号")
     mm = re.findall(r"插入点|事实账本|细纲|提纲|本章(?:要点|目标|节拍|摘要)|字数[:：]|【[^】\n]{0,12}(?:更新|插入|章节|第\d+章)[^】\n]{0,6}】|^\s*#{1,6}\s", b_, re.M)
     if mm: junk.append("元信息" + "、".join(sorted(set(mm))[:3]))
+    # 2026-12-12 总编抽查：282/284/305 章被多轮补丁叠成“两个版本拼一起”——整段重复、正文中间夹章题、末尾堆细纲式概括句
+    _ps = [x.strip() for x in b_.split("\n") if len(x.strip()) >= 15]
+    _dup = [x for x in set(_ps) if _ps.count(x) > 1]
+    if _dup: junk.append(f"整段重复{len(_dup)}段（如：{_dup[0][:16]}…，两个版本拼在一起，只留一版）")
+    if re.search(r"^\s*#?\s*第\d+章", b_, re.M): junk.append("正文中间夹章题")
     if junk: probs.append("输出门：正文混入" + "；".join(junk) + "（删掉，只留小说正文）")
     if body_of(text).count("“") < 6: probs.append("输出门：对白缺少全角引号“”（人物说出口的话必须用“”括起来）")
     probs += ["对白：" + x for x in chapfmt.quote_issues(text)]   # 2026-12-08 漏引号检测（第1章开头喊话没加引号）
