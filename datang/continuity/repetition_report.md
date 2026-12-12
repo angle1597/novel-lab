@@ -1,4 +1,4 @@
-# 复读审计 · datang（2026-12-12 19:08 北京时间，tools/repetition_audit.py）
+# 复读审计 · datang（2026-12-12 19:16 北京时间，tools/repetition_audit.py）
 
 - 章数 320；整段重复章 3（15 段）；口头禅（>15%章节）17 个
 
