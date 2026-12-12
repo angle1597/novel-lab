@@ -296,32 +296,32 @@
  },
  "15": {
   "score": 9,
-  "chars_before": 3527,
+  "chars_before": 3559,
   "issues": [
    {
     "type": "连贯性·通顺",
-    "desc": "重复啰嗦：措辞生硬，语义不顺（本章通顺分7）",
-    "quote": "不可再让工夫耽误。",
-    "how": "不可再耽误工夫。"
+    "desc": "重复啰嗦：连续两个段落开头使用了完全相同的短语（本章通顺分6）",
+    "quote": "老秦头没吭声",
+    "how": "删除第二处或改写"
    },
    {
     "type": "连贯性·通顺",
-    "desc": "重复啰嗦：连续使用两个“中”字，重复（本章通顺分7）",
-    "quote": "正在废墟中翻滚的碎片中",
-    "how": "在废墟翻滚的碎片中"
+    "desc": "前后句不接：陆兴汉此时在城外攻城，不可能撤回城中（本章通顺分6）",
+    "quote": "兵员锐减，迫使他撤回城中",
+    "how": "改为撤回阵地或营地"
    }
   ],
   "fixed": true,
-  "at": "2026-12-13 03:16",
+  "at": "2026-12-13 04:45",
   "surgical": {
    "fixed": 2,
    "failed": 0,
    "patches": [
-    "work/review/patches/015-1213-033513.diff",
-    "work/review/patches/015-1213-034307.diff"
+    "work/review/patches/015-1213-050745.diff",
+    "work/review/patches/015-1213-051647.diff"
    ]
   },
-  "chars_after": 3559,
+  "chars_after": 3592,
   "deai": null,
   "continuity": "已按连贯性问题单修",
   "qc_ok": true,
