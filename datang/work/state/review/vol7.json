@@ -712,13 +712,13 @@
     "how": ""
    },
    {
-    "type": "2",
-    "desc": "The text repeats the description of薛仁贵 changing into the armor and standing at the altar twice in the latter half.",
-    "how": "Remove the redundant paragraph to streamline the flow."
+    "type": "节奏与连贯性",
+    "desc": "结尾处关于‘商船送敕令’的情节与第285章‘扶桑都督府落定与首批商船开航’的逻辑衔接略显紧凑，且亲兵奏报带来的突发敕令在细纲中未提及。",
+    "how": "该细节在后续章回中可作为政治压力处理，本章若不便改动，建议下一章直接过渡至都督府处理该敕令。"
    }
   ],
   "fixed": false,
-  "at": "2026-12-12 11:35",
+  "at": "2026-12-12 11:47",
   "surgical": {
    "fixed": 0,
    "failed": 3,
