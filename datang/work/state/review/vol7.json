@@ -691,27 +691,17 @@
   "index": 96
  },
  "284": {
-  "score": 9,
+  "score": 10,
   "chars_before": 3759,
   "issues": [
    {
     "type": "硬检",
     "desc": "重复段落占比7%，删除重复内容",
     "how": ""
-   },
-   {
-    "type": "2",
-    "desc": "The text repeats the description of薛仁贵 changing into the bright armor twice in the middle of the text, and mentions the same scene twice.",
-    "how": "Remove the duplicate paragraphs related to薛仁贵's armor change and his plea for credit."
    }
   ],
   "fixed": false,
-  "at": "2026-12-12 11:54",
-  "surgical": {
-   "fixed": 0,
-   "failed": 1,
-   "patches": []
-  },
+  "at": "2026-12-12 19:14",
   "qc_ok": false,
   "qc_left": "重复：整句重复 “大唐行军副总管陆兴汉，奉旨受降。”｜陆兴汉向前迈了一步，声音并不激昂，却冷得像冰，“｜若还有人觉得难波的盐价不够高，大可再行试探。”",
   "index": 89
