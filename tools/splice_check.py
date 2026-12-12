@@ -7,6 +7,16 @@
 import argparse, json, os, sys, time
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import full_reader as FR
+import re
+def parse(s):
+    s = re.sub(r"```(?:json)?", "", s or ""); dec = json.JSONDecoder()
+    for m in re.finditer(r"\{", s):
+        for f in (s[m.start():], re.sub(r",\s*([}\]])", r"\1", s[m.start():])):
+            try:
+                o, _ = dec.raw_decode(f)
+                if isinstance(o, dict) and "dup" in o: return o
+            except Exception: continue
+    return None
 OUT = os.path.join(FR.DT, "work", "final", "splice"); STATE = os.path.join(OUT, "state.json")
 REPORT = os.path.join(FR.DT, "work", "final", "splice_report.md")
 P = """你是网文总编，专查一种错误：同一章里，同一场戏或同一段情节被写了两遍（第二遍措辞不同，但人物、事件、对话意思基本一样，像两个草稿拼在了一起）。
@@ -36,8 +46,9 @@ def main():
             except Exception as e:
                 if type(e).__name__ != "LLMUnavailable": raise
                 FR.log(f"免费模型不可用：{e}"); o = "STOP"; break
-            o = FR.parse_json(r["text"])
+            o = parse(r["text"])
             if o: o["_model"] = r.get("model"); break
+            FR.log(f"第{n}章 JSON 解析失败：{r['text'][:120]!r}")
         if o == "STOP": break
         if not o:
             fails += 1
