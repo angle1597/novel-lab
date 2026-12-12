@@ -692,8 +692,20 @@
  },
  "284": {
   "score": 9,
-  "chars_before": 3746,
+  "chars_before": 3759,
   "issues": [
+   {
+    "type": "连贯性·通顺",
+    "desc": "重复啰嗦：此处开始大规模重复前文已写过的受降场景（本章通顺分2）",
+    "quote": "陆兴汉站在李勣身侧。难波宫内，孝德天皇与中大兄皇子并舰立于丹墀之下。",
+    "how": "删除从此处到“请赏”之间的重复内容"
+   },
+   {
+    "type": "连贯性·通顺",
+    "desc": "前后句不接：叙事风格突然由正文转为大纲式总结（本章通顺分2）",
+    "quote": "在激烈的利益交锋后，陆兴汉迫使扶桑皇室签署了归顺盟约。",
+    "how": "删除末尾的所有总结性段落"
+   },
    {
     "type": "硬检",
     "desc": "重复段落占比7%，删除重复内容",
@@ -701,17 +713,18 @@
    },
    {
     "type": "2",
-    "desc": "在文章中段出现过一次重复的动作描写（薛仁贵褪下白袍换上明光铠），虽然对剧情推进影响不大，但显得逻辑结构略显冗余。",
-    "how": "删除重复的段落描写，保持叙事节奏的连贯性。"
+    "desc": "The text repeats the description of薛仁贵 changing into the armor and standing at the altar twice in the latter half.",
+    "how": "Remove the redundant paragraph to streamline the flow."
    }
   ],
   "fixed": false,
-  "at": "2026-12-12 08:01",
+  "at": "2026-12-12 11:35",
   "surgical": {
    "fixed": 0,
-   "failed": 1,
+   "failed": 3,
    "patches": []
   },
+  "continuity": "连贯性修稿未采用",
   "qc_ok": false,
   "qc_left": "重复：整句重复 “大唐行军副总管陆兴汉，奉旨受降。”｜陆兴汉向前迈了一步，声音并不激昂，却冷得像冰，“｜若还有人觉得难波的盐价不够高，大可再行试探。”",
   "index": 89
