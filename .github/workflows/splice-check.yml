@@ -1,0 +1,38 @@
+name: splice-check
+# 拼接章筛查（2026-12-13）：tools/splice_check.py，逐章问模型“同一场戏是否写了两遍”。只出报告不改稿。
+on:
+  workflow_dispatch:
+    inputs:
+      frm: {default: "31"}
+      to: {default: "320"}
+      minutes: {default: "300"}
+permissions: {contents: write}
+concurrency: {group: splice-check, cancel-in-progress: false}
+env:
+  GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+  GEMINI_API_KEY_2: ${{ secrets.GEMINI_API_KEY_2 }}
+  ZAI_API_KEY: ${{ secrets.ZAI_API_KEY }}
+  GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+  MODELSCOPE_API_KEY: ${{ secrets.MODELSCOPE_API_KEY }}
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 320
+    steps:
+      - uses: actions/checkout@v4
+      - run: git config user.name hark-bot && git config user.email hark-bot@users.noreply.github.com
+      - name: check
+        run: |
+          set -euo pipefail
+          export LLM_LANE=8
+          python3 tools/splice_check.py --frm ${{ inputs.frm }} --to ${{ inputs.to }} --minutes ${{ inputs.minutes }}
+      - name: save
+        if: ${{ always() }}
+        run: |
+          set -euo pipefail
+          git add -A datang/work/final/splice datang/work/final/splice_report.md || true
+          if ! git diff --cached --quiet; then
+            git commit -qm "拼接章筛查 $(TZ=Asia/Shanghai date '+%m-%d %H:%M')"
+            bash tools/safe_push.sh -o datang/work/final/splice/ -o datang/work/final/splice_report.md
+          fi
+          cat datang/work/final/splice_report.md >> "$GITHUB_STEP_SUMMARY" || true
