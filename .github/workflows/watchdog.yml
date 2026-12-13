@@ -38,6 +38,8 @@ jobs:
           for pair in "datang:datang-main.yml" "wuye:wuye.yml"; do
             book=${pair%%:*}; wf=${pair##*:}
             [ -f "$book/STOP" ] && { echo "$book STOP，跳过"; continue; }
+            # 12-13：大唐 320 章全且待修清空时，没有可写可修的活，不再每9分钟空转重启（也免得挡住走查的“修稿车道空闲”判断）
+            if [ "$book" = "datang" ] && [ "$(ls datang/novel/chapters/ | wc -l)" -ge 320 ] && ! grep -qE '^[0-9]' datang/work/review/待重修.txt; then echo "datang 320章全且待修清空，不重启"; continue; fi
             last=$(git log -1 --format=%ct -E --grep="第[0-9]+章|复核第" -- "$book" || echo 0)
             [ -z "$last" ] && last=0
             age=$(( (now-last)/60 ))

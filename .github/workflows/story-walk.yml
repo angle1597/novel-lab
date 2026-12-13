@@ -40,7 +40,7 @@ jobs:
       go: ${{ steps.g.outputs.go }}
     steps:
       - uses: actions/checkout@v4
-        with: {fetch-depth: 50}
+        with: {fetch-depth: 0}   # 12-13：depth 50 时 git log 取不到 walk_report 真实提交时间，AGE 偏小→定时走查被误判“刚走过”而跳过
       - id: g
         env: {GH_TOKEN: "${{ github.token }}"}
         run: |
