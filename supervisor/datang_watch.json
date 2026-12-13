@@ -4,12 +4,12 @@
    "sig": "e61f04fc43",
    "since": 1796866196.978137,
    "fail_sig": "ledger/ledger",
-   "fails": 0,
-   "seen_fail": 48967435493,
+   "fails": 1,
+   "seen_fail": 49142022144,
    "k": 3,
-   "dispatched": 1797074032.4567864,
+   "dispatched": 1797184120.702585,
    "alerted": "",
-   "fail_kind": "",
+   "fail_kind": "冲突",
    "scale": 1.0
   },
   "cold-reader": {
@@ -122,11 +122,11 @@
   "0958c93824afd97c352fb7755d52101490a771a4": true,
   "c95cd8f1c825ab536c917b54a5fcaa9754f51d43": true
  },
- "line_sig": "cc49badfcad6",
+ "line_sig": "2ffc06bf27ec",
  "autofix_day": "2026-12-14",
  "prod": {
-  "val": "395|0",
-  "since": 1797170925.5041199,
+  "val": "395|1",
+  "since": 1797184115.1945658,
   "alerted": 0
  },
  "spin_seen": [
