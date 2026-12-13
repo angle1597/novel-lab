@@ -141,8 +141,20 @@ def gate_counts(t):
     return {"瞬间": b.count("瞬间"), "半角引号": b.count('"'), "漏引号": len(core.chapfmt.quote_issues(t)),
             "排版": len(core.chapfmt.para_issues(t)), "字数": core.count_chars(t)}
 
+def _glitch(t):
+    """补丁拼接残迹：句号后紧跟逗号、段首标点、只含空白的“段”（12-13：253章被补丁改成“。，转瞬见”、整段换成空格）。"""
+    return len(re.findall(r"[。！？]，|\n[，。、；]|\n[ \u3000\t]+(?=\n)", t))
+
+def _dup_clauses(t):
+    """长度≥8 的分句在全章重复出现的次数（12-13：253章同一句“他下令焚林，却见浓烟被逆风卷回”被补丁重复写了两遍）。"""
+    from collections import Counter
+    c = Counter(x.strip() for x in re.split(r"[。！？，；\n]", t) if len(x.strip()) >= 8)
+    return sum(v - 1 for v in c.values() if v > 1)
+
 def gates(old, new):
     import core
+    if _glitch(new) > _glitch(old): return False, f"补丁拼接残迹 {_glitch(old)}→{_glitch(new)}（。，/段首标点/空白段）"
+    if _dup_clauses(new) > _dup_clauses(old): return False, f"补丁新增重复分句 {_dup_clauses(old)}→{_dup_clauses(new)}"
     a, b = gate_counts(old), gate_counts(new)
     if not core.in_hard(b["字数"]): return False, f"字数 {b['字数']} 出硬区间"
     if b["瞬间"] > 0: return False, "含“瞬间”"
