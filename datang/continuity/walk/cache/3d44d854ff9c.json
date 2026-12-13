@@ -1,0 +1,107 @@
+{
+ "v": 1,
+ "n": 20,
+ "fp": "3d44d854ff9c",
+ "at": "2026-12-13 21:34",
+ "model": "gemini/gemini-3.5-flash-lite",
+ "dropped": 0,
+ "total": 11,
+ "time": [
+  {
+   "quote": "二十天。离史书记载的九月十八撤军，满打满算只剩二十天。",
+   "reign": "贞观",
+   "year": 19,
+   "month": 9,
+   "now": true,
+   "pos": 0.089
+  }
+ ],
+ "people": [
+  {
+   "name": "陆兴汉",
+   "present": true,
+   "status": "重伤",
+   "title": "旅帅",
+   "title_change": "无",
+   "quote": "陆兴汉趴在干草堆里，左臂的夹板卡得骨肉生疼。",
+   "pos": 0.04
+  },
+  {
+   "name": "牛黑子",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "牛黑子提着两柄短斧从外头跑进来，脸上满是油汗混着泥浆。",
+   "pos": 0.111
+  },
+  {
+   "name": "薛仁贵",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "薛仁贵穿着一身浆洗得发硬的白麻布罩袍，手里那柄长戟擦得雪亮。",
+   "pos": 0.268
+  },
+  {
+   "name": "李勣",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "李勣按着腰间的横刀，站在高台中央，脸色阴沉。",
+   "pos": 0.218
+  },
+  {
+   "name": "长孙无忌",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "高台上的长孙无忌面色一沉，目光扫过来。",
+   "pos": 0.391
+  },
+  {
+   "name": "老秦头",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "老秦头裹着那件打满补丁的羊皮坎肩，抱着半捆湿柴推开栅栏门。",
+   "pos": 0.01
+  },
+  {
+   "name": "崔砚",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "崔砚从小路猫着腰小跑过来，脚底下的靴子少了一只，只缠着半截破布。",
+   "pos": 0.551
+  },
+  {
+   "name": "李世民",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "李世民站在中军最高处的土丘上，身上的明光铠在阴云下泛着冷光。",
+   "pos": 0.772
+  }
+ ],
+ "troops": [],
+ "events": [],
+ "foreshadow": [
+  {
+   "quote": "离史书记载的九月十八撤军，满打满算只剩二十天。",
+   "note": "九月十八大军将撤退",
+   "pos": 0.089
+  },
+  {
+   "quote": "高句丽莫离支的亲弟弟。他带着两千精骑绕过乌骨城，把后方运送冬衣和十万件棉葛的辎重车队全堵在泥沼里了。",
+   "note": "十万件冬衣被截断",
+   "pos": 0.713
+  }
+ ]
+}

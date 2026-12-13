@@ -1,0 +1,74 @@
+{
+ "v": 1,
+ "n": 251,
+ "fp": "b9ca76296fc2",
+ "at": "2026-12-13 21:33",
+ "model": "gemini/gemini-3.5-flash-lite",
+ "dropped": 0,
+ "total": 7,
+ "time": [],
+ "people": [
+  {
+   "name": "陆兴汉",
+   "present": true,
+   "status": "活",
+   "title": "陆副总管",
+   "title_change": "无",
+   "quote": "陆兴汉站在旗舰的甲板上，脚下是晃动的木质铺面。",
+   "pos": 0.023
+  },
+  {
+   "name": "牛黑子",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "“子安，对面撑不住了！”牛黑子在旁边大喊，他那张大脸被火光映得通红。",
+   "pos": 0.102
+  },
+  {
+   "name": "李勣",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "“准备登陆！”李勣的声音在甲板上响起，威严而果决。",
+   "pos": 0.203
+  },
+  {
+   "name": "莫贺",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "他亲自带着一支由莫贺率领的先遣队，踏入了那片被敌人视为不可通行的泥滩。",
+   "pos": 0.294
+  },
+  {
+   "name": "薛仁贵",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "与此同时，薛仁贵率领的白衣营主攻部队在正面的掩护下，迅速向侧翼靠拢。",
+   "pos": 0.531
+  }
+ ],
+ "troops": [],
+ "events": [
+  {
+   "kind": "攻占",
+   "target": "筑紫港的高地",
+   "now": true,
+   "quote": "随着最后一波反击的失败，筑紫港的高地终于被大唐旗帜覆盖。",
+   "pos": 0.744
+  }
+ ],
+ "foreshadow": [
+  {
+   "quote": "内陆方向有大规模敌军集结，正向筑紫港方向移动！",
+   "note": "内陆敌军将反扑",
+   "pos": 1.0
+  }
+ ]
+}

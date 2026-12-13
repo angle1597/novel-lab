@@ -1,0 +1,81 @@
+{
+ "v": 1,
+ "n": 301,
+ "fp": "157a9ae2aae7",
+ "at": "2026-12-13 21:32",
+ "model": "gemini/gemini-3.5-flash-lite",
+ "dropped": 0,
+ "total": 8,
+ "time": [
+  {
+   "quote": "贞观年间七月，长安的天气闷热得要滴出水来。",
+   "reign": "贞观",
+   "year": 635,
+   "month": 7,
+   "now": true,
+   "pos": 0.007
+  }
+ ],
+ "people": [
+  {
+   "name": "陆兴汉",
+   "present": true,
+   "status": "活",
+   "title": "海东都护",
+   "title_change": "无",
+   "quote": "陆兴汉站在殿中，厚底皮靴踩在冰凉的青砖上。",
+   "pos": 0.028
+  },
+  {
+   "name": "郑景隆",
+   "present": true,
+   "status": "活",
+   "title": "兵部侍郎",
+   "title_change": "无",
+   "quote": "正对面，兵部侍郎郑景隆面色阴鸷，手里紧紧捏着一份户部刚下的审计单",
+   "pos": 0.054
+  },
+  {
+   "name": "长孙无忌",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "长孙无忌坐在不远处，眼皮低垂，指尖在膝上的玉带上轻轻摩挲",
+   "pos": 0.096
+  },
+  {
+   "name": "赵恒",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "站在队列末尾的一名年轻小吏突然瘫倒在地，他叫赵恒，额头上全是细密的冷汗",
+   "pos": 0.445
+  },
+  {
+   "name": "李治",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "李治在高位上身体前倾，目光如利刃般刺向郑景隆。",
+   "pos": 0.427
+  }
+ ],
+ "troops": [],
+ "events": [],
+ "foreshadow": [
+  {
+   "quote": "赵恒看着陆兴汉那双冷峻的眼睛，终于崩溃地跪地叩头，声泪俱下。“那底簿原本留了三份，我私藏了一份，就埋在城南义庄的底座下！",
+   "note": "义庄底座埋有底簿",
+   "pos": 0.477
+  },
+  {
+   "name": "",
+   "quote": "陆兴汉请求陛下授权，由臣亲自带人搜查郑氏在长安及周边的所有私产，以查清被截留的物资去向。",
+   "note": "搜查郑氏私产",
+   "pos": 0.775
+  }
+ ]
+}

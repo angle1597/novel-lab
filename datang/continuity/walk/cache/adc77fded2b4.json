@@ -1,0 +1,75 @@
+{
+ "v": 1,
+ "n": 90,
+ "fp": "adc77fded2b4",
+ "at": "2026-12-13 21:32",
+ "model": "gemini#2/gemini-3.5-flash-lite",
+ "dropped": 0,
+ "total": 7,
+ "time": [
+  {
+   "quote": "贞观二十年五月，乌骨城郊。",
+   "reign": "贞观",
+   "year": 20,
+   "month": 5,
+   "now": true,
+   "pos": 0.004
+  }
+ ],
+ "people": [
+  {
+   "name": "陆兴汉",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "陆兴汉刚把那袋发霉的麦豆扔进火盆，指尖还残留着豆壳碎裂后的粗糙感。",
+   "pos": 0.034
+  },
+  {
+   "name": "崔砚",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "“九郎，听见没？”崔砚缩在帐角，手里攥着半截快要熄灭的蜡烛，声音在打颤。",
+   "pos": 0.094
+  },
+  {
+   "name": "阿史那莫贺",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "阿史那莫贺的声音从侧后方的草坡上传来。这位突厥骑兵队长正策马在营寨边缘巡逻，此刻正带着他那两百名精锐，在雨幕中快速集结。",
+   "pos": 0.235
+  },
+  {
+   "name": "薛仁贵",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "薛仁贵率领的白衣先锋营就在东南方的营寨待命，只要这边的动静闹大，那些白衣猛士就会像鬼魅一样杀出来。",
+   "pos": 0.326
+  }
+ ],
+ "troops": [
+  {
+   "commander": "阿史那莫贺",
+   "count": 200,
+   "scope": "分队",
+   "reason": "无",
+   "quote": "这位突厥骑兵队长正策马在营寨边缘巡逻，此刻正带着他那两百名精锐，在雨幕中快速集结。",
+   "pos": 0.235
+  }
+ ],
+ "events": [],
+ "foreshadow": [
+  {
+   "quote": "而现在，他不得不面对更多的损耗，去应付接下来的乌骨城攻坚战。",
+   "note": "乌骨城攻坚战将至",
+   "pos": 0.978
+  }
+ ]
+}

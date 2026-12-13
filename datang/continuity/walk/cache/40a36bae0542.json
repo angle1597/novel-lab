@@ -1,0 +1,102 @@
+{
+ "v": 1,
+ "n": 10,
+ "fp": "40a36bae0542",
+ "at": "2026-12-13 21:33",
+ "model": "gemini#2/gemini-3.1-flash-lite-preview",
+ "dropped": 0,
+ "total": 11,
+ "time": [],
+ "people": [
+  {
+   "name": "陆兴汉",
+   "present": true,
+   "status": "活",
+   "title": "队正",
+   "title_change": "无",
+   "quote": "陆兴汉拔出横刀，对着斜上方大吼一声，身体如离弦之箭般撞向对方。",
+   "pos": 0.232
+  },
+  {
+   "name": "崔砚",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "崔砚打了个寒颤，赶紧将账本重新地扎紧。",
+   "pos": 0.118
+  },
+  {
+   "name": "牛黑子",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "牛黑子红着眼眶，手里那柄沉重的铁铲像拍苍蝇一样砸下去，当的一声正中矛尖。",
+   "pos": 0.309
+  },
+  {
+   "name": "阿史那莫贺",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "突厥降户不声不响地贴着土壁蹲下，手里那根粗木长矛刚好卡在两个夯土方木之间。",
+   "pos": 0.388
+  },
+  {
+   "name": "老秦头",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "老秦头瘸着一条腿从后头跟上来，手里拖着半筐碎砖瓦，迎面朝着第二个高句丽兵砸过去",
+   "pos": 0.416
+  },
+  {
+   "name": "李世民",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "不远处的帅帐前，李世民正拄着马鞭，隔着漫天雨雾冷冷地望着土山方向。",
+   "pos": 0.965
+  }
+ ],
+ "troops": [
+  {
+   "commander": "陆兴汉",
+   "count": 30,
+   "scope": "分队",
+   "reason": "无",
+   "quote": "在他身后，三十几个精挑细选的夜袭队士兵像一群潜行的水兽",
+   "pos": 0.039
+  }
+ ],
+ "events": [
+  {
+   "kind": "攻占",
+   "target": "土山山顶",
+   "now": true,
+   "quote": "他们终于站到了那片被血水染红的夯土包上。",
+   "pos": 0.855
+  }
+ ],
+ "foreshadow": [
+  {
+   "quote": "如果不占领更高处，这几个人迟早会被冲下山。",
+   "note": "暗示必须守住土山高处",
+   "pos": 0.684
+  },
+  {
+   "quote": "如果天亮前安市城里再涌出一批生力军，他们这三十几个人连个囫囵骨头都剩不下",
+   "note": "天亮前可能有敌军反扑",
+   "pos": 0.481
+  },
+  {
+   "quote": "“刚才带头爬上去的那个队正，叫什么名字？”",
+   "note": "李世民注意到了陆兴汉",
+   "pos": 1.0
+  }
+ ]
+}

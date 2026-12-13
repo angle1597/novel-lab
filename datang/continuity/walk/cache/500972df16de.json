@@ -1,0 +1,162 @@
+{
+ "v": 1,
+ "n": 3,
+ "fp": "500972df16de",
+ "at": "2026-12-13 21:32",
+ "model": "gemini#2/gemini-3.5-flash-lite",
+ "dropped": 0,
+ "total": 17,
+ "time": [
+  {
+   "quote": "贞观十九年，九月十八，辽东大雪纷飞，太宗班师回朝。",
+   "reign": "贞观",
+   "year": 19,
+   "month": 9,
+   "now": false,
+   "pos": 0.989
+  }
+ ],
+ "people": [
+  {
+   "name": "陆兴汉",
+   "present": true,
+   "status": "活",
+   "title": "陆队正",
+   "title_change": "无",
+   "quote": "“陆队正。”陆承业没看陆兴汉，眼睛盯着帐顶，“前锋第七队擅自拔营，退守乱石滩。",
+   "pos": 0.072
+  },
+  {
+   "name": "赵长胜",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "那亲卫军官名叫赵长胜，一路也不勒马，带着他一路狂奔到驻跸山南坡。",
+   "pos": 0.017
+  },
+  {
+   "name": "李道宗",
+   "present": true,
+   "status": "活",
+   "title": "江夏王",
+   "title_change": "无",
+   "quote": "江夏王李道宗的中军大营扎在山坳里，辕门立着两丈高的红漆杉木杆",
+   "pos": 0.027
+  },
+  {
+   "name": "陆承业",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "陆承业站在一旁，一身雪亮银甲映得人眼晕。",
+   "pos": 0.062
+  },
+  {
+   "name": "牛黑子",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "牛黑子带着第七队的残兵蹲在营栅栏底下啃干肉。",
+   "pos": 0.264
+  },
+  {
+   "name": "老秦头",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "老秦头坐在烂木桶上，手里捏着块磨石，闷头磨着一把生锈的铁剪刀。",
+   "pos": 0.273
+  },
+  {
+   "name": "崔砚",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "看见陆兴汉全须全尾走出来，崔砚手里的破木简掉在泥地里。",
+   "pos": 0.282
+  },
+  {
+   "name": "李世民",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "李世民在中军高台上望见那道白影，当即下令擂响天子战鼓。",
+   "pos": 0.573
+  },
+  {
+   "name": "薛仁贵",
+   "present": true,
+   "status": "活",
+   "title": "游击将军",
+   "title_change": "新授",
+   "quote": "那个叫薛仁贵的白衣猛士，被飞骑引入御帐，当场擢为游击将军。",
+   "pos": 0.644
+  },
+  {
+   "name": "高延寿",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "正午时分，高延寿、高惠真率领残部三万六千余人，跪伏在辕门前请降。",
+   "pos": 0.635
+  },
+  {
+   "name": "高惠真",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "正午时分，高延寿、高惠真率领残部三万六千余人，跪伏在辕门前请降。",
+   "pos": 0.635
+  }
+ ],
+ "troops": [
+  {
+   "commander": "高延寿",
+   "count": 150000,
+   "scope": "全军",
+   "reason": "无",
+   "quote": "高延寿十五万主力到了安市城东南，但他们的后勤脱了节。",
+   "pos": 0.146
+  },
+  {
+   "commander": "陆兴汉",
+   "count": 50,
+   "scope": "分队",
+   "reason": "补充",
+   "quote": "第七队剩下的人，本王再从斥候营拨二十名快马步卒给你。",
+   "pos": 0.24
+  },
+  {
+   "commander": "高延寿",
+   "count": 36000,
+   "scope": "全军",
+   "reason": "战损",
+   "quote": "正午时分，高延寿、高惠真率领残部三万六千余人，跪伏在辕门前请降。",
+   "pos": 0.635
+  }
+ ],
+ "events": [
+  {
+   "kind": "受降",
+   "target": "高延寿残部",
+   "now": true,
+   "quote": "正午时分，高延寿、高惠真率领残部三万六千余人，跪伏在辕门前请降。",
+   "pos": 0.635
+  }
+ ],
+ "foreshadow": [
+  {
+   "quote": "贞观十九年，九月十八，辽东大雪纷飞，太宗班师回朝。",
+   "note": "九月大雪班师",
+   "pos": 0.989
+  }
+ ]
+}

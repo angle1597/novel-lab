@@ -1,0 +1,62 @@
+{
+ "v": 1,
+ "n": 124,
+ "fp": "f4ea41cc7a33",
+ "at": "2026-12-13 21:32",
+ "model": "gemini#2/gemini-3.5-flash-lite",
+ "dropped": 0,
+ "total": 6,
+ "time": [],
+ "people": [
+  {
+   "name": "高延寿",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "高延寿那只没受伤的腿站得很稳，但另一条腿一瘸一拐，每走一步都在泥地上留下一个深坑。",
+   "pos": 0.02
+  },
+  {
+   "name": "陆兴汉",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "陆兴汉坐在案几后面，手里捏着那根削尖的炭条。",
+   "pos": 0.047
+  },
+  {
+   "name": "高惠真",
+   "present": false,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "惠真在帐外等着。他说，只要您肯接这封信，他哪怕死，也跟在将军后面。",
+   "pos": 0.34
+  },
+  {
+   "name": "陆承业",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "陆承业端着个铜盆冲了进来。他显然是跑得太急，脚底下踩了个空，整个人往前一扑。",
+   "pos": 0.463
+  }
+ ],
+ "troops": [],
+ "events": [],
+ "foreshadow": [
+  {
+   "quote": "今晚子时，高将军和高惠真带几个人，从西门出来。走得越狼狈越好，就像是被渊盖苏文抓了壮丁，被迫逃出来的样子。",
+   "note": "高家兄弟今晚子时假装逃出平壤",
+   "pos": 0.396
+  },
+  {
+   "quote": "他决定让高家兄弟在三里亭的歪脖子树下留下这块布。",
+   "note": "三里亭留靛蓝布条作信号",
+   "pos": 0.762
+  }
+ ]
+}

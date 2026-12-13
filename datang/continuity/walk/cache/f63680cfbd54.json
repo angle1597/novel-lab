@@ -1,0 +1,88 @@
+{
+ "v": 1,
+ "n": 176,
+ "fp": "f63680cfbd54",
+ "at": "2026-12-13 21:32",
+ "model": "gemini/gemini-3.5-flash-lite",
+ "dropped": 0,
+ "total": 9,
+ "time": [],
+ "people": [
+  {
+   "name": "陆兴汉",
+   "present": true,
+   "status": "活",
+   "title": "长史",
+   "title_change": "无",
+   "quote": "陆兴汉没有抬头，手里握着削尖的炭条，在靛蓝粗布包皮的蓝皮账本上划下一道极粗的黑线。",
+   "pos": 0.046
+  },
+  {
+   "name": "崔砚",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "崔砚借着昏暗的灯光，将刚刚理顺的几叠公文往旁边挪了挪。",
+   "pos": 0.066
+  },
+  {
+   "name": "牛黑子",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "牛黑子用力拍了一下大腿，震得身边的酒碗晃动。",
+   "pos": 0.128
+  },
+  {
+   "name": "薛礼",
+   "present": false,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "薛礼在折冲府带兵多年，手底下的悍卒最懂得怎么对付这些地头蛇。",
+   "pos": 0.208
+  },
+  {
+   "name": "陆承业",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "陆承业从随身的革囊里拿出三叠文册，解开缠在表层的麻绳，小心翼翼地铺在大案上。",
+   "pos": 0.449
+  }
+ ],
+ "troops": [
+  {
+   "commander": "薛礼",
+   "count": 30000,
+   "scope": "全军",
+   "reason": "无",
+   "quote": "前线薛礼手下三万精锐，每日消耗粟米四百五十石、豆料二百石。",
+   "pos": 0.532
+  },
+  {
+   "commander": "薛礼",
+   "count": 0,
+   "scope": "分队",
+   "reason": "分兵",
+   "quote": "让薛礼分出两个团的精锐，不必跟正面敌人硬碰硬，直接绕到青石镇后方。",
+   "pos": 0.226
+  }
+ ],
+ "events": [],
+ "foreshadow": [
+  {
+   "quote": "给北境的阿史那莫贺发一封急信，让他摸一下辽东商路上的盐路。",
+   "note": "查私盐抓证据",
+   "pos": 0.382
+  },
+  {
+   "quote": "平壤城里如今留有数万高句丽降户。城中懂针线缝纫的民妇约有千余人。",
+   "note": "降户赶制冬衣",
+   "pos": 0.596
+  }
+ ]
+}

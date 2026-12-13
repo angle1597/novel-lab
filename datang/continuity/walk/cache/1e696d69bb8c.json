@@ -1,0 +1,62 @@
+{
+ "v": 1,
+ "n": 294,
+ "fp": "1e696d69bb8c",
+ "at": "2026-12-13 21:32",
+ "model": "gemini#2/gemini-3.5-flash-lite",
+ "dropped": 0,
+ "total": 6,
+ "time": [],
+ "people": [
+  {
+   "name": "陆兴汉",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "陆兴汉站在武将席最末尾。肋骨下的旧伤在此时作痛，那是白江口之战留下的",
+   "pos": 0.038
+  },
+  {
+   "name": "李治",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "龙椅上的李治穿着宽大的衮服，明黄色的绸缎在光线下发亮，却衬得他那双肩膀愈发单薄。",
+   "pos": 0.082
+  },
+  {
+   "name": "郑景隆",
+   "present": true,
+   "status": "活",
+   "title": "兵部侍郎",
+   "title_change": "无",
+   "quote": "臣，兵部侍郎郑景隆，有本奏。",
+   "pos": 0.123
+  },
+  {
+   "name": "牛黑子",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "牛黑子在下面悄悄搭住了他的胳膊。那只布满老茧的大手用力地捏了捏他的袍袖",
+   "pos": 0.694
+  }
+ ],
+ "troops": [],
+ "events": [],
+ "foreshadow": [
+  {
+   "quote": "臣斗胆恳请陛下，顺应天意，下旨遣散海东远征军，裁撤扶桑都督府。",
+   "note": "文官图谋裁撤扶桑军队",
+   "pos": 0.265
+  },
+  {
+   "quote": "陆将军，陛下在御书房等您，说是要单独谈谈。",
+   "note": "新帝秘密召见陆兴汉",
+   "pos": 1.0
+  }
+ ]
+}

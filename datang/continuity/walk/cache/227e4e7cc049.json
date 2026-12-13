@@ -1,0 +1,57 @@
+{
+ "v": 1,
+ "n": 250,
+ "fp": "227e4e7cc049",
+ "at": "2026-12-13 21:33",
+ "model": "gemini/gemini-3.5-flash-lite",
+ "dropped": 0,
+ "total": 5,
+ "time": [],
+ "people": [
+  {
+   "name": "陆兴汉",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "陆兴汉蹲在湿漉漉的沙地上。",
+   "pos": 0.013
+  },
+  {
+   "name": "崔砚",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "崔砚蹲在旁边。",
+   "pos": 0.041
+  },
+  {
+   "name": "薛仁贵",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "薛仁贵不知何时站在身后，他穿着一身洗得发白的白衣，腰间的横刀在月色下泛着冷光。",
+   "pos": 0.377
+  },
+  {
+   "name": "牛黑子",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "牛黑子从海边跑了回来，脚上沾满了黑色的烂泥。",
+   "pos": 0.514
+  }
+ ],
+ "troops": [],
+ "events": [],
+ "foreshadow": [
+  {
+   "quote": "三日之约，即是大唐剑锋直指扶桑的生死线。",
+   "note": "三日之约决战",
+   "pos": 0.993
+  }
+ ]
+}

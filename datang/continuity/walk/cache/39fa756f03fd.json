@@ -1,0 +1,85 @@
+{
+ "v": 1,
+ "n": 17,
+ "fp": "39fa756f03fd",
+ "at": "2026-12-13 21:34",
+ "model": "gemini/gemini-3.5-flash-lite",
+ "dropped": 0,
+ "total": 9,
+ "time": [],
+ "people": [
+  {
+   "name": "李世民",
+   "present": true,
+   "status": "活",
+   "title": "皇帝",
+   "title_change": "无",
+   "quote": "李世民亲手给契苾何力掖了掖被角。",
+   "pos": 0.005
+  },
+  {
+   "name": "契苾何力",
+   "present": true,
+   "status": "重伤",
+   "title": "",
+   "title_change": "无",
+   "quote": "契苾何力躺在行军榻上，面如金纸，嘴唇干裂得全是血口子。",
+   "pos": 0.064
+  },
+  {
+   "name": "裴蘅",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "裴蘅站在御榻侧后方，手里端着个盛满黑褐色药汁的粗瓷碗。",
+   "pos": 0.094
+  },
+  {
+   "name": "长孙无忌",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "长孙无忌站在一旁，眉头拧成了一个疙瘩，冷哼了一声。",
+   "pos": 0.126
+  },
+  {
+   "name": "陆兴汉",
+   "present": true,
+   "status": "活",
+   "title": "旅帅",
+   "title_change": "无",
+   "quote": "陆兴汉被两个凶神恶煞的金吾卫架进御帐时，手里还攥着半截没削完的毛竹片。",
+   "pos": 0.186
+  },
+  {
+   "name": "牛黑子",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "牛黑子不知从哪个营帐钻出来，手里捏着个护身符直抱怨。",
+   "pos": 0.907
+  }
+ ],
+ "troops": [],
+ "events": [],
+ "foreshadow": [
+  {
+   "quote": "臣听闻他在后营私下推算粮道，言之凿凿说九月中大军必得班师。",
+   "note": "九月中大军必班师",
+   "pos": 0.628
+  },
+  {
+   "quote": "辽东苦寒，九月中霜降将至，若不能在此前破城，粮草必绝。",
+   "note": "九月中霜降粮绝",
+   "pos": 0.689
+  },
+  {
+   "quote": "草籽能熬过辽东的冬天，人未必能。",
+   "note": "辽东冬寒人难熬",
+   "pos": 0.993
+  }
+ ]
+}

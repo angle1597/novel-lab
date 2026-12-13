@@ -1,0 +1,62 @@
+{
+ "v": 1,
+ "n": 253,
+ "fp": "a3e273066e86",
+ "at": "2026-12-13 21:33",
+ "model": "gemini/gemini-3.5-flash-lite",
+ "dropped": 0,
+ "total": 6,
+ "time": [],
+ "people": [
+  {
+   "name": "苏我赤狛",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "苏我赤狛坐在营帐正中。",
+   "pos": 0.006
+  },
+  {
+   "name": "陆兴汉",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "筑紫滩头附近的唐军营地里，陆兴汉蹲在火堆旁。",
+   "pos": 0.187
+  },
+  {
+   "name": "崔砚",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "崔砚蹲在旁边，手里捧着一叠刚整理好的麻纸。",
+   "pos": 0.235
+  },
+  {
+   "name": "李崇义",
+   "present": true,
+   "status": "活",
+   "title": "校尉",
+   "title_change": "无",
+   "quote": "校尉李崇义率残部绝地反击，结阵反向突围。",
+   "pos": 0.929
+  }
+ ],
+ "troops": [],
+ "events": [],
+ "foreshadow": [
+  {
+   "quote": "他打算利用这些浓烟制造假象。让唐军在烟雾中迷失方向。",
+   "note": "赤狛意图用浓烟制造假象",
+   "pos": 0.758
+  },
+  {
+   "quote": "对方若在进入丛林前就预判到了这一点。这些火墙反倒成了帮唐军筛选阵地的路标。",
+   "note": "火墙或成唐军路标",
+   "pos": 0.991
+  }
+ ]
+}

@@ -1,0 +1,133 @@
+{
+ "v": 1,
+ "n": 22,
+ "fp": "5d67ae457afd",
+ "at": "2026-12-13 21:36",
+ "model": "gemini/gemini-3.5-flash-lite",
+ "dropped": 0,
+ "total": 14,
+ "time": [
+  {
+   "quote": "前边有那些民夫和杂牌旅顶着，咱们只管吃肉。",
+   "reign": "贞观",
+   "year": 19,
+   "month": 0,
+   "now": false,
+   "pos": 0.12
+  }
+ ],
+ "people": [
+  {
+   "name": "傅伏爱",
+   "present": true,
+   "status": "被俘",
+   "title": "都尉",
+   "title_change": "无",
+   "quote": "两名铁骑快步上前，像拎小鸡一样将傅伏爱从泥地里拽了起来。",
+   "pos": 0.44
+  },
+  {
+   "name": "陆兴汉",
+   "present": true,
+   "status": "活",
+   "title": "旅帅",
+   "title_change": "无",
+   "quote": "陆兴汉蹲在刨了一半的泄水沟旁。",
+   "pos": 0.135
+  },
+  {
+   "name": "牛黑子",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "牛黑子把车轴往泥里一顿，抹了一把脸上的汗。",
+   "pos": 0.184
+  },
+  {
+   "name": "崔砚",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "崔砚抱着一捆干草跌跌撞撞跑过来。",
+   "pos": 0.241
+  },
+  {
+   "name": "阿史那莫贺",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "阿史那莫贺守住左翼！",
+   "pos": 0.512
+  },
+  {
+   "name": "老秦头",
+   "present": true,
+   "status": "重伤",
+   "title": "",
+   "title_change": "无",
+   "quote": "老秦头庞大的身躯晃了晃，手里攥着的铁锸当啷落地。",
+   "pos": 0.695
+  },
+  {
+   "name": "李世民",
+   "present": true,
+   "status": "活",
+   "title": "陛下",
+   "title_change": "无",
+   "quote": "御营高台上，李世民骑在白马背上，阴沉着脸看着土山方向的惨烈厮杀。",
+   "pos": 0.804
+  },
+  {
+   "name": "李勣",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "李勣在一旁躬身道。",
+   "pos": 0.835
+  },
+  {
+   "name": "杨万春",
+   "present": true,
+   "status": "活",
+   "title": "城主",
+   "title_change": "无",
+   "quote": "杨城主亲自引着数百名精锐死士，顺着这道泥石斜坡杀出。",
+   "pos": 0.349
+  }
+ ],
+ "troops": [
+  {
+   "commander": "陆兴汉",
+   "count": 100,
+   "scope": "全军",
+   "reason": "战损",
+   "quote": "陆兴汉带着本部百余人，借着事先挖好的三条泄水沟，还有死死钉入冻土的松木桩，抗住了第一波泥石流的冲击。",
+   "pos": 0.489
+  }
+ ],
+ "events": [
+  {
+   "kind": "失守",
+   "target": "土山",
+   "now": true,
+   "quote": "高句丽的战旗在火光中猎猎作响，高高插在了原本属于大唐的制高点上。",
+   "pos": 1.0
+  }
+ ],
+ "foreshadow": [
+  {
+   "quote": "露出一堵深埋于地底数十尺的无字青砖墙。",
+   "note": "土山下埋着青砖墙",
+   "pos": 0.948
+  },
+  {
+   "quote": "甚至能依稀看见几块刻着诡异鸟兽纹样的条石。",
+   "note": "地下墙体有鸟兽纹",
+   "pos": 0.958
+  }
+ ]
+}

@@ -1,0 +1,92 @@
+{
+ "v": 1,
+ "n": 268,
+ "fp": "32dc02c73715",
+ "at": "2026-12-13 21:33",
+ "model": "gemini/gemini-3.5-flash-lite",
+ "dropped": 0,
+ "total": 9,
+ "time": [],
+ "people": [
+  {
+   "name": "中大兄皇子",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "中大兄皇子调动的近卫武士冲杀，将苏我氏的兵马压在墙根。",
+   "pos": 0.293
+  },
+  {
+   "name": "中臣镰足",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "中臣镰足垂手立在门后，半张脸隐在阴影里。",
+   "pos": 0.052
+  },
+  {
+   "name": "苏我赤狛",
+   "present": true,
+   "status": "重伤",
+   "title": "",
+   "title_change": "无",
+   "quote": "苏我赤狛满脸是血，重伤瘫坐在血泊中，看着那些曾经效忠于他的卫队将兵刃对准自己",
+   "pos": 0.981
+  },
+  {
+   "name": "陆兴汉",
+   "present": true,
+   "status": "活",
+   "title": "总管大人",
+   "title_change": "无",
+   "quote": "陆兴汉站在营地的高台上，手里捏着一根炭条。",
+   "pos": 0.462
+  },
+  {
+   "name": "崔砚",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "崔砚从侧面跑过来，厚底皮靴踩在湿泥上，发出噗嗤噗嗤的响声。",
+   "pos": 0.478
+  },
+  {
+   "name": "薛礼",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "薛礼立刻跃身而出，单膝跪地。",
+   "pos": 0.544
+  }
+ ],
+ "troops": [
+  {
+   "commander": "薛礼",
+   "count": 108,
+   "scope": "全军",
+   "reason": "无",
+   "quote": "薛礼站起身，回头看了看那一百零八名白衣精锐。",
+   "pos": 0.583
+  },
+  {
+   "commander": "陆兴汉",
+   "count": 6,
+   "scope": "分队",
+   "reason": "战损",
+   "quote": "陆兴汉不动声色地扫过侧廊，折损的六名亲卫尸身横陈，这些血债，他悉数记在账上。",
+   "pos": 1.0
+  }
+ ],
+ "events": [],
+ "foreshadow": [
+  {
+   "quote": "陆兴汉不动声色地扫过侧廊，折损的六名亲卫尸身横陈，这些血债，他悉数记在账上。",
+   "note": "陆兴汉记下亲卫血债准备清算",
+   "pos": 1.0
+  }
+ ]
+}

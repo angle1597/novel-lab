@@ -1,0 +1,84 @@
+{
+ "v": 1,
+ "n": 214,
+ "fp": "733d76d6cdc6",
+ "at": "2026-12-13 21:32",
+ "model": "gemini#2/gemini-3.5-flash-lite",
+ "dropped": 0,
+ "total": 8,
+ "time": [],
+ "people": [
+  {
+   "name": "老秦头",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "老秦头光着脊梁，背上满是海盐粒磨出的红印，那张脸像风干的橘皮。",
+   "pos": 0.023
+  },
+  {
+   "name": "陆兴汉",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "陆兴汉蹲在甲板一角，手里捏着半截削尖的炭条，在蓝皮账本上画了个圆圈。",
+   "pos": 0.044
+  },
+  {
+   "name": "薛仁贵",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "薛仁贵停下动作，翻身跳下马背，大步流星走过来。",
+   "pos": 0.295
+  },
+  {
+   "name": "牛黑子",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "一个铁塔般的汉子奔来，满脸憨厚。",
+   "pos": 0.574
+  },
+  {
+   "name": "崔砚",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "崔砚正趴在桌案前，面前摆着几堆算筹和凌乱的麻纸。",
+   "pos": 0.701
+  },
+  {
+   "name": "刘仁轨",
+   "present": true,
+   "status": "活",
+   "title": "大将军",
+   "title_change": "无",
+   "quote": "传令给刘仁轨大将军，让他催催后勤，每船的箭囊要多配五十支。",
+   "pos": 0.491
+  }
+ ],
+ "troops": [
+  {
+   "commander": "陆兴汉",
+   "count": 30000,
+   "scope": "全军",
+   "reason": "无",
+   "quote": "陆兴汉盘算，这次远征大唐只出动了三万人，剩下的多是新罗辅兵。",
+   "pos": 0.473
+  }
+ ],
+ "events": [],
+ "foreshadow": [
+  {
+   "quote": "按现在的风力算，明日申时能不能到白江口？",
+   "note": "明日申时决战白江口",
+   "pos": 0.745
+  }
+ ]
+}

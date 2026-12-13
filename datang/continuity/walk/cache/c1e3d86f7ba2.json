@@ -1,0 +1,118 @@
+{
+ "v": 1,
+ "n": 14,
+ "fp": "c1e3d86f7ba2",
+ "at": "2026-12-13 21:33",
+ "model": "gemini#2/gemini-3.1-flash-lite-preview",
+ "dropped": 0,
+ "total": 13,
+ "time": [],
+ "people": [
+  {
+   "name": "陆兴汉",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "陆兴汉手里捏着那本蓝皮账本，用卷成筒的硬纸片敲了敲木桶边沿。",
+   "pos": 0.095
+  },
+  {
+   "name": "牛黑子",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "牛黑子抱着折冲府配发的大铁锤蹲在门口。",
+   "pos": 0.045
+  },
+  {
+   "name": "老秦头",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "老秦头坐在角落里。",
+   "pos": 0.061
+  },
+  {
+   "name": "阿史那莫贺",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "阿史那莫贺从阴影里跨步进来。",
+   "pos": 0.197
+  },
+  {
+   "name": "崔砚",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "崔砚坐在旁边的小木凳上。",
+   "pos": 0.264
+  },
+  {
+   "name": "温简",
+   "present": true,
+   "status": "失踪",
+   "title": "仓曹",
+   "title_change": "无",
+   "quote": "“这王八蛋跑得倒快。”",
+   "pos": 0.465
+  },
+  {
+   "name": "温简的账房",
+   "present": true,
+   "status": "死",
+   "title": "",
+   "title_change": "无",
+   "quote": "指着角落里一具瘫软的尸体。“队正，后门那儿挂着个人。”",
+   "pos": 0.517
+  }
+ ],
+ "troops": [
+  {
+   "commander": "陆兴汉",
+   "count": 20,
+   "scope": "分队",
+   "reason": "无",
+   "quote": "二十个并州老兵哗啦一声抽刀出鞘。",
+   "pos": 0.331
+  }
+ ],
+ "events": [
+  {
+   "kind": "其他",
+   "target": "温简私宅",
+   "now": true,
+   "quote": "跟着陆兴汉直奔西营角落的温简私宅。",
+   "pos": 0.337
+  },
+  {
+   "kind": "其他",
+   "target": "偏仓",
+   "now": true,
+   "quote": "火是从偏仓烧起来的。",
+   "pos": 0.589
+  }
+ ],
+ "foreshadow": [
+  {
+   "quote": "里头是朱砂写的小字，记着唐军土山工地每日换防的时辰",
+   "note": "唐军土山工地布防泄密",
+   "pos": 0.762
+  },
+  {
+   "quote": "纸上只剩两个墨字：“西门”。",
+   "note": "疑似城内有接应者",
+   "pos": 0.896
+  },
+  {
+   "quote": "一支通体漆黑、足有海碗粗的狼牙巨箭穿透夜空。",
+   "note": "高句丽发动突袭",
+   "pos": 0.981
+  }
+ ]
+}

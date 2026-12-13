@@ -1,0 +1,88 @@
+{
+ "v": 1,
+ "n": 15,
+ "fp": "3b7b44db2a43",
+ "at": "2026-12-13 21:33",
+ "model": "gemini#2/gemini-3.1-flash-lite-preview",
+ "dropped": 0,
+ "total": 9,
+ "time": [],
+ "people": [
+  {
+   "name": "陆兴汉",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "陆兴汉趴在一截矮墙后头，手里捏着两根旧桐木尺。",
+   "pos": 0.097
+  },
+  {
+   "name": "薛仁贵",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "薛仁贵的白袍上已经溅了三道乌黑的血槽，他单手勒缰，右手铁胎弓挽如满月。",
+   "pos": 0.011
+  },
+  {
+   "name": "牛黑子",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "牛黑子正蹲在地上磨一把豁了口的横刀，刺耳的滋滋声刮得人牙酸。",
+   "pos": 0.12
+  },
+  {
+   "name": "崔砚",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "崔砚跪在泥地里，手里握着个秃了毫的狼毫笔，在蓝皮账本上划拉着。",
+   "pos": 0.158
+  },
+  {
+   "name": "老秦头",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "老秦头正带着几个工匠兵围着抛石机转悠。",
+   "pos": 0.197
+  }
+ ],
+ "troops": [
+  {
+   "commander": "陆兴汉",
+   "count": 2000,
+   "scope": "分队",
+   "reason": "战损",
+   "quote": "陆兴汉因兵力渐少且连日激战补给受阻。",
+   "pos": 0.981
+  }
+ ],
+ "events": [
+  {
+   "kind": "其他",
+   "target": "安市城敌楼",
+   "now": true,
+   "quote": "坚固敌楼经不住两千斤碎石的正面轰击，当头一截被砸成了烂木渣。",
+   "pos": 0.34
+  }
+ ],
+ "foreshadow": [
+  {
+   "quote": "在崩塌碎裂的砖石中，一只全白的山鹰忽然冲出。它展翅高飞盘旋三圈，凌空划出一道弧线，向北方的平壤方向俯冲而去。",
+   "note": "山鹰向平壤报信",
+   "pos": 0.86
+  },
+  {
+   "quote": "那人扶着冰冷的青石女墙，没有穿寻常将领的锦袍，只是一副沾满刀痕的旧铁甲。",
+   "note": "出现神秘敌将",
+   "pos": 0.959
+  }
+ ]
+}

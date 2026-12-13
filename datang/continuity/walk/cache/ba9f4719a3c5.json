@@ -1,0 +1,100 @@
+{
+ "v": 1,
+ "n": 199,
+ "fp": "ba9f4719a3c5",
+ "at": "2026-12-13 21:34",
+ "model": "gemini/gemini-3.5-flash-lite",
+ "dropped": 0,
+ "total": 10,
+ "time": [],
+ "people": [
+  {
+   "name": "陆兴汉",
+   "present": true,
+   "status": "活",
+   "title": "长史",
+   "title_change": "无",
+   "quote": "陆兴汉站在码头栈桥的一截圆木上，手里攥着炭条刚削尖的麻纸卷，眉头拧成个疙瘩。",
+   "pos": 0.077
+  },
+  {
+   "name": "牛黑子",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "牛黑子光着膀子，手里拎着根胳膊粗的藤条，在队列前头来回踱步。",
+   "pos": 0.098
+  },
+  {
+   "name": "崔砚",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "崔砚抱着厚厚一叠呈报文书从船坞那边小跑过来，脚底踩在泥地里发出噗嗤噗嗤的声响。",
+   "pos": 0.248
+  },
+  {
+   "name": "老秦头",
+   "present": true,
+   "status": "活",
+   "title": "总造船监",
+   "title_change": "新授",
+   "quote": "车刚停下，老秦头便翻身跳了下来。他单腿着地踉跄了一下，被旁边的小徒弟一把搀住。",
+   "pos": 0.355
+  },
+  {
+   "name": "薛仁贵",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "薛仁贵穿着一身雪白的明光铠从海防大营那边大步走来。",
+   "pos": 0.476
+  },
+  {
+   "name": "刘仁轨",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "刘仁轨不知何时已经登上了旗舰“远安号”的甲板。",
+   "pos": 0.768
+  }
+ ],
+ "troops": [
+  {
+   "commander": "陆兴汉",
+   "count": 30000,
+   "scope": "全军",
+   "reason": "无",
+   "quote": "三万名折冲府府兵和赶来的劳役已经黑压压地站满了湿冷的滩涂，一眼望不到边际。",
+   "pos": 0.033
+  },
+  {
+   "commander": "陆兴汉",
+   "count": 28000,
+   "scope": "分队",
+   "reason": "分兵",
+   "quote": "其余两万八千人马早已按计划分驻在泗沘周边要塞，负责切断扶桑与百济残部的补给线。",
+   "pos": 0.051
+  },
+  {
+   "commander": "薛仁贵",
+   "count": 200,
+   "scope": "分队",
+   "reason": "无",
+   "quote": "身后的白衣营两百名精锐个个身背复合弓，腰插短刃。",
+   "pos": 0.486
+  }
+ ],
+ "events": [],
+ "foreshadow": [
+  {
+   "quote": "崔砚低声说道：“子安，长安那边郑景隆的折子听说已经递到御前了，若是咱们这一去迟迟不回，朝廷的弹劾落下来……”",
+   "note": "长安郑景隆上折弹劾",
+   "pos": 0.917
+  }
+ ]
+}

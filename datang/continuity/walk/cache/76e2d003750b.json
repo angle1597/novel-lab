@@ -1,0 +1,80 @@
+{
+ "v": 1,
+ "n": 240,
+ "fp": "76e2d003750b",
+ "at": "2026-12-13 21:32",
+ "model": "gemini#2/gemini-3.5-flash-lite",
+ "dropped": 0,
+ "total": 8,
+ "time": [
+  {
+   "quote": "那是贞观十九年那一战里，他从泥浆里拖出来的兄弟，也是他最初的底牌。",
+   "reign": "贞观",
+   "year": 19,
+   "month": 0,
+   "now": false,
+   "pos": 0.284
+  }
+ ],
+ "people": [
+  {
+   "name": "陆兴汉",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "陆兴汉将漆金木匣压在怀里，指甲在匣角上反复磨蹭。",
+   "pos": 0.023
+  },
+  {
+   "name": "裴蘅",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "裴蘅站在亭内，将一件厚实羊毛披风披在陆兴汉肩头。",
+   "pos": 0.057
+  },
+  {
+   "name": "薛仁贵",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "领头的是薛仁贵。",
+   "pos": 0.103
+  },
+  {
+   "name": "牛黑子",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "牛黑子蹲在马车旁，嘴里骂骂咧咧，手里塞着半块干得发硬的胡饼。",
+   "pos": 0.161
+  },
+  {
+   "name": "崔砚",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "崔砚赶紧从一旁递过一根磨得极细的炭条。",
+   "pos": 0.338
+  }
+ ],
+ "troops": [],
+ "events": [],
+ "foreshadow": [
+  {
+   "quote": "陆承业在海东收拢了流民匠人，既然长安的木料被卡，那我们就自己去林场里选材。",
+   "note": "海东自行选材造船",
+   "pos": 0.375
+  },
+  {
+   "quote": "信中只有短短一行字：泗沘城外匠人被当地刺史强行征调，已有三人被杖毙。",
+   "note": "泗沘匠人被刺史征调",
+   "pos": 1.0
+  }
+ ]
+}

@@ -1,0 +1,102 @@
+{
+ "v": 1,
+ "n": 11,
+ "fp": "9c17a6ea6199",
+ "at": "2026-12-13 21:33",
+ "model": "gemini#2/gemini-3.1-flash-lite-preview",
+ "dropped": 0,
+ "total": 10,
+ "time": [
+  {
+   "quote": "安市城里的守将手里攥着全城的石碾子和滚木，每天往土山上砸的石头都是有数消耗。",
+   "reign": "贞观",
+   "year": 19,
+   "month": 0,
+   "now": true,
+   "pos": 0.332
+  }
+ ],
+ "people": [
+  {
+   "name": "陆兴汉",
+   "present": true,
+   "status": "活",
+   "title": "旅帅",
+   "title_change": "新授",
+   "quote": "朕升你为旅帅，手底下满编一百人。",
+   "pos": 0.664
+  },
+  {
+   "name": "李世民",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "李世民没穿铠甲，只套着一件半旧的常服，领口微敞。",
+   "pos": 0.077
+  },
+  {
+   "name": "李道宗",
+   "present": true,
+   "status": "活",
+   "title": "江夏王",
+   "title_change": "无",
+   "quote": "江夏王李道宗站在旁边，盔缨上的红毛还在滴水",
+   "pos": 0.043
+  },
+  {
+   "name": "陆承业",
+   "present": true,
+   "status": "活",
+   "title": "督战属官",
+   "title_change": "无",
+   "quote": "嫡兄陆承业作为督战属官，黑着脸侍立在帐角",
+   "pos": 0.057
+  },
+  {
+   "name": "长孙无忌",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "长孙无忌坐在下首，端着个粗瓷茶碗，连眼皮都没抬。",
+   "pos": 0.143
+  },
+  {
+   "name": "牛黑子",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "御帐外，牛黑子蹲在两匹战马中间，笨手笨脚地用干草给马擦蹄子上的烂泥。",
+   "pos": 0.354
+  },
+  {
+   "name": "崔砚",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "崔砚缩在马桩后面，借着帐篷缝里漏出来的亮光，正用手指头蘸着泥水在石头上飞快地划拉着字",
+   "pos": 0.384
+  }
+ ],
+ "troops": [
+  {
+   "commander": "陆兴汉",
+   "count": 100,
+   "scope": "全军",
+   "reason": "补充",
+   "quote": "折冲府里正好有七十个从前线抬下来的伤兵没地方搁，我自作主张，把他们全划到你的新旅里了。",
+   "pos": 0.871
+  }
+ ],
+ "events": [],
+ "foreshadow": [
+  {
+   "quote": "那桩子上面不知谁用指甲划了一道深深的刻痕，深处正嵌着半截干枯发黑的芦苇。",
+   "note": "神秘的传信标记",
+   "pos": 0.991
+  }
+ ]
+}

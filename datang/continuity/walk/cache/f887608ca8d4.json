@@ -1,0 +1,89 @@
+{
+ "v": 1,
+ "n": 278,
+ "fp": "f887608ca8d4",
+ "at": "2026-12-13 21:34",
+ "model": "gemini/gemini-3.1-flash-lite",
+ "dropped": 0,
+ "total": 9,
+ "time": [
+  {
+   "quote": "咱们这账本上记的，每一颗粮、每一支箭都有出处，要是他们想查，那就让他们把长安的账也拿出来对一对。",
+   "reign": "贞观",
+   "year": 20,
+   "month": 0,
+   "now": true,
+   "pos": 0.767
+  }
+ ],
+ "people": [
+  {
+   "name": "陆兴汉",
+   "present": true,
+   "status": "活",
+   "title": "副总管",
+   "title_change": "无",
+   "quote": "陆兴汉站在难波港高耸的木制栈桥上",
+   "pos": 0.005
+  },
+  {
+   "name": "老秦头",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "老秦头瘸着腿走过来",
+   "pos": 0.067
+  },
+  {
+   "name": "牛黑子",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "牛黑子把腰间的横刀往上提了提",
+   "pos": 0.179
+  },
+  {
+   "name": "崔砚",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "崔砚手里拿着一份翻烂的籍册，快步走近两步",
+   "pos": 0.214
+  },
+  {
+   "name": "薛仁贵",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "薛仁贵一身白衣，甲胄上的尘土还没洗去，他大步流星地走上栈桥。",
+   "pos": 0.537
+  }
+ ],
+ "troops": [
+  {
+   "commander": "陆兴汉",
+   "count": 400,
+   "scope": "分队",
+   "reason": "补充",
+   "quote": "筑紫降兵里有一批水手，挑出懂水性的四百人，编进工程营。",
+   "pos": 0.249
+  }
+ ],
+ "events": [],
+ "foreshadow": [
+  {
+   "quote": "这哪里是巡官查账，分明是郑家余党在长安远程操刀，借着兵部的名义在断他的粮道和军心。",
+   "note": "长安郑家余党图谋断粮道",
+   "pos": 0.626
+  },
+  {
+   "quote": "就说我有份‘私账’要和他对一对，看看他到底想不想在这次考课上拿到全优。",
+   "note": "陆兴汉要胁迫巡官郑子明",
+   "pos": 0.82
+  }
+ ]
+}

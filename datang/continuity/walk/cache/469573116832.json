@@ -1,0 +1,83 @@
+{
+ "v": 1,
+ "n": 180,
+ "fp": "469573116832",
+ "at": "2026-12-13 21:32",
+ "model": "gemini#2/gemini-3.5-flash-lite",
+ "dropped": 0,
+ "total": 8,
+ "time": [],
+ "people": [
+  {
+   "name": "陆兴汉",
+   "present": true,
+   "status": "活",
+   "title": "长史",
+   "title_change": "无",
+   "quote": "陆兴汉迈过门槛，明光铠的铁片在殿内发出清脆的撞击声。",
+   "pos": 0.043
+  },
+  {
+   "name": "义慈王",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "百济义慈王缩在王座一侧的暗影里。",
+   "pos": 0.093
+  },
+  {
+   "name": "薛仁贵",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "薛仁贵一身白衣早已被溅上的鲜血染得斑驳，他拎着长戟，大步走进殿中。",
+   "pos": 0.164
+  },
+  {
+   "name": "牛黑子",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "大殿外传来沉重的脚步声，牛黑子手里提着一把还在滴血的长刀，满头大汗地跑进来。",
+   "pos": 0.221
+  },
+  {
+   "name": "崔砚",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "崔砚领着几个书记官，捧着几大摞竹简和麻纸走进殿内。",
+   "pos": 0.383
+  },
+  {
+   "name": "阿史那莫贺",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "不仅如此，阿史那莫贺刚从后宫侧门抓到几个漏网之鱼，审问之下，这些人招认有百余名百济顽固贵族半个时辰前",
+   "pos": 0.46
+  }
+ ],
+ "troops": [],
+ "events": [
+  {
+   "kind": "受降",
+   "target": "泗沘城",
+   "now": true,
+   "quote": "他哆嗦着将一份降表捧在头顶，整个人像是一堆被抽干了水的烂泥。",
+   "pos": 0.121
+  }
+ ],
+ "foreshadow": [
+  {
+   "quote": "这周留城是百济残部的最后据点，也是连接倭国的海上门户。",
+   "note": "下一目标周留城",
+   "pos": 0.489
+  }
+ ]
+}

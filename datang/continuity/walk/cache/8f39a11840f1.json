@@ -1,0 +1,103 @@
+{
+ "v": 1,
+ "n": 316,
+ "fp": "8f39a11840f1",
+ "at": "2026-12-13 21:33",
+ "model": "gemini/gemini-3.1-flash-lite",
+ "dropped": 0,
+ "total": 11,
+ "time": [
+  {
+   "quote": "永徽元年二月，长安城还没从春寒里缓过劲儿来。",
+   "reign": "永徽",
+   "year": 1,
+   "month": 2,
+   "now": true,
+   "pos": 0.007
+  }
+ ],
+ "people": [
+  {
+   "name": "陆兴汉",
+   "present": true,
+   "status": "活",
+   "title": "镇东大都护",
+   "title_change": "无",
+   "quote": "镇东大都护陆兴汉，恪尽职守，勋绩卓著，绥靖海东，功在社稷。",
+   "pos": 0.073
+  },
+  {
+   "name": "李治",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "李治端坐在御座上，神色有些疲惫，但目光扫过大殿时，透着股新君的威严。",
+   "pos": 0.06
+  },
+  {
+   "name": "郑景隆",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "郑景隆紧盯着陆兴汉，目光阴毒。",
+   "pos": 0.119
+  },
+  {
+   "name": "陆承业",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "陆承业正站在阶下指挥人卸货，满地都是绸缎红封和各色木箱。",
+   "pos": 0.331
+  },
+  {
+   "name": "裴蘅",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "见陆兴汉进来，她抬头，指尖蘸着炭粉，在账簿上勾出一串数字。",
+   "pos": 0.43
+  },
+  {
+   "name": "牛黑子",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "牛黑子正在院中磨刀，那沙沙声响得沉闷。",
+   "pos": 0.982
+  }
+ ],
+ "troops": [
+  {
+   "commander": "陆兴汉",
+   "count": 50,
+   "scope": "分队",
+   "reason": "调走",
+   "quote": "牛黑子，点五十人，别穿甲，带上火漆封条，现在就出发，去城西兵部档案库的侧门！",
+   "pos": 1.0
+  }
+ ],
+ "events": [],
+ "foreshadow": [
+  {
+   "quote": "郑景隆现在是惊弓之鸟，他越想遮掩关外转运仓的缺口，就越不敢拒绝御史的查账。",
+   "note": "郑景隆将被御史查账",
+   "pos": 0.815
+  },
+  {
+   "quote": "只要兵部档案库那边一动，御史台就会立刻入库查封。",
+   "note": "御史台将查封档案库",
+   "pos": 0.795
+  },
+  {
+   "quote": "他转过身，目光落在案上的兵部印信存根上。",
+   "note": "兵部印信存根是罪证",
+   "pos": 0.869
+  }
+ ]
+}

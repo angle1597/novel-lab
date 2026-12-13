@@ -1,0 +1,53 @@
+{
+ "v": 1,
+ "n": 52,
+ "fp": "f071ab61d443",
+ "at": "2026-12-13 21:32",
+ "model": "gemini/gemini-3.5-flash-lite",
+ "dropped": 0,
+ "total": 5,
+ "time": [],
+ "people": [
+  {
+   "name": "生母",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "生母坐在火盆旁。她手里捧着一碗刚出锅的粟米粥，热气腾腾地往上冒。",
+   "pos": 0.068
+  },
+  {
+   "name": "陆承业",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "陆承业喊道：“大娘子。”",
+   "pos": 0.175
+  },
+  {
+   "name": "亲信",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "随行的亲信听到动静，提着药箱快步闯进屋。",
+   "pos": 0.396
+  }
+ ],
+ "troops": [],
+ "events": [],
+ "foreshadow": [
+  {
+   "quote": "折冲府的调度被重新调整了，子安将军的名字出现在了最关键的位置。",
+   "note": "辽东折冲府调度调整",
+   "pos": 0.949
+  },
+  {
+   "quote": "嫡母似乎在怀疑您最近的开支。",
+   "note": "嫡母怀疑陆承业开支",
+   "pos": 0.908
+  }
+ ]
+}

@@ -1,0 +1,115 @@
+{
+ "v": 1,
+ "n": 26,
+ "fp": "ca1586e6bc90",
+ "at": "2026-12-13 21:36",
+ "model": "gemini/gemini-3.5-flash-lite",
+ "dropped": 0,
+ "total": 12,
+ "time": [],
+ "people": [
+  {
+   "name": "崔砚",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "他抬头看向陆兴汉，带着哭腔说：“都尉，十天怎么可能打得下一座死守两月的铁城？”",
+   "pos": 0.024
+  },
+  {
+   "name": "陆兴汉",
+   "present": true,
+   "status": "活",
+   "title": "都尉",
+   "title_change": "无",
+   "quote": "陆兴汉说：“打不打得下，账面上已经没得选了。”",
+   "pos": 0.073
+  },
+  {
+   "name": "牛黑子",
+   "present": true,
+   "status": "活",
+   "title": "火长",
+   "title_change": "无",
+   "quote": "牛黑子问：“队正，外头传遍了？”",
+   "pos": 0.127
+  },
+  {
+   "name": "老秦头",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "老秦头用炭条重重在木板上戳了个圆圈。",
+   "pos": 0.457
+  },
+  {
+   "name": "陆承业",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "陆承业穿着一身破烂的囚服，满脸胡茬，手里扛着一把锈迹斑斑的铁锹，由两个金吾卫押着往苦役营走。",
+   "pos": 0.605
+  },
+  {
+   "name": "阿史那莫贺",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "阿史那莫贺从阴影里钻出来，突厥汉子咧着嘴，露出一口白牙说：“在呢，队正。”",
+   "pos": 0.715
+  },
+  {
+   "name": "裴蘅",
+   "present": false,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "老头背上中了三支毒箭，裴蘅剜了一夜才把命保住，左臂却废了，吊在胸前动弹不得。",
+   "pos": 0.386
+  },
+  {
+   "name": "杨城主",
+   "present": true,
+   "status": "活",
+   "title": "城主",
+   "title_change": "无",
+   "quote": "杨城主冷哼一声，苍老的脸上透着悍勇。",
+   "pos": 0.967
+  }
+ ],
+ "troops": [
+  {
+   "commander": "陆兴汉",
+   "count": 1000,
+   "scope": "全军",
+   "reason": "无",
+   "quote": "这一千来号人的嚼用，每天光是马料就是个大数，后勤根本转不动。",
+   "pos": 0.147
+  },
+  {
+   "commander": "阿史那莫贺",
+   "count": 20,
+   "scope": "分队",
+   "reason": "分兵",
+   "quote": "带上二十个力气大的突厥降户，套三辆大车，去后山老窑沟。",
+   "pos": 0.724
+  }
+ ],
+ "events": [],
+ "foreshadow": [
+  {
+   "quote": "木牌上用炭条歪歪扭扭刻着几个字：后山老窑沟，废铁矿。",
+   "note": "陆承业暗示废铁矿",
+   "pos": 0.682
+  },
+  {
+   "quote": "“十日？”“老子倒要看看，这位大唐皇帝拿什么填平我安市城的护城河。”",
+   "note": "安市城杨城主死守",
+   "pos": 1.0
+  }
+ ]
+}

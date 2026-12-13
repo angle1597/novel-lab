@@ -1,0 +1,85 @@
+{
+ "v": 1,
+ "n": 24,
+ "fp": "4f595bc3210d",
+ "at": "2026-12-13 21:36",
+ "model": "gemini/gemini-3.5-flash-lite",
+ "dropped": 0,
+ "total": 9,
+ "time": [],
+ "people": [
+  {
+   "name": "陆兴汉",
+   "present": true,
+   "status": "活",
+   "title": "都尉",
+   "title_change": "无",
+   "quote": "陆兴汉蹲在帐篷角上抠靴子底的冻泥。",
+   "pos": 0.034
+  },
+  {
+   "name": "牛黑子",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "牛黑子掀开毡帘钻进来，带进来一股子白毛风，冻得直跺脚。",
+   "pos": 0.071
+  },
+  {
+   "name": "崔砚",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "崔砚帮着一个断了腿的老兵换上干净麻布，抬头抹了一把脸上的汗水。",
+   "pos": 0.272
+  },
+  {
+   "name": "裴蘅",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "裴蘅裹着一件半旧的狐皮斗篷掀帘进来。",
+   "pos": 0.29
+  },
+  {
+   "name": "阿史那莫贺",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "阿史那莫贺缩在马槽下头，那件破旧的皮甲上全是白霜。",
+   "pos": 0.749
+  }
+ ],
+ "troops": [
+  {
+   "commander": "陆兴汉",
+   "count": 1200,
+   "scope": "全军",
+   "reason": "无",
+   "quote": "人均每天二两炒豆，一千两百号残兵，连上杂役和伤员，仓底剩下的黑豆只够撑九天。",
+   "pos": 0.113
+  }
+ ],
+ "events": [],
+ "foreshadow": [
+  {
+   "quote": "家父与诸位总管医官已经联名上书陛下，要求今日午后在帅帐前跪请班师。",
+   "note": "总管医官联名请班师",
+   "pos": 0.378
+  },
+  {
+   "quote": "额刚才剖开那匹突厥马的肚子，想看看它断粮前吃了啥草，结果这死马的胃里塞满了高句丽人的文书纸片！",
+   "note": "战马胃里有敌军文书",
+   "pos": 0.655
+  },
+  {
+   "quote": "那是中军大营的聚将鼓。",
+   "note": "中军大营召开紧急军议",
+   "pos": 0.722
+  }
+ ]
+}

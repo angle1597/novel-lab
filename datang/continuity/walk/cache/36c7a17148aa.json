@@ -1,0 +1,97 @@
+{
+ "v": 1,
+ "n": 312,
+ "fp": "36c7a17148aa",
+ "at": "2026-12-13 21:33",
+ "model": "gemini#2/gemini-3.1-flash-lite",
+ "dropped": 0,
+ "total": 10,
+ "time": [
+  {
+   "quote": "冬日北郊校场，寒风掠过平阔的夯土堆",
+   "reign": "",
+   "year": 0,
+   "month": 0,
+   "now": true,
+   "pos": 0.005
+  }
+ ],
+ "people": [
+  {
+   "name": "陆兴汉",
+   "present": true,
+   "status": "活",
+   "title": "大都护",
+   "title_change": "无",
+   "quote": "陆兴汉披着件灰色棉袍，腰间勒着革带。",
+   "pos": 0.063
+  },
+  {
+   "name": "薛仁贵",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "薛仁贵站在他身侧，明光铠映着晨光，透着森然气息。",
+   "pos": 0.085
+  },
+  {
+   "name": "牛黑子",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "牛黑子扯着嗓子吼了一声。",
+   "pos": 0.133
+  },
+  {
+   "name": "王勇",
+   "present": true,
+   "status": "活",
+   "title": "校尉",
+   "title_change": "无",
+   "quote": "一个身形魁梧的新兵校尉站了出来，他叫王勇",
+   "pos": 0.22
+  },
+  {
+   "name": "崔砚",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "陆兴汉对身边的崔砚说",
+   "pos": 0.618
+  }
+ ],
+ "troops": [
+  {
+   "commander": "陆兴汉",
+   "count": 5000,
+   "scope": "全军",
+   "reason": "无",
+   "quote": "五千名白衣营将士已然列阵完毕",
+   "pos": 0.02
+  },
+  {
+   "commander": "陆兴汉",
+   "count": 40000,
+   "scope": "分队",
+   "reason": "无",
+   "quote": "另有四万精锐分驻河东，固守粮道。",
+   "pos": 0.97
+  }
+ ],
+ "events": [],
+ "foreshadow": [
+  {
+   "quote": "原本计划在长安修整一个月的计划看来又要变了",
+   "note": "长安修整计划变动",
+   "pos": 0.781
+  },
+  {
+   "quote": "命陆兴汉即刻点齐精锐，协助大理寺查封关外三处转运仓",
+   "note": "将执行查封任务",
+   "pos": 0.845
+  }
+ ]
+}

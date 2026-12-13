@@ -1,0 +1,80 @@
+{
+ "v": 1,
+ "n": 4,
+ "fp": "3e3cb50e849d",
+ "at": "2026-12-13 21:32",
+ "model": "gemini/gemini-3.1-flash-lite",
+ "dropped": 0,
+ "total": 8,
+ "time": [],
+ "people": [
+  {
+   "name": "陆兴汉",
+   "present": true,
+   "status": "活",
+   "title": "队正",
+   "title_change": "无",
+   "quote": "陆兴汉蹲在一车半粟米袋子旁，膝盖上的草药泥巴烘干成了硬壳",
+   "pos": 0.024
+  },
+  {
+   "name": "牛黑子",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "牛黑子凑过来，满鞋帮子泥，“额昨晚梦见那牛会说话，开口就是并州土话。”",
+   "pos": 0.085
+  },
+  {
+   "name": "崔砚",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "崔砚捧着个破口粗瓷碗缩在柱子后头，里面的杂粮饭稀得见底。",
+   "pos": 0.251
+  },
+  {
+   "name": "温简",
+   "present": true,
+   "status": "活",
+   "title": "行军仓曹的小吏",
+   "title_change": "无",
+   "quote": "温简正用湿布擦拭案几，身前摊着几本厚重账册。",
+   "pos": 0.373
+  },
+  {
+   "name": "老秦头",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "老秦头掀开帘子走进来，端着一碗黑漆漆的汤药。",
+   "pos": 0.649
+  }
+ ],
+ "troops": [
+  {
+   "commander": "陆兴汉",
+   "count": 300,
+   "scope": "全军",
+   "reason": "无",
+   "quote": "他这个擅自后撤的队正，功过相抵，被打发到后营押粮，手底下五十个兵，算上民夫杂役凑了三百人。",
+   "pos": 0.131
+  }
+ ],
+ "events": [],
+ "foreshadow": [
+  {
+   "quote": "账算得太细，会死。",
+   "note": "对查账行为的死亡警告",
+   "pos": 0.756
+  },
+  {
+   "quote": "那是塞进兵卒肚里的废渣，和换走的人命。",
+   "note": "暗示军粮贪墨涉及人命",
+   "pos": 0.956
+  }
+ ]
+}

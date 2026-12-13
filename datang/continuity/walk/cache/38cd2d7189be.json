@@ -1,0 +1,57 @@
+{
+ "v": 1,
+ "n": 236,
+ "fp": "38cd2d7189be",
+ "at": "2026-12-13 21:32",
+ "model": "gemini#2/gemini-3.5-flash-lite",
+ "dropped": 0,
+ "total": 5,
+ "time": [
+  {
+   "quote": "贞观二十二年十月，长安城被一层薄雾笼罩。",
+   "reign": "贞观",
+   "year": 22,
+   "month": 10,
+   "now": true,
+   "pos": 0.006
+  }
+ ],
+ "people": [
+  {
+   "name": "陆兴汉",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "陆兴汉坐在昏暗的屋内，案头点着一盏豆大的油灯。",
+   "pos": 0.013
+  },
+  {
+   "name": "崔砚",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "崔砚接过账本，指尖触碰到粗布的质感。",
+   "pos": 0.074
+  },
+  {
+   "name": "御史中丞",
+   "present": true,
+   "status": "活",
+   "title": "御史中丞",
+   "title_change": "无",
+   "quote": "御史中丞穿着一件深绯色的官袍，正对着一叠发黄的文书皱眉。",
+   "pos": 0.153
+  }
+ ],
+ "troops": [],
+ "events": [],
+ "foreshadow": [
+  {
+   "quote": "郑家的家主已经进城了。",
+   "note": "郑家主进城",
+   "pos": 0.752
+  }
+ ]
+}

@@ -1,0 +1,57 @@
+{
+ "v": 1,
+ "n": 190,
+ "fp": "ca55d3ea4aff",
+ "at": "2026-12-13 21:33",
+ "model": "gemini#2/gemini-3.1-flash-lite",
+ "dropped": 0,
+ "total": 5,
+ "time": [],
+ "people": [
+  {
+   "name": "陆兴汉",
+   "present": true,
+   "status": "活",
+   "title": "副总管",
+   "title_change": "无",
+   "quote": "陆兴汉勒住马缰，翻身跳下马背。",
+   "pos": 0.104
+  },
+  {
+   "name": "薛仁贵",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "身旁的薛仁贵勒住马缰，目光如电，盯着远处村落的边缘。",
+   "pos": 0.074
+  },
+  {
+   "name": "崔砚",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "崔砚抱着一捆竹简快步跟上来，低声用百济话翻译。",
+   "pos": 0.136
+  },
+  {
+   "name": "牛黑子",
+   "present": true,
+   "status": "活",
+   "title": "火长",
+   "title_change": "无",
+   "quote": "牛黑子从前面一溜小跑过来，粗壮的胳膊上还挂着个行军囊。",
+   "pos": 0.248
+  }
+ ],
+ "troops": [],
+ "events": [],
+ "foreshadow": [
+  {
+   "quote": "崔砚快步跟上，将那个木匣递到陆兴汉面前。“副总管，这个东西在码头旧址发现的，似乎是倭人的信物。”",
+   "note": "倭国势力介入",
+   "pos": 0.999
+  }
+ ]
+}

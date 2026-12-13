@@ -1,0 +1,97 @@
+{
+ "v": 1,
+ "n": 9,
+ "fp": "07fe3f2d9fb4",
+ "at": "2026-12-13 21:33",
+ "model": "gemini#2/gemini-3.1-flash-lite",
+ "dropped": 0,
+ "total": 10,
+ "time": [],
+ "people": [
+  {
+   "name": "陆兴汉",
+   "present": true,
+   "status": "活",
+   "title": "队正",
+   "title_change": "无",
+   "quote": "陆兴汉没心思管他们吵嘴。他趴在斜坡底下的洼地里。",
+   "pos": 0.122
+  },
+  {
+   "name": "牛黑子",
+   "present": true,
+   "status": "重伤",
+   "title": "",
+   "title_change": "无",
+   "quote": "一支长矛划破泥沫，直刺牛黑子的左大腿。牛黑子反应不及，大腿根部被戳穿",
+   "pos": 0.637
+  },
+  {
+   "name": "阿史那莫贺",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "阿史那莫贺蹲在旁边磨刀。弯刀在石条上蹭出刺啦刺啦的动静。",
+   "pos": 0.089
+  },
+  {
+   "name": "老秦头",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "老秦头瘸着腿跑得比谁都快，一边跑一边骂。",
+   "pos": 0.441
+  },
+  {
+   "name": "崔砚",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "崔砚声音直打颤，指着头顶上方的土台子。",
+   "pos": 0.217
+  },
+  {
+   "name": "李道宗",
+   "present": true,
+   "status": "活",
+   "title": "江夏王",
+   "title_change": "无",
+   "quote": "李道宗骑着马在远处大声呵斥。",
+   "pos": 0.372
+  }
+ ],
+ "troops": [
+  {
+   "commander": "陆兴汉",
+   "count": 30,
+   "scope": "分队",
+   "reason": "无",
+   "quote": "三十多个残兵歪歪扭扭地顺着滑溜溜的泥坡往上冲。",
+   "pos": 0.456
+  }
+ ],
+ "events": [
+  {
+   "kind": "其他",
+   "target": "土山",
+   "now": true,
+   "quote": "整座土山的南侧斜坡就像蒸过头的发糕从中间裂开。",
+   "pos": 0.268
+  }
+ ],
+ "foreshadow": [
+  {
+   "quote": "这仗再拖下去，拖死的不是高句丽，是自己人。",
+   "note": "暗示后勤压力崩盘",
+   "pos": 0.16
+  },
+  {
+   "quote": "高句丽人要是占了土山顶，架起抛石机，咱这几万人的中军大帐就是个现成的靶子！",
+   "note": "预示中军处境危险",
+   "pos": 0.403
+  }
+ ]
+}

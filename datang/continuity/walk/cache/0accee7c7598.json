@@ -1,0 +1,80 @@
+{
+ "v": 1,
+ "n": 276,
+ "fp": "0accee7c7598",
+ "at": "2026-12-13 21:33",
+ "model": "gemini/gemini-3.1-flash-lite",
+ "dropped": 0,
+ "total": 8,
+ "time": [
+  {
+   "quote": "信上言简意赅，提醒他户部最近在核查贞观二十一年以来的粮草底账。",
+   "reign": "贞观",
+   "year": 21,
+   "month": 0,
+   "now": false,
+   "pos": 0.336
+  }
+ ],
+ "people": [
+  {
+   "name": "陆兴汉",
+   "present": true,
+   "status": "活",
+   "title": "副总管",
+   "title_change": "无",
+   "quote": "陆兴汉站在码头栈桥的最前端，身上披着一件洗得发白的旧布袍。",
+   "pos": 0.044
+  },
+  {
+   "name": "牛黑子",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "牛黑子大步走过来，手里提着个沉甸甸的木箱，往栈桥上一撂，砸得木板咚的一响。",
+   "pos": 0.102
+  },
+  {
+   "name": "崔砚",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "领头的正是崔砚。他刚过完十六岁生辰不久，个子拔高了不少，只是脸上带着抹掩饰不住的倦色。",
+   "pos": 0.182
+  },
+  {
+   "name": "薛仁贵",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "薛仁贵大步上前，银甲在阳光下折射出冰冷的寒光。",
+   "pos": 0.669
+  }
+ ],
+ "troops": [
+  {
+   "commander": "陆兴汉",
+   "count": 100,
+   "scope": "分队",
+   "reason": "无",
+   "quote": "带上一百名白衣营精锐，随我去难波宫正门迎迎咱们的‘老朋友’。",
+   "pos": 0.677
+  }
+ ],
+ "events": [],
+ "foreshadow": [
+  {
+   "quote": "郑子明带的账册不光是户部的，还有新罗金春秋在长安走门路塞进去的密档。",
+   "note": "账册含新罗密档",
+   "pos": 0.858
+  },
+  {
+   "quote": "尤其是盯着登州广济仓和泗沘城转运的几批大米，务必把账面做平，别让人抓了把柄。",
+   "note": "粮草账目暗藏隐患",
+   "pos": 0.347
+  }
+ ]
+}

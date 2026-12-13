@@ -1,0 +1,89 @@
+{
+ "v": 1,
+ "n": 21,
+ "fp": "2c47bfef1ade",
+ "at": "2026-12-13 21:36",
+ "model": "gemini/gemini-3.5-flash-lite",
+ "dropped": 0,
+ "total": 9,
+ "time": [
+  {
+   "quote": "九月初二，辽东的头场霜冻得极透。",
+   "reign": "唐",
+   "year": 0,
+   "month": 9,
+   "now": true,
+   "pos": 0.036
+  }
+ ],
+ "people": [
+  {
+   "name": "陆兴汉",
+   "present": true,
+   "status": "活",
+   "title": "旅帅",
+   "title_change": "无",
+   "quote": "陆兴汉蹲在土山下段的一块背风石后，手里捏着几根磨得发亮的竹算筹。",
+   "pos": 0.128
+  },
+  {
+   "name": "老秦头",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "老秦头一锸凿进地里，没铲出泥，反倒崩断了锸尖",
+   "pos": 0.007
+  },
+  {
+   "name": "傅伏爱",
+   "present": true,
+   "status": "活",
+   "title": "果毅都尉",
+   "title_change": "无",
+   "quote": "果毅都尉傅伏爱盘腿坐在毡垫上，就着一壶温酒啃着风干的羊肉。",
+   "pos": 0.246
+  },
+  {
+   "name": "牛黑子",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "“这活儿没法收场。”牛黑子蹲在旁边，拿破布条裹着自己裂开口子的脚后跟，疼得直抽凉气。",
+   "pos": 0.205
+  },
+  {
+   "name": "崔砚",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "崔砚抱着一捆干草跑过来，气喘吁吁地问。",
+   "pos": 0.486
+  }
+ ],
+ "troops": [
+  {
+   "commander": "陆兴汉",
+   "count": 100,
+   "scope": "全军",
+   "reason": "无",
+   "quote": "整个下午，陆兴汉带着本部百余个残兵，在嘈杂的土山脚下像蚂蚁搬家一样忙活。",
+   "pos": 0.576
+  }
+ ],
+ "events": [],
+ "foreshadow": [
+  {
+   "quote": "最多撑不过十日，不用高句丽人放箭，它自己就能把唐军压进护城河。",
+   "note": "土山内部撑不过十日将崩塌",
+   "pos": 0.193
+  },
+  {
+   "quote": "在那根木桩的深处，在冰冷的冻土层下方，传出了一阵极细微、极沉闷的咯吱声。",
+   "note": "土山深处冻土层正在裂开",
+   "pos": 0.993
+  }
+ ]
+}

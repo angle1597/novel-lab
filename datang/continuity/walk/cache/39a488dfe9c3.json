@@ -1,0 +1,103 @@
+{
+ "v": 1,
+ "n": 34,
+ "fp": "39a488dfe9c3",
+ "at": "2026-12-13 21:36",
+ "model": "gemini/gemini-3.5-flash-lite",
+ "dropped": 0,
+ "total": 11,
+ "time": [
+  {
+   "quote": "十月初八，安市城外阴冷如铁，天空中飘着细碎的雪渣，砸在甲胄上发出噗噗的闷响。",
+   "reign": "",
+   "year": 0,
+   "month": 10,
+   "now": true,
+   "pos": 0.033
+  }
+ ],
+ "people": [
+  {
+   "name": "陆兴汉",
+   "present": true,
+   "status": "活",
+   "title": "果毅都尉",
+   "title_change": "无",
+   "quote": "他现在是果毅都尉，又兼着粮料使，手底下从五十人一队扩到了几百号人。",
+   "pos": 0.055
+  },
+  {
+   "name": "高延寿",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "诏书宣布，正式将降唐的高句丽北部耨萨高延寿、高惠真部三万余降兵进行分流收编。",
+   "pos": 0.086
+  },
+  {
+   "name": "高惠真",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "诏书宣布，正式将降唐的高句丽北部耨萨高延寿、高惠真部三万余降兵进行分流收编。",
+   "pos": 0.086
+  },
+  {
+   "name": "陆承业",
+   "present": true,
+   "status": "活",
+   "title": "折冲府校尉",
+   "title_change": "贬",
+   "quote": "陆承业，原左卫旅帅，因土山失守，降为折冲府校尉，即日起归属陆兴汉麾下。",
+   "pos": 0.231
+  },
+  {
+   "name": "牛黑子",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "牛黑子正蹲在旁边，闻言骂骂咧咧地抬起头。",
+   "pos": 0.35
+  },
+  {
+   "name": "崔砚",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "远处，崔砚正躲在角落里偷偷练字。",
+   "pos": 0.739
+  }
+ ],
+ "troops": [
+  {
+   "commander": "陆兴汉",
+   "count": 1200,
+   "scope": "全军",
+   "reason": "补充",
+   "quote": "一千二百人，每日口粮三十石。",
+   "pos": 0.49
+  }
+ ],
+ "events": [],
+ "foreshadow": [
+  {
+   "quote": "莫离支……渊盖苏文，他把沿途村子里的粮仓全烧了！",
+   "note": "渊盖苏文坚壁清野烧粮",
+   "pos": 0.567
+  },
+  {
+   "quote": "你生母在老宅病了，我怕你分心，就……",
+   "note": "陆兴汉生母在老宅病重",
+   "pos": 0.654
+  },
+  {
+   "quote": "那云海底下，好像有什么东西在动。",
+   "note": "云海底下有异常动静",
+   "pos": 0.774
+  }
+ ]
+}

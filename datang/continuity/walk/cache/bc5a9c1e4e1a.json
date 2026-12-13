@@ -1,0 +1,71 @@
+{
+ "v": 1,
+ "n": 314,
+ "fp": "bc5a9c1e4e1a",
+ "at": "2026-12-13 21:33",
+ "model": "gemini#2/gemini-3.1-flash-lite",
+ "dropped": 0,
+ "total": 7,
+ "time": [
+  {
+   "quote": "贞观二十三年十二月，长安，太常寺偏厅。",
+   "reign": "贞观",
+   "year": 23,
+   "month": 12,
+   "now": true,
+   "pos": 0.007
+  }
+ ],
+ "people": [
+  {
+   "name": "陆兴汉",
+   "present": true,
+   "status": "活",
+   "title": "大都护",
+   "title_change": "无",
+   "quote": "陆兴汉独自坐在侧首，没拿那烫手的酒樽，从怀里掏出一把磨得发亮的熟铜算筹。",
+   "pos": 0.044
+  },
+  {
+   "name": "郑景隆",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "坐在主位的郑景隆放下玉箸，笑吟吟地看向陆兴汉，眼神在算筹上停了一瞬",
+   "pos": 0.057
+  },
+  {
+   "name": "裴蘅",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "裴蘅站在阴影处，微微皱起眉头。她看着陆兴汉决绝的背影，几步上前，压低声音说道",
+   "pos": 0.514
+  },
+  {
+   "name": "李治",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "偏厅的帘幔后，原本沉默的李治走入。他身着明黄色圆领袍，目光平静地看向陆兴汉。",
+   "pos": 0.617
+  }
+ ],
+ "troops": [],
+ "events": [],
+ "foreshadow": [
+  {
+   "quote": "明天，他还需要去面对兵部那群真正难缠的家伙。那是一场关于军功的审判",
+   "note": "面临兵部军功审判",
+   "pos": 0.944
+  },
+  {
+   "quote": "他必须做出抉择：是继续将郑氏门阀一刀刀割肉放血，还是先稳住新帝",
+   "note": "陆兴汉的两难抉择",
+   "pos": 0.979
+  }
+ ]
+}

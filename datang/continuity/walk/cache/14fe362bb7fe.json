@@ -1,0 +1,66 @@
+{
+ "v": 1,
+ "n": 165,
+ "fp": "14fe362bb7fe",
+ "at": "2026-12-13 21:32",
+ "model": "gemini/gemini-3.5-flash-lite",
+ "dropped": 0,
+ "total": 6,
+ "time": [],
+ "people": [
+  {
+   "name": "陆兴汉",
+   "present": true,
+   "status": "活",
+   "title": "长史",
+   "title_change": "无",
+   "quote": "“金使君，这片地刚打下来。”",
+   "pos": 0.073
+  },
+  {
+   "name": "金春秋",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "“子安长史这话说的。”",
+   "pos": 0.123
+  },
+  {
+   "name": "金庾信",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "“陆兴汉！你欺人太甚！”",
+   "pos": 0.487
+  },
+  {
+   "name": "牛黑子",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "“子安，我就说这帮新罗人没安好心。”",
+   "pos": 0.782
+  },
+  {
+   "name": "崔砚",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "崔砚坐在末席，手里握着一截短小的毛笔，笔尖悬在纸上，迟迟落不下去。",
+   "pos": 0.979
+  }
+ ],
+ "troops": [],
+ "events": [],
+ "foreshadow": [
+  {
+   "quote": "那边的火怕是已经烧起来了。我们要是不走，指不定被卷进去，变成那堆灰。",
+   "note": "北境可能将爆发战乱",
+   "pos": 0.928
+  }
+ ]
+}

@@ -1,0 +1,88 @@
+{
+ "v": 1,
+ "n": 262,
+ "fp": "cc1d9abb9007",
+ "at": "2026-12-13 21:33",
+ "model": "gemini/gemini-3.5-flash-lite",
+ "dropped": 0,
+ "total": 9,
+ "time": [
+  {
+   "quote": "正月初旬，东海道山地的积雪尚未融透。",
+   "reign": "",
+   "year": 0,
+   "month": 1,
+   "now": true,
+   "pos": 0.017
+  }
+ ],
+ "people": [
+  {
+   "name": "陆兴汉",
+   "present": true,
+   "status": "活",
+   "title": "队正",
+   "title_change": "无",
+   "quote": "陆兴汉站在半山腰的巨石旁，身上的黑棉袍裹得很紧。",
+   "pos": 0.038
+  },
+  {
+   "name": "崔砚",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "崔砚喘着白气跑上来，鼻尖冻得发紫，“那是装颗粒火药罐和熟铁料的重车，木轴在泥里拗断了，把狭口彻底堵死了。”",
+   "pos": 0.099
+  },
+  {
+   "name": "老秦头",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "老秦头正蹲在一个用粗木搭起来的架子旁边，手中握着一把短柄铁锤，对着一块凸起的巨石猛敲。",
+   "pos": 0.187
+  },
+  {
+   "name": "阿史那莫贺",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "不远处的山上，阿史那莫贺骑马巡视回来。",
+   "pos": 0.363
+  }
+ ],
+ "troops": [
+  {
+   "commander": "陆兴汉",
+   "count": 3000,
+   "scope": "全军",
+   "reason": "无",
+   "quote": "三千多名运粮的军夫踩上去，一步一滑，连人带车往山沟里出溜。",
+   "pos": 0.031
+  },
+  {
+   "commander": "陆兴汉",
+   "count": 80,
+   "scope": "分队",
+   "reason": "无",
+   "quote": "后头还有整整八十辆重车，照这个打法，今天恐怕赶不到预定的宿营地。",
+   "pos": 0.891
+  }
+ ],
+ "events": [],
+ "foreshadow": [
+  {
+   "quote": "前头五里的隘口太安静了，没看到倭国豪族的巡逻兵。",
+   "note": "前方有敌军设伏",
+   "pos": 0.423
+  },
+  {
+   "quote": "山脊两侧的树木有被砍伐过的痕迹，地上有不少新鲜的石屑。",
+   "note": "敌军设有滚石陷阱",
+   "pos": 0.433
+  }
+ ]
+}

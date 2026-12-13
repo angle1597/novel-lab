@@ -1,0 +1,110 @@
+{
+ "v": 1,
+ "n": 275,
+ "fp": "459386cd8142",
+ "at": "2026-12-13 21:33",
+ "model": "gemini/gemini-3.1-flash-lite",
+ "dropped": 0,
+ "total": 12,
+ "time": [
+  {
+   "quote": "贞观二十三年二月，难波宫清算。获大隋遗失军械、甲胄共计十七件。",
+   "reign": "贞观",
+   "year": 23,
+   "month": 2,
+   "now": true,
+   "pos": 0.717
+  }
+ ],
+ "people": [
+  {
+   "name": "陆兴汉",
+   "present": true,
+   "status": "活",
+   "title": "副总管",
+   "title_change": "无",
+   "quote": "陆兴汉走进库门，身后跟着崔砚和白衣营军卒",
+   "pos": 0.022
+  },
+  {
+   "name": "崔砚",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "崔砚应了一声，从怀里取出那本用靛蓝粗布裹着封皮的账册。",
+   "pos": 0.047
+  },
+  {
+   "name": "薛仁贵",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "薛仁贵跨门而入，掌中长戟往地上一戳，地砖崩裂。",
+   "pos": 0.396
+  },
+  {
+   "name": "老秦头",
+   "present": true,
+   "status": "活",
+   "title": "工匠营领队",
+   "title_change": "无",
+   "quote": "老秦头二话不说，抡起撬棍，狠狠扎进那堵土墙。",
+   "pos": 0.255
+  },
+  {
+   "name": "牛黑子",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "牛黑子撕开一个油布包，里面全是白银",
+   "pos": 0.285
+  }
+ ],
+ "troops": [
+  {
+   "commander": "薛仁贵",
+   "count": 100,
+   "scope": "分队",
+   "reason": "调走",
+   "quote": "薛礼，带上一百名白衣营，明天跟我去西国的矿山。",
+   "pos": 0.819
+  },
+  {
+   "commander": "金春秋",
+   "count": 3000,
+   "scope": "全军",
+   "reason": "无",
+   "quote": "新罗使者金春秋，带着三千精兵，已经到了难波宫南面五十里的葛城。",
+   "pos": 0.853
+  }
+ ],
+ "events": [
+  {
+   "kind": "其他",
+   "target": "难波宫财库",
+   "now": true,
+   "quote": "难波宫清算。获大隋遗失军械、甲胄共计十七件。",
+   "pos": 0.717
+  }
+ ],
+ "foreshadow": [
+  {
+   "quote": "那个巡官叫郑子明，是郑景隆的堂侄。",
+   "note": "郑氏势力干预清算",
+   "pos": 0.945
+  },
+  {
+   "quote": "泗沘城那八千石米的旧账，我还没找他算清楚。",
+   "note": "陆兴汉与新罗旧怨",
+   "pos": 0.887
+  },
+  {
+   "quote": "把刀磨快点。接下来的账，算筹可能用不上了，得用横刀来算。",
+   "note": "后续会有军事冲突",
+   "pos": 0.974
+  }
+ ]
+}

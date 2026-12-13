@@ -1,0 +1,85 @@
+{
+ "v": 1,
+ "n": 238,
+ "fp": "2c78436b4d74",
+ "at": "2026-12-13 21:32",
+ "model": "gemini#2/gemini-3.5-flash-lite",
+ "dropped": 0,
+ "total": 9,
+ "time": [
+  {
+   "quote": "贞观二十二年十月，清晨的长安空气冷冽。",
+   "reign": "贞观",
+   "year": 22,
+   "month": 10,
+   "now": true,
+   "pos": 0.018
+  }
+ ],
+ "people": [
+  {
+   "name": "陆兴汉",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "陆兴汉站在文武百官的队列末尾，官靴踩在冰冷的石板上，脚下的泥土还没来得及完全洗净。",
+   "pos": 0.04
+  },
+  {
+   "name": "郑景隆",
+   "present": true,
+   "status": "活",
+   "title": "兵部侍郎",
+   "title_change": "贬",
+   "quote": "兵部侍郎郑景隆，贪赃枉法，玩忽职守，即刻罢免实职，降一级，罚俸三年。",
+   "pos": 0.315
+  },
+  {
+   "name": "李世民",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "李世民坐于龙椅之上，眉宇间带着倦意。",
+   "pos": 0.093
+  },
+  {
+   "name": "王珪",
+   "present": true,
+   "status": "活",
+   "title": "御史大夫",
+   "title_change": "无",
+   "quote": "御史大夫王珪步出队列，手中捧着那一叠厚厚的卷宗。",
+   "pos": 0.11
+  },
+  {
+   "name": "崔砚",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "他回到馆驿，崔砚已经焦急地在门口等候。",
+   "pos": 0.472
+  }
+ ],
+ "troops": [],
+ "events": [],
+ "foreshadow": [
+  {
+   "quote": "陛下，兵部监造海船的印鉴，依旧归郑氏之盟属！陆兴汉，没了木料，我看你在海东怎么造出那艨艟大舰！",
+   "note": "郑家留造船印鉴阻挠造船",
+   "pos": 0.368
+  },
+  {
+   "quote": "百济那边的造船进度因为木料短缺，已经停工了七日。",
+   "note": "海东百济造船因缺料停工",
+   "pos": 0.49
+  },
+  {
+   "quote": "若想绕开造船监印，只能去私市买木。",
+   "note": "陆兴汉或将私市买木",
+   "pos": 0.673
+  }
+ ]
+}

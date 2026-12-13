@@ -1,0 +1,88 @@
+{
+ "v": 1,
+ "n": 317,
+ "fp": "9104ab955f3f",
+ "at": "2026-12-13 21:33",
+ "model": "gemini/gemini-3.1-flash-lite",
+ "dropped": 0,
+ "total": 9,
+ "time": [
+  {
+   "quote": "永徽元年二月，长安的春寒尚未散尽，风里夹着湿漉漉的土腥气。",
+   "reign": "永徽",
+   "year": 1,
+   "month": 2,
+   "now": true,
+   "pos": 0.01
+  }
+ ],
+ "people": [
+  {
+   "name": "陆兴汉",
+   "present": true,
+   "status": "活",
+   "title": "陆都护",
+   "title_change": "无",
+   "quote": "陆兴汉正立在通利坊一处宅邸的暗影里。",
+   "pos": 0.037
+  },
+  {
+   "name": "裴蘅",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "裴蘅站在一旁，手里端着一盏温水，用湿润的帕子擦去案几上的墨渍。",
+   "pos": 0.073
+  },
+  {
+   "name": "牛黑子",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "牛黑子早已带着五十名白衣营精锐在院子里待命。",
+   "pos": 0.29
+  },
+  {
+   "name": "长孙无忌",
+   "present": true,
+   "status": "活",
+   "title": "司空",
+   "title_change": "无",
+   "quote": "当先一人正是长孙无忌。",
+   "pos": 0.362
+  }
+ ],
+ "troops": [
+  {
+   "commander": "牛黑子",
+   "count": 50,
+   "scope": "分队",
+   "reason": "无",
+   "quote": "牛黑子早已带着五十名白衣营精锐在院子里待命。",
+   "pos": 0.29
+  }
+ ],
+ "events": [
+  {
+   "kind": "其他",
+   "target": "尚书省",
+   "now": true,
+   "quote": "“走水了！”库外喧闹声四起，陆兴汉正立在通利坊一处宅邸的暗影里。",
+   "pos": 0.037
+  }
+ ],
+ "foreshadow": [
+  {
+   "quote": "明日就是预审，你若真有把握，那就把这证据递到御史台。",
+   "note": "陆兴汉明日将在朝堂摊牌",
+   "pos": 0.518
+  },
+  {
+   "quote": "郑景隆背后是荥阳郑氏，若是一下子把证据全抖出来，朝廷这潭水恐怕要翻个个儿。",
+   "note": "可能引发朝廷大动荡",
+   "pos": 0.457
+  }
+ ]
+}

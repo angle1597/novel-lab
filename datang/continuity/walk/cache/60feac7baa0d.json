@@ -1,0 +1,71 @@
+{
+ "v": 1,
+ "n": 72,
+ "fp": "60feac7baa0d",
+ "at": "2026-12-13 21:33",
+ "model": "gemini#2/gemini-3.1-flash-lite",
+ "dropped": 0,
+ "total": 7,
+ "time": [],
+ "people": [
+  {
+   "name": "陆兴汉",
+   "present": true,
+   "status": "活",
+   "title": "都尉",
+   "title_change": "无",
+   "quote": "陆兴汉蹲在雪地里，伸手扒开一层薄雪。",
+   "pos": 0.024
+  },
+  {
+   "name": "崔砚",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "崔砚抱着个大竹筐，小跑着凑过来。",
+   "pos": 0.104
+  },
+  {
+   "name": "牛黑子",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "牛黑子从后方骑马跑过来，脸色阴沉得像锅底。",
+   "pos": 0.235
+  },
+  {
+   "name": "裴蘅",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "裴蘅带着几个女医官，端着药桶在伤员营地走过。",
+   "pos": 0.554
+  }
+ ],
+ "troops": [
+  {
+   "commander": "陆兴汉",
+   "count": 48,
+   "scope": "分队",
+   "reason": "战损",
+   "quote": "报都尉，一共折了四十八匹。",
+   "pos": 0.315
+  }
+ ],
+ "events": [],
+ "foreshadow": [
+  {
+   "quote": "申请后方驮驴两百头，替代损耗战马，确保先锋机动力。",
+   "note": "试图申请驮驴补足机动力",
+   "pos": 0.541
+  },
+  {
+   "quote": "骑兵机动率下降至70%，预计南下速度降低三里/日。",
+   "note": "行军效率降低",
+   "pos": 0.46
+  }
+ ]
+}

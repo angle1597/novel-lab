@@ -1,0 +1,121 @@
+{
+ "v": 1,
+ "n": 8,
+ "fp": "b8f0b9fbcf2f",
+ "at": "2026-12-13 21:33",
+ "model": "gemini#2/gemini-3.1-flash-lite",
+ "dropped": 0,
+ "total": 13,
+ "time": [
+  {
+   "quote": "九月中，安市城下，粮尽班师。",
+   "reign": "贞观",
+   "year": 19,
+   "month": 9,
+   "now": true,
+   "pos": 0.071
+  }
+ ],
+ "people": [
+  {
+   "name": "陆兴汉",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "陆兴汉被粗暴地架出中军大帐。",
+   "pos": 0.022
+  },
+  {
+   "name": "李勣",
+   "present": true,
+   "status": "活",
+   "title": "大总管",
+   "title_change": "无",
+   "quote": "李勣听完他那番说辞，只冷冷丢下一句：“妖言惑军，先关起来。”",
+   "pos": 0.014
+  },
+  {
+   "name": "温简",
+   "present": false,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "温简的私帐搜过了，地窖里只翻出两车榆木，白面一粒没见着。",
+   "pos": 0.055
+  },
+  {
+   "name": "崔砚",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "崔砚从斜刺里跌跌撞撞地跑过来。",
+   "pos": 0.144
+  },
+  {
+   "name": "李道宗",
+   "present": true,
+   "status": "活",
+   "title": "江夏王",
+   "title_change": "无",
+   "quote": "大帐内，李道宗正对着一张巨大的行军图沉思。",
+   "pos": 0.33
+  },
+  {
+   "name": "老秦头",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "崔砚拽着个瘸腿老头钻进柴房。",
+   "pos": 0.478
+  },
+  {
+   "name": "牛黑子",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "牛黑子从外头挤进来，手里还攥着那块没啃完的胡饼",
+   "pos": 0.634
+  },
+  {
+   "name": "阿史那莫贺",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "阿史那莫贺在一旁用生硬的汉话插嘴。",
+   "pos": 0.689
+  }
+ ],
+ "troops": [
+  {
+   "commander": "陆兴汉",
+   "count": 30,
+   "scope": "分队",
+   "reason": "无",
+   "quote": "陆兴汉带着三十几个残兵，猫着腰潜行在齐膝深的荒草地里。",
+   "pos": 0.742
+  }
+ ],
+ "events": [],
+ "foreshadow": [
+  {
+   "quote": "九月中，安市城下，粮尽班师。",
+   "note": "暗示九月唐军将撤退",
+   "pos": 0.071
+  },
+  {
+   "quote": "那裂纹像风化了多年的老墙，在雨水中发出不堪重负的呻吟。",
+   "note": "土山即将崩塌",
+   "pos": 0.875
+  },
+  {
+   "quote": "这不是普通的渗水，是整座土山内部被雨水泡透、即将大面积滑坡的前兆。",
+   "note": "土山将发生大面积滑坡",
+   "pos": 0.992
+  }
+ ]
+}

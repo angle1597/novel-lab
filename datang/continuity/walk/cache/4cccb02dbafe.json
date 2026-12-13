@@ -1,0 +1,44 @@
+{
+ "v": 1,
+ "n": 138,
+ "fp": "4cccb02dbafe",
+ "at": "2026-12-13 21:32",
+ "model": "gemini#2/gemini-3.5-flash-lite",
+ "dropped": 0,
+ "total": 4,
+ "time": [],
+ "people": [
+  {
+   "name": "陆兴汉",
+   "present": true,
+   "status": "活",
+   "title": "游击将军",
+   "title_change": "无",
+   "quote": "名义上，你仍是游击将军，但实际上的决策权，就在这枚印信里。",
+   "pos": 0.815
+  },
+  {
+   "name": "李勣",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "李勣坐在对面，手搭在膝盖上，半晌没动。",
+   "pos": 0.039
+  }
+ ],
+ "troops": [],
+ "events": [],
+ "foreshadow": [
+  {
+   "quote": "圣驾回京的事，你是知道的。风疾这东西，意志力压不下去。陛下操劳过度，必须回长安静养。",
+   "note": "皇帝因风疾回京养病",
+   "pos": 0.172
+  },
+  {
+   "quote": "郑景隆在长安，盯着你很久了。他代表的是那些坐在长安暖阁里、喝着名茶、算着天下脂粉钱的门阀。",
+   "note": "长安门阀将对付陆兴汉",
+   "pos": 0.663
+  }
+ ]
+}

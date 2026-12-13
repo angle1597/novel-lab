@@ -1,0 +1,76 @@
+{
+ "v": 1,
+ "n": 49,
+ "fp": "94d53303a502",
+ "at": "2026-12-13 21:32",
+ "model": "gemini/gemini-3.5-flash-lite",
+ "dropped": 0,
+ "total": 8,
+ "time": [
+  {
+   "quote": "安市营地的除夕，没有灯火，只有冷得扎人的风雪。",
+   "reign": "无",
+   "year": 0,
+   "month": 0,
+   "now": true,
+   "pos": 0.007
+  }
+ ],
+ "people": [
+  {
+   "name": "陆兴汉",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "陆兴汉坐在营帐里，面前的炭盆已经快熄了。",
+   "pos": 0.014
+  },
+  {
+   "name": "牛黑子",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "帐帘被掀开，一个高大的身影挤了进来。牛黑子身上带着一身雪气",
+   "pos": 0.119
+  },
+  {
+   "name": "莫贺",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "莫贺骑在马上，身子伏得极低。",
+   "pos": 0.315
+  }
+ ],
+ "troops": [
+  {
+   "commander": "莫贺",
+   "count": 5,
+   "scope": "分队",
+   "reason": "补充",
+   "quote": "他身后跟着四个手持横刀的精锐，这些兵都是陆兴汉在安市城下从降兵里挑出来的",
+   "pos": 0.328
+  }
+ ],
+ "events": [],
+ "foreshadow": [
+  {
+   "quote": "只要这车在关口被拦下，理由只有一个：私运军资。",
+   "note": "运私资恐被长孙家盘查",
+   "pos": 0.488
+  },
+  {
+   "quote": "洛阳城那座充满了权谋与血腥的深宅大院，还在前方等着他们。",
+   "note": "车队赴洛阳将面险境",
+   "pos": 0.834
+  },
+  {
+   "quote": "像极了洛阳城里那片即将被血染红的残局。",
+   "note": "洛阳将起血腥风波",
+   "pos": 0.99
+  }
+ ]
+}

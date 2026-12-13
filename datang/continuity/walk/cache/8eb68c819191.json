@@ -1,0 +1,93 @@
+{
+ "v": 1,
+ "n": 81,
+ "fp": "8eb68c819191",
+ "at": "2026-12-13 21:32",
+ "model": "gemini/gemini-3.5-flash-lite",
+ "dropped": 0,
+ "total": 9,
+ "time": [
+  {
+   "quote": "三月上旬，长安廷议定罪，当场赐死。",
+   "reign": "贞观",
+   "year": 19,
+   "month": 3,
+   "now": false,
+   "pos": 0.082
+  }
+ ],
+ "people": [
+  {
+   "name": "陆兴汉",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "陆兴汉站在一旁，闻到了这股味道，下意识地屏住呼吸",
+   "pos": 0.046
+  },
+  {
+   "name": "李勣",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "李勣扯过黄麻纸，粗糙的老手在火把下抖了一下。",
+   "pos": 0.029
+  },
+  {
+   "name": "张亮",
+   "present": false,
+   "status": "死",
+   "title": "平壤道行军大总管",
+   "title_change": "无",
+   "quote": "平壤道行军大总管张亮，在长安以谋反罪伏诛。",
+   "pos": 0.073
+  },
+  {
+   "name": "郑景隆",
+   "present": false,
+   "status": "活",
+   "title": "兵部侍郎",
+   "title_change": "无",
+   "quote": "兵部侍郎郑景隆巴不得往辽东塞个不懂水战的草包",
+   "pos": 0.123
+  },
+  {
+   "name": "刘仁轨",
+   "present": true,
+   "status": "活",
+   "title": "行军水军副总管",
+   "title_change": "新授",
+   "quote": "着刘仁轨为行军水军副总管，即日接管登州水营。",
+   "pos": 0.452
+  },
+  {
+   "name": "崔砚",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "崔砚眼疾手快，一把扶住他的胳膊。",
+   "pos": 0.489
+  }
+ ],
+ "troops": [
+  {
+   "commander": "张亮",
+   "count": 12000,
+   "scope": "全军",
+   "reason": "战损",
+   "quote": "张亮留下的水军，账面上有船四百艘，水手一万二千。我托人去登州点过，能下水的船不到一半，水手逃了三成",
+   "pos": 0.673
+  }
+ ],
+ "events": [],
+ "foreshadow": [
+  {
+   "quote": "是看谁把桐油卖了。",
+   "note": "查登州贪腐",
+   "pos": 0.93
+  }
+ ]
+}

@@ -1,0 +1,88 @@
+{
+ "v": 1,
+ "n": 220,
+ "fp": "c2f8c1ab046f",
+ "at": "2026-12-13 21:32",
+ "model": "gemini#2/gemini-3.5-flash-lite",
+ "dropped": 0,
+ "total": 9,
+ "time": [],
+ "people": [
+  {
+   "name": "陆兴汉",
+   "present": true,
+   "status": "活",
+   "title": "行军副总管",
+   "title_change": "无",
+   "quote": "“陆副总管。”金春秋上得高台，微微躬身行礼，言语间极为恭顺",
+   "pos": 0.255
+  },
+  {
+   "name": "陆承业",
+   "present": true,
+   "status": "活",
+   "title": "陆副都护",
+   "title_change": "无",
+   "quote": "陆承业擦着脸上的汗，几步登上高台。他身上的明光铠沾满泥浆",
+   "pos": 0.089
+  },
+  {
+   "name": "金春秋",
+   "present": true,
+   "status": "活",
+   "title": "新罗相",
+   "title_change": "无",
+   "quote": "船头立着个身穿紫锦长袍的中年男子。那人头上戴着金花冠，腰间悬着錾银佩刀，正是新罗相金春秋。",
+   "pos": 0.224
+  },
+  {
+   "name": "崔砚",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "站在一旁的崔砚眉头一皱，提着墨笔上前半步，正要开口",
+   "pos": 0.341
+  },
+  {
+   "name": "牛黑子",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "眼神示意牛黑子去把礼物收下",
+   "pos": 0.283
+  }
+ ],
+ "troops": [
+  {
+   "commander": "陆承业",
+   "count": 50,
+   "scope": "分队",
+   "reason": "补充",
+   "quote": "我抽调白衣营一个队，昼夜守在谷口。",
+   "pos": 0.83
+  },
+  {
+   "commander": "陆承业",
+   "count": 150,
+   "scope": "分队",
+   "reason": "补充",
+   "quote": "“带三队府兵，调崔砚领五名账房，明朝卯时一刻前往东谷粮仓",
+   "pos": 0.975
+  }
+ ],
+ "events": [],
+ "foreshadow": [
+  {
+   "quote": "那张缴获的倭国海图依然贴在他蓝皮账本的封皮里。",
+   "note": "埋下东征扶桑伏笔",
+   "pos": 0.889
+  },
+  {
+   "note": "扶桑国暗中筹谋水师",
+   "quote": "那里的孝德朝廷与中大兄皇子正在难波宫里筹谋着什么，虚构的苏我氏余党与西国豪族依然掌握着庞大的水师潜能。",
+   "pos": 0.916
+  }
+ ]
+}

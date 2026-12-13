@@ -1,0 +1,80 @@
+{
+ "v": 1,
+ "n": 5,
+ "fp": "303548425b61",
+ "at": "2026-12-13 21:33",
+ "model": "gemini/gemini-3.1-flash-lite",
+ "dropped": 0,
+ "total": 8,
+ "time": [],
+ "people": [
+  {
+   "name": "陆兴汉",
+   "present": true,
+   "status": "活",
+   "title": "队正",
+   "title_change": "无",
+   "quote": "我是队正，我在干什么自己清楚。",
+   "pos": 0.667
+  },
+  {
+   "name": "老秦头",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "老秦头正蹲在地上，用那把生锈的剪刀剔牙，听到这话，把嘴里的一块铁屑吐了出来。",
+   "pos": 0.764
+  },
+  {
+   "name": "崔砚",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "崔砚也来了，他帮着搬运工具，偶尔在纸上帮陆兴汉记录材料的损耗。",
+   "pos": 0.801
+  },
+  {
+   "name": "裴蘅",
+   "present": true,
+   "status": "活",
+   "title": "随军医官",
+   "title_change": "无",
+   "quote": "随军医官裴蘅站在门口，身上披着件蓑衣，雨水顺着她的发梢往下滴",
+   "pos": 0.565
+  },
+  {
+   "name": "温简",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "温简不知什么时候走了出来，站在斜刺里的柳树下，手里摇着把破扇子。",
+   "pos": 0.971
+  }
+ ],
+ "troops": [
+  {
+   "commander": "陆兴汉",
+   "count": 500,
+   "scope": "全军",
+   "reason": "无",
+   "quote": "秦叔，咱们这一仗，能不能打好，全看这五百车粮草。",
+   "pos": 0.478
+  }
+ ],
+ "events": [],
+ "foreshadow": [
+  {
+   "quote": "木头没阴干，铜套箍得住一时，箍不住一个月。",
+   "note": "改良粮车无法支撑长途",
+   "pos": 0.959
+  },
+  {
+   "quote": "温简没往仓曹帐走，拐进了停放旧车的车场。",
+   "note": "温简后续会对改车动手脚",
+   "pos": 1.0
+  }
+ ]
+}

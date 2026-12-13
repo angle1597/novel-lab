@@ -1,0 +1,62 @@
+{
+ "v": 1,
+ "n": 280,
+ "fp": "58c1611862d1",
+ "at": "2026-12-13 21:34",
+ "model": "gemini/gemini-3.1-flash-lite",
+ "dropped": 0,
+ "total": 6,
+ "time": [
+  {
+   "quote": "贞观二十三年三月，难波宫。",
+   "reign": "贞观",
+   "year": 23,
+   "month": 3,
+   "now": true,
+   "pos": 0.004
+  }
+ ],
+ "people": [
+  {
+   "name": "陆兴汉",
+   "present": true,
+   "status": "活",
+   "title": "陆副总管",
+   "title_change": "无",
+   "quote": "陆兴汉坐在案后，靛蓝粗布包皮的账本摊开在面前，页角上全是黑漆漆的炭条印记。",
+   "pos": 0.027
+  },
+  {
+   "name": "金春秋",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "陆兴汉抬头看向坐在对面的金春秋。",
+   "pos": 0.04
+  },
+  {
+   "name": "崔砚",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "门外的崔砚应了一声，捧着早已准备好的契书跨进门槛。",
+   "pos": 0.634
+  }
+ ],
+ "troops": [],
+ "events": [],
+ "foreshadow": [
+  {
+   "quote": "户部郑氏门生，扣留了海东粮道的三成报销，正联名弹劾你虚报筑紫战功，意在清算。",
+   "note": "户部郑氏针对陆兴汉",
+   "pos": 0.836
+  },
+  {
+   "quote": "唯有“查封”二字，在模糊的墨迹中格外显眼。",
+   "note": "长安发来急令涉及查封",
+   "pos": 1.0
+  }
+ ]
+}

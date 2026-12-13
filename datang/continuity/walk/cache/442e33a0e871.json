@@ -1,0 +1,115 @@
+{
+ "v": 1,
+ "n": 23,
+ "fp": "442e33a0e871",
+ "at": "2026-12-13 21:36",
+ "model": "gemini/gemini-3.5-flash-lite",
+ "dropped": 0,
+ "total": 12,
+ "time": [],
+ "people": [
+  {
+   "name": "傅伏爱",
+   "present": true,
+   "status": "死",
+   "title": "",
+   "title_change": "无",
+   "quote": "傅伏爱的头颅滚落在带霜的泥地里。",
+   "pos": 0.011
+  },
+  {
+   "name": "牛黑子",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "牛黑子伸出粗糙的大手，把卷了刃的横刀往皮腰带上一插。",
+   "pos": 0.03
+  },
+  {
+   "name": "崔砚",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "旁边蹲着崔砚。",
+   "pos": 0.036
+  },
+  {
+   "name": "李道宗",
+   "present": true,
+   "status": "活",
+   "title": "江夏王",
+   "title_change": "贬",
+   "quote": "江夏王李道宗脱去明光铠，赤着上身跪在泥地里。",
+   "pos": 0.075
+  },
+  {
+   "name": "李世民",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "李世民端坐在白马背上，脸色阴沉。",
+   "pos": 0.091
+  },
+  {
+   "name": "陆兴汉",
+   "present": true,
+   "status": "活",
+   "title": "果毅都尉",
+   "title_change": "新授",
+   "quote": "朕今日升你为果毅都尉，掌管折冲府从五品下职衔。",
+   "pos": 0.501
+  },
+  {
+   "name": "长孙无忌",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "长孙无忌从旁边缓缓踱步过来。",
+   "pos": 0.605
+  },
+  {
+   "name": "李勣",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "李勣缓缓走到陆兴汉面前。",
+   "pos": 0.771
+  }
+ ],
+ "troops": [
+  {
+   "commander": "傅伏爱",
+   "count": 1000,
+   "scope": "全军",
+   "reason": "战损",
+   "quote": "傅伏爱手下溃散的兵马，全划给你。",
+   "pos": 0.506
+  },
+  {
+   "commander": "陆兴汉",
+   "count": 1000,
+   "scope": "全军",
+   "reason": "补充",
+   "quote": "傅伏爱手下溃散的兵马，全划给你。",
+   "pos": 0.506
+  }
+ ],
+ "events": [],
+ "foreshadow": [
+  {
+   "quote": "辽泽那边起了冰碴，泥沼开始上冻了。",
+   "note": "辽泽泥沼开始上冻",
+   "pos": 0.992
+  },
+  {
+   "quote": "大营的糙米，就剩最后十一日的口粮了。",
+   "note": "大营粮食仅剩十一日",
+   "pos": 1.0
+  }
+ ]
+}

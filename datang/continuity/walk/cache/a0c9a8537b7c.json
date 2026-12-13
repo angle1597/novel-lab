@@ -1,0 +1,65 @@
+{
+ "v": 1,
+ "n": 16,
+ "fp": "a0c9a8537b7c",
+ "at": "2026-12-13 21:34",
+ "model": "gemini/gemma-4-31b-it",
+ "dropped": 0,
+ "total": 6,
+ "time": [],
+ "people": [
+  {
+   "name": "陆兴汉",
+   "present": true,
+   "status": "活",
+   "title": "队正",
+   "title_change": "无",
+   "quote": "陆兴汉蹲在木架旁，捡起那块报废的水晶。",
+   "pos": 0.045
+  },
+  {
+   "name": "老秦头",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "老秦头粗糙的手掌上布满了血泡，皮肉绽开",
+   "pos": 0.028
+  },
+  {
+   "name": "阿史那莫贺",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "这个突厥降户手里捏着一把油腻的骨骰",
+   "pos": 0.193
+  },
+  {
+   "name": "崔砚",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "崔砚抱着蓝皮账本从外面进来，见陆兴汉脸色惨白",
+   "pos": 0.975
+  }
+ ],
+ "troops": [],
+ "events": [
+  {
+   "kind": "其他",
+   "target": "望远镜",
+   "now": true,
+   "quote": "深夜时分，老秦头哑着嗓子把一个修整好的组件递过来",
+   "pos": 0.816
+  }
+ ],
+ "foreshadow": [
+  {
+   "quote": "准备用火油和干柴把唐军辛辛苦苦堆起来的土山从地底下烧空、烧塌。",
+   "note": "敌军地道威胁土山",
+   "pos": 0.936
+  }
+ ]
+}

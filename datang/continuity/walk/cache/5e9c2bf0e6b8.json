@@ -1,0 +1,98 @@
+{
+ "v": 1,
+ "n": 19,
+ "fp": "5e9c2bf0e6b8",
+ "at": "2026-12-13 21:34",
+ "model": "gemini/gemini-3.5-flash-lite",
+ "dropped": 0,
+ "total": 10,
+ "time": [],
+ "people": [
+  {
+   "name": "陆兴汉",
+   "present": true,
+   "status": "重伤",
+   "title": "",
+   "title_change": "无",
+   "quote": "陆兴汉咬着牙，没吭声。他用右手死死按在左臂夹板上",
+   "pos": 0.04
+  },
+  {
+   "name": "陆承业",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "贬",
+   "quote": "陆承业浑身颤抖，被亲兵像拖死狗一样架了下去。",
+   "pos": 0.488
+  },
+  {
+   "name": "长孙无忌",
+   "present": true,
+   "status": "活",
+   "title": "相公",
+   "title_change": "无",
+   "quote": "长孙无忌披着大红披风，面色阴沉，坐在案后盯着泥地里跪着的几个人。",
+   "pos": 0.093
+  },
+  {
+   "name": "李道宗",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "李道宗一言不发，胡须上还挂着干涸的泥浆。",
+   "pos": 0.1
+  },
+  {
+   "name": "阿史那莫贺",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "阿史那莫贺满脸黑灰，拖着两个沉重的麻布袋子从人丛里挤出来。",
+   "pos": 0.284
+  },
+  {
+   "name": "李勣",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "李勣从帐内缓步走出，目光在那些高句丽铁锹和陆承业的信笺之间来回扫视。",
+   "pos": 0.389
+  },
+  {
+   "name": "牛黑子",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "牛黑子带着全旅三十几个老兄弟，拎着横刀围在栅栏外。",
+   "pos": 0.532
+  }
+ ],
+ "troops": [
+  {
+   "commander": "牛黑子",
+   "count": 30,
+   "scope": "分队",
+   "reason": "无",
+   "quote": "牛黑子带着全旅三十几个老兄弟，拎着横刀围在栅栏外。",
+   "pos": 0.532
+  }
+ ],
+ "events": [],
+ "foreshadow": [
+  {
+   "quote": "信纸被火卷起，在燃烧到一半时，竟在灰烬中留下了一滩浓稠的蓝黑色水渍。",
+   "note": "陆承业书信有古怪",
+   "pos": 0.408
+  },
+  {
+   "quote": "额刚才去瞅了一眼那个火长埋的地方，坟让水冲开了。……尸首呢？……没了。",
+   "note": "火长尸体失踪",
+   "pos": 0.946
+  }
+ ]
+}

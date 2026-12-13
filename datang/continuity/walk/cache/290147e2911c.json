@@ -1,0 +1,62 @@
+{
+ "v": 1,
+ "n": 6,
+ "fp": "290147e2911c",
+ "at": "2026-12-13 21:33",
+ "model": "gemini/gemini-3.1-flash-lite",
+ "dropped": 0,
+ "total": 6,
+ "time": [],
+ "people": [
+  {
+   "name": "陆兴汉",
+   "present": true,
+   "status": "活",
+   "title": "队正",
+   "title_change": "无",
+   "quote": "陆兴汉站在车辕旁，湿风顺着领口灌进去，激得他打了个寒噤。",
+   "pos": 0.042
+  },
+  {
+   "name": "崔砚",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "崔砚原本在车尾帮着推，没来得及躲，被歪倒的车板砸中了左腿。",
+   "pos": 0.102
+  },
+  {
+   "name": "温简",
+   "present": true,
+   "status": "活",
+   "title": "中军仓曹",
+   "title_change": "无",
+   "quote": "温简不知从哪个营帐的阴影里钻了出来。他穿着一身浆洗得发白的官服",
+   "pos": 0.119
+  },
+  {
+   "name": "裴蘅",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "裴蘅端着一个紫陶药罐从营帐后转了出来。",
+   "pos": 0.373
+  }
+ ],
+ "troops": [],
+ "events": [],
+ "foreshadow": [
+  {
+   "quote": "那截被浸泡了许久的刺槐木销失去了支撑，弹了起来。车厢倾斜",
+   "note": "粮车被人为破坏",
+   "pos": 0.077
+  },
+  {
+   "quote": "那民夫……眼神却时不时瞟向温简，嘴角带着若有若无的笑。",
+   "note": "温简有同伙",
+   "pos": 0.559
+  }
+ ]
+}

@@ -1,0 +1,86 @@
+{
+ "v": 1,
+ "n": 298,
+ "fp": "16e3e1ac7f02",
+ "at": "2026-12-13 21:32",
+ "model": "gemini#2/gemini-3.5-flash-lite",
+ "dropped": 0,
+ "total": 9,
+ "time": [
+  {
+   "quote": "长安的六月天，入夜后依旧透着股子消散不去的闷热。",
+   "reign": "",
+   "year": 0,
+   "month": 6,
+   "now": true,
+   "pos": 0.007
+  },
+  {
+   "quote": "那是他在贞观十九年的辽东雨泥里，用粗麻纸一页页订起来的册子。",
+   "reign": "贞观",
+   "year": 19,
+   "month": 0,
+   "now": false,
+   "pos": 0.148
+  },
+  {
+   "quote": "他先在账本左侧记下兵部在贞观二十一年二月划拨的粮数。",
+   "reign": "贞观",
+   "year": 21,
+   "month": 2,
+   "now": false,
+   "pos": 0.229
+  },
+  {
+   "quote": "“贞观二十二年三月，扬州港。”陆兴汉嘴里叼着炭条，双手摆动算筹。",
+   "reign": "贞观",
+   "year": 22,
+   "month": 3,
+   "now": false,
+   "pos": 0.553
+  }
+ ],
+ "people": [
+  {
+   "name": "陆兴汉",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "陆兴汉靠在马车的硬木壁上。",
+   "pos": 0.011
+  },
+  {
+   "name": "薛仁贵",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "“子安，到了。”薛仁贵在车窗外压低声音唤了一句。",
+   "pos": 0.046
+  },
+  {
+   "name": "牛黑子",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "陆兴汉在牛黑子的搀扶下走下马车。",
+   "pos": 0.051
+  }
+ ],
+ "troops": [],
+ "events": [],
+ "foreshadow": [
+  {
+   "quote": "郑家在西郊的那间大货栈，今晚突然连夜走水了。",
+   "note": "郑家西郊货栈失火销赃",
+   "pos": 0.458
+  },
+  {
+   "quote": "如果他在天亮前没能冲进朱雀门，如果这份账本在路上被郑氏的死士夺走，那这一切都将成为他的陪葬。",
+   "note": "早朝前运送账本有遇袭风险",
+   "pos": 0.972
+  }
+ ]
+}
