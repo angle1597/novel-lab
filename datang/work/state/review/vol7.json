@@ -293,8 +293,8 @@
   "index": 97
  },
  "253": {
-  "score": 9,
-  "chars_before": 3352,
+  "score": 10,
+  "chars_before": 3398,
   "issues": [
    {
     "type": "连贯性·提前写死",
@@ -304,24 +304,27 @@
    },
    {
     "type": "连贯性·通顺",
-    "desc": "前后句不接：前文已详细描写焚林过程，此处突然以总结口吻重复，导致时空跳跃感过强。（本章通顺分7）",
-    "quote": "他下令焚林，却见浓烟被逆风卷回。",
-    "how": "改为“此前他下令焚林，此刻却见浓烟被逆风卷回”"
+    "desc": "重复啰嗦：该句在结尾部分几乎原样重复出现两次，且叙事顺序混乱。（本章通顺分5）",
+    "quote": "他下令焚林，却见浓烟被逆风卷回",
+    "how": "删除第二次重复，将情节按时间线理顺。"
    }
   ],
   "fixed": true,
-  "at": "2026-12-13 13:47",
+  "at": "2026-12-13 14:39",
   "surgical": {
    "fixed": 2,
    "failed": 0,
    "patches": [
-    "work/review/patches/253-1213-135456.diff",
-    "work/review/patches/253-1213-135959.diff"
+    "work/review/patches/253-1213-144219.diff",
+    "work/review/patches/253-1213-145503.diff"
    ]
   },
-  "chars_after": 3398,
+  "chars_after": 3456,
   "deai": null,
   "continuity": "已按连贯性问题单修",
+  "qc_fixed": [
+   "合并碎段/去重句"
+  ],
   "qc_ok": true,
   "qc_left": "",
   "index": 90
