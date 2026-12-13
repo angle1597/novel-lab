@@ -2496,3 +2496,6 @@
 {"at": "2026-12-14 05:29", "rule": "R0 STOP", "fact": "wuye/STOP 存在", "action": "卡章也不处理", "result": ""}
 {"at": "2026-12-14 05:29", "rule": "R0 STOP", "fact": "wuye/STOP 存在", "action": "跳过", "result": ""}
 {"at": "2026-12-14 05:29", "rule": "R0 STOP", "fact": "qiusheng/STOP 存在", "action": "跳过", "result": ""}
+{"at": "2026-12-14 05:45", "rule": "R0 STOP", "fact": "wuye/STOP 存在", "action": "卡章也不处理", "result": ""}
+{"at": "2026-12-14 05:45", "rule": "R0 STOP", "fact": "wuye/STOP 存在", "action": "跳过", "result": ""}
+{"at": "2026-12-14 05:45", "rule": "R0 STOP", "fact": "qiusheng/STOP 存在", "action": "跳过", "result": ""}
