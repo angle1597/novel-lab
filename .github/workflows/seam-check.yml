@@ -1,0 +1,38 @@
+name: seam-check
+# 章缝检查（2026-12-13）：tools/seam_check.py，相邻两章接缝是否接得上。只出报告不改稿。
+on:
+  workflow_dispatch:
+    inputs:
+      frm: {default: "1"}
+      to: {default: "319"}
+      minutes: {default: "300"}
+permissions: {contents: write}
+concurrency: {group: seam-check, cancel-in-progress: false}
+env:
+  GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+  GEMINI_API_KEY_2: ${{ secrets.GEMINI_API_KEY_2 }}
+  ZAI_API_KEY: ${{ secrets.ZAI_API_KEY }}
+  GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+  MODELSCOPE_API_KEY: ${{ secrets.MODELSCOPE_API_KEY }}
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 320
+    steps:
+      - uses: actions/checkout@v4
+      - run: git config user.name hark-bot && git config user.email hark-bot@users.noreply.github.com
+      - name: check
+        run: |
+          set -euo pipefail
+          export LLM_LANE=8
+          python3 tools/seam_check.py --frm ${{ inputs.frm }} --to ${{ inputs.to }} --minutes ${{ inputs.minutes }}
+      - name: save
+        if: ${{ always() }}
+        run: |
+          set -euo pipefail
+          git add -A datang/work/final/seam datang/work/final/seam_report.md || true
+          if ! git diff --cached --quiet; then
+            git commit -qm "章缝检查 $(TZ=Asia/Shanghai date '+%m-%d %H:%M')"
+            bash tools/safe_push.sh -o datang/work/final/seam/ -o datang/work/final/seam_report.md
+          fi
+          cat datang/work/final/seam_report.md >> "$GITHUB_STEP_SUMMARY" || true
