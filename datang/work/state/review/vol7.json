@@ -294,41 +294,10 @@
  },
  "253": {
   "score": 9,
-  "chars_before": 3451,
-  "issues": [
-   {
-    "type": "连贯性·通顺",
-    "desc": "重复啰嗦：与后文描述同一人物受伤昏迷的句子高度重复（本章通顺分4）",
-    "quote": "另一名亲信也因力竭重重栽倒在地，被乱刀砍成重伤，随即昏迷。",
-    "how": "删除其中一句"
-   },
-   {
-    "type": "连贯性·通顺",
-    "desc": "前后句不接：从环境描写突然跳跃到战争结果总结，缺乏过程衔接（本章通顺分4）",
-    "quote": "风向变了。赤狛的亲信拼死断后",
-    "how": "增加反击战的经过描写"
-   },
-   {
-    "type": "连贯性·通顺",
-    "desc": "重复啰嗦：与后文“此刻却见浓烟被逆风卷回”语义重复（本章通顺分4）",
-    "quote": "风打起旋，将浓厚的烟雾重新往他自己的营地方向推。",
-    "how": "合并两句"
-   }
-  ],
-  "fixed": true,
-  "at": "2026-12-13 17:44",
-  "surgical": {
-   "fixed": 3,
-   "failed": 0,
-   "patches": [
-    "work/review/patches/253-1213-174957.diff",
-    "work/review/patches/253-1213-175124.diff",
-    "work/review/patches/253-1213-175352.diff"
-   ]
-  },
-  "chars_after": 3426,
-  "deai": null,
-  "continuity": "已按连贯性问题单修",
+  "chars_before": 3426,
+  "issues": [],
+  "fixed": false,
+  "at": "2026-12-13 21:33",
   "qc_ok": true,
   "qc_left": "",
   "index": 90
