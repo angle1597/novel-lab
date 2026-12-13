@@ -4,8 +4,8 @@
    "sig": "e61f04fc43",
    "since": 1796866196.978137,
    "fail_sig": "ledger/ledger",
-   "fails": 1,
-   "seen_fail": 49142022144,
+   "fails": 2,
+   "seen_fail": 49142781649,
    "k": 3,
    "dispatched": 1797184120.702585,
    "alerted": "",
@@ -122,7 +122,7 @@
   "0958c93824afd97c352fb7755d52101490a771a4": true,
   "c95cd8f1c825ab536c917b54a5fcaa9754f51d43": true
  },
- "line_sig": "2ffc06bf27ec",
+ "line_sig": "be9ce24dd391",
  "autofix_day": "2026-12-14",
  "prod": {
   "val": "395|1",
