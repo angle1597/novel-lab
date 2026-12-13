@@ -293,38 +293,28 @@
   "index": 97
  },
  "253": {
-  "score": 10,
-  "chars_before": 3398,
+  "score": 9,
+  "chars_before": 3422,
   "issues": [
    {
     "type": "连贯性·提前写死",
     "desc": "亲信在第253章写死，但细纲第268章仍要他出场，以细纲为准",
-    "quote": "反手将太刀精准地刺入对方的喉咙",
+    "quote": "他没有犹豫，反手将太刀精准地刺入对方的喉咙。",
     "how": "把第253章亲信的死亡改成重伤/昏迷/被擒/逃走，保留本章冲突与代价；细纲安排的退场章才能写死"
-   },
-   {
-    "type": "连贯性·通顺",
-    "desc": "重复啰嗦：该句在结尾部分几乎原样重复出现两次，且叙事顺序混乱。（本章通顺分5）",
-    "quote": "他下令焚林，却见浓烟被逆风卷回",
-    "how": "删除第二次重复，将情节按时间线理顺。"
    }
   ],
   "fixed": true,
-  "at": "2026-12-13 14:39",
+  "at": "2026-12-13 15:30",
   "surgical": {
-   "fixed": 2,
+   "fixed": 1,
    "failed": 0,
    "patches": [
-    "work/review/patches/253-1213-144219.diff",
-    "work/review/patches/253-1213-145503.diff"
+    "work/review/patches/253-1213-153451.diff"
    ]
   },
-  "chars_after": 3456,
+  "chars_after": 3427,
   "deai": null,
   "continuity": "已按连贯性问题单修",
-  "qc_fixed": [
-   "合并碎段/去重句"
-  ],
   "qc_ok": true,
   "qc_left": "",
   "index": 90
