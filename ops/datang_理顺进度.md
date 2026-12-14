@@ -220,3 +220,4 @@
 - 2026-12-14 04:03｜walk 疑点20/真3/待裁0｜已抽576章 走查17遍｜待重修1条(repair 0)｜通读读到320/320(第3遍)｜冷读45章｜召回90%｜补丁395｜story-walk=failure(连败2·冲突) cold-reader=success eval-recall=success full-reader=success datang-main=success｜动作：产出停滞：补丁395、待重修1已 135 分钟没动 → 告警（watchdog/alerts.md）
 - 2026-12-14 06:44｜walk 疑点20/真3/待裁0｜已抽576章 走查18遍｜待重修1条(repair 0)｜通读读到320/320(第3遍)｜冷读45章｜召回90%｜补丁395｜story-walk=success cold-reader=success eval-recall=success full-reader=success datang-main=success
 - 2026-12-14 16:02｜walk 疑点18/真0/待裁0｜已抽643章 走查19遍｜待重修0条(repair 0)｜通读读到320/320(第3遍)｜冷读45章｜召回90%｜补丁395｜story-walk=success cold-reader=success eval-recall=success full-reader=success datang-main=success
+- 2026-12-14 18:01｜walk 疑点18/真0/待裁0｜已抽643章 走查20遍·DONE｜待重修0条(repair 0)｜通读读到320/320(第3遍)｜冷读45章｜召回90%｜补丁395｜story-walk=success cold-reader=success eval-recall=success full-reader=success datang-main=success
