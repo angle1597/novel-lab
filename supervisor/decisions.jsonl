@@ -3070,3 +3070,7 @@
 {"at": "2026-12-15 03:39", "rule": "R0 STOP", "fact": "wuye/STOP 存在", "action": "跳过", "result": ""}
 {"at": "2026-12-15 03:39", "rule": "R0 STOP", "fact": "qiusheng/STOP 存在", "action": "跳过", "result": ""}
 {"at": "2026-12-15 03:39", "rule": "R6 车道忙", "fact": "datang-main.yml 有 1 个 run 在跑/排队", "action": "不派", "result": "缺章0、待修可修242、未复核卷[]"}
+{"at": "2026-12-15 03:56", "rule": "R0 STOP", "fact": "wuye/STOP 存在", "action": "卡章也不处理", "result": ""}
+{"at": "2026-12-15 03:56", "rule": "R0 STOP", "fact": "wuye/STOP 存在", "action": "跳过", "result": ""}
+{"at": "2026-12-15 03:56", "rule": "R0 STOP", "fact": "qiusheng/STOP 存在", "action": "跳过", "result": ""}
+{"at": "2026-12-15 03:56", "rule": "R6 车道忙", "fact": "datang-main.yml 有 1 个 run 在跑/排队", "action": "不派", "result": "缺章0、待修可修239、未复核卷[]"}
