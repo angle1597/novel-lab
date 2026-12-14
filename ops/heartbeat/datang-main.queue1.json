@@ -2,10 +2,10 @@
  "workflow": "datang-main",
  "part": "queue1",
  "chapter": 2,
- "done": 1,
- "note": "第2章手术刀补丁2",
- "time": "2026-12-14 22:20:42",
- "ts": 1797258042,
+ "done": 2,
+ "note": "",
+ "time": "2026-12-14 22:37:59",
+ "ts": 1797259079,
  "run_id": "49303155698",
  "job": "queue"
 }
