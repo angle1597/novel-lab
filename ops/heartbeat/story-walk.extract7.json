@@ -1,11 +1,11 @@
 {
  "workflow": "story-walk",
  "part": "extract7",
- "chapter": 286,
- "done": 1,
+ "chapter": 295,
+ "done": 10,
  "note": "",
- "time": "2026-12-14 15:54:04",
- "ts": 1797234844,
+ "time": "2026-12-14 15:54:07",
+ "ts": 1797234847,
  "run_id": "49239141900",
  "job": "extract"
 }
