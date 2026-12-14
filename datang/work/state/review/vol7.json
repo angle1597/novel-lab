@@ -433,7 +433,7 @@
  },
  "253": {
   "score": 9,
-  "chars_before": 3430,
+  "chars_before": 3483,
   "issues": [
    {
     "type": "连贯性·提前写死",
@@ -443,22 +443,22 @@
    },
    {
     "type": "连贯性·通顺",
-    "desc": "前后句不接：人物名字陆时与前文陆兴汉不符，且文体突变，与上下文衔接生硬。（本章通顺分8）",
-    "quote": "陆时查验林缘焦黑靴跟上的硫磺粉，便知敌方假冒官道补给。",
-    "how": "应改为：陆兴汉查看林缘士兵靴跟上的硫磺粉，立刻意识到敌方此前曾设局。"
+    "desc": "前后句不接：本章背景设定在筑紫，前文未提及新罗骑兵入场，此处插入突兀。（本章通顺分8）",
+    "quote": "新罗骑兵由金庾信统领，早已自半岛侧翼潜入林缘预伏。",
+    "how": "需补充新罗骑兵行军路径或此前铺垫。"
    }
   ],
   "fixed": true,
-  "at": "2026-12-15 02:02",
+  "at": "2026-12-15 05:03",
   "surgical": {
    "fixed": 2,
    "failed": 0,
    "patches": [
-    "work/review/patches/253-1215-020842.diff",
-    "work/review/patches/253-1215-021130.diff"
+    "work/review/patches/253-1215-051939.diff",
+    "work/review/patches/253-1215-053515.diff"
    ]
   },
-  "chars_after": 3483,
+  "chars_after": 3525,
   "deai": null,
   "continuity": "已按连贯性问题单修",
   "qc_ok": true,
