@@ -1,0 +1,71 @@
+{
+ "v": 1,
+ "n": 318,
+ "fp": "d9c5d38ceb44",
+ "at": "2026-12-14 15:54",
+ "model": "gemini#2/gemini-3.1-flash-lite",
+ "dropped": 0,
+ "total": 7,
+ "time": [],
+ "people": [
+  {
+   "name": "陆兴汉",
+   "present": true,
+   "status": "活",
+   "title": "大都护",
+   "title_change": "无",
+   "quote": "陆兴汉站在大堂中央，光线从高窗投射下来，将他的影子拉得很长。",
+   "pos": 0.067
+  },
+  {
+   "name": "郑景隆",
+   "present": true,
+   "status": "活",
+   "title": "兵部侍郎",
+   "title_change": "无",
+   "quote": "郑景隆歇斯底里地喊道，声音因为愤怒而显得尖细。",
+   "pos": 0.024
+  },
+  {
+   "name": "孙伏伽",
+   "present": true,
+   "status": "活",
+   "title": "大理寺卿",
+   "title_change": "无",
+   "quote": "孙伏伽此时正襟坐，眼神在陆兴汉和郑景隆之间来回移动。",
+   "pos": 0.137
+  },
+  {
+   "name": "李勣",
+   "present": true,
+   "status": "活",
+   "title": "英国公",
+   "title_change": "无",
+   "quote": "李勣走了进来。他没穿官服，只穿着一身半旧的皂袍，满头银发在灯火下泛着白光。",
+   "pos": 0.439
+  }
+ ],
+ "troops": [
+  {
+   "commander": "李勣",
+   "count": 0,
+   "scope": "分队",
+   "reason": "无",
+   "quote": "一队精锐的唐军亲卫在堂外排开，长戟直指天空。",
+   "pos": 0.415
+  }
+ ],
+ "events": [],
+ "foreshadow": [
+  {
+   "quote": "圣旨在次日早朝，太极殿前公开对账。",
+   "note": "明日太极殿对账",
+   "pos": 0.911
+  },
+  {
+   "quote": "郑侍郎，明早太极殿，咱们不见不散。",
+   "note": "明日决战郑景隆",
+   "pos": 1.0
+  }
+ ]
+}

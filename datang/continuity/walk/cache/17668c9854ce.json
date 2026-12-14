@@ -1,0 +1,74 @@
+{
+ "v": 1,
+ "n": 103,
+ "fp": "17668c9854ce",
+ "at": "2026-12-14 15:55",
+ "model": "gemini/gemini-3.1-flash-lite",
+ "dropped": 0,
+ "total": 7,
+ "time": [],
+ "people": [
+  {
+   "name": "陆兴汉",
+   "present": true,
+   "status": "活",
+   "title": "都尉",
+   "title_change": "无",
+   "quote": "陆兴汉站在裂缝外，耳根子还在嗡嗡作响。",
+   "pos": 0.018
+  },
+  {
+   "name": "薛仁贵",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "裂缝里头，薛仁贵已经杀出了七八步。",
+   "pos": 0.094
+  },
+  {
+   "name": "阿史那莫贺",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "阿史那莫贺正骑在马上，手里攥着一把弯刀",
+   "pos": 0.339
+  },
+  {
+   "name": "崔砚",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "他看向身边的崔砚。这个十六岁的小书生此刻脸色惨白",
+   "pos": 0.782
+  }
+ ],
+ "troops": [
+  {
+   "commander": "阿史那莫贺",
+   "count": 200,
+   "scope": "分队",
+   "reason": "分兵",
+   "quote": "指挥着两百名突厥骑兵全部弃马。",
+   "pos": 0.376
+  }
+ ],
+ "events": [
+  {
+   "kind": "攻占",
+   "target": "城门洞",
+   "now": true,
+   "quote": "白衣先锋队终于在一次猛烈的撞击中，彻底冲出了城门洞。",
+   "pos": 0.636
+  }
+ ],
+ "foreshadow": [
+  {
+   "quote": "都尉！城内禁卫军溃散了，北门那边出了乱子！",
+   "note": "北门出现突发危机",
+   "pos": 1.0
+  }
+ ]
+}

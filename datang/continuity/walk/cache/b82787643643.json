@@ -1,0 +1,88 @@
+{
+ "v": 1,
+ "n": 311,
+ "fp": "b82787643643",
+ "at": "2026-12-14 15:54",
+ "model": "gemini/gemini-3.5-flash-lite",
+ "dropped": 0,
+ "total": 9,
+ "time": [
+  {
+   "quote": "从八月熬到十一月，郑家的案子拖成了一桩悬案，授勋的诏书却先下来了。",
+   "reign": "贞观",
+   "year": 23,
+   "month": 11,
+   "now": true,
+   "pos": 0.01
+  },
+  {
+   "quote": "贞观二十三年八月，你在太极殿亲口预言，国库至九月中旬将现一十三万一千四百贯缺口。",
+   "reign": "贞观",
+   "year": 23,
+   "month": 8,
+   "now": false,
+   "pos": 0.375
+  }
+ ],
+ "people": [
+  {
+   "name": "陆兴汉",
+   "present": true,
+   "status": "活",
+   "title": "镇东大都护",
+   "title_change": "新授",
+   "quote": "今加封为镇东大都护，正三品，持节镇守安东、扶桑、百济三境。",
+   "pos": 0.079
+  },
+  {
+   "name": "李治",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "李治坐在御座上。",
+   "pos": 0.177
+  },
+  {
+   "name": "王御史",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "一名五十岁出头的御史迈出队列。他姓王，行三，人称王老三，是长安城里出了名的硬骨头。",
+   "pos": 0.237
+  },
+  {
+   "name": "郑景隆",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "郑景隆站在尚书省那头，低着头，双手拢在袖子里，像是在闭目养神。",
+   "pos": 0.269
+  },
+  {
+   "name": "崔砚",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "崔砚在广场边缘候着。",
+   "pos": 0.87
+  }
+ ],
+ "troops": [],
+ "events": [],
+ "foreshadow": [
+  {
+   "quote": "陆大人，郑家在泾州的私盐引，今早刚送到大理寺了。",
+   "note": "郑家私盐引送达大理寺",
+   "pos": 0.962
+  },
+  {
+   "quote": "让薛礼把营里所有的铜钱都清点出来，一文都不要留。我们要准备下一场大仗了。",
+   "note": "白衣营将准备大战",
+   "pos": 1.0
+  }
+ ]
+}

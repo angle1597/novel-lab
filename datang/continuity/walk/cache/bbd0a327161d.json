@@ -1,0 +1,62 @@
+{
+ "v": 1,
+ "n": 140,
+ "fp": "bbd0a327161d",
+ "at": "2026-12-14 15:54",
+ "model": "gemini#2/gemini-3.5-flash-lite",
+ "dropped": 0,
+ "total": 6,
+ "time": [
+  {
+   "quote": "平壤的腊月，风像钢针一样往骨缝里钻。",
+   "reign": "",
+   "year": 0,
+   "month": 12,
+   "now": true,
+   "pos": 0.006
+  }
+ ],
+ "people": [
+  {
+   "name": "陆兴汉",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "陆兴汉缩在都护府的书房里，脚边的青铜火盆里劈着干枯的松木",
+   "pos": 0.016
+  },
+  {
+   "name": "崔砚",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "崔砚在旁观陆兴汉的脸色，心中突生慌意。",
+   "pos": 0.314
+  },
+  {
+   "name": "裴蘅",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "裴蘅端着青瓷碗走入，碗中盛温热醒酒汤，漂浮几片干姜。",
+   "pos": 0.472
+  }
+ ],
+ "troops": [],
+ "events": [],
+ "foreshadow": [
+  {
+   "quote": "郑景隆这次出手很狠，而且时机选得极准。",
+   "note": "长安门阀弹劾陆兴汉",
+   "pos": 0.28
+  },
+  {
+   "quote": "说是有件关于渊盖苏文遗留的私产清单，必须亲自交给您！",
+   "note": "高句丽旧贵族现身",
+   "pos": 0.953
+  }
+ ]
+}

@@ -1,0 +1,132 @@
+{
+ "v": 1,
+ "n": 264,
+ "fp": "98135543a08d",
+ "at": "2026-12-14 15:54",
+ "model": "gemini#2/gemini-3.5-flash-lite",
+ "dropped": 0,
+ "total": 14,
+ "time": [
+  {
+   "quote": "正月的寒风钻过廊柱间的缝隙，吹得铜灯里的火苗摇曳，在墙壁上投下破碎的黑影。",
+   "reign": "贞观",
+   "year": 19,
+   "month": 1,
+   "now": true,
+   "pos": 0.022
+  }
+ ],
+ "people": [
+  {
+   "name": "中大兄皇子",
+   "present": true,
+   "status": "活",
+   "title": "皇太子",
+   "title_change": "无",
+   "quote": "中大兄皇子坐在一张红漆小几后，紫色大袖袍显得有些空荡。",
+   "pos": 0.029
+  },
+  {
+   "name": "中臣镰足",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "站在阶下的中臣镰足弯着腰，消瘦的脸上看不出太多表情，唯有额角的青筋跳动。",
+   "pos": 0.072
+  },
+  {
+   "name": "陆兴汉",
+   "present": true,
+   "status": "活",
+   "title": "行军副总管",
+   "title_change": "无",
+   "quote": "陆兴汉胯下的战马发出一声沉重的响鼻，喷出的白气在寒冷的夜空中消散。",
+   "pos": 0.403
+  },
+  {
+   "name": "崔砚",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "崔砚凑过来，递上一只皮囊，里面是掺了烈酒的温水。",
+   "pos": 0.461
+  },
+  {
+   "name": "薛仁贵",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "薛仁贵策马过来，他那一身白袍已经变成了灰褐色，腰间的箭箙里只剩下不到十支羽箭。",
+   "pos": 0.514
+  },
+  {
+   "name": "牛黑子",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "牛黑子从马背上的皮袋里掏出一把混合了豆饼和干草的精料，闷声道：“不多了，满打满算还能支撑明天一天的量。”",
+   "pos": 0.556
+  },
+  {
+   "name": "老秦头",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "老秦头虽然缺了左臂，但坐在马背上依然稳健。",
+   "pos": 0.607
+  },
+  {
+   "name": "阿史那莫贺",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "阿史那莫贺催马靠近：“回大人，有两个兄弟潜进去了。”",
+   "pos": 0.69
+  }
+ ],
+ "troops": [
+  {
+   "commander": "中大兄皇子",
+   "count": 30000,
+   "scope": "分队",
+   "reason": "无",
+   "quote": "内城有三万近卫军和各路豪族的私兵。",
+   "pos": 0.244
+  },
+  {
+   "commander": "陆兴汉",
+   "count": 3000,
+   "scope": "全军",
+   "reason": "无",
+   "quote": "精骑三千，后续步卒约有一万。",
+   "pos": 0.14
+  },
+  {
+   "commander": "陆兴汉",
+   "count": 412,
+   "scope": "分队",
+   "reason": "战损",
+   "quote": "现在跑了整整两天，马匹折损了四百一十二匹，剩下的马力也快到极限了。",
+   "pos": 0.496
+  }
+ ],
+ "events": [],
+ "foreshadow": [
+  {
+   "quote": "圣旨已经离难波湾越来越近了。",
+   "note": "唐廷圣旨将至",
+   "pos": 0.523
+  },
+  {
+   "quote": "前方五十里发现倭国使团，领头的是个叫中臣镰足的家臣！",
+   "note": "中臣镰足前来会谈",
+   "pos": 0.83
+  }
+ ]
+}

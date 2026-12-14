@@ -1,0 +1,92 @@
+{
+ "v": 1,
+ "n": 260,
+ "fp": "d62b89dea351",
+ "at": "2026-12-14 15:54",
+ "model": "gemini/gemini-3.5-flash-lite",
+ "dropped": 0,
+ "total": 9,
+ "time": [],
+ "people": [
+  {
+   "name": "陆兴汉",
+   "present": true,
+   "status": "活",
+   "title": "行军副总管",
+   "title_change": "无",
+   "quote": "牛黑子说：“副总管，别算那劳什子账了，歇口气吧。”",
+   "pos": 0.142
+  },
+  {
+   "name": "牛黑子",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "牛黑子从一辆没来得及清理的辎重车后走出来，手里端着个缺了口的陶瓶",
+   "pos": 0.132
+  },
+  {
+   "name": "薛仁贵",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "薛仁贵骑在一匹高大的战马背上，手中的长弓斜搭在腿侧。",
+   "pos": 0.259
+  },
+  {
+   "name": "苏我赤狛",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "苏我赤狛在冲向唐军阵脚的最后关头，坐骑被薛仁贵的一支长箭直接钉穿了马颈。",
+   "pos": 0.277
+  },
+  {
+   "name": "崔砚",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "陆兴汉对崔砚吩咐道：“让老秦头带人过来，让工匠兵准备好记录用的算筹和新的麻纸。”",
+   "pos": 0.518
+  },
+  {
+   "name": "李勣",
+   "present": true,
+   "status": "活",
+   "title": "辽东道行军大总管",
+   "title_change": "无",
+   "quote": "李勣从侧方走上土坡。这位辽东道行军大总管的甲胄上同样沾满泥土",
+   "pos": 0.602
+  }
+ ],
+ "troops": [
+  {
+   "commander": "陆兴汉",
+   "count": 36,
+   "scope": "分队",
+   "reason": "战损",
+   "quote": "“白衣营损耗，伤员三十六，阵亡十二，箭矢余两百六十支。”",
+   "pos": 0.1
+  },
+  {
+   "commander": "陆兴汉",
+   "count": 12,
+   "scope": "分队",
+   "reason": "战损",
+   "quote": "“白衣营损耗，伤员三十六，阵亡十二，箭矢余两百六十支。”",
+   "pos": 0.1
+  }
+ ],
+ "events": [],
+ "foreshadow": [
+  {
+   "quote": "斥候低声道：“报！难波城内传出消息，大倭皇室正密令遣唐使秘密离港，似要向大唐请求紧急议和。”",
+   "note": "大倭皇室密令遣唐使议和",
+   "pos": 0.982
+  }
+ ]
+}

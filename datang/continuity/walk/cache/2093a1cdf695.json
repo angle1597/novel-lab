@@ -1,0 +1,89 @@
+{
+ "v": 1,
+ "n": 211,
+ "fp": "2093a1cdf695",
+ "at": "2026-12-14 15:55",
+ "model": "gemini/gemini-3.5-flash-lite",
+ "dropped": 0,
+ "total": 9,
+ "time": [],
+ "people": [
+  {
+   "name": "陆兴汉",
+   "present": true,
+   "status": "活",
+   "title": "行军副总管",
+   "title_change": "无",
+   "quote": "陆兴汉站在定远号的后甲板上，手里捏着半截从刘仁轨那儿讨来的炭条。",
+   "pos": 0.035
+  },
+  {
+   "name": "金庾信",
+   "present": true,
+   "status": "活",
+   "title": "新罗大将军",
+   "title_change": "无",
+   "quote": "金庾信那艘楼船的舷梯刚放下来，这新罗大将军踩着湿滑的跳板跳了上来。",
+   "pos": 0.064
+  },
+  {
+   "name": "薛仁贵",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "薛仁贵这时走了过来。他披着一件深蓝色的披风，手里提着那把长戟。",
+   "pos": 0.396
+  },
+  {
+   "name": "金春秋",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "金庾信抹了一额头上的冷汗，看着坐在对面的金春秋，语气愤懑",
+   "pos": 0.594
+  },
+  {
+   "name": "刘仁轨",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "刘仁轨站在船头，手里拿着单筒望远镜，透过磨得极薄的水晶放大远处的景物。",
+   "pos": 0.704
+  },
+  {
+   "name": "崔砚",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "“副总管。”崔砚走了过来，手里拿着一叠刚刚整理好的海图。",
+   "pos": 0.817
+  }
+ ],
+ "troops": [
+  {
+   "commander": "金庾信",
+   "count": 120,
+   "scope": "全军",
+   "reason": "无",
+   "quote": "我们新罗水军一共有一百二十艘战船，分成三队，随唐军主力一同进发，如何？",
+   "pos": 0.172
+  }
+ ],
+ "events": [],
+ "foreshadow": [
+  {
+   "quote": "“若是到了白江口，咱们并肩作战……”金庾信指了指自己的胸口，“能不能给新罗商队留几条活路？”",
+   "note": "新罗商队求生路",
+   "pos": 0.523
+  },
+  {
+   "quote": "“倭国的船，怎么还没动静？”“等着。”陆兴汉看着远处海平线上的灰影。",
+   "note": "等待倭国战船",
+   "pos": 0.826
+  }
+ ]
+}

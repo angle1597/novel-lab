@@ -1,0 +1,57 @@
+{
+ "v": 1,
+ "n": 88,
+ "fp": "9b69d6470470",
+ "at": "2026-12-14 15:54",
+ "model": "gemini/gemini-3.1-flash-lite",
+ "dropped": 0,
+ "total": 5,
+ "time": [],
+ "people": [
+  {
+   "name": "陆兴汉",
+   "present": true,
+   "status": "活",
+   "title": "都尉",
+   "title_change": "无",
+   "quote": "陆兴汉蹲在土坡后面，手里攥着半截炭条。",
+   "pos": 0.024
+  },
+  {
+   "name": "牛黑子",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "牛黑子抱着脑袋缩在盾牌后面，嗓门都在抖。",
+   "pos": 0.075
+  },
+  {
+   "name": "老秦头",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "老秦头来了。他是个独臂老头，左袖管空荡荡地垂着。",
+   "pos": 0.142
+  },
+  {
+   "name": "崔砚",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "崔砚跑了过来，手里拿着一卷草图。",
+   "pos": 0.516
+  }
+ ],
+ "troops": [],
+ "events": [],
+ "foreshadow": [
+  {
+   "quote": "敌人好像在调集兵力。",
+   "note": "敌方即将发动进攻",
+   "pos": 1.0
+  }
+ ]
+}

@@ -1,0 +1,92 @@
+{
+ "v": 1,
+ "n": 217,
+ "fp": "9f22b45a29ac",
+ "at": "2026-12-14 15:55",
+ "model": "gemini#2/gemini-3.1-flash-lite",
+ "dropped": 0,
+ "total": 9,
+ "time": [],
+ "people": [
+  {
+   "name": "陆兴汉",
+   "present": true,
+   "status": "活",
+   "title": "副总管",
+   "title_change": "无",
+   "quote": "陆兴汉侧身看向前方。在那片被硝烟遮蔽的战场边缘",
+   "pos": 0.488
+  },
+  {
+   "name": "薛仁贵",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "薛仁贵抓住这股势头，操纵侧翼的轻型战船，像一把手术刀",
+   "pos": 0.134
+  },
+  {
+   "name": "刘仁轨",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "刘仁轨此时正站在主甲板上，面色铁青。",
+   "pos": 0.592
+  },
+  {
+   "name": "牛黑子",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "牛黑子抹了一把脸上的汗和飞溅的海水，嗓音像是被砂纸磨过",
+   "pos": 0.062
+  },
+  {
+   "name": "崔砚",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "崔砚在旗舰上大喊，声音被海风撕扯得破碎。",
+   "pos": 0.305
+  },
+  {
+   "name": "阿史那莫贺",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "阿史那莫贺的声音从侧翼传来。他正带着几名骑射手",
+   "pos": 0.71
+  }
+ ],
+ "troops": [
+  {
+   "commander": "薛仁贵",
+   "count": 0,
+   "scope": "分队",
+   "reason": "战损",
+   "quote": "薛仁贵所在的先锋小队正陷入一场惨烈的消耗战。",
+   "pos": 0.496
+  }
+ ],
+ "events": [
+  {
+   "kind": "攻占",
+   "target": "倭国联军中心地带",
+   "now": true,
+   "quote": "倭国士兵之间开始互相践踏，有的船因为用力过猛，在火海中撞向了同伴。",
+   "pos": 0.437
+  }
+ ],
+ "foreshadow": [
+  {
+   "quote": "陆兴汉皱了皱眉，盯着上面刻着的纹路。",
+   "note": "漆金小袋纹路藏疑",
+   "pos": 1.0
+  }
+ ]
+}

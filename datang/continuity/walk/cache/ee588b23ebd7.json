@@ -1,0 +1,71 @@
+{
+ "v": 1,
+ "n": 137,
+ "fp": "ee588b23ebd7",
+ "at": "2026-12-14 15:54",
+ "model": "gemini#2/gemini-3.5-flash-lite",
+ "dropped": 2,
+ "total": 9,
+ "time": [],
+ "people": [
+  {
+   "name": "陆兴汉",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "陆兴汉在下首对着地图核数。",
+   "pos": 0.049
+  },
+  {
+   "name": "李勣",
+   "present": true,
+   "status": "活",
+   "title": "大总管",
+   "title_change": "无",
+   "quote": "李勣正坐在案前揉按膝盖",
+   "pos": 0.045
+  },
+  {
+   "name": "薛仁贵",
+   "present": false,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "薛礼这人，放心。",
+   "pos": 0.267
+  },
+  {
+   "name": "崔砚",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "崔砚走了进来，手里捧着几卷从档案堆里翻出的旧册子。",
+   "pos": 0.527
+  },
+  {
+   "name": "金春秋",
+   "present": false,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "新罗那边，金春秋那是个人精，你也得防着点。",
+   "pos": 0.366
+  }
+ ],
+ "troops": [],
+ "events": [],
+ "foreshadow": [
+  {
+   "quote": "御医说，再也熬不过这个冬天了。",
+   "note": "李世民病情垂危",
+   "pos": 0.125
+  },
+  {
+   "quote": "长安怕是乱了。这个年纪，加上之前那场风疾，龙体一倒，朝中那些蛀虫肯定要往上爬。",
+   "note": "长安将生政局动荡",
+   "pos": 0.218
+  }
+ ]
+}

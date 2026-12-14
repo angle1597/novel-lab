@@ -1,0 +1,88 @@
+{
+ "v": 1,
+ "n": 317,
+ "fp": "2e5ab21c00dc",
+ "at": "2026-12-14 15:54",
+ "model": "gemini#2/gemini-3.1-flash-lite",
+ "dropped": 0,
+ "total": 9,
+ "time": [
+  {
+   "quote": "永徽元年二月，长安的春寒尚未散尽，风里夹着湿漉漉的土腥气。",
+   "reign": "永徽",
+   "year": 1,
+   "month": 2,
+   "now": true,
+   "pos": 0.01
+  }
+ ],
+ "people": [
+  {
+   "name": "陆兴汉",
+   "present": true,
+   "status": "活",
+   "title": "海东都督",
+   "title_change": "无",
+   "quote": "陆兴汉正立在通利坊一处宅邸的暗影里。",
+   "pos": 0.036
+  },
+  {
+   "name": "裴蘅",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "裴蘅站在一旁，手里端着一盏温水，用湿润的帕子擦去案几上的墨渍。",
+   "pos": 0.073
+  },
+  {
+   "name": "牛黑子",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "牛黑子带去档案库侧门的五十名白衣营精锐，这会儿刚撤回院子。",
+   "pos": 0.29
+  },
+  {
+   "name": "长孙无忌",
+   "present": true,
+   "status": "活",
+   "title": "司空",
+   "title_change": "无",
+   "quote": "当先一人正是长孙无忌。他行色匆匆地来到宅邸前",
+   "pos": 0.37
+  }
+ ],
+ "troops": [
+  {
+   "commander": "牛黑子",
+   "count": 50,
+   "scope": "分队",
+   "reason": "无",
+   "quote": "牛黑子带去档案库侧门的五十名白衣营精锐，这会儿刚撤回院子。",
+   "pos": 0.29
+  }
+ ],
+ "events": [
+  {
+   "kind": "其他",
+   "target": "尚书省",
+   "now": true,
+   "quote": "尚书省档案库外，几名守值的兵丁正打着哈欠，忽见一缕黑烟自檐下翻滚而出",
+   "pos": 0.022
+  }
+ ],
+ "foreshadow": [
+  {
+   "quote": "明日就是预审，你若真有把握，那就把这证据递到御史台。",
+   "note": "明日将进行朝堂预审",
+   "pos": 0.522
+  },
+  {
+   "quote": "安化仓、广济仓、太原仓这几笔烂账，看他明日在朝堂上怎么还！",
+   "note": "陆兴汉将清算郑景隆",
+   "pos": 1.0
+  }
+ ]
+}

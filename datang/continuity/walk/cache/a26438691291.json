@@ -1,0 +1,76 @@
+{
+ "v": 1,
+ "n": 258,
+ "fp": "a26438691291",
+ "at": "2026-12-14 15:54",
+ "model": "gemini/gemini-3.5-flash-lite",
+ "dropped": 0,
+ "total": 8,
+ "time": [],
+ "people": [
+  {
+   "name": "陆兴汉",
+   "present": true,
+   "status": "活",
+   "title": "副总管",
+   "title_change": "无",
+   "quote": "“副总管，这火头还不够旺，灶台里的烟憋在里头，怕是得把那几锅稠饭给熏坏了。”",
+   "pos": 0.084
+  },
+  {
+   "name": "老秦头",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "老秦头凑了上来，满脸都是黑泥和炭灰。",
+   "pos": 0.089
+  },
+  {
+   "name": "牛黑子",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "牛黑子的嗓门像是一记闷雷，在寂静的冬夜里炸开了。",
+   "pos": 0.219
+  },
+  {
+   "name": "崔砚",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "崔砚不知何时也跟了过来，裹着一件洗得发白的布袍，手里拿着个小本子，记录着各处的用火情况。",
+   "pos": 0.422
+  }
+ ],
+ "troops": [
+  {
+   "commander": "陆兴汉",
+   "count": 500,
+   "scope": "分队",
+   "reason": "无",
+   "quote": "陆兴汉只留五百人守住城门，其余的全撤回了城外营地。",
+   "pos": 0.012
+  }
+ ],
+ "events": [],
+ "foreshadow": [
+  {
+   "quote": "苏我赤狛那边……不对劲！",
+   "note": "苏我赤狛有异动",
+   "pos": 0.586
+  },
+  {
+   "quote": "在北边那一带，我们听到了凿石和刨土的声音。",
+   "note": "敌军在北边挖地洞",
+   "pos": 0.605
+  },
+  {
+   "quote": "北边林子外头……有人在往咱们这儿扔火油瓶！",
+   "note": "敌军偷袭放火",
+   "pos": 0.97
+  }
+ ]
+}

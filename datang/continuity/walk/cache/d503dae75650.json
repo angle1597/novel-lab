@@ -1,0 +1,74 @@
+{
+ "v": 1,
+ "n": 69,
+ "fp": "d503dae75650",
+ "at": "2026-12-14 15:54",
+ "model": "gemini#2/gemini-3.1-flash-lite",
+ "dropped": 0,
+ "total": 7,
+ "time": [
+  {
+   "quote": "【贞观二十年二月。抢修进度：过半。粮仓防水层修复：需再加三日。风险：死士极易二次突袭。】",
+   "reign": "贞观",
+   "year": 20,
+   "month": 2,
+   "now": true,
+   "pos": 0.042
+  }
+ ],
+ "people": [
+  {
+   "name": "陆兴汉",
+   "present": true,
+   "status": "活",
+   "title": "都尉",
+   "title_change": "无",
+   "quote": "陆兴汉从刑讯室出来，径直走到粮仓区边缘",
+   "pos": 0.018
+  },
+  {
+   "name": "老秦头",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "老秦头从一顶遮风的简易棚子里钻出来",
+   "pos": 0.061
+  },
+  {
+   "name": "崔砚",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "崔砚蹲在不远处，手里攥着一截干枯的木条",
+   "pos": 0.288
+  },
+  {
+   "name": "牛黑子",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "“杀——！！！”牛黑子那如雷般的咆哮声在爆炸的余波中响起。",
+   "pos": 0.499
+  }
+ ],
+ "troops": [],
+ "events": [
+  {
+   "kind": "其他",
+   "target": "安市冬营外围",
+   "now": true,
+   "quote": "陆兴汉跨步上前，使尽全身的力气，将那个沉重的生铁罐子狠狠掷向了那片最密集的黑影。",
+   "pos": 0.38
+  }
+ ],
+ "foreshadow": [
+  {
+   "quote": "他脑子里飞快地转着：提纯度还不够，威力只能达到这个程度。生铁罐的破片量还算理想，但爆炸的震慑力对友军马匹的影响太大了，下次得尝试更厚实的瓷罐。",
+   "note": "改进火药容器与威力",
+   "pos": 0.619
+  }
+ ]
+}

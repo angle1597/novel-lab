@@ -1,0 +1,76 @@
+{
+ "v": 1,
+ "n": 161,
+ "fp": "971f169ec0f8",
+ "at": "2026-12-14 15:54",
+ "model": "gemini/gemini-3.5-flash-lite",
+ "dropped": 0,
+ "total": 8,
+ "time": [
+  {
+   "quote": "平壤城内的第一场春雪下得急，地上的积雪还没过脚踝，却带着刺骨的寒意。",
+   "reign": "贞观",
+   "year": 19,
+   "month": 0,
+   "now": true,
+   "pos": 0.032
+  }
+ ],
+ "people": [
+  {
+   "name": "陆兴汉",
+   "present": true,
+   "status": "活",
+   "title": "平壤都护府长史",
+   "title_change": "无",
+   "quote": "陆兴汉回城没进府，先拐去了医馆。",
+   "pos": 0.007
+  },
+  {
+   "name": "裴蘅",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "裴蘅正守在炉边，用粗瓷小药罐给一个冻疮严重的小卒涂抹猪胰脂。",
+   "pos": 0.063
+  },
+  {
+   "name": "李勣",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "李勣披着一件厚重的明光铠外罩，肩头全是雪屑，神色凝重地踏入医馆。",
+   "pos": 0.228
+  },
+  {
+   "name": "崔砚",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "崔砚带着一身未散尽的寒气走了进来。",
+   "pos": 0.557
+  }
+ ],
+ "troops": [],
+ "events": [],
+ "foreshadow": [
+  {
+   "quote": "朝中有流言，说你在海东蓄养私兵，意图不轨。",
+   "note": "朝中流言陆兴汉蓄养私兵",
+   "pos": 0.364
+  },
+  {
+   "quote": "屯田所需的铁犁头，被砍了三成。",
+   "note": "兵部砍掉三成铁犁头",
+   "pos": 0.288
+  },
+  {
+   "quote": "字条上写着几个郑氏族人在鸭绿水畔与高句丽残部接触的踪迹。",
+   "note": "郑氏族人勾结高句丽残部",
+   "pos": 0.755
+  }
+ ]
+}

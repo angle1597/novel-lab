@@ -1,0 +1,108 @@
+{
+ "v": 1,
+ "n": 105,
+ "fp": "88eee5985f8a",
+ "at": "2026-12-14 15:55",
+ "model": "gemini/gemini-3.1-flash-lite",
+ "dropped": 0,
+ "total": 11,
+ "time": [
+  {
+   "quote": "战马的鼻孔里喷出粗重的白气，像是在这闷热的七月里强行撕开一道口子。",
+   "reign": "贞观",
+   "year": 19,
+   "month": 7,
+   "now": true,
+   "pos": 0.011
+  }
+ ],
+ "people": [
+  {
+   "name": "陆兴汉",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "陆兴汉死死勒住缰绳，战马在泥地里打了个趔趄，四蹄踏出几个深深的泥坑。",
+   "pos": 0.022
+  },
+  {
+   "name": "高延寿",
+   "present": true,
+   "status": "重伤",
+   "title": "",
+   "title_change": "无",
+   "quote": "先前替陆承业挡下一刀的高延寿伤得太重，已被抬去后营",
+   "pos": 0.059
+  },
+  {
+   "name": "陆承业",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "陆承业被困在残破的车阵后面，周围是几十个高句丽士兵。",
+   "pos": 0.172
+  },
+  {
+   "name": "薛仁贵",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "带着薛仁贵和一百名精锐，像疯了一样往东侧密林冲去。",
+   "pos": 0.096
+  },
+  {
+   "name": "崔砚",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "崔砚抱着那本蓝皮账本，在几个士兵的护卫下快步跑过来。",
+   "pos": 0.793
+  }
+ ],
+ "troops": [
+  {
+   "commander": "陆兴汉",
+   "count": 100,
+   "scope": "分队",
+   "reason": "无",
+   "quote": "带着薛仁贵和一百名精锐，像疯了一样往东侧密林冲去。",
+   "pos": 0.096
+  },
+  {
+   "commander": "高句丽军",
+   "count": 200,
+   "scope": "全军",
+   "reason": "战损",
+   "quote": "敌军约有两百人，被火药震慑了约三分之一",
+   "pos": 0.425
+  },
+  {
+   "commander": "陆承业",
+   "count": 50,
+   "scope": "分队",
+   "reason": "战损",
+   "quote": "现场惨不忍睹。箭矢车有三辆被毁，民夫死伤约二十人，士兵伤亡约三十人。",
+   "pos": 0.761
+  },
+  {
+   "commander": "薛仁贵",
+   "count": 50,
+   "scope": "分队",
+   "reason": "分兵",
+   "quote": "薛仁贵，带五十个骑兵，在这山道两端建立哨岗",
+   "pos": 0.966
+  }
+ ],
+ "events": [],
+ "foreshadow": [
+  {
+   "quote": "陆兴汉收回目光，眼前的硝烟尚未散尽，北门方向又传来了急促的号角声。那是敌军主力发起的反扑。",
+   "note": "敌军反扑",
+   "pos": 0.946
+  }
+ ]
+}

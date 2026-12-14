@@ -1,0 +1,114 @@
+{
+ "v": 1,
+ "n": 310,
+ "fp": "cf49fc511f10",
+ "at": "2026-12-14 15:54",
+ "model": "gemini/gemini-3.5-flash-lite",
+ "dropped": 0,
+ "total": 12,
+ "time": [
+  {
+   "quote": "贞观二十三年八月，长安，太极殿。殿内的金砖映出人影，斜洒进来的日光里，细小的尘埃在红漆柱旁浮动。",
+   "reign": "贞观",
+   "year": 23,
+   "month": 8,
+   "now": true,
+   "pos": 0.034
+  }
+ ],
+ "people": [
+  {
+   "name": "陆兴汉",
+   "present": true,
+   "status": "活",
+   "title": "长史",
+   "title_change": "无",
+   "quote": "陆兴汉站在文武百官末尾，身上那件紫色官服是临行前赐的，领口有些紧。",
+   "pos": 0.052
+  },
+  {
+   "name": "李治",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "新帝李治即位三月，朝堂氛围紧绷，权力的更迭在公文往来中悄然博弈。",
+   "pos": 0.043
+  },
+  {
+   "name": "郑景隆",
+   "present": true,
+   "status": "活",
+   "title": "兵部侍郎",
+   "title_change": "无",
+   "quote": "在他前方不远处，兵部侍郎郑景隆微微垂着眼睑，那双养尊处优的手交叠在腹部。",
+   "pos": 0.076
+  },
+  {
+   "name": "王大人",
+   "present": true,
+   "status": "活",
+   "title": "御史中丞",
+   "title_change": "无",
+   "quote": "御史中丞王大人跨步而出，在案几上用力拍击。",
+   "pos": 0.197
+  },
+  {
+   "name": "牛黑子",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "牛黑子抱着蓝皮账本蹲在台阶下，见陆兴汉出来赶紧迎上去。",
+   "pos": 0.616
+  },
+  {
+   "name": "薛仁贵",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "薛仁贵不知何时走了过去，眉头紧锁。",
+   "pos": 0.641
+  },
+  {
+   "name": "崔砚",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "崔砚正整理着从西市传回的字条。见陆兴汉回来，他急声喊道。",
+   "pos": 0.754
+  },
+  {
+   "name": "老秦头",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "老秦头一瘸一拐冲进院子，手里拎着泥水糊满的包裹。",
+   "pos": 0.88
+  }
+ ],
+ "troops": [],
+ "events": [],
+ "foreshadow": [
+  {
+   "quote": "微臣估算，至九月中旬，国库现银缺口将达到一十三万四千五百贯。",
+   "note": "九月中旬国库缺口",
+   "pos": 0.167
+  },
+  {
+   "name": "",
+   "quote": "若差额巨大，或者根本没有缺口，微臣愿上缴扶桑都督府三年内所有贸易课税，共计白银三万两、金钱二十万贯归于内帑，自请削去官职！",
+   "note": "一月赌约与三万两白银",
+   "pos": 0.498
+  },
+  {
+   "name": "",
+   "quote": "我要让陆兴汉算准这笔钱，更要让陛下看清楚，一个比皇帝还了解国库的人，是留不得的。",
+   "note": "郑景隆图谋除掉陆兴汉",
+   "pos": 0.745
+  }
+ ]
+}

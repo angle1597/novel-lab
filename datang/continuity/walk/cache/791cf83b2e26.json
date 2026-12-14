@@ -1,0 +1,75 @@
+{
+ "v": 1,
+ "n": 66,
+ "fp": "791cf83b2e26",
+ "at": "2026-12-14 15:54",
+ "model": "gemini/gemini-3.5-flash-lite",
+ "dropped": 0,
+ "total": 7,
+ "time": [
+  {
+   "quote": "贞观二十年二月，地道袭扰一次。损兵十五人，耗盐三百斤，生石灰两担。",
+   "reign": "贞观",
+   "year": 20,
+   "month": 2,
+   "now": true,
+   "pos": 0.935
+  }
+ ],
+ "people": [
+  {
+   "name": "陆兴汉",
+   "present": true,
+   "status": "活",
+   "title": "都尉",
+   "title_change": "无",
+   "quote": "陆兴汉正单膝跪在血泊里，陌刀的刀尖还滴着新鲜的红血。",
+   "pos": 0.046
+  },
+  {
+   "name": "老秦头",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "老秦头推着那辆特制的两轮独轮车，跌跌撞撞地冲到塌陷的地道口。",
+   "pos": 0.023
+  },
+  {
+   "name": "崔砚",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "崔砚此时整个人抖得像筛糠，怀里死死抱着那个蓝皮账本，脸白得像刷了层石灰。",
+   "pos": 0.097
+  },
+  {
+   "name": "牛黑子",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "牛黑子兴奋地大喊一声，他挥舞着沉重的砍刀，在冰墙上狠狠劈了一记。",
+   "pos": 0.298
+  },
+  {
+   "name": "裴蘅",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "裴蘅带着几名女医官，顶着凛冽的风雪，肩扛背负地走进了营地。",
+   "pos": 0.639
+  }
+ ],
+ "troops": [],
+ "events": [],
+ "foreshadow": [
+  {
+   "quote": "这些死士不过是先遣队，正主还在后头。",
+   "note": "高句丽后续还有进攻",
+   "pos": 0.961
+  }
+ ]
+}

@@ -1,0 +1,80 @@
+{
+ "v": 1,
+ "n": 143,
+ "fp": "72232c389d09",
+ "at": "2026-12-14 15:54",
+ "model": "gemini#2/gemini-3.5-flash-lite",
+ "dropped": 0,
+ "total": 8,
+ "time": [
+  {
+   "quote": "第四批运粮船在腊月十四日靠岸。",
+   "reign": "",
+   "year": 0,
+   "month": 12,
+   "now": true,
+   "pos": 0.369
+  }
+ ],
+ "people": [
+  {
+   "name": "刘仁轨",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "刘仁轨将一份揉皱的文书递给陆兴汉，眉头锁得死紧。",
+   "pos": 0.009
+  },
+  {
+   "name": "陆兴汉",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "陆兴汉正蹲在案几旁，面前铺着那本靛蓝粗布封皮的蓝皮账本。",
+   "pos": 0.032
+  },
+  {
+   "name": "崔砚",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "他让崔砚把这封信原样封好，贴上封泥。",
+   "pos": 0.456
+  },
+  {
+   "name": "赵德",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "那文书叫赵德，是水军里一个不起眼的记录员，平时话不多，总是低着头在账册上写写画画。",
+   "pos": 0.41
+  },
+  {
+   "name": "牛黑子",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "陆兴汉带着牛黑子和几名白衣队精锐，像幽灵一样伏在渠边。",
+   "pos": 0.551
+  }
+ ],
+ "troops": [],
+ "events": [],
+ "foreshadow": [
+  {
+   "quote": "一旦账目对不上，郑景隆就可以在长安大肆宣扬，称陆兴汉在海东贪墨军需，将大唐的血汗钱私吞，从而逼迫朝廷削减其权力，甚至将其撤职。",
+   "note": "郑景隆将利用账目做局弹劾陆兴汉",
+   "pos": 0.749
+  },
+  {
+   "quote": "水路得洗干净，因为我们要去的地方，比平壤远得多。",
+   "note": "陆兴汉准备向更远的地方进发",
+   "pos": 1.0
+  }
+ ]
+}

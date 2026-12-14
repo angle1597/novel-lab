@@ -1,0 +1,76 @@
+{
+ "v": 1,
+ "n": 302,
+ "fp": "6aebfe924021",
+ "at": "2026-12-14 15:54",
+ "model": "gemini#2/gemini-3.5-flash-lite",
+ "dropped": 0,
+ "total": 8,
+ "time": [],
+ "people": [
+  {
+   "name": "郑景隆",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "郑景隆重新站回了太极殿上。",
+   "pos": 0.016
+  },
+  {
+   "name": "陆兴汉",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "陆兴汉站在大殿中央，怀里紧紧抱着那本包着靛蓝粗布的账册。",
+   "pos": 0.049
+  },
+  {
+   "name": "李治",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "李治坐在龙椅上，眉头微蹙，目光在账册和郑景隆之间来回移动。",
+   "pos": 0.11
+  },
+  {
+   "name": "郑元寿",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "郑氏族长郑元寿此时正坐在家中书房，面对着几名族中长老。",
+   "pos": 0.432
+  },
+  {
+   "name": "莫贺",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "当他踏入白衣营大门的那一刻，莫贺正带着几个士兵在训练场上挥汗如雨。",
+   "pos": 0.887
+  }
+ ],
+ "troops": [],
+ "events": [],
+ "foreshadow": [
+  {
+   "quote": "立刻通知在兵部的所有眼线，在审计结果出炉前，必须彻底切断陆兴汉与底层司员的一切联系。",
+   "note": "郑氏切断陆与底层联系",
+   "pos": 0.501
+  },
+  {
+   "quote": "他必须在下一次早朝之前，找到能够让李治无法忽视的铁证。这种铁证不能是数字，不能是单据，必须是活生生的、无法抵赖的人证。",
+   "note": "陆兴汉打算寻找人证",
+   "pos": 0.856
+  },
+  {
+   "quote": "准备一下，今晚我们要去见一个人。",
+   "note": "陆兴汉今晚有抓捕行动",
+   "pos": 0.904
+  }
+ ]
+}

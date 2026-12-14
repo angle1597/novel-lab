@@ -1,0 +1,71 @@
+{
+ "v": 1,
+ "n": 162,
+ "fp": "5f0df2473c84",
+ "at": "2026-12-14 15:54",
+ "model": "gemini/gemini-3.5-flash-lite",
+ "dropped": 0,
+ "total": 7,
+ "time": [
+  {
+   "quote": "平壤的初春总带着股子散不去的潮气。",
+   "reign": "唐",
+   "year": 0,
+   "month": 0,
+   "now": true,
+   "pos": 0.005
+  }
+ ],
+ "people": [
+  {
+   "name": "陆兴汉",
+   "present": true,
+   "status": "活",
+   "title": "长史",
+   "title_change": "无",
+   "quote": "陆兴汉把手拢在袖子里，指尖被炭火熏得发红，却压不住那股子从脚底板往上窜的寒意。",
+   "pos": 0.025
+  },
+  {
+   "name": "崔砚",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "崔砚的声音有点发颤，手里攥着半截削尖的炭条，指尖上沾满了黑色的碳灰。",
+   "pos": 0.066
+  },
+  {
+   "name": "陆承业",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "陆承业风尘仆仆地走了进来，身上的甲胄上还挂着没干透的泥点子，额头上渗着细密的汗珠。",
+   "pos": 0.269
+  },
+  {
+   "name": "张三",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "没过多久，一个穿着灰布短褐、满脸横肉的汉子被带进了门。",
+   "pos": 0.564
+  }
+ ],
+ "troops": [],
+ "events": [],
+ "foreshadow": [
+  {
+   "quote": "要是还不听，就扣他们的屯田额度。",
+   "note": "对降户采取扣额度手段",
+   "pos": 0.954
+  },
+  {
+   "quote": "陆兴汉正对着那本蓝皮账本，在空白处写字。屋里，炭条在纸面上划过的声音依旧清晰。陆兴汉盯着那行字，脑海里却在想下一季度的铁矿采购计划。",
+   "note": "谋划下季度铁矿采购",
+   "pos": 0.979
+  }
+ ]
+}

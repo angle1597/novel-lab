@@ -1,0 +1,75 @@
+{
+ "v": 1,
+ "n": 90,
+ "fp": "d9b3893e0520",
+ "at": "2026-12-14 15:55",
+ "model": "gemini/gemini-3.1-flash-lite",
+ "dropped": 0,
+ "total": 7,
+ "time": [
+  {
+   "quote": "贞观二十年五月，乌骨城郊。",
+   "reign": "贞观",
+   "year": 20,
+   "month": 5,
+   "now": true,
+   "pos": 0.004
+  }
+ ],
+ "people": [
+  {
+   "name": "陆兴汉",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "陆兴汉坐在灯下，盘算着明天该怎么跟刘仁轨交待这批损耗。",
+   "pos": 0.046
+  },
+  {
+   "name": "崔砚",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "崔砚缩在帐角，手里攥着半截快要熄灭的蜡烛，声音在打颤。",
+   "pos": 0.095
+  },
+  {
+   "name": "阿史那莫贺",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "阿史那莫贺的声音从侧后方的草坡上传来。",
+   "pos": 0.222
+  },
+  {
+   "name": "薛仁贵",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "薛仁贵率领的白衣先锋营就在东南方的营寨待命",
+   "pos": 0.317
+  }
+ ],
+ "troops": [
+  {
+   "commander": "阿史那莫贺",
+   "count": 200,
+   "scope": "分队",
+   "reason": "无",
+   "quote": "这位突厥骑兵队长正策马在营寨边缘巡逻，此刻正带着他那两百名精锐",
+   "pos": 0.232
+  }
+ ],
+ "events": [],
+ "foreshadow": [
+  {
+   "quote": "去应付接下来的乌骨城攻坚战。",
+   "note": "后续将进行乌骨城攻坚战",
+   "pos": 0.978
+  }
+ ]
+}

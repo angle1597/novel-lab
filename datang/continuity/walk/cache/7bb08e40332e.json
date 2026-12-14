@@ -1,0 +1,66 @@
+{
+ "v": 1,
+ "n": 117,
+ "fp": "7bb08e40332e",
+ "at": "2026-12-14 15:55",
+ "model": "gemini/gemini-3.1-flash-lite",
+ "dropped": 0,
+ "total": 6,
+ "time": [
+  {
+   "quote": "随着号角声的传遍，大军在晨曦中迅速响应。",
+   "reign": "贞观",
+   "year": 19,
+   "month": 0,
+   "now": true,
+   "pos": 0.916
+  }
+ ],
+ "people": [
+  {
+   "name": "陆兴汉",
+   "present": true,
+   "status": "活",
+   "title": "陆都尉",
+   "title_change": "无",
+   "quote": "陆兴汉骑在马上，在经过老秦头身边时，轻轻地拍了拍他的肩膀。",
+   "pos": 0.944
+  },
+  {
+   "name": "老秦头",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "老秦头穿着一件洗得发白的旧军袍，拄着拐杖，站在营门边看着这些巨兽远去。",
+   "pos": 0.936
+  },
+  {
+   "name": "薛仁贵",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "薛仁贵也站直了身体，白甲在火光中闪烁，跟着陆兴汉一同行礼。",
+   "pos": 0.696
+  }
+ ],
+ "troops": [
+  {
+   "commander": "陆兴汉",
+   "count": 12,
+   "scope": "分队",
+   "reason": "无",
+   "quote": "这十二架配重投石机是南下平壤的命根子。",
+   "pos": 0.13
+  }
+ ],
+ "events": [],
+ "foreshadow": [
+  {
+   "quote": "报！都尉！三号火药仓的封泥裂了，有两箱颗粒药在漏粉！",
+   "note": "火药罐可能存在隐患",
+   "pos": 1.0
+  }
+ ]
+}

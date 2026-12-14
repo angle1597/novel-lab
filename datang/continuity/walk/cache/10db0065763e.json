@@ -1,0 +1,57 @@
+{
+ "v": 1,
+ "n": 165,
+ "fp": "10db0065763e",
+ "at": "2026-12-14 15:54",
+ "model": "gemini/gemini-3.5-flash-lite",
+ "dropped": 0,
+ "total": 5,
+ "time": [],
+ "people": [
+  {
+   "name": "金春秋",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "金春秋穿着一身簇新的紫袍，端着酒樽往上首位置凑，脸上挂着不动声色的笑意。",
+   "pos": 0.033
+  },
+  {
+   "name": "金庾信",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "他身后，金庾信手按刀柄，目光死死盯着陆兴汉这一桌。",
+   "pos": 0.042
+  },
+  {
+   "name": "陆兴汉",
+   "present": true,
+   "status": "活",
+   "title": "子安长史",
+   "title_change": "无",
+   "quote": "陆兴汉没动，他解开腰间系带，抽出一截黑乎乎的木棍。",
+   "pos": 0.051
+  },
+  {
+   "name": "崔砚",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "崔砚坐在末席，手里那截炭条停在纸上，墨黑的一点越洇越大。",
+   "pos": 0.886
+  }
+ ],
+ "troops": [],
+ "events": [],
+ "foreshadow": [
+  {
+   "quote": "屯田署明年开春就下种。",
+   "note": "明年开春屯田署将下种",
+   "pos": 0.962
+  }
+ ]
+}

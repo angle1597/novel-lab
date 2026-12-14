@@ -1,0 +1,102 @@
+{
+ "v": 1,
+ "n": 265,
+ "fp": "db784db405c8",
+ "at": "2026-12-14 15:54",
+ "model": "gemini/gemini-3.1-flash-lite",
+ "dropped": 0,
+ "total": 11,
+ "time": [
+  {
+   "quote": "在这个贞观二十三年的正月深夜，大唐东征的最后一局棋",
+   "reign": "贞观",
+   "year": 23,
+   "month": 1,
+   "now": true,
+   "pos": 0.903
+  }
+ ],
+ "people": [
+  {
+   "name": "陆兴汉",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "陆兴汉勒住战马。",
+   "pos": 0.031
+  },
+  {
+   "name": "薛仁贵",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "身后的薛仁贵一抬手，三百名白衣精骑齐刷刷勒马",
+   "pos": 0.037
+  },
+  {
+   "name": "中臣镰足",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "“难波朝廷家臣中臣镰足见过大唐将军。”",
+   "pos": 0.071
+  },
+  {
+   "name": "崔砚",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "崔砚从后头骑马赶上来，从怀里掏出一块干布递过去。",
+   "pos": 0.58
+  },
+  {
+   "name": "阿史那莫贺",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "就在他迷迷糊糊即将合眼的时候，阿史那莫贺的声音在帐外响起。",
+   "pos": 0.721
+  }
+ ],
+ "troops": [
+  {
+   "commander": "陆兴汉",
+   "count": 300,
+   "scope": "分队",
+   "reason": "无",
+   "quote": "身后的薛仁贵一抬手，三百名白衣精骑齐刷刷勒马",
+   "pos": 0.037
+  },
+  {
+   "commander": "陆兴汉",
+   "count": 10000,
+   "scope": "全军",
+   "reason": "无",
+   "quote": "我身后有战舰百余艘，白衣精锐万人，颗粒火药罐两百个。",
+   "pos": 0.204
+  }
+ ],
+ "events": [],
+ "foreshadow": [
+  {
+   "quote": "原本该在五天后到的圣旨，被一股突然转向的海流和逆风推着，已经过了对马岛",
+   "note": "圣旨将提前到达",
+   "pos": 0.767
+  },
+  {
+   "quote": "中臣镰足的使团里，竟然少了一个本该在场的重要亲信。",
+   "note": "使团内部有隐患",
+   "pos": 0.946
+  },
+  {
+   "quote": "那个亲信的名字，在陆兴汉的记忆里，曾出现在郑景隆那一案的卷宗残页上。",
+   "note": "郑氏残党渗入使团",
+   "pos": 0.956
+  }
+ ]
+}

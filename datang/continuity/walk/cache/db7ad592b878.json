@@ -1,0 +1,71 @@
+{
+ "v": 1,
+ "n": 263,
+ "fp": "db7ad592b878",
+ "at": "2026-12-14 15:54",
+ "model": "gemini/gemini-3.5-flash-lite",
+ "dropped": 0,
+ "total": 7,
+ "time": [],
+ "people": [
+  {
+   "name": "崔砚",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "崔砚蹲在石头边上，手里捏着削尖的炭条，正对着蓝皮账本核算",
+   "pos": 0.072
+  },
+  {
+   "name": "陆兴汉",
+   "present": true,
+   "status": "活",
+   "title": "陆副总管",
+   "title_change": "无",
+   "quote": "陆兴汉站在石台边缘，从冻土里拔出横刀，插回鞘里",
+   "pos": 0.093
+  },
+  {
+   "name": "王宣",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "一个浑身湿透的骑卒跌跌撞撞地爬上坡顶",
+   "pos": 0.142
+  },
+  {
+   "name": "李勣",
+   "present": true,
+   "status": "活",
+   "title": "辽东道行军大总管",
+   "title_change": "无",
+   "quote": "遮风的帘子被掀开，李勣穿着一身寻常的羊皮大氅走进来",
+   "pos": 0.618
+  }
+ ],
+ "troops": [
+  {
+   "commander": "陆兴汉",
+   "count": 3000,
+   "scope": "全军",
+   "reason": "补充",
+   "quote": "大总管，请给我三千精骑和所有的颗粒火药罐",
+   "pos": 0.824
+  }
+ ],
+ "events": [],
+ "foreshadow": [
+  {
+   "quote": "快则七日，慢则十日，撤军的诏书就会送到难波湾。",
+   "note": "长安撤军诏书将至",
+   "pos": 0.488
+  },
+  {
+   "quote": "只要你在两天内打不下来，后方的粮道又被朝廷的旨意卡住",
+   "note": "五日内必须攻克难波",
+   "pos": 0.803
+  }
+ ]
+}

@@ -1,0 +1,48 @@
+{
+ "v": 1,
+ "n": 231,
+ "fp": "20d8a039be0f",
+ "at": "2026-12-14 15:55",
+ "model": "gemini#2/gemini-3.5-flash-lite",
+ "dropped": 0,
+ "total": 4,
+ "time": [
+  {
+   "quote": "那一页记录着贞观十九年，大唐从安市城撤军时的后勤补给点分布。",
+   "reign": "贞观",
+   "year": 19,
+   "month": 0,
+   "now": false,
+   "pos": 0.488
+  }
+ ],
+ "people": [
+  {
+   "name": "陆兴汉",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "陆兴汉跪在案几旁，额头沁出一层薄汗。",
+   "pos": 0.09
+  },
+  {
+   "name": "李世民",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "李世民披着一件玄色狐裘，半靠在胡床上。",
+   "pos": 0.04
+  }
+ ],
+ "troops": [],
+ "events": [],
+ "foreshadow": [
+  {
+   "quote": "登州造船场遭遇突发海啸，郑侍郎派去接收水师的官吏被大浪卷走，三艘在建的大型战舰断裂，断口处发现全是涂了生漆的朽木！",
+   "note": "登州造船厂突发海啸毁战舰",
+   "pos": 0.674
+  }
+ ]
+}

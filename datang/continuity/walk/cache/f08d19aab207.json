@@ -1,0 +1,85 @@
+{
+ "v": 1,
+ "n": 237,
+ "fp": "f08d19aab207",
+ "at": "2026-12-14 15:55",
+ "model": "gemini#2/gemini-3.5-flash-lite",
+ "dropped": 0,
+ "total": 9,
+ "time": [
+  {
+   "quote": "贞观二十二年十月，阴雨连绵的长安城，笼罩在一股湿冷的霉气里。",
+   "reign": "贞观",
+   "year": 22,
+   "month": 10,
+   "now": true,
+   "pos": 0.009
+  }
+ ],
+ "people": [
+  {
+   "name": "赵三",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "负责抓捕的差役领头叫赵三，这人在御史台干了十年，最擅长从死人堆里抠证据",
+   "pos": 0.036
+  },
+  {
+   "name": "郑府管家",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "郑府的管家还没来得及阻拦，就被两名差役按在了泥地里。",
+   "pos": 0.072
+  },
+  {
+   "name": "郑家家主",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "郑家家主身穿一件紫袍，手里提着一楠木拐杖，缓步走了出来。",
+   "pos": 0.168
+  },
+  {
+   "name": "郑景隆",
+   "present": true,
+   "status": "活",
+   "title": "兵部侍郎",
+   "title_change": "无",
+   "quote": "郑景隆从后院转出来时，正好看到赵三从袋子里抓出一把海米",
+   "pos": 0.36
+  },
+  {
+   "name": "陆兴汉",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "陆兴汉站在街角的阴影里，压低了斗笠。",
+   "pos": 0.422
+  }
+ ],
+ "troops": [],
+ "events": [],
+ "foreshadow": [
+  {
+   "quote": "井底被挖通了侧室，专门存放那些经由汴仓转运出来的违禁物资。",
+   "note": "枯井下藏违禁物资",
+   "pos": 0.301
+  },
+  {
+   "quote": "书房暗格的木纹里，还藏着一本没来得及烧掉的往来信笺！",
+   "note": "暗格藏往来信笺",
+   "pos": 0.778
+  },
+  {
+   "quote": "关于对马海域三艘艨艟失踪的消息。陆兴汉看着马匹远去，低头死死盯着海报上的“失踪”二字。",
+   "note": "对马海域艨艟失踪",
+   "pos": 1.0
+  }
+ ]
+}

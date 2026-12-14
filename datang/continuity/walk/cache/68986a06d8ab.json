@@ -1,0 +1,62 @@
+{
+ "v": 1,
+ "n": 234,
+ "fp": "68986a06d8ab",
+ "at": "2026-12-14 15:55",
+ "model": "gemini#2/gemini-3.5-flash-lite",
+ "dropped": 1,
+ "total": 7,
+ "time": [],
+ "people": [
+  {
+   "name": "陆兴汉",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "“哟，这不是刚从皇城里出来的陆将军吗？”",
+   "pos": 0.196
+  },
+  {
+   "name": "牛黑子",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "牛黑子跟得紧，那张并州汉子特有的阔脸在夜色里显得阴沉。",
+   "pos": 0.058
+  },
+  {
+   "name": "老秦头",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "老秦头骑着一头老驴，慢悠悠地跟在后头。",
+   "pos": 0.063
+  },
+  {
+   "name": "郑元则",
+   "present": true,
+   "status": "活",
+   "title": "",
+   "title_change": "无",
+   "quote": "郑家的大郎，郑元则。",
+   "pos": 0.702
+  }
+ ],
+ "troops": [],
+ "events": [],
+ "foreshadow": [
+  {
+   "quote": "“郑家在汴仓藏的那万把石粮食，今晚开始，就该发霉了。”",
+   "note": "夜袭汴仓烧粮",
+   "pos": 0.938
+  },
+  {
+   "quote": "“我要在这场演武之前，把郑家的根，一根一根地刨出来。”",
+   "note": "决战前扳倒郑家",
+   "pos": 0.969
+  }
+ ]
+}
