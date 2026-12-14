@@ -78,7 +78,7 @@ def window(text, idxs, pad=3):
 # ---------- 候选（多模型 SEARCH/REPLACE） ----------
 def gen_prompt(n, issue, snippet, chars, retry_note):
     lim = int(chars * MAX_RATIO)
-    return f"""你是番茄男频历史文《大唐：陛下别撤军，臣能打到扶桑》的精修编辑，用“手术刀”改第{n}章：只改出问题的那一两句，别的一个字不动。
+    return f"""你是番茄男频历史文《大唐：李二别撤军，我能打到扶桑》的精修编辑，用“手术刀”改第{n}章：只改出问题的那一两句，别的一个字不动。
 【问题】{issue.get('type', '')}：{str(issue.get('desc', ''))[:900]}
 【改法提示】{str(issue.get('how', ''))[:200] or '最小改动解决问题'}
 【相关原文（节选，段落原样）】

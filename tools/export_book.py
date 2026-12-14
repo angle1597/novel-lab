@@ -12,7 +12,7 @@ import argparse, json, os, re, sys
 HERE = os.path.dirname(os.path.abspath(__file__)); REPO = os.path.dirname(HERE)
 sys.path.insert(0, HERE)
 import chapfmt, relayout
-TITLES = {"datang": "大唐：陛下别撤军，臣能打到扶桑", "wuye": "诡异小区升级版"}
+TITLES = {"datang": "大唐：李二别撤军，我能打到扶桑", "wuye": "诡异小区升级版"}
 LAST = 320
 BAD = []
 CJK = r"[\u3000-\u303f\u4e00-\u9fff\uff00-\uffef“”‘’…]"
