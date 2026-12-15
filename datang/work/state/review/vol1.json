@@ -920,24 +920,25 @@
   "index": 86
  },
  "3": {
-  "score": 9,
-  "chars_before": 3487,
+  "score": 10,
+  "chars_before": 3494,
   "issues": [
    {
-    "type": "3",
-    "desc": "正文中出现一句完全无关且不合逻辑的AI幻觉文字：'这是后营送来的第三块生水晶。' 该句出现在陆兴汉计算九月十八日天数与牛黑子讨论马肉干的对话之间，与剧情、细纲及前后文毫无关联。",
-    "how": "直接删除该句。"
+    "type": "总编工单",
+    "desc": "【追加·Hark12-15：前五章精修（全书检查线索，先核原文，属实才改，最小改动，不改章题，不动无关正文）】问题:数字：31+20=51与“五十人的队伍”矛盾。",
+    "how": "必须照工单落实（该加的段落要真加进正文），其余正文不动"
    }
   ],
   "fixed": true,
-  "at": "2026-12-15 06:57",
+  "at": "2026-12-15 10:25",
   "surgical": {
-   "fixed": 0,
-   "failed": 1,
-   "patches": []
+   "fixed": 1,
+   "failed": 0,
+   "patches": [
+    "work/review/patches/003-1215-104001.diff"
+   ]
   },
-  "whole_rewrite": true,
-  "chars_after": 3494,
+  "chars_after": 3495,
   "deai": null,
   "qc_ok": true,
   "qc_left": "",
