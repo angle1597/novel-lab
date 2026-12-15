@@ -62,7 +62,6 @@
   }
  },
  "hb_sha": {
-  "b1d12ba282ae5a56ef3454545bb2aa7d9c883cfd": true,
   "f0e4a5cef41d42d3b5fa1b2a089645cb7c6ea885": true,
   "c345625cb03744dd9b7cc91b2fcac92202a3a5cf": true,
   "8d47976193c0fe6453efbc2923bbefc66eeb5c27": true,
@@ -121,19 +120,17 @@
   "dd46d4cab9df31d9678f3d97b29fde3fd0d52a45": true,
   "8f072ba08b400a59cb36607b8e6ced9a632071a9": true,
   "e7dd526bbe37ee3c14d78993c625c237f026e671": true,
-  "63628cac548f62dab538331fe04dfe3301c6deeb": true
+  "63628cac548f62dab538331fe04dfe3301c6deeb": true,
+  "6476d8e2327b4f60c571b4d3d86feedda3d8abb3": true
  },
- "line_sig": "189043061e6a",
+ "line_sig": "670a1e6552ec",
  "autofix_day": "2026-12-16",
  "prod": {
-  "val": "1151|119",
-  "since": 1797375020.8222659,
+  "val": "1157|116",
+  "since": 1797376042.14441,
   "alerted": 0
  },
  "spin_seen": [
-  150879428272,
-  150879428292,
-  150879429001,
   150884656219,
   150884657456,
   150884657833,
@@ -430,7 +427,10 @@
   152861743277,
   152861743321,
   152861743396,
-  152861743264
+  152861743264,
+  152989815377,
+  152989818201,
+  152861743612
  ],
  "spin_alerted": {
   "datang-main": "“评委都不可用”"
