@@ -486,26 +486,25 @@
  },
  "20": {
   "score": 9,
-  "chars_before": 3141,
+  "chars_before": 3182,
   "issues": [
    {
-    "type": "冷读者终审",
-    "desc": "冷读者终审：“目标”引文不在正文里（按缺项算）\n【补目标】本章缺能落到原句的“目标”，按细纲补一处具体场面\n【番茄适配·一般】“他没应声，抓起一把昨夜从栅栏缝里漏进来的枯草。” → 开头环境描写略显压抑，缺乏爽点预告。；改法：在开头增加一两句对主角未来改变历史的心理独白。",
-    "how": "按问题单逐条改；缺的目标/阻碍/转折/小兑现/追读钩子补成具体场面；剧情走向、人物、细纲不变"
-   },
-   {
-    "type": "details",
-    "desc": "The transition between the end of chapter 19 and the beginning of chapter 20 needs to remain tight.",
-    "how": "The current transition effectively bridges the state of the protagonist (wounded, exhausted) with the morning scene as requested by the instructions."
+    "type": "通读读者",
+    "desc": "通读读者：外部全书核查工单（只改本章；数字先在本章内自洽并与前文对齐；拼接重复保留一稿、删另一稿并缝好时间线）\n【高·外部核查】12. 第20章｜地理/史实/账目｜高｜“他带着两千精骑绕过乌骨城”截断辽泽栈道、毁“十万件棉葛”，且“即便现在开仓，也只能熬过三天”——莫离支亲弟弟绕乌骨城断粮道无史据，唐初棉未普及为军服主料、十万件与唐军人数（前文几万/十几万摇摆）不匹配，三天粮与第9章“粮秣运到底仓还剩七天亏空”、第4章后营四千石亦对不上。改法：改为虚构须自洽：冬衣改麻葛絮衣、件数与人数对齐、存粮天数给一张总账。",
+    "how": "只改本章这几句，让它和前文对上；剧情走向不变"
    }
   ],
   "fixed": true,
-  "at": "2026-12-10 03:56",
-  "chars_after": 3185,
+  "at": "2026-12-15 22:20",
+  "surgical": {
+   "fixed": 1,
+   "failed": 0,
+   "patches": [
+    "work/review/patches/020-1215-222634.diff"
+   ]
+  },
+  "chars_after": 3189,
   "deai": null,
-  "qc_fixed": [
-   "逐段修1段"
-  ],
   "qc_ok": true,
   "qc_left": "",
   "index": 91
