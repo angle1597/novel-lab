@@ -108,11 +108,13 @@
     "why": "申请换族后 3 小时没人做"
    },
    "292": {
-    "stage": "alt_requested",
+    "stage": "released",
     "at": 1797344384.378534,
     "kind": "repair",
     "vol": 8,
-    "prefer": "groq,zai,modelscope"
+    "prefer": "groq,zai,modelscope",
+    "released_at": "2026-12-15 22:50",
+    "why": "换族重写仍未过：复核后质检仍未过：输出门：正文混入英文REPLACE、SEARCH（删掉，只留小说正文）"
    }
   },
   "wuye": {
@@ -1077,5 +1079,5 @@
   152361159616,
   152361159633
  ],
- "updated_bj": "2026-12-15 22:19"
+ "updated_bj": "2026-12-15 22:50"
 }
