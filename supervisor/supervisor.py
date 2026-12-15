@@ -61,7 +61,12 @@ def vol_of(vols, n):
 
 def read_json_line(path):
     s = open(path, encoding="utf-8").read().strip()
-    return json.loads(s.splitlines()[-1]) if s else {}
+    if not s:
+        return {}
+    try:
+        return json.loads(s)
+    except json.JSONDecodeError:
+        return json.loads(s.splitlines()[-1])
 
 
 def facts_datang():
