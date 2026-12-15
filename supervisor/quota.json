@@ -95,14 +95,6 @@
   "wf": "datang-main.yml",
   "run": 49596167007
  },
- "groq/qwen/qwen3.8-27b": {
-  "until": 1797373334,
-  "why": "groq 日额度/余额",
-  "seen_bj": "2026-12-16 05:22",
-  "until_bj": "2026-12-16 06:22",
-  "wf": "datang-main.yml",
-  "run": 49633652210
- },
  "gemini/gemini-flash-lite-latest": {
   "until": 1797408299,
   "why": "Gemini 日额度用完，熔到北京16:00重置",
