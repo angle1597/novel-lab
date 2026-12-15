@@ -105,7 +105,11 @@ def review_one(n, k, st, sp, rp, light=False, rq=0, reason=""):
         if cr: issues = [{"type": "冷读者终审", "desc": reason[reason.find("冷读者终审："):].split("｜原队列：", 1)[0][:2600], "how": "按问题单逐条改；缺的目标/阻碍/转折/小兑现/追读钩子补成具体场面；剧情走向、人物、细纲不变"}] + issues
         rr = "通读读者：" in (reason or "")   # 2026-12-10 通读读者（tools/full_reader.py）：跨章矛盾/重复，带本章与前文原句，已文本核实
         if rr: issues = [{"type": "通读读者", "desc": reason[reason.find("通读读者："):].split("｜原队列：", 1)[0][:2400], "how": "只改本章这几句，让它和前文对上；剧情走向不变"}] + issues
-        need = rr or cr or dq or on or cn or bool(li) or rv.get("verdict") != "ok" or int(rv.get("score") or 0) < 8
+        # 2026-12-15 总编工单：用户/Hark 追加的“【追加…】”段过去不认前缀、或被 2400 字截断，模型根本没看到，质检一过就把工单删了（第1、163章吞单）。
+        # 现在单独抽出来放最前面，必须落实；没落实（正文没被采用）不许删工单。
+        ed_txt = "\n".join(re.findall(r"【追加[^】]*】[\s\S]*?(?=【追加|$)", reason or ""))[:3000]
+        if ed_txt: issues = [{"type": "总编工单", "desc": ed_txt, "how": "必须照工单落实（该加的段落要真加进正文），其余正文不动"}] + issues
+        need = bool(ed_txt) or rr or cr or dq or on or cn or bool(li) or rv.get("verdict") != "ok" or int(rv.get("score") or 0) < 8
         rec = {"score": rv.get("score"), "chars_before": chars, "issues": issues, "fixed": False, "at": ops.now()}
         if need:
             # 2026-12-10 手术刀修稿：原创性待修仍整章换写法；其余问题先逐句修（硬检的字数/排版交给后面的 extend/compress/qc_repair），
@@ -153,7 +157,12 @@ def review_one(n, k, st, sp, rp, light=False, rq=0, reason=""):
         if t3 != cur and (ok3 or len(probs3) < len(core.qc(cur, n)[1])): wr(core.ch_path(n), t3); rec["qc_fixed"] = did3
         rp_n = f"{cfg.STATE}/repair/{n:03d}.json"
         cs = ops.ch_state(n); cs.update({"check_ok": ok3, "final": ok3, "index": idx3, "chars": core.count_chars(rd(core.ch_path(n)))}); ops.save_ch_state(n, cs)
-        if ok3:
+        if ed_txt and not rec.get("fixed"):
+            # 总编工单没落实：保留原工单（含追加段），记 watchdog，等 Hark 亲笔
+            wr(rp_n, json.dumps({"n": n, "reason": reason, "at": ops.now(), "rq": rq, "ed_unfixed": True}, ensure_ascii=False) + "\n")
+            open(N("../watchdog/alerts.md") if os.path.exists(N("../watchdog")) else N("work/logs/ed_unfixed.log"), "a", encoding="utf-8").write(f"- {ops.now()} datang 第{n}章 总编工单未落实（修稿未采用），工单保留待 Hark 亲笔\n")
+            log(f"第{n}章 总编工单未落实，工单保留")
+        elif ok3:
             if os.path.exists(N(rp_n)): os.remove(N(rp_n))
         else:
             wr(rp_n, json.dumps({"n": n, "reason": "复核后质检仍未过：" + "；".join(probs3), "at": ops.now(), "rq": rq}, ensure_ascii=False) + "\n")
