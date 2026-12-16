@@ -28,6 +28,24 @@ O = _ascii_key("OPENROUTER_API_KEY", O); MS = _ascii_key("MODELSCOPE_API_KEY", M
 # 封禁期内整家不进链，免得每次调用白撞、评委白等；过期自动恢复。
 import time as _t
 if MS and _t.time() < 1797501840: MS = None   # 2026-12-17 18:04 CST
+# 2026-12-16：魔搭每日调用上限（12-10 封禁时承诺“解封后控量”）。GitHub 每个 job 的 /tmp 不互通，所以按“本 job 当天”计数：
+# 同一 job 内多进程共享 /tmp/datang_ms_count.json；到上限后本 job 当天不再调魔搭（熔到北京时间次日 0 点），避免再把账号刷到封禁。
+MS_CAP = int(os.getenv("MS_JOB_CAP", "15"))
+MSCOUNT = "/tmp/datang_ms_count.json"
+def _ms_take():
+    day = (datetime.datetime.utcnow() + datetime.timedelta(hours=8)).strftime("%Y-%m-%d")
+    try: d = json.load(open(MSCOUNT))
+    except Exception: d = {}
+    if d.get("day") != day: d = {"day": day, "n": 0}
+    if int(d.get("n", 0)) >= MS_CAP: return False
+    d["n"] = int(d.get("n", 0)) + 1
+    try: json.dump(d, open(MSCOUNT, "w"))
+    except OSError: pass
+    return True
+def _ms_reset_secs():
+    now = datetime.datetime.utcnow() + datetime.timedelta(hours=8)
+    nxt = (now + datetime.timedelta(days=1)).replace(hour=0, minute=1, second=0, microsecond=0)
+    return (nxt - now).total_seconds()
 # 2026-12-08：Hugging Face Inference Providers 实测要预付费额度（账号 billingMode=prepaid），不接入。
 # OpenRouter 只用 id 以 “:free” 结尾的模型，_call 里再硬校验一次，绝不走付费模型。
 SUPQ = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "supervisor", "quota.json")
@@ -209,6 +227,8 @@ def generate(prompt, role="draft", json_mode=False, deadline=None, tag="", keep=
         for prov, m, gname, gkey in [(p, m, g, k) for p, m in chain for g, k in (_gorder() if p == "gemini" else [(p, None)])]:
             key = f"{gname}/{m}"
             if key in _load(): continue
+            if prov == "modelscope" and not _ms_take():
+                _trip(key, _ms_reset_secs(), f"魔搭本 job 调用上限 {MS_CAP} 次"); continue
             if time.time() > deadline: raise LLMUnavailable("到 deadline")
             tried += 1
             try:
