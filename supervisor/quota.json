@@ -1,20 +1,4 @@
 {
- "groq/openai/gpt-oss-120b": {
-  "until": 1797416747,
-  "why": "groq 日额度/余额",
-  "seen_bj": "2026-12-16 17:25",
-  "until_bj": "2026-12-16 18:25",
-  "wf": "datang-main.yml",
-  "run": 49752014991
- },
- "groq/qwen/qwen3.8-27b": {
-  "until": 1797416747,
-  "why": "groq 日额度/余额",
-  "seen_bj": "2026-12-16 17:25",
-  "until_bj": "2026-12-16 18:25",
-  "wf": "datang-main.yml",
-  "run": 49752014991
- },
  "gemini/gemini-omni-1.2-flash": {
   "until": 1797494699,
   "why": "Gemini 日额度用完，熔到北京16:00重置",
