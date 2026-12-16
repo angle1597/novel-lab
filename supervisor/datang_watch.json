@@ -123,11 +123,11 @@
   "66d5a97ab6d8b71fcd09d9a0fd594a270182b7b3": true,
   "04adf0c900219be8f173cd3faf045d3ca9dcd32a": true
  },
- "line_sig": "91c15fd93a89",
+ "line_sig": "78cb86c565e7",
  "autofix_day": "2026-12-16",
  "prod": {
-  "val": "1269|104",
-  "since": 1797415225.6985245,
+  "val": "1276|104",
+  "since": 1797416245.6495728,
   "alerted": 0
  },
  "spin_seen": [
