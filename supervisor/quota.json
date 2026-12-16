@@ -30,13 +30,5 @@
   "until_bj": "2026-12-17 16:04",
   "wf": "datang-main.yml",
   "run": 49752014991
- },
- "groq/qwen/qwen3.8-27b": {
-  "until": 1797448442,
-  "why": "groq 日额度/余额",
-  "seen_bj": "2026-12-17 02:14",
-  "until_bj": "2026-12-17 03:14",
-  "wf": "datang-main.yml",
-  "run": 49852547855
  }
 }
