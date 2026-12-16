@@ -4,6 +4,7 @@ on:
   workflow_dispatch:
     inputs:
       book: {description: "书目录", default: "datang"}
+concurrency: {group: aux-lane, cancel-in-progress: false}   # 12-16 用户：本仓库只占4路
 jobs:
   scan:
     runs-on: ubuntu-latest

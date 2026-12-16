@@ -15,7 +15,7 @@ on:
       fresh: {description: "1=忽略断点重做计划", default: "0"}
 permissions:
   contents: write
-concurrency: {group: outline-revise, cancel-in-progress: false}
+concurrency: {group: aux-lane, cancel-in-progress: false}   # 12-16 用户：本仓库只占4路（datang 2 + watchdog 1 + 辅助 1）
 env:
   GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
   GEMINI_API_KEY_2: ${{ secrets.GEMINI_API_KEY_2 }}
@@ -60,8 +60,9 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 200
     strategy:
+      max-parallel: 1   # 12-16 限4路
       fail-fast: false
-      max-parallel: 7
+      max-parallel: 1   # 12-16 限4路
       matrix:
         t: ${{ fromJSON(needs.prep.outputs.targets) }}
     steps:

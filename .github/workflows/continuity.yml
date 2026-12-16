@@ -8,13 +8,13 @@ on:
     - cron: "20 * * * *"
   workflow_dispatch:
     inputs:
-      books: {description: "哪几本，JSON 数组", default: '["datang","wuye"]'}
+      books: {description: "哪几本，JSON 数组", default: '["datang"]'}
       range: {description: "强制检查的章号范围，如 1-80；留空=上次检查后的新章", default: ""}
       minutes: {description: "每本书最多跑几分钟", default: "50"}
       full: {description: "true=忽略缓存全部重抽", default: "false"}
 permissions:
   contents: write
-concurrency: {group: continuity, cancel-in-progress: false}
+concurrency: {group: aux-lane, cancel-in-progress: false}   # 12-16 用户：本仓库只占4路（datang 2 + watchdog 1 + 辅助 1）
 env:
   GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
   GEMINI_API_KEY_2: ${{ secrets.GEMINI_API_KEY_2 }}
@@ -27,9 +27,10 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 200
     strategy:
+      max-parallel: 1   # 12-16 限4路
       fail-fast: false
       matrix:
-        book: ${{ fromJSON(github.event.inputs.books || '["datang","wuye"]') }}
+        book: ${{ fromJSON(github.event.inputs.books || '["datang"]') }}
     steps:
       - uses: actions/checkout@v4
       - run: git config user.name hark-bot && git config user.email hark-bot@users.noreply.github.com

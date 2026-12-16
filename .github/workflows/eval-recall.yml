@@ -8,7 +8,7 @@ on:
       only: {description: "score=只重算分不调模型", default: ""}
 permissions:
   contents: write
-concurrency: {group: eval-recall, cancel-in-progress: false}
+concurrency: {group: aux-lane, cancel-in-progress: false}   # 12-16 用户：本仓库只占4路（datang 2 + watchdog 1 + 辅助 1）
 env:
   GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
   GEMINI_API_KEY_2: ${{ secrets.GEMINI_API_KEY_2 }}

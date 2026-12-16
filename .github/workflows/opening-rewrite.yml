@@ -11,7 +11,7 @@ on:
       minutes: {description: "每本最多几分钟", default: "40"}
 permissions:
   contents: write
-concurrency: {group: opening-rewrite, cancel-in-progress: false}
+concurrency: {group: aux-lane, cancel-in-progress: false}   # 12-16 用户：本仓库只占4路（datang 2 + watchdog 1 + 辅助 1）
 env:
   GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
   GEMINI_API_KEY_2: ${{ secrets.GEMINI_API_KEY_2 }}
@@ -24,6 +24,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 60
     strategy:
+      max-parallel: 1   # 12-16 限4路
       fail-fast: false
       matrix: {book: [wuye, datang]}
     steps:

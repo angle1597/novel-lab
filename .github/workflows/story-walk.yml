@@ -15,12 +15,10 @@ on:
       adjudicate_max: {description: "本次最多裁决几条", default: "250"}
       chain: {description: "eval 达标自动接 full；full 送修后自动循环", default: "true"}
       prefer: {description: "LLM_PREFER 换模型族（空=默认链；监工按失败原因填）", default: ""}
-  schedule:
-    - cron: "17 * * * *"
 permissions:
   contents: write
   actions: write
-concurrency: {group: story-walk, cancel-in-progress: false}
+concurrency: {group: aux-lane, cancel-in-progress: false}   # 12-16 用户：本仓库只占4路（datang 2 + watchdog 1 + 辅助 1）
 env:
   GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
   GEMINI_API_KEY_2: ${{ secrets.GEMINI_API_KEY_2 }}
@@ -64,6 +62,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 170
     strategy:
+      max-parallel: 1   # 12-16 限4路
       fail-fast: false
       matrix:
         shard: [0, 1, 2, 3, 4, 5, 6, 7]

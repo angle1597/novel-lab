@@ -9,6 +9,7 @@ env:
   GEMINI_API_KEY_2: ${{ secrets.GEMINI_API_KEY_2 }}
   ZAI_API_KEY: ${{ secrets.ZAI_API_KEY }}
   GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+concurrency: {group: aux-lane, cancel-in-progress: false}   # 12-16 用户：本仓库只占4路
 jobs:
   trial:
     runs-on: ubuntu-latest
