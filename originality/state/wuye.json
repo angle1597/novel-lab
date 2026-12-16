@@ -1,6 +1,6 @@
 {
 "book": "wuye",
-"time": "2026-12-15 23:05 CST",
+"time": "2026-12-16 17:19 CST",
 "text": {
 "1": {
 "exact": [],
@@ -21490,111 +21490,65 @@
 "structure_llm": [
 {
 "group": "开篇三章正文",
-"score": 4,
-"pairs": [
-{
-"ref": "baoan",
-"ours": "物业经理沈一职务的提案，参与人数三百四十二人",
-"theirs": "业主群投票开始改写住户身份，公告栏把未读者默认同意迁出",
-"why": "都使用了“业主群投票”作为干预生存环境和规则的手段。"
-}
-],
-"dropped_pairs": 1,
-"advice": "主角身份与物业规则结合是题材套路，不算融梗。但若后续涉及“救人得权限”或“规则外溢”等核心成长线，建议修改为更具差异化的道具系统，避免与《规则小区》设定重合。",
-"model": "gemini/gemini-3.1-flash-lite-preview",
+"score": 0,
+"pairs": [],
+"dropped_pairs": 0,
+"advice": "我方作品为原创规则怪谈与物业管理设定，未抄袭竞品的情节、人物及桥段顺序，无需修改。",
+"model": "gemini/gemini-3.5-flash-lite",
 "note": ""
 },
 {
 "group": "wuye/novel/outline/vol1.md",
-"score": 4,
+"score": 0,
 "pairs": [],
-"dropped_pairs": 2,
-"advice": "避免直接照搬竞品中关于“702电话”及“保安流程作为武器”的特定表述和逻辑，应替换为您作品中独有的规则怪谈对象和具体的物业岗位权能设置。",
-"model": "gemini/gemini-3.1-flash-lite-preview",
+"dropped_pairs": 0,
+"advice": "题材虽同属规则怪谈与保安管理，但情节节点、人物关系及系统设定完全自主，无需修改。",
+"model": "gemini/gemini-3.5-flash-lite",
 "note": ""
 },
 {
 "group": "wuye/novel/outline/vol2.md",
-"score": 8,
-"pairs": [
-{
-"ref": "weiren",
-"ours": "沈一直接甩出王大妈违规倒垃圾的监控证据，当众打脸",
-"theirs": "余汤：这该死的奸商……真良心！",
-"why": "监控打脸与监察权力的行使逻辑相似。"
-},
-{
-"ref": "baoan",
-"ours": "沈一决定拒绝特权，并拟定针对绿地违建的清理通知以解决根源。",
-"theirs": "周临想活下去，就必须把没人当回事的保安流程变成武器：登记、拍照、核验、打点、调监控",
-"why": "核心爽点都是将物业琐事转化为处理规则怪谈的手段。"
-},
-{
-"ref": "baoan",
-"ours": "王大妈发来一条威胁信息：“明天早上九点，物业办公室，不见不散！”",
-"theirs": "公告栏把未读者默认同意迁出。",
-"why": "利用行政手段（公告/强制）压制业主对抗。"
-}
-],
-"dropped_pairs": 1,
-"advice": "主角能力过于依赖“盖章通知”，建议弱化行政文书的比重，增加物理层面的探索与代价，避免陷入纯粹的流程化叙事。",
-"model": "gemini/gemini-3.1-flash-lite-preview",
+"score": 0,
+"pairs": [],
+"dropped_pairs": 0,
+"advice": "当前我方作品（规则怪谈类夜班保安/物业管理方向）属于常见题材，但情节展开、通知规则编号（R015至R018）、主角沈一的应对方式与所给竞品无字面逐字抄袭或直接融梗，保持了独立的大纲推进和文风。",
+"model": "gemini/gemini-3.5-flash-lite",
 "note": ""
 },
 {
 "group": "wuye/novel/outline/vol3.md",
-"score": 3,
-"pairs": [
-{
-"ref": "baoan",
-"ours": "沈一用两台手机同时对比，一台显示正常的投票界面，另一台被印章墨水擦拭过的屏幕上赫然浮现出一行行漆黑的死人签名。",
-"theirs": "702 的电话从门内门外同时响起，电梯只停“不属于活人”的楼层，业主群投票开始改写住户身份",
-"why": "利用双重逻辑冲突（手机对比/内外电话）揭露规则异常，表现手法有相似性。"
-},
-{
-"ref": "weiren",
-"ours": "陈建国带着几名面色阴沉的“业主代表”堵在大堂门口，挥舞着一张盖有假章的授权书，声称要根据所谓决议强行接管大堂门锁的管理权。",
-"theirs": "地狱恶魔：朋友，你比我更清楚里面是什么人，要不这样，放我进去，我保证不杀任何一个好人",
-"why": "两者均涉及反派利用特定身份/规则（授权书/恶魔交易）试图入侵主角守卫的区域（大堂/小区）。"
-}
-],
+"score": 0,
+"pairs": [],
 "dropped_pairs": 0,
-"advice": "虽题材同为规则怪谈且含业主纠纷，但核心机制不同。改写建议：强化主角的会计师属性，将投票对垒简化为账目审计，避免过分描写“业主群投票”的桥段，重点放在物理规则实体化（如印章本身）上以突出差异。",
-"model": "gemini/gemini-3.1-flash-lite-preview",
+"advice": "作品属于原创网文，未发现对参考竞品（【weiren】、【baoan】、【tuiyan】、【jiaren】、【mingbi】）的具体桥段、句子进行逐字抄袭或直接融梗，可保持当前创作。",
+"model": "gemini/gemini-3.5-flash-lite",
 "note": ""
 },
 {
 "group": "wuye/novel/outline/vol4.md",
-"score": 2,
+"score": 0,
 "pairs": [],
-"dropped_pairs": 2,
-"advice": "避免出现‘物业/保安’这种职业设定的高度重合，增加独特的规则媒介或异能表现形式，避免与同类作品使用相似的地理单位名称。",
-"model": "gemini/gemini-3.1-flash-lite-preview",
+"dropped_pairs": 0,
+"advice": "当前我方作品片段为原创的物业行政规则流，虽然同属规则怪谈题材，但具体的人物设定、行政通知道具、收费与逻辑冲突等核心桥段与竞品均不相同，无需修改。",
+"model": "gemini/gemini-3.5-flash-lite",
 "note": ""
 },
 {
 "group": "wuye/novel/outline/vol5.md",
-"score": 2,
-"pairs": [
-{
-"ref": "weiren",
-"ours": "沈一拿着物业登记表，当着广告牌的面将其正式列为“违章违建”，广告牌发出玻璃碎裂般的哀鸣。",
-"theirs": "小余啊，这一万块钱你先拿着，凌晨3点的时候，我有个大客户要来，它生了病，看上去不太正常，不过绝不是伪人。",
-"why": "通过物业管理权处理诡异实体（如违反规则或非法进入）的情节逻辑略有相似。"
-}
-],
+"score": 0,
+"pairs": [],
 "dropped_pairs": 0,
-"advice": "我方作品核心在于“规则收缴”与“物业管理权”的经营逻辑，重点在于强化沈一与黑太阳的对立，避免使用类似的“开门请求”桥段，将核心差异化侧重于经营属性而非单纯的放行逻辑。",
-"model": "gemini/gemini-3.1-flash-lite-preview",
+"advice": "当前我方作品片段主要围绕物业管理、规则发布与资产清算展开，与参考竞品的网文套路存在差异，未发现明显融梗行为，请继续保持原创性。",
+"model": "gemini/gemini-3.5-flash-lite",
 "note": ""
 },
 {
 "group": "wuye/novel/outline/vol6.md",
-"score": 1,
+"score": 0,
 "pairs": [],
 "dropped_pairs": 0,
-"advice": "维持“规则管理与行政审计”的职业差异化。目前作品的核心逻辑是“规则的立法与执法”，与竞品中“保安的生存与巡逻”有本质区别，应继续强化这种“管理逻辑”而非“生存逻辑”。",
-"model": "gemini/gemma-4-26b-a4b-it",
+"advice": "我方作品核心为物业规则、阳寿抵押与执笔人对抗，属于原创情节节点，无明显融梗，保持现有创新度即可。",
+"model": "gemini/gemini-3.5-flash-lite",
 "note": ""
 },
 {
@@ -21602,8 +21556,8 @@
 "score": 0,
 "pairs": [],
 "dropped_pairs": 0,
-"advice": "我方作品为原创规则怪谈与末世物业管理题材，虽然含有“保安”、“规则通知”、“群聊异变”等网文常见类型元素，但具体的情节节点、人物设置（如沈一的执笔人设定、物业管理体系）与所提供的竞品完全不同，不存在融梗。",
-"model": "gemini#2/gemini-3.5-flash-lite",
+"advice": "当前我方作品片段为原创的规则怪谈与物业管理都市怪谈题材，在情节节点、人物设置及桥段顺序上均未发现对竞品的抄袭或融梗，保持独立设定与叙事节奏即可。",
+"model": "gemini/gemini-3.5-flash-lite",
 "note": ""
 },
 {
@@ -21611,8 +21565,8 @@
 "score": 0,
 "pairs": [],
 "dropped_pairs": 0,
-"advice": "作品属于原创的规则怪谈与物业管理流融合题材，文风和情节设定独立，无需修改。",
-"model": "gemini#2/gemini-3.5-flash-lite",
+"advice": "我方内容为原创规则怪谈与行政流都市怪谈，暂未发现与竞品产生核心字词重合或融梗，保持现有设定即可。",
+"model": "gemini/gemini-3.5-flash-lite",
 "note": ""
 }
 ],
