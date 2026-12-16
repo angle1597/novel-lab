@@ -1188,13 +1188,33 @@
  },
  "280": {
   "score": 9,
-  "chars_before": 3056,
-  "issues": [],
-  "fixed": false,
-  "at": "2026-12-16 17:48",
-  "qc_fixed": [
-   "整章按问题单改"
+  "chars_before": 3026,
+  "issues": [
+   {
+    "type": "连贯性·通顺",
+    "desc": "重复啰嗦：抽查段C开始后，整个谈判场景与前文高度重复（本章通顺分2）",
+    "quote": "金春秋站在案前，手指划过羊皮地图的山脉纹路",
+    "how": "删除抽查段C中重复的谈判对话"
+   },
+   {
+    "type": "连贯性·通顺",
+    "desc": "前后句不接：前文刚写完两人达成协议签字，此处突然改为对方背约（本章通顺分2）",
+    "quote": "金春秋既已背约，难波港外的三千护卫便是屠刀",
+    "how": "统一谈判结果，删除矛盾情节"
+   }
   ],
+  "fixed": true,
+  "at": "2026-12-16 23:06",
+  "surgical": {
+   "fixed": 1,
+   "failed": 1,
+   "patches": [
+    "work/review/patches/280-1216-232524.diff"
+   ]
+  },
+  "chars_after": 3036,
+  "deai": null,
+  "continuity": "已按连贯性问题单修",
   "qc_ok": true,
   "qc_left": "",
   "index": 94
