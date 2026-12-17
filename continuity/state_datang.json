@@ -14503,29 +14503,33 @@
 "at": "2026-12-16 01:26"
 },
 "174": {
-"fp": "9f1c606cbf74",
+"fp": "d78031d5670a",
 "v": 4,
 "ext": {
-"rejected": 1,
+"rejected": 0,
 "deaths": [],
 "injuries": [],
 "posts": [],
 "actors": [
 {
+"name": "陆兴汉",
+"quote": "“让金庾信在十里坡候着，别让他直接进大营。”"
+},
+{
 "name": "崔砚",
-"quote": "长史，新罗那边的人到了。"
+"quote": "“长史，新罗那边的人到了。”"
 },
 {
 "name": "金庾信",
-"quote": "大唐将军，老夫金庾信。"
+"quote": "“大唐将军，老夫金庾信。”"
 },
 {
 "name": "薛仁贵",
-"quote": "属下只要半个时辰，让百济人看见这桥，腿肚子就得转筋。"
+"quote": "“属下只要半个时辰，让百济人看见这桥，腿肚子就得转筋。”"
 },
 {
 "name": "牛黑子",
-"quote": "这帮百济人，倒是防着咱们下饺子呢。"
+"quote": "“这帮百济人，倒是防着咱们下饺子呢。”"
 }
 ],
 "events": [],
@@ -14534,7 +14538,7 @@
 "forces": [
 {
 "name": "金庾信",
-"count": "300",
+"count": "三百",
 "unit": "人",
 "quote": "三百人一列，有的甲胄松松垮垮，有的没穿护心镜。"
 }
@@ -14546,7 +14550,7 @@
 "where": "汉水"
 },
 {
-"name": "崔砚",
+"name": "薛仁贵",
 "where": "汉水"
 },
 {
@@ -14554,7 +14558,7 @@
 "where": "汉水"
 },
 {
-"name": "薛仁贵",
+"name": "崔砚",
 "where": "汉水"
 },
 {
@@ -14566,9 +14570,9 @@
 "score": 10,
 "issues": []
 },
-"model": "gemini/gemini-flash-lite-latest"
+"model": "gemini#2/gemini-3.5-flash-lite"
 },
-"at": "2026-12-09 20:32"
+"at": "2026-12-17 18:01"
 },
 "179": {
 "fp": "a2baf693cdba",
@@ -21890,14 +21894,6 @@
 },
 "runs": [
 {
-"at": "2026-12-15 18:29",
-"extracted": 9,
-"failed": 0,
-"issues": 40,
-"pending_confirm": 0,
-"unavailable": null
-},
-{
 "at": "2026-12-15 19:23",
 "extracted": 4,
 "failed": 0,
@@ -22268,6 +22264,14 @@
 {
 "at": "2026-12-17 17:23",
 "extracted": 4,
+"failed": 0,
+"issues": 37,
+"pending_confirm": 0,
+"unavailable": null
+},
+{
+"at": "2026-12-17 18:01",
+"extracted": 1,
 "failed": 0,
 "issues": 37,
 "pending_confirm": 0,
@@ -24994,12 +24998,9 @@
 ]
 },
 "last_check": {
-"at": "2026-12-17 17:23",
+"at": "2026-12-17 18:01",
 "checked": [
-115,
-280,
-116,
-173
+174
 ],
 "failed": [],
 "upto": 320
