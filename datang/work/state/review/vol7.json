@@ -1209,18 +1209,19 @@
     "how": "删除其中一句"
    }
   ],
-  "fixed": false,
-  "at": "2026-12-17 08:40",
+  "fixed": true,
+  "at": "2026-12-17 13:05",
   "surgical": {
    "fixed": 2,
    "failed": 1,
    "patches": [
-    "work/review/patches/280-1217-085000.diff",
-    "work/review/patches/280-1217-085755.diff"
+    "work/review/patches/280-1217-131726.diff",
+    "work/review/patches/280-1217-132531.diff"
    ]
   },
-  "whole_rewrite": true,
-  "continuity": "连贯性修稿未采用",
+  "chars_after": 3139,
+  "deai": null,
+  "continuity": "已按连贯性问题单修",
   "qc_ok": true,
   "qc_left": "",
   "index": 92
