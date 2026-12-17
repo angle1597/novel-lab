@@ -1200,7 +1200,7 @@
   "index": 94
  },
  "117": {
-  "score": 10,
+  "score": 7,
   "chars_before": 3538,
   "issues": [
    {
@@ -1232,22 +1232,42 @@
     "desc": "病句：“敲歪火候”搭配不当。（本章通顺分8）",
     "quote": "那年轻学徒被骂得满头大汗，握着铁锤的手抖了一下，敲歪了火候。",
     "how": "改‘敲歪了卡榫’更顺。"
+   },
+   {
+    "type": "4",
+    "desc": "正文末尾出现疑似草稿残留的孤立句子：'投石机转轴比旧转轴粗一圈。'，该句与上下文完全脱节，严重破坏阅读流畅度。",
+    "how": "直接删除此行。"
+   },
+   {
+    "type": "1",
+    "desc": "章尾结构臃肿，稀释了核心情绪。在完成‘承诺养老’的感人高潮后，又插入了大量关于百分比、生还率的算账心理活动，导致本章目标情绪（传承与深情）被冰冷的数字计算打断，且与前文陆兴汉的计算习惯重复。",
+    "how": "精简承诺养老后的算账过程。建议在行礼完成、老秦头重新敲锤后，迅速过渡到陆兴汉回帐篷，用一两句话带过对生还率的考量，直接衔接‘火药仓漏粉’的紧急报信，使之成为118章殉爆的快节奏钩子。"
+   },
+   {
+    "type": "6",
+    "desc": "细节衔接生硬。文中‘陆都尉说这叫平衡。’这一句缺乏引导词或对话语境，像碎片化笔记而非小说正文。",
+    "how": "改为：‘老秦头指了指杠杆的支点，粗声说道：陆都尉说这叫平衡。’"
    }
   ],
-  "fixed": false,
-  "at": "2026-12-18 02:11",
+  "fixed": true,
+  "at": "2026-12-18 06:06",
   "surgical": {
-   "fixed": 4,
+   "fixed": 7,
    "failed": 1,
    "patches": [
-    "work/review/patches/117-1218-021905.diff",
-    "work/review/patches/117-1218-022849.diff",
-    "work/review/patches/117-1218-024233.diff",
-    "work/review/patches/117-1218-030203.diff"
+    "work/review/patches/117-1218-061133.diff",
+    "work/review/patches/117-1218-062204.diff",
+    "work/review/patches/117-1218-062818.diff",
+    "work/review/patches/117-1218-063224.diff",
+    "work/review/patches/117-1218-064035.diff",
+    "work/review/patches/117-1218-064345.diff",
+    "work/review/patches/117-1218-065434.diff"
    ]
   },
   "whole_rewrite": true,
-  "continuity": "连贯性修稿未采用",
+  "chars_after": 3768,
+  "deai": null,
+  "continuity": "已按连贯性问题单修",
   "qc_ok": true,
   "qc_left": "",
   "index": 94
