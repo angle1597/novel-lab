@@ -32,83 +32,67 @@
   "run": 49993289988
  },
  "modelscope/ZhipuAI/GLM-5.2": {
-  "until": 1797528588,
+  "until": 1797532569,
   "why": "魔搭余额/日额度用完，整家熔 1 小时",
-  "seen_bj": "2026-12-18 00:29",
-  "until_bj": "2026-12-18 01:29",
+  "seen_bj": "2026-12-18 01:36",
+  "until_bj": "2026-12-18 02:36",
   "wf": "continuity.yml",
-  "run": 50101034899
+  "run": 50115704715
  },
  "modelscope/deepseek-ai/DeepSeek-V4-Pro-0813": {
-  "until": 1797528588,
+  "until": 1797532569,
   "why": "魔搭余额/日额度用完，整家熔 1 小时",
-  "seen_bj": "2026-12-18 00:29",
-  "until_bj": "2026-12-18 01:29",
+  "seen_bj": "2026-12-18 01:36",
+  "until_bj": "2026-12-18 02:36",
   "wf": "continuity.yml",
-  "run": 50101034899
+  "run": 50115704715
  },
  "modelscope/Qwen/Qwen3.5-397B-A17B": {
-  "until": 1797528588,
+  "until": 1797532569,
   "why": "魔搭余额/日额度用完，整家熔 1 小时",
-  "seen_bj": "2026-12-18 00:29",
-  "until_bj": "2026-12-18 01:29",
+  "seen_bj": "2026-12-18 01:36",
+  "until_bj": "2026-12-18 02:36",
   "wf": "continuity.yml",
-  "run": 50101034899
+  "run": 50115704715
  },
  "modelscope/deepseek-ai/DeepSeek-V4.1-Flash-1017": {
-  "until": 1797528588,
+  "until": 1797532569,
   "why": "魔搭余额/日额度用完，整家熔 1 小时",
-  "seen_bj": "2026-12-18 00:29",
-  "until_bj": "2026-12-18 01:29",
+  "seen_bj": "2026-12-18 01:36",
+  "until_bj": "2026-12-18 02:36",
   "wf": "continuity.yml",
-  "run": 50101034899
+  "run": 50115704715
  },
  "modelscope/Qwen/Qwen3.5-122B-A10B": {
-  "until": 1797528588,
+  "until": 1797532569,
   "why": "魔搭余额/日额度用完，整家熔 1 小时",
-  "seen_bj": "2026-12-18 00:29",
-  "until_bj": "2026-12-18 01:29",
+  "seen_bj": "2026-12-18 01:36",
+  "until_bj": "2026-12-18 02:36",
   "wf": "continuity.yml",
-  "run": 50101034899
+  "run": 50115704715
  },
  "modelscope/Qwen/Qwen3.8-27B": {
-  "until": 1797528588,
+  "until": 1797532569,
   "why": "魔搭余额/日额度用完，整家熔 1 小时",
-  "seen_bj": "2026-12-18 00:29",
-  "until_bj": "2026-12-18 01:29",
+  "seen_bj": "2026-12-18 01:36",
+  "until_bj": "2026-12-18 02:36",
   "wf": "continuity.yml",
-  "run": 50101034899
+  "run": 50115704715
  },
  "modelscope/Qwen/Qwen3.8-Flash-Next": {
-  "until": 1797528588,
+  "until": 1797532569,
   "why": "魔搭余额/日额度用完，整家熔 1 小时",
-  "seen_bj": "2026-12-18 00:29",
-  "until_bj": "2026-12-18 01:29",
+  "seen_bj": "2026-12-18 01:36",
+  "until_bj": "2026-12-18 02:36",
   "wf": "continuity.yml",
-  "run": 50101034899
+  "run": 50115704715
  },
  "modelscope/Qwen/Qwen3.5-35B-A3B": {
-  "until": 1797528588,
+  "until": 1797532569,
   "why": "魔搭余额/日额度用完，整家熔 1 小时",
-  "seen_bj": "2026-12-18 00:29",
-  "until_bj": "2026-12-18 01:29",
+  "seen_bj": "2026-12-18 01:36",
+  "until_bj": "2026-12-18 02:36",
   "wf": "continuity.yml",
-  "run": 50101034899
- },
- "groq/openai/gpt-oss-120b": {
-  "until": 1797528581,
-  "why": "groq 日额度/余额",
-  "seen_bj": "2026-12-18 00:29",
-  "until_bj": "2026-12-18 01:29",
-  "wf": "datang-main.yml",
-  "run": 50065352325
- },
- "groq/qwen/qwen3.8-27b": {
-  "until": 1797528678,
-  "why": "groq 日额度/余额",
-  "seen_bj": "2026-12-18 00:31",
-  "until_bj": "2026-12-18 01:31",
-  "wf": "datang-main.yml",
-  "run": 50065352325
+  "run": 50115704715
  }
 }
