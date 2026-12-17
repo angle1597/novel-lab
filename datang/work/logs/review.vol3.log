@@ -612,3 +612,24 @@
 【高·外部核查】第116章｜“够十万人填四十五天
 [12-17 16:40:46] 模型 rv116_j0 → gemini#2/gemini-3.5-flash-lite finish=STOP
 [12-17 17:12:12] 第116章 评分10 字数3205→3242 已修；通读读者：外部全书核查工单（只改本章；数字先在本章内自洽并与前文对齐；拼接重复保
+[12-17 18:34:50] ===== 待修队列 第117章 第1次（完整复核）：通读读者：外部全书核查工单（只改本章；数字先在本章内自洽并与前文对齐；拼接重复保留一稿、删另一稿并缝好时间线）
+【高·外部核查】第116–119章｜“全军拔营！
+[12-17 18:42:23] 模型 rv117_j0 → modelscope/Qwen/Qwen3.8-27B finish=stop
+[12-17 19:30:42] 模型 rv117_edit0 → gemini#2/gemini-3.5-flash-lite finish=STOP
+[12-17 19:30:42] 第117章 手术刀未修成 1 条，整章重写并标记
+[12-17 19:30:42] 第117章 质检第1轮未过：['叙述第一人称', '输出门：对白缺少全角引号“”（人物说出口的话必须用“”括起来）', '对白：引号外出现第一/二人称27句（如：卡榫偏了一分，甩出去的火药罐子就能把你自家人｜陆都尉的账本里给你们留足了上好的焦炭，你们要），多半是漏了引号的对白，补上全角“”']
+[12-17 19:30:43] 模型 rq117_p0_0_j0 → gemini#2/gemini-3.5-flash-lite finish=STOP
+[12-17 19:30:44] 模型 rq117_qt0_0_j0 → gemini/gemini-3.5-flash-lite finish=STOP
+[12-17 19:30:47] 模型 rq117_qt0_12_j0 → gemini#2/gemini-3.1-flash-lite finish=STOP
+[12-17 19:30:48] 模型 rq117_qt0_24_j0 → gemini#2/gemini-3.1-flash-lite finish=STOP
+[12-17 19:30:57] 模型 rq117_qt0_36_j0 → gemini#2/gemini-3.1-flash-lite finish=STOP
+[12-17 19:32:00] 模型 rq117_qt0_48_j0 → gemini#2/gemma-4-31b-it finish=STOP
+[12-17 19:34:51] 模型 rq117_qt0_60_j0 → gemini/gemma-4-26b-a4b-it finish=STOP
+[12-17 19:35:59] 模型 rq117_qt0_72_j0 → gemini#2/gemma-4-31b-it finish=STOP
+[12-17 19:36:59] 模型 rq117_qt0_84_j0 → gemini#2/gemma-4-31b-it finish=STOP
+[12-17 19:39:13] 模型 rq117_qt0_96_j0 → gemini/gemma-4-26b-a4b-it finish=STOP
+[12-17 19:41:45] 模型 rq117_qt0_108_j0 → gemini#2/gemma-4-26b-a4b-it finish=STOP
+[12-17 19:43:19] 模型 rq117_qt0_120_j0 → gemini#2/gemma-4-31b-it finish=STOP
+[12-17 19:44:32] 模型 rq117_qt0_132_j0 → gemini#2/gemma-4-31b-it finish=STOP
+[12-17 19:44:33] 模型 rq117_qt0_144_j0 → groq/openai/gpt-oss-120b finish=stop
+[12-17 19:44:33] 第117章 评分5 字数3801→3370 已修；通读读者：外部全书核查工单（只改本章；数字先在本章内自洽并与前文对齐；拼接重复保；字数过多：3801字，删过场与重复，压到3800以内；原句“陆校尉给您带了话”以及多处“陆都尉”与人物状态卡矛盾：陆兴汉第110章已升；原句“陆兴汉转身走出大院，夜风...回到营帐...熄灭了灯火...随着号角声的传
