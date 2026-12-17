@@ -14,5 +14,37 @@
   "until_bj": "2026-12-17 18:12",
   "wf": "datang-main.yml",
   "run": 49993289988
+ },
+ "gemini#2/gemini-omni-1.2-flash": {
+  "until": 1797581099,
+  "why": "Gemini 日额度用完，熔到北京16:00重置",
+  "seen_bj": "2026-12-17 16:53",
+  "until_bj": "2026-12-18 16:04",
+  "wf": "datang-main.yml",
+  "run": 49993289988
+ },
+ "gemini/gemini-omni-1.2-flash": {
+  "until": 1797581099,
+  "why": "Gemini 日额度用完，熔到北京16:00重置",
+  "seen_bj": "2026-12-17 16:53",
+  "until_bj": "2026-12-18 16:04",
+  "wf": "datang-main.yml",
+  "run": 49993289988
+ },
+ "gemini#2/gemini-omni-1.1-flash": {
+  "until": 1797581099,
+  "why": "Gemini 日额度用完，熔到北京16:00重置",
+  "seen_bj": "2026-12-17 16:53",
+  "until_bj": "2026-12-18 16:04",
+  "wf": "datang-main.yml",
+  "run": 49993289988
+ },
+ "gemini/gemini-omni-1.1-flash": {
+  "until": 1797581099,
+  "why": "Gemini 日额度用完，熔到北京16:00重置",
+  "seen_bj": "2026-12-17 16:53",
+  "until_bj": "2026-12-18 16:04",
+  "wf": "datang-main.yml",
+  "run": 49993289988
  }
 }
