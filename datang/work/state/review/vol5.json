@@ -391,10 +391,33 @@
  },
  "171": {
   "score": 9,
-  "chars_before": 3742,
-  "issues": [],
-  "fixed": false,
-  "at": "2026-12-10 23:11",
+  "chars_before": 3776,
+  "issues": [
+   {
+    "type": "连贯性·兵力倒退",
+    "desc": "陆兴汉第126章麾下100000人，第171章无故只剩33000人",
+    "quote": "他看着下面三千名整装待发的先锋精锐，以及后方集结的三万大军",
+    "how": "写清其余兵马去向（分兵/留守/战损），或按100000人写"
+   },
+   {
+    "type": "6",
+    "desc": "部分描写略带文学修饰词，比如'灵魂被烤焦'等，稍微偏向小说辞藻而非纯粹的史实化叙事，虽不影响逻辑，但可更克制。",
+    "how": "保持冷峻的军事叙事风格，减少过多修饰词。"
+   }
+  ],
+  "fixed": true,
+  "at": "2026-12-18 16:22",
+  "surgical": {
+   "fixed": 2,
+   "failed": 0,
+   "patches": [
+    "work/review/patches/171-1218-172206.diff",
+    "work/review/patches/171-1218-172651.diff"
+   ]
+  },
+  "chars_after": 3723,
+  "deai": null,
+  "continuity": "已按连贯性问题单修",
   "qc_ok": true,
   "qc_left": "",
   "index": 97
