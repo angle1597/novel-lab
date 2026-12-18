@@ -13895,27 +13895,17 @@
 "at": "2026-12-18 12:33"
 },
 "129": {
-"fp": "2dd5072d5a62",
+"fp": "402703040f43",
 "v": 4,
 "ext": {
-"rejected": 0,
-"deaths": [
-{
-"name": "渊盖苏文",
-"how": "重伤不治身亡",
-"quote": "后半夜，渊盖苏文没再醒过来。"
-}
-],
+"rejected": 2,
+"deaths": [],
 "injuries": [],
 "posts": [],
 "actors": [
 {
 "name": "陆兴汉",
 "quote": "“距离西城缺口，两百步。”"
-},
-{
-"name": "薛仁贵",
-"quote": "薛仁贵侧身躲过。"
 },
 {
 "name": "渊盖苏文",
@@ -13929,37 +13919,44 @@
 "events": [
 {
 "key": "渊盖苏文之死",
-"type": "一次性事件",
+"type": "其他",
 "target": "渊盖苏文",
 "stage": "首次",
-"quote": "后半夜，渊盖苏文没再醒过来。"
+"quote": "后半夜，渊盖苏文未能醒来，陷入深度昏迷。"
 }
 ],
 "rules": [],
 "lifespan": [],
-"forces": [],
+"forces": [
+{
+"name": "陆兴汉",
+"count": "百余",
+"unit": "人",
+"quote": "他带着这百余号人，在漫天硝烟中一头撞进了平壤城的内城。"
+}
+],
 "first_meets": [],
 "locations": [
 {
 "name": "陆兴汉",
-"where": "平壤城内城西门箭楼下"
+"where": "内城"
 },
 {
 "name": "薛仁贵",
-"where": "平壤城内城西门箭楼下"
+"where": "内城"
 },
 {
-"name": "崔砚",
-"where": "平壤城内城西门箭楼下"
+"name": "渊盖苏文",
+"where": "北府"
 }
 ],
 "fluency": {
 "score": 10,
 "issues": []
 },
-"model": "gemini#2/gemini-flash-lite-latest"
+"model": "gemini/gemini-3.5-flash-lite"
 },
-"at": "2026-12-18 15:38"
+"at": "2026-12-18 17:25"
 },
 "134": {
 "fp": "32fffa8e58b5",
@@ -22051,14 +22048,6 @@
 },
 "runs": [
 {
-"at": "2026-12-16 21:29",
-"extracted": 1,
-"failed": 0,
-"issues": 41,
-"pending_confirm": 0,
-"unavailable": null
-},
-{
 "at": "2026-12-16 21:32",
 "extracted": 0,
 "failed": 0,
@@ -22431,6 +22420,14 @@
 "extracted": 4,
 "failed": 0,
 "issues": 38,
+"pending_confirm": 0,
+"unavailable": null
+},
+{
+"at": "2026-12-18 17:25",
+"extracted": 1,
+"failed": 0,
+"issues": 37,
 "pending_confirm": 0,
 "unavailable": null
 }
@@ -22833,10 +22830,8 @@
 },
 "渊盖苏文": {
 "last_seen": 129,
-"where": "平壤城（第63章）",
+"where": "北府（第129章）",
 "forces": "320人（第63章）",
-"died": 129,
-"how": "重伤不治身亡",
 "ledger_dead": "第129章前：死于亲信背叛与刺杀，内城防线被陆兴汉指挥的火药队撕开后崩溃"
 },
 "宣旨官": {
@@ -24244,7 +24239,7 @@
 {
 "n": 129,
 "key": "渊盖苏文之死",
-"type": "一次性事件",
+"type": "其他",
 "target": "渊盖苏文",
 "stage": "首次"
 },
@@ -25264,12 +25259,9 @@
 ]
 },
 "last_check": {
-"at": "2026-12-18 16:30",
+"at": "2026-12-18 17:25",
 "checked": [
-170,
-116,
-117,
-79
+129
 ],
 "failed": [],
 "upto": 320
