@@ -71,14 +71,6 @@
   "wf": "datang-main.yml",
   "run": 50220159476
  },
- "groq/qwen/qwen3.8-27b": {
-  "until": 1797579287,
-  "why": "groq 日额度/余额",
-  "seen_bj": "2026-12-18 14:34",
-  "until_bj": "2026-12-18 15:34",
-  "wf": "datang-main.yml",
-  "run": 50220159476
- },
  "modelscope/ZhipuAI/GLM-5.2": {
   "until": 1797579978,
   "why": "魔搭余额/日额度用完，整家熔 1 小时",
