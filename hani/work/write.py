@@ -119,38 +119,68 @@ def build_prompt(n, o, onext, cur, exp, prev_tail, P, chapter_time):
 【写作规范（硬指标全部要过）】
 {rules}
 
-【输出要求】
-1. 先写【写前卡】六行：读者体验、爽点打断、怪异细节、配角自主、反直觉选择、延迟伏笔，每行一句。
-2. 然后写一行【章名】{o['title']}
-3. 然后写【正文】，正文三千二百到三千六百字（不少于三千字），汉字数字。
-4. 一句一段：每个句号、问号、感叹号后换行另起一段；叙事段不超过五十字（长句拆成两句）；对话单独成段，一段台词不超过八十字。
-5. 全角引号“”，不用半角引号，不用破折号做旁白，不写“瞬间”“仿佛”“一丝”“不禁”“这一刻”等禁用词，不写“……：”式解释冒号。
-6. 章末停在细纲给的钩子那个具体的物、人、动作或台词上，最后一段不总结、不预告、不写“然而/殊不知/一切才刚刚开始”。
-7. 不要写章节标题以外的任何说明，不要 markdown 加粗。
+【排版说明（覆盖写作规范里“一句一段”的字面要求）】
+分段由程序按句号自动处理，你只管正常写：每段一到三句，句子用逗号串着走，情绪顶点才用短句；
+绝不要把半句话、几个字的短语单独成行（那是电报体，会被打回）；单句不超过四十五字，长了就用句号断开；
+对话单独成段，一段台词不超过七十字。数一律写汉字。
 """
 
-def fix_prompt(n, o, draft, problems, exp, P, chapter_time):
-    dead = [k for k, d in P.items() if d.get("death") is not None and d["death"] < n]
-    future = [k for k, d in P.items() if k != canon.HERO and min([x for x in (d.get("appear"), d.get("mention_from")) if x is not None] or [0]) > n]
-    short = any(p.startswith("字数") for p in problems)
-    return f"""你是《{canon.TITLE}》的作者，第{n}章初稿没过质检。按下面的问题清单改稿。
+STYLE = """写法：全角引号“”；旁白不用破折号；不写“……：”式解释冒号；不写“瞬间”“仿佛”“一丝”“不禁”“这一刻”“下意识”“不由得”“嘴角勾起”“一抹”“深吸一口气”；
+不写“不是A而是B”；每段一到三句，不把半句话单独成行，单句不超过四十五字；对话单独成段；汉字数字；不写说明文字、不用 markdown。"""
 
-【问题清单（每一条都必须改掉）】
-{chr(10).join("- " + p for p in problems)}
-
-【改稿规则】
-- 没问题的段落原样保留，只动有问题的句子{"；字数不够就在不改情节的前提下补现场细节、动作、对白和闲笔，补到三千二百字以上" if short else ""}。
-- 一句一段；叙事段不超过五十字；对话段不超过八十字；全角引号；汉字数字；不用禁用词（瞬间、仿佛、一丝、不禁、这一刻、下意识、不由得等）；旁白不用破折号和解释冒号。
-- 本章细纲：{canon.outline_text(o, n)}
-- 账本写完后应为：{fmt_ledger(exp)}；本章时间 {canon.fmt_time(chapter_time)}。
-- 不许出现的名字：{"、".join(future)}；已死只能回忆：{"、".join(dead) or "无"}。
-- 章末停在具体的物、人、动作或台词上，不总结不预告。
-
-只输出改好的完整正文，第一行写【正文】，不要写说明。
-
-【初稿】
-{draft}
+def plan_prompt(ctx, o, n):
+    return ctx + f"""
+【现在只做分场，不写正文】输出一个 JSON：
+{{"写前卡": {{"读者体验": "", "爽点打断": "", "怪异细节": "", "配角自主": "", "反直觉选择": "", "延迟伏笔": ""}},
+ "分场": [{{"场": 1, "内容": "八十到一百五十字：这一场在哪、谁、做什么、关键台词、结束在哪个动作上", "字数": 整数}}]}}
+要求：三到四场，字数合计三千三百左右（每场八百到一千二百）；细纲里的事件全部分配进去，不写下一章的事；最后一场结束在章末钩子“{o['hook']}”上。
+{"第一场必须是现代部分（四百字以内）加醒来，第三百字内出现明天交租、人头一口的冲突。" if n == 1 else ""}
 """
+
+def scene_prompt(ctx, card, scenes, i, written, n, o):
+    sc = scenes[i]; last = i == len(scenes) - 1
+    plan = "\n".join(f"第{x.get('场')}场（约{x.get('字数')}字）：{x.get('内容')}" for x in scenes)
+    return ctx + f"""
+【本章写前卡】{json.dumps(card, ensure_ascii=False)}
+【本章分场】
+{plan}
+
+【本章已写部分（接着写，不要重复这里的句子和情节）】
+{written[-2500:] if written else "（这是本章第一场）"}
+
+【现在只写第{sc.get('场')}场】{sc.get('内容')}
+这一场写 {int(sc.get('字数') or 1000)} 字左右，不少于 {max(700, int(sc.get('字数') or 1000) - 100)} 字：多写现场动作、对白、围观者反应和闲笔，别概述。
+{"这是最后一场：结尾停在章末钩子那个具体的物、人、动作或台词上，最后一段不总结、不预告、不写“然而/殊不知/一切才刚刚开始”。" if last else "这一场不要收尾、不要写到下一场的内容。"}
+{STYLE}
+只输出这一场的正文。
+"""
+
+def patch_prompt(n, items, o, exp, P, chapter_time, future, dead):
+    lines = "\n".join(f"[{k}] {p}\n    问题：{'；'.join(r)}" for k, (p, r) in items.items())
+    return f"""你在给《{canon.TITLE}》第{n}章改稿。下面是有问题的段落（方括号里是段号），逐段改掉问题，意思和情节不变，长度和原段差不多。
+{lines}
+
+约束：本章细纲——{o['events']}｜账本写完后应为：{fmt_ledger(exp)}｜本章时间 {canon.fmt_time(chapter_time)}｜不许出现的名字：{"、".join(future)}｜已死只能回忆：{"、".join(dead) or "无"}。
+{STYLE}
+叙事段改后超过五十字就拆成两三句（用句号断开）；台词超过七十字就拆成两段，中间加一个动作。
+输出 JSON：{{"改": [{{"段号": 整数, "新段": "改好的文字（可以含多句）"}}]}}，只列要改的段。"""
+
+def insert_prompt(n, before, after, need, o, card):
+    return f"""你在给《{canon.TITLE}》第{n}章补写。本章字数不够，要在下面两段之间插入一段约 {need} 字的内容：
+补现场细节、人物动作和对白、围观者分层反应、一两处闲笔（气味、冷、饿、远处有人唱歌跑调），不推进到新事件，不重复前后文的句子，前后要接得上。
+本章细纲：{o['events']}
+写前卡：{json.dumps(card, ensure_ascii=False)}
+【前文】
+{before}
+【后文】
+{after}
+{STYLE}
+只输出要插入的正文。"""
+
+def _clean(t):
+    t = re.sub(r"^```.*$", "", t, flags=re.M)
+    lines = [l for l in t.splitlines() if not re.match(r"^\s*(【[^】]*】|#|第[一二三四五六七八九十百零\d]+[章场])", l)]
+    return "\n".join(lines).strip()
 
 def parse_draft(t, o):
     card = ""
@@ -173,6 +203,35 @@ def append(path, text, header=None):
         if new and header: f.write(header)
         f.write(text)
 
+def gen_draft(ctx, o, n, tag):
+    """分场写：先要写前卡+分场（JSON），再一场一场写，拼成整章。返回 (card, body, models)。"""
+    j, m0 = llm.get_json(plan_prompt(ctx, o, n), role="draft", tag=f"{tag}plan")
+    card = j.get("写前卡") or {}; scenes = [x for x in (j.get("分场") or []) if isinstance(x, dict) and x.get("内容")]
+    if not (2 <= len(scenes) <= 6): raise RuntimeError(f"分场数不对：{len(scenes)}")
+    tot = sum(int(x.get("字数") or 0) for x in scenes)
+    if tot < 3100:   # 字数合计不够就按比例放大
+        for x in scenes: x["字数"] = int((int(x.get("字数") or 800)) * 3300 / max(tot, 1))
+    written, models = "", [m0]
+    for i in range(len(scenes)):
+        r = llm.generate(scene_prompt(ctx, card, scenes, i, written, n, o), "draft", tag=f"{tag}s{i+1}", min_len=300)
+        written += ("\n\n" if written else "") + _clean(r["text"]); models.append(r["model"])
+    return card, written, models
+
+def apply_patches(text, j):
+    ps = gates.paras(text); title = text.splitlines()[0]
+    for it in (j.get("改") or []) if isinstance(j, dict) else []:
+        try: k = int(it.get("段号"))
+        except Exception: continue
+        if 0 <= k < len(ps) and it.get("新段"): ps[k] = _clean(str(it["新段"])) or ps[k]
+    return gates.normalize(title + "\n\n" + "\n\n".join(ps))
+
+def insert_more(text, need, o, card, n, tag, pos=0.55):
+    ps = gates.paras(text); title = text.splitlines()[0]
+    k = max(3, int(len(ps) * pos))
+    r = llm.generate(insert_prompt(n, "\n".join(ps[max(0, k - 8):k]), "\n".join(ps[k:k + 5]), need + 150, o, card), "draft", tag=tag, min_len=200)
+    ps = ps[:k] + [_clean(r["text"])] + ps[k:]
+    return gates.normalize(title + "\n\n" + "\n\n".join(ps)), r["model"]
+
 def write_one(n, P, book):
     t0 = time.time()
     outs = canon.outlines()
@@ -180,6 +239,7 @@ def write_one(n, P, book):
     if not o or not o.get("detail"):
         raise SystemExit(f"第{n}章没有细纲（规划步骤应先生成）")
     cur_state = canon.ledger_current()
+    if int(cur_state["章"]) != n - 1: raise SystemExit(f"账本状态停在第{cur_state['章']}章，与要写的第{n}章不接")
     cur = cur_state["账本"]
     prev_time = canon.parse_time(cur_state["纪年"])
     ct = canon.parse_time(o["time"])
@@ -189,34 +249,53 @@ def write_one(n, P, book):
     exp = canon.expected_after(n, cur, o, book)
     prev_text = open(canon.chapter_path(n - 1), encoding="utf-8").read() if n > 1 else ""
     prev_tail = "\n".join(gates.body_lines(prev_text))[-500:] if prev_text else ""
+    dead = [k for k, d in P.items() if d.get("death") is not None and d["death"] < n]
+    future = [k for k, d in P.items() if k != canon.HERO and min([x for x in (d.get("appear"), d.get("mention_from")) if x is not None] or [0]) > n]
     log(f"第{n}章 {o['title']} 时间 {canon.fmt_time(chapter_time)} 写前账本 {fmt_ledger(cur)}")
-    attempts, history, card, body, model = 0, [], "", "", ""
-    prompt = build_prompt(n, o, outs.get(n + 1), cur, exp, prev_tail, P, chapter_time)
-    while attempts <= MAX_FIX:
-        attempts += 1
-        r = llm.generate(prompt, "draft", tag=f"ch{n}a{attempts}", min_len=1500)
-        c2, b2 = parse_draft(r["text"], o)
-        card = c2 or card; body = b2; model = r["model"]
-        text = f"# 第{n}章 {o['title']}\n\n" + body
-        text = gates.normalize(text)
+    ctx = build_prompt(n, o, outs.get(n + 1), cur, exp, prev_tail, P, chapter_time)
+    history, models = [], []
+    card, body, ms = gen_draft(ctx, o, n, f"ch{n}a1"); models += ms
+    text = gates.normalize(f"# 第{n}章 {o['title']}\n\n" + body)
+    attempt = 1
+    while True:
         fails, warns = gates.check(text, prev_text, n, o.get("title", "") + o.get("events", "") + o.get("hook", "") + o.get("cast", ""))
-        aud = {}
         if not fails:
-            af, aw, aud = audit.run(n, text, cur, exp, o, P, prev_time, chapter_time)
+            af, aw, _ = audit.run(n, text, cur, exp, o, P, prev_time, chapter_time)
             fails, warns = af, warns + aw
-        history.append({"章": n, "第几稿": attempts, "模型": model, "字数": gates.count_chars(text), "拦截": fails, "提醒": warns})
+        history.append({"章": n, "第几稿": attempt, "字数": gates.count_chars(text), "拦截": fails, "提醒": warns})
         append(os.path.join(canon.STATE, "audit_log.jsonl"), json.dumps(history[-1], ensure_ascii=False) + "\n")
-        log(f"  第{attempts}稿 {model} 字数{gates.count_chars(text)} 拦截{len(fails)}：" + " | ".join(fails)[:900])
+        log(f"  第{attempt}稿 字数{gates.count_chars(text)} 拦截{len(fails)}：" + " | ".join(fails)[:900])
         if warns: log("  提醒：" + " | ".join(warns)[:500])
         if not fails: break
-        if attempts > MAX_FIX:
-            blocked(n, f"连续 {attempts} 稿未通过。最后一稿问题：\n" + "\n".join("- " + f for f in fails) +
-                    f"\n\n最后一稿存于 hani/work/state/rejected/第{n:03d}章.md")
+        if attempt > MAX_FIX:
             os.makedirs(os.path.join(canon.STATE, "rejected"), exist_ok=True)
             open(os.path.join(canon.STATE, "rejected", f"第{n:03d}章.md"), "w", encoding="utf-8").write(text)
+            blocked(n, f"初稿加 {MAX_FIX} 次重写都未通过。最后一稿问题：\n" + "\n".join("- " + f for f in fails) +
+                    f"\n\n最后一稿存于 hani/work/state/rejected/第{n:03d}章.md")
             return False
-        prompt = fix_prompt(n, o, "\n".join(gates.body_lines(text)), fails, exp, P, chapter_time)
-    # 入库
+        attempt += 1
+        g, short, local = gates.classify(fails)
+        if g or short > 1500:
+            log(f"  整稿文风/字数问题（{'；'.join(g) or f'缺{short}字'}），整章重写")
+            card, body, ms = gen_draft(ctx + "\n【上一稿被打回的原因】" + "；".join(g or [f"字数缺{short}"]) + "。这次务必避免。", o, n, f"ch{n}a{attempt}")
+            models += ms; text = gates.normalize(f"# 第{n}章 {o['title']}\n\n" + body)
+            continue
+        if short:
+            parts = 2 if short > 700 else 1
+            for pi in range(parts):
+                text, m = insert_more(text, short // parts, o, card, n, f"ch{n}a{attempt}ins{pi}", 0.35 + 0.35 * pi if parts == 2 else 0.55); models.append(m)
+        if local:
+            loc = gates.locate(text, local, prev_text, n)
+            unloc = loc.pop(-1, [])
+            ps = gates.paras(text)
+            items = {k: (ps[k], r) for k, r in sorted(loc.items())[:40]}
+            if unloc and not items:
+                log(f"  定位不到段落的问题，整章重写：{unloc}")
+                card, body, ms = gen_draft(ctx + "\n【上一稿被打回的原因】" + "；".join(unloc) + "。这次务必避免。", o, n, f"ch{n}a{attempt}")
+                models += ms; text = gates.normalize(f"# 第{n}章 {o['title']}\n\n" + body); continue
+            if items:
+                j, m = llm.get_json(patch_prompt(n, items, o, exp, P, chapter_time, future, dead), role="draft", tag=f"ch{n}a{attempt}patch")
+                models.append(m); text = apply_patches(text, j)
     os.makedirs(canon.CH, exist_ok=True)
     open(canon.chapter_path(n), "w", encoding="utf-8").write(text)
     dead_now = [k for k, d in P.items() if d.get("death") == n]
@@ -229,12 +308,13 @@ def write_one(n, P, book):
     diff = "；".join(f"{k} {cur.get(k)}→{exp[k]}" for k in canon.STD if exp.get(k) != cur.get(k)) or "无变动"
     append(os.path.join(canon.TRACK, "账本流水.md"), f"| {n} | {canon.fmt_time(chapter_time)} | {fmt_ledger(exp)} | {diff} |\n",
            "# 账本流水（写作流水线自动维护，一章一行）\n\n| 章 | 纪年 | 写后账本 | 本章变动 |\n|---|---|---|---|\n")
-    append(os.path.join(canon.TRACK, "写前卡.md"), f"\n## 第{n}章 {o['title']}\n{card or '（模型未给写前卡）'}\n", "# 写前卡（每章写前六项）\n")
+    append(os.path.join(canon.TRACK, "写前卡.md"), f"\n## 第{n}章 {o['title']}\n" + ("\n".join(f"- {k}：{v}" for k, v in card.items()) if isinstance(card, dict) and card else "（模型未给写前卡）") + "\n", "# 写前卡（每章写前六项）\n")
     blocked_hist = [h for h in history if h["拦截"]]
+    main_model = max(set(models), key=models.count) if models else ""
     append(os.path.join(canon.STATE, "progress.md"),
-           f"| {n} | {o['title']} | {gates.count_chars(text)} | {attempts} | {model} | {secs} | {'；'.join(x for h in blocked_hist for x in h['拦截'])[:300] or '—'} |\n",
-           f"# 《{canon.TITLE}》写作进度（hani-write 自动维护）\n\n| 章 | 章名 | 字数 | 稿数 | 定稿模型 | 耗时秒 | 被拦下的问题 |\n|---|---|---|---|---|---|---|\n")
-    log(f"第{n}章入库：{gates.count_chars(text)} 字，{attempts} 稿，{secs} 秒")
+           f"| {n} | {o['title']} | {gates.count_chars(text)} | {attempt} | {main_model} | {secs} | {'；'.join(x for h in blocked_hist for x in h['拦截'])[:300] or '—'} |\n",
+           f"# 《{canon.TITLE}》写作进度（hani-write 自动维护）\n\n| 章 | 章名 | 字数 | 稿数 | 主力模型 | 耗时秒 | 被拦下的问题 |\n|---|---|---|---|---|---|---|\n")
+    log(f"第{n}章入库：{gates.count_chars(text)} 字，{attempt} 稿，{secs} 秒，模型 {models}")
     return True
 
 def main():

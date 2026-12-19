@@ -168,3 +168,62 @@ if __name__ == "__main__":
     f, w = check(t2, pv)
     print("字数", count_chars(t2)); [print("[FAIL]", x) for x in f]; [print("[WARN]", x) for x in w]
     sys.exit(1 if f else 0)
+
+GLOBAL_KEYS = ("段均", "单句成段", "连续")
+def classify(fails):
+    """把 fails 分成：global（整稿文风问题，需重写）、short（字数不足多少字，0=不缺）、local（可逐段修）。"""
+    g = [f for f in fails if f.startswith(GLOBAL_KEYS)]
+    short = 0
+    for f in fails:
+        m = re.match(r"字数 (\d+)", f)
+        if m and int(m.group(1)) < 2800: short = 3100 - int(m.group(1))
+    local = [f for f in fails if f not in g and not f.startswith("字数")]
+    return g, short, local
+
+def locate(text, fails, prev_text="", n=0):
+    """逐段定位问题：{段号: [原因]}（段号是 paras(text) 的下标）。定位不到的原因放进 key -1。"""
+    ps = paras(text); out = {}
+    def add(i, r):
+        out.setdefault(i, [])
+        if r not in out[i]: out[i].append(r)
+    joined = "\n".join(fails)
+    for i, p in enumerate(ps):
+        isd = "“" in p; nq = re.sub(r"“[^”]*”", "“”", p); narr = re.sub(r"“[^”]*”", "", p)
+        if not isd and len(p) > 50: add(i, f"叙事段 {len(p)} 字，超过五十字，拆成短句")
+        if isd and len(p) > 80: add(i, f"对话段 {len(p)} 字，超过八十字，拆两段加动作")
+        for w in BANNED:
+            if w in p and f"「{w}」" in joined: add(i, f"禁用词「{w}」换掉")
+        if "——" in narr: add(i, "旁白破折号去掉")
+        if "解释式冒号" in joined and re.search(r"[\u4e00-\u9fff]{2,10}[：:](?!“)", nq): add(i, "旁白解释式冒号改掉")
+        if "阿拉伯数字" in joined and re.search(r"[0-9]", p): add(i, "阿拉伯数字改汉字")
+        if "不是A而是B" in joined and re.search(r"不是[^，。！？\n]{1,20}[，,]?而是", narr): add(i, "“不是A而是B”句式改成直说")
+        for k, pat in REDLINE.items():
+            if f"红线：{k}" in joined and re.search(pat, p): add(i, f"红线（{k}）删改")
+        for a in ALIAS:
+            if f"别名「{a}」" in joined and a in p: add(i, f"账本数字别名「{a}」改成标准名「{ALIAS[a]}」")
+    for f in fails:
+        hit = False
+        for q in re.findall(r"「([^」]{4,})」", f) + [x for x in re.split(r"[｜]", f.split("：", 1)[-1]) if len(x) >= 8]:
+            key = q.strip("…").replace("「", "")[:12]
+            if len(key) < 4: continue
+            for i, p in enumerate(ps):
+                if key in p: add(i, f.split("：")[0] + "：" + f[:120]); hit = True
+        m = re.match(r"人物超前：(\S+) ", f)
+        if m:
+            for i, p in enumerate(ps):
+                if m.group(1) in p: add(i, f"删掉名字「{m.group(1)}」（此人还没登场），换成无名的人或已登场人物"); hit = True
+        m = re.search(r"正文写了「(.+?)」", f)
+        if m:
+            for i, p in enumerate(ps):
+                if m.group(1) in p: add(i, f"年号「{m.group(1)}」不对，改成本章时间或删去"); hit = True
+        if f.startswith("章末") or "章末" in f[:6]:
+            for i in range(max(0, len(ps) - 3), len(ps)): add(i, "章末不许总结/悬念套话，停在具体动作、台词、物或人上")
+            hit = True
+        m = re.match(r"同一说法复读 ≥12 次：(.+)", f)
+        if m:
+            for g in re.findall(r"([\u4e00-\u9fff]{4})×", m.group(1)):
+                idx = [i for i, p in enumerate(ps) if g in p][3:]
+                for i in idx[:6]: add(i, f"「{g}」用太多次，换个说法或删"); hit = True
+        if not hit and not f.startswith(GLOBAL_KEYS + ("字数",)) and not any(f.startswith(x) for x in ("叙事段", "对话段", "禁用词", "旁白破折号", "解释式冒号", "正文出现阿拉伯", "不是A而是B", "红线：", "账本数字用了别名")):
+            add(-1, f)
+    return out
