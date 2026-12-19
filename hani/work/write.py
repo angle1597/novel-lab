@@ -275,7 +275,8 @@ def write_one(n, P, book):
     text = gates.normalize(f"# 第{n}章 {o['title']}\n\n" + body)
     attempt = 1
     while True:
-        fails, warns = gates.check(text, prev_text, n, o.get("title", "") + o.get("events", "") + o.get("hook", "") + o.get("cast", ""))
+        fails, warns = gates.check(text, prev_text, n, o.get("title", "") + o.get("events", "") + o.get("hook", "") + o.get("cast", ""),
+                                   ledger_static=all(exp.get(k) == cur.get(k) for k in canon.STD))
         if not fails:
             af, aw, _ = audit.run(n, text, cur, exp, o, P, prev_time, chapter_time)
             fails, warns = af, warns + aw

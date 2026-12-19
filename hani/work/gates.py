@@ -50,12 +50,45 @@ def normalize(text):
         if "'" in l:
             parts = l.split("'"); l = parts[0]
             for i, p in enumerate(parts[1:]): l += ("‘" if i % 2 == 0 else "’") + p
+        if "‘" in l:   # 不在双引号里的单引号台词 → 双引号
+            buf, depth = "", 0
+            for ch in l:
+                if ch == "“": depth += 1
+                elif ch == "”": depth = max(0, depth - 1)
+                if depth == 0 and ch == "‘": ch = "“"
+                elif depth == 0 and ch == "’": ch = "”"
+                elif ch == "“" and False: pass
+                buf += ch
+            l = buf
         out.append(l.strip())
     t = re.sub(r"\n{2,}", "\n\n", "\n".join(out)).strip() + "\n"
+    t = dedupe(t)
     new = RL.relayout(t)
     new = one_sentence(new)
-    if not RL.verify(t, new): raise RuntimeError("relayout 自检失败（改了字），拒绝使用")
+    if not RL.verify(t, new): raise RuntimeError("relayout 自检失败（改了字），拒绝使用")   # t 已是去重后的文本
     return new
+
+def _sh(x):
+    h = re.sub(r"[^\u4e00-\u9fff]", "", x); return {h[i:i + 5] for i in range(len(h) - 4)}
+
+def dedupe(text):
+    """删掉后出现的重复句/近似重复句（≥10 汉字、5 字片段重合 ≥60%）。只删整句，不改别的字。"""
+    seen = []; out = []
+    for line in text.split("\n"):
+        if line.startswith("#") or not line.strip():
+            out.append(line); continue
+        keep = []
+        for s_ in SENT.findall(line) or [line]:
+            h = _sh(s_)
+            if len(re.sub(r"[^\u4e00-\u9fff]", "", s_)) >= 10 and h and any(len(h & g) / min(len(h), len(g)) >= 0.6 for g in seen):
+                continue
+            if h: seen.append(h)
+            keep.append(s_)
+        rest = line[len("".join(SENT.findall(line))):] if SENT.findall(line) and "".join(SENT.findall(line)) == line[:len("".join(SENT.findall(line)))] else ""
+        nl = "".join(keep) + rest if SENT.findall(line) else line
+        if nl.count("“") != nl.count("”"): nl = line   # 删句会弄坏引号时不删
+        out.append(nl)
+    return re.sub(r"\n{3,}", "\n\n", "\n".join(out))
 
 def one_sentence(text):
     """叙事段再按句末拆到一句一段（07：基本一句一段）；拆出来 ≤8 字的碎句并回前一句；含引号的段保持 relayout 的分组。只加换行，不改字。"""
@@ -77,7 +110,7 @@ def one_sentence(text):
 def paras(text):
     return body_lines(text)
 
-def check(text, prev_text="", n=0, outline_terms=""):
+def check(text, prev_text="", n=0, outline_terms="", ledger_static=False):
     fails, warns = [], []
     ps = paras(text)
     body = "\n".join(ps)
@@ -159,6 +192,9 @@ def check(text, prev_text="", n=0, outline_terms=""):
     # 同一个具体数字（十以上）全章出现超过 2 次 = 反复念账
     for num, c in collections.Counter(re.findall(r"[一二三四五六七八九两][十百千万][零一二三四五六七八九十百千万两]*", body)).items():
         if c > 2 and len(num) >= 2: fails.append(f"同一个数「{num}」出现 {c} 次（交代一次就够，别反复念）"); break
+    if ledger_static:
+        rec = re.findall(r"(?:人口|寨丁|粮储)[^，。！？“”]{0,4}[一二三四五六七八九十百千万零两]+", body)
+        if rec: fails.append(f"本章账本无变动，正文别报人口/寨丁/粮储总数（{'、'.join(rec[:3])}）")
     hero_old = "卢青禾"
     cut = 600 if n == 1 else 0
     if body[cut:].count(hero_old) > (2 if n == 1 else 1): fails.append(f"醒来后的叙述一律称“朗冲”，「{hero_old}」在醒来后出现 {body[cut:].count(hero_old)} 次")
@@ -237,6 +273,7 @@ def locate(text, fails, prev_text="", n=0):
         if "——" in narr: add(i, "旁白破折号去掉")
         if "解释式冒号" in joined and re.search(r"[\u4e00-\u9fff]{2,10}[：:](?!“)", nq): add(i, "旁白解释式冒号改掉")
         if "阿拉伯数字" in joined and re.search(r"[0-9]", p): add(i, "阿拉伯数字改汉字")
+        if "别报人口" in joined and re.search(r"(?:人口|寨丁|粮储)[^，。！？“”]{0,4}[一二三四五六七八九十百千万零两]+", p): add(i, "删掉人口/寨丁/粮储总数（本章用不着）")
         if "卢青禾" in joined and "卢青禾" in p and i > 4: add(i, "醒来后称“朗冲”，把「卢青禾」改成朗冲或他")
         for mm in re.finditer(r"同一个数「(.+?)」", joined):
             if mm.group(1) in p and sum(1 for q in ps[:i] if mm.group(1) in q) >= 1: add(i, f"「{mm.group(1)}」前面已经交代过，这里删掉数字或换成“那笔租”之类")
