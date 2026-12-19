@@ -150,7 +150,7 @@ def generate(prompt, role="draft", json_mode=False, tag="", min_len=None, avoid_
                     USAGE.append((role, key, round(time.time() - t0, 1)))
                     _err(f"[llm] ok {key} role={role} {time.time()-t0:.0f}s tag={tag}")
                     return {"text": text, "model": key, "prov": prov}
-                _err(f"[llm] 空/过短 {key} len={len((text or '').strip())} finish={finish} tag={tag}")
+                _err(f"[llm] 空/过短 {key} len={len((text or '').strip())} finish={finish} tag={tag} 开头：{(text or '')[:200]!r} 结尾：{(text or '')[-200:]!r}")
             except urllib.error.HTTPError as e:
                 body = " ".join(e.read().decode("utf-8", "ignore").split())
                 _err(f"[llm] fail {key} HTTP {e.code} tag={tag}: {body[:400]}")

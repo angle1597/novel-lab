@@ -167,6 +167,7 @@ def blocked(n, reason):
     open(BLOCKED, "w", encoding="utf-8").write(f"# BLOCKED 第{n}章（{datetime.datetime.utcnow()+datetime.timedelta(hours=8):%Y-%m-%d %H:%M} 北京）\n\n{reason}\n\n处理后删除本文件再触发 hani-write。\n")
 
 def append(path, text, header=None):
+    os.makedirs(os.path.dirname(path), exist_ok=True)
     new = not os.path.exists(path)
     with open(path, "a", encoding="utf-8") as f:
         if new and header: f.write(header)
@@ -216,6 +217,7 @@ def write_one(n, P, book):
             return False
         prompt = fix_prompt(n, o, "\n".join(gates.body_lines(text)), fails, exp, P, chapter_time)
     # 入库
+    os.makedirs(canon.CH, exist_ok=True)
     open(canon.chapter_path(n), "w", encoding="utf-8").write(text)
     dead_now = [k for k, d in P.items() if d.get("death") == n]
     got = list(cur_state.get("已得之地", []))
