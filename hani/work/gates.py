@@ -27,6 +27,7 @@ REDLINE = {
 ALIAS = {}
 for s in canon.ledger_book()["标准名"]:
     for a in s.get("禁用别名", []): ALIAS[a] = s["标准名"]
+SENT = re.compile(r"[^。！？!?…]+(?:[。！？!?]|…+)+[”’」』）)]*")
 NUMTOK = r"[0-9零〇一二两三四五六七八九十百千万]+"
 
 def body_lines(text):
@@ -48,13 +49,29 @@ def normalize(text):
         out.append(l.strip())
     t = re.sub(r"\n{2,}", "\n\n", "\n".join(out)).strip() + "\n"
     new = RL.relayout(t)
+    new = one_sentence(new)
     if not RL.verify(t, new): raise RuntimeError("relayout 自检失败（改了字），拒绝使用")
     return new
 
+def one_sentence(text):
+    """叙事段再按句末拆到一句一段（07：基本一句一段）；拆出来 ≤8 字的碎句并回前一句；含引号的段保持 relayout 的分组。只加换行，不改字。"""
+    out = []
+    for block in text.split("\n\n"):
+        b = block.strip()
+        if not b or b.startswith("#") or "“" in b or "”" in b:
+            out.append(block); continue
+        ss = [x for x in SENT.findall(b)]
+        if "".join(ss) != b.replace("\n", "") or len(ss) <= 1:
+            out.append(block); continue
+        parts = []
+        for x in ss:
+            if parts and (len(x) <= 8 or len(parts[-1]) <= 8) and len(parts[-1]) + len(x) <= 50: parts[-1] += x
+            else: parts.append(x)
+        out.append("\n\n".join(parts))
+    return "\n\n".join(out)
+
 def paras(text):
     return body_lines(text)
-
-SENT = re.compile(r"[^。！？!?…]+(?:[。！？!?]|…+)+[”’」』）)]*")
 
 def check(text, prev_text="", n=0, outline_terms=""):
     fails, warns = [], []

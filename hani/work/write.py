@@ -139,7 +139,7 @@ def plan_prompt(ctx, o, n):
 【现在只做分场，不写正文】输出一个 JSON：
 {{"写前卡": {{"读者体验": "", "爽点打断": "", "怪异细节": "", "配角自主": "", "反直觉选择": "", "延迟伏笔": ""}},
  "分场": [{{"场": 1, "内容": "八十到一百五十字：这一场在哪、谁、做什么、关键台词、结束在哪个动作上", "字数": 整数}}]}}
-要求：三到四场，字数合计三千三百左右（每场八百到一千二百）；细纲里的事件全部分配进去，不写下一章的事；最后一场结束在章末钩子“{o['hook']}”上。
+要求：三到四场，字数合计三千一百左右（每场七百到一千一百）；细纲里的事件全部分配进去，不写下一章的事；最后一场结束在章末钩子“{o['hook']}”上。
 {"第一场必须是现代部分（四百字以内）加醒来，第三百字内出现明天交租、人头一口的冲突。" if n == 1 else ""}
 """
 
@@ -215,13 +215,18 @@ def gen_draft(ctx, o, n, tag):
     """分场写：先要写前卡+分场（JSON），再一场一场写，拼成整章。返回 (card, body, models)。"""
     j, m0 = llm.get_json(plan_prompt(ctx, o, n), role="draft", tag=f"{tag}plan")
     card = j.get("写前卡") or {}; scenes = [x for x in (j.get("分场") or []) if isinstance(x, dict) and x.get("内容")]
-    if not (2 <= len(scenes) <= 6): raise RuntimeError(f"分场数不对：{len(scenes)}")
+    if len(scenes) < 2: raise RuntimeError(f"分场数不对：{len(scenes)}")
+    while len(scenes) > 4:   # 分太碎就两两合并，最多 4 场
+        k = min(range(len(scenes) - 1), key=lambda i: int(scenes[i].get("字数") or 0) + int(scenes[i + 1].get("字数") or 0))
+        a, b = scenes[k], scenes.pop(k + 1)
+        a["内容"] = f"{a['内容']}；接着：{b['内容']}"; a["字数"] = int(a.get("字数") or 0) + int(b.get("字数") or 0)
+    for i, x in enumerate(scenes): x["场"] = i + 1
     tot = sum(int(x.get("字数") or 0) for x in scenes)
-    if tot < 3100:   # 字数合计不够就按比例放大
-        for x in scenes: x["字数"] = int((int(x.get("字数") or 800)) * 3300 / max(tot, 1))
+    if not 2900 <= tot <= 3400:   # 合计按比例拉到 3100（模型实写常有 ±20% 偏差）
+        for x in scenes: x["字数"] = max(300, int((int(x.get("字数") or 800)) * 3100 / max(tot, 1)))
     written, models = "", [m0]
     for i in range(len(scenes)):
-        r = llm.generate(scene_prompt(ctx, card, scenes, i, written, n, o), "draft", tag=f"{tag}s{i+1}", min_len=300)
+        r = llm.generate(scene_prompt(ctx, card, scenes, i, written, n, o), "draft", tag=f"{tag}s{i+1}", min_len=150)
         written += ("\n\n" if written else "") + _clean(r["text"]); models.append(r["model"])
     return card, written, models
 

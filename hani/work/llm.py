@@ -181,6 +181,6 @@ def get_json(prompt, role="audit", tag="", tries=3, avoid_prov=()):
         t = r["text"].strip(); last = t
         t = re.sub(r"^```(?:json)?\s*|\s*```$", "", t)
         m = re.search(r"[\{\[].*[\}\]]", t, re.S)
-        try: return json.loads(m.group(0) if m else t), r["model"]
+        try: return json.loads(m.group(0) if m else t, strict=False), r["model"]
         except Exception: _err(f"[llm] JSON 解析失败 {r['model']}：{t[:200]}")
     raise ValueError(f"JSON 连续 {tries} 次解析失败：{last[:300]}")
