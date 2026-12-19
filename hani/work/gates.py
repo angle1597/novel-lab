@@ -1,0 +1,170 @@
+#!/usr/bin/env python3
+"""hani 确定性闸门（不调模型）：排版重排、硬指标、禁用词/套话、红线词、重复句（本章内+跨上一章）、章末套路、oh-story 句式/退化扫描。
+返回 (fails, warns)。fails 非空 = 本稿不入库。命令行：python3 gates.py 章节.md [上一章.md]"""
+import os, re, sys, json, subprocess
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import canon
+ROOT = os.path.dirname(canon.H)
+sys.path.insert(0, os.path.join(ROOT, "tools"))
+import relayout as RL
+
+OHS = os.path.join(ROOT, "refs/oh-story-claudecode/skills/story-deslop/scripts")
+BANNED = ["瞬间", "仿佛", "不禁", "一丝", "一抹", "嘴角勾起", "眼中闪过", "空气仿佛凝固", "心中一凛", "倒吸一口凉气", "难以言喻",
+          "不容置疑", "深邃", "微微一笑", "缓缓开口", "命运的齿轮", "这一刻", "他知道的是", "他不知道的是", "她不知道的是",
+          "这意味着", "由此可见", "真正重要的是", "不难看出", "事实证明", "不易察觉", "指节泛白", "指尖轻叩", "眸光", "如潮水般",
+          "宛如", "心头一震", "眼神一凛", "嘴角上扬", "不由得", "下意识", "莫名", "一股莫名", "缓缓吐出", "似乎在诉说", "岁月的痕迹"]
+END_CLICHE = re.compile(r"他不知道的是|他们不知道的是|殊不知|谁也没想到|谁都没想到|一场(更大的)?风暴|正在酝酿|山雨欲来|暗流涌动|(这|一切)(才|只)是(刚刚)?开始|才刚刚开始|注定无人入眠|注定(是)?一个不眠之夜|危险正在逼近|命运的齿轮|即将(来临|降临|到来)|拉开了序幕")
+REDLINE = {
+    "系统/面板": r"系统提示|宿主|面板|签到|叮[！!，]|任务奖励|属性点",
+    "民族蔑称": r"蛮子|南蛮子|夷狗|猡猡|生番|獠人|蛮夷之辈|狗蛮",
+    "现代国名": r"越南|泰国|缅甸|柬埔寨|老挝|马来西亚|印尼|东南亚",
+    "现代物件": r"火枪|火绳枪|鸟铳|火炮|炮弹|手榴弹|炸药包|雷管|水泥|玻璃窗|肥皂|酒精|硫酸|硝酸|化肥|农药|塑料|橡胶|青蒿素|奎宁|抗生素|疫苗|蒸汽机|发电|电灯|手机|自行车",
+    "现代度量": r"[0-9一二三四五六七八九十百两几半]+(公里|公斤|米高|米宽|米长|米深|厘米|摄氏度|个小时|小时)",
+    "现代政治词": r"民主|选举|人民代表|宪法|国家主权|民族自决|殖民|帝国主义|银行|纸币|股份",
+    "网络用语": r"OK|ok|yyds|绝绝子|打卡|内卷|躺平|666",
+    "屠城杀降": r"屠城|屠寨|杀降|坑杀",
+}
+ALIAS = {}
+for s in canon.ledger_book()["标准名"]:
+    for a in s.get("禁用别名", []): ALIAS[a] = s["标准名"]
+NUMTOK = r"[0-9零〇一二两三四五六七八九十百千万]+"
+
+def body_lines(text):
+    return [l.strip() for l in text.splitlines() if l.strip() and not l.lstrip().startswith("#")]
+
+def count_chars(text):
+    return sum(len(re.sub(r"\s", "", l)) for l in body_lines(text))
+
+def normalize(text):
+    """确定性修整：半角引号成对转全角、去行首缩进、去 markdown 加粗、多空行，再按番茄规范重排（只加换行不改字）。"""
+    t = text.replace("\r", "")
+    t = re.sub(r"\*\*(.+?)\*\*", r"\1", t)
+    out = []
+    for l in t.split("\n"):
+        if '"' in l:
+            parts = l.split('"'); l = parts[0]
+            for i, p in enumerate(parts[1:]): l += ("“" if i % 2 == 0 else "”") + p
+        l = l.replace("「", "“").replace("」", "”")
+        out.append(l.strip())
+    t = re.sub(r"\n{2,}", "\n\n", "\n".join(out)).strip() + "\n"
+    new = RL.relayout(t)
+    if not RL.verify(t, new): raise RuntimeError("relayout 自检失败（改了字），拒绝使用")
+    return new
+
+def paras(text):
+    return body_lines(text)
+
+SENT = re.compile(r"[^。！？!?…]+(?:[。！？!?]|…+)+[”’」』）)]*")
+
+def check(text, prev_text="", n=0, outline_terms=""):
+    fails, warns = [], []
+    ps = paras(text)
+    body = "\n".join(ps)
+    nch = count_chars(text)
+    if nch < 2800 or nch > 4300: fails.append(f"字数 {nch}，要求 2800–4300（目标 3000–3300）")
+    # 段落
+    narr_long, dlg_long = [], []
+    for p in ps:
+        isd = "“" in p
+        L = len(p)
+        if not isd and L > 50: narr_long.append(p)
+        if isd and L > 80: dlg_long.append(p)
+    if narr_long: fails.append(f"叙事段超过 50 字 {len(narr_long)} 段（须拆成短句，每句一段）：" + "｜".join(x[:30] + "…" for x in narr_long[:6]))
+    if dlg_long: fails.append(f"对话段超过 80 字 {len(dlg_long)} 段（长台词拆两段并加动作）：" + "｜".join(x[:30] + "…" for x in dlg_long[:4]))
+    if ps:
+        avg = sum(len(p) for p in ps) / len(ps)
+        single = sum(1 for p in ps if len(SENT.findall(p)) <= 1) / len(ps)
+        if avg < 18 or avg > 40: fails.append(f"段均 {avg:.1f} 字（要求 22–35，容差 18–40）")
+        elif avg < 22 or avg > 35: warns.append(f"段均 {avg:.1f} 字（目标 22–35）")
+        if single < 0.75: fails.append(f"单句成段 {single:.0%}（要求 ≥75%）")
+        run = best = 0
+        for p in ps:
+            run = run + 1 if len(p) <= 8 else 0; best = max(best, run)
+        if best >= 4: fails.append(f"连续 {best} 段 ≤8 字（电报体）")
+    # 引号
+    if '"' in body: fails.append(f"半角引号 {body.count(chr(34))} 个")
+    if body.count("“") != body.count("”"): warns.append(f"引号不成对 “{body.count('“')} ”{body.count('”')}")
+    narr = re.sub(r"“[^”]*”", "", body)
+    # 禁用词
+    for w in BANNED:
+        c = len(re.findall(r"一抹(?=[\u4e00-\u9fff])", body)) if w == "一抹" else body.count(w)
+        if c: fails.append(f"禁用词「{w}」×{c}")
+    if "——" in narr: fails.append(f"旁白破折号 ×{narr.count('——')}")
+    m = re.findall(r"[^。！？\n]{0,12}(明白了|意识到|知道了|发现了)一件事[：:]", narr)
+    keepq = re.sub(r"“[^”]*”", "“”", body)
+    if m or re.search(r"[\u4e00-\u9fff]{2,10}[：:](?!“)", keepq): fails.append("解释式冒号（旁白里“……：”后面不是台词）")
+    m = re.findall(r"不是[^，。！？\n]{1,20}[，,]?而是", narr)
+    if len(m) > 1: fails.append(f"不是A而是B 句式 ×{len(m)}")
+    if re.search(r"[0-9]", body): fails.append("正文出现阿拉伯数字（一律用汉字数字）")
+    # 红线
+    for k, pat in REDLINE.items():
+        scope = body[500:] if (n == 1 and k in ("现代物件", "现代度量", "现代政治词")) else body   # 第1章开头允许≤400字现代段
+        hit = re.findall(pat, scope)
+        if hit:
+            if k == "屠城杀降": warns.append(f"红线词需人工看：{k} {set(hit)}")
+            else: fails.append(f"红线：{k} {sorted(set(h if isinstance(h, str) else h[0] for h in hit))[:5]}")
+    # 标准名别名 + 数字
+    for a, std in ALIAS.items():
+        for mm in re.finditer(re.escape(a), body):
+            ctx = body[max(0, mm.start() - 6):mm.end() + 6]
+            if re.search(NUMTOK + r"\s*[石口斤两匹头艘人]", ctx) and a not in ("钱", "家", "药", "舟"):
+                fails.append(f"账本数字用了别名「{a}」（标准名「{std}」）：…{ctx}…"); break
+    # 重复句
+    seen, dup = set(), []
+    for s in SENT.findall(body):
+        s = s.strip()
+        if len(s) >= 15:
+            if s in seen and s not in dup: dup.append(s)
+            seen.add(s)
+    if dup: fails.append("本章整句重复：" + "｜".join(x[:24] for x in dup[:3]))
+    if prev_text:
+        prev = {s.strip() for s in SENT.findall("\n".join(paras(prev_text))) if len(s.strip()) >= 15}
+        cross = [s.strip() for s in SENT.findall(body) if s.strip() in prev]
+        if len(cross) >= 1: fails.append(f"与上一章整句重复 {len(cross)} 句（疑似拼接/复读）：" + "｜".join(x[:24] for x in cross[:3]))
+    # 三段说同一件事的高频词复读（同一 4 字串在全章出现 ≥6 次，人名/标准名除外）
+    grams = {}
+    for i in range(len(narr) - 3):
+        g = narr[i:i + 4]
+        if re.fullmatch(r"[\u4e00-\u9fff]{4}", g): grams[g] = grams.get(g, 0) + 1
+    names = set(canon.people()) | set(canon.STD) | {canon.HERO}
+    rep = [(g, c) for g, c in grams.items() if c >= 6 and not any(x in g for x in names)]
+    if rep: warns.append("高频 4 字串：" + "、".join(f"{g}×{c}" for g, c in sorted(rep, key=lambda x: -x[1])[:6]))
+    rep10 = [(g, c) for g, c in rep if c >= 12 and g not in outline_terms]
+    if rep10: fails.append("同一说法复读 ≥12 次：" + "、".join(f"{g}×{c}" for g, c in sorted(rep10, key=lambda x: -x[1])[:5]))
+    # 章末
+    tail = "".join(ps[-3:])
+    if END_CLICHE.search(tail) or (ps and re.match(r"^(然而|可是|但是|只是)[，,]", ps[-1])):
+        fails.append("章末套路悬念/总结句，改成停在具体动作、台词、怪东西或新出现的人上")
+    if ps and re.fullmatch(r"[^“”]{0,14}(值得|结束了|开始了|迫在眉睫|不会太远)[。！]", ps[-1]): fails.append("章末总结式短句")
+    # 开头建立镜头
+    if ps and re.search(r"^(抬头|仰头)?(望|看)(着|向)?天|深吸一口气", ps[0]): warns.append("开头是建立镜头/深吸气")
+    # oh-story 扫描
+    tmp = "/tmp/hani_gate_tmp.md"; open(tmp, "w", encoding="utf-8").write(text)
+    for script, args in (("check-ai-patterns.js", ["--json", "--mode=long"]), ("check-degeneration.js", ["--json"])):
+        r = subprocess.run(["node", os.path.join(OHS, script), *args, tmp], capture_output=True, text=True, timeout=60)
+        try: d = json.loads(r.stdout)
+        except Exception: raise RuntimeError(f"{script} 输出无法解析：{r.stdout[:200]} {r.stderr[:200]}")
+        f = d.get("findings", [])
+        blk = [x for x in f if x.get("severity") == "blocking" or x.get("level") == "blocking"]
+        rr = [x for x in f if x.get("severity") == "review_required" or x.get("level") == "review_required"]
+        if script.startswith("check-degeneration"):
+            if f: fails.append("oh-story 退化：" + "；".join(str(x.get("type") or x.get("rule") or x.get("message"))[:40] for x in f[:4]))
+        else:
+            if d.get("blocking", len(blk)): fails.append("oh-story 句式 blocking：" + "；".join(_fdesc(x) for x in blk[:4]))
+            nrr = d.get("review_required", len(rr))
+            if nrr > 2: fails.append(f"oh-story 句式 review_required {nrr} 处：" + "；".join(_fdesc(x) for x in rr[:5]))
+            elif nrr: warns.append(f"oh-story review_required {nrr}：" + "；".join(_fdesc(x) for x in rr[:3]))
+    return fails, warns
+
+def _fdesc(x):
+    t = x.get("class") or x.get("type") or x.get("rule") or ""
+    s = x.get("excerpt") or x.get("text") or x.get("snippet") or x.get("match") or ""
+    return f"{t}「{str(s)[:30]}」"
+
+if __name__ == "__main__":
+    t = open(sys.argv[1], encoding="utf-8").read()
+    pv = open(sys.argv[2], encoding="utf-8").read() if len(sys.argv) > 2 else ""
+    t2 = normalize(t)
+    f, w = check(t2, pv)
+    print("字数", count_chars(t2)); [print("[FAIL]", x) for x in f]; [print("[WARN]", x) for x in w]
+    sys.exit(1 if f else 0)
