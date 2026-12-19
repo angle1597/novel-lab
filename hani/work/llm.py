@@ -144,7 +144,16 @@ def generate(prompt, role="draft", json_mode=False, tag="", min_len=None, avoid_
             if time.time() > deadline: raise LLMUnavailable("到 deadline")
             tried += 1; t0 = time.time()
             try:
-                text, finish = _call(prov, m, prompt, json_mode, gkey)
+                for zi in range(3):   # Z.ai 1305 过载 / 1302 并发：同一模型等 20 秒再试两次，尽量让一章用同一个写手
+                    try:
+                        text, finish = _call(prov, m, prompt, json_mode, gkey); break
+                    except urllib.error.HTTPError as e:
+                        if prov == "zai" and e.code == 429 and zi < 2:
+                            b = e.read().decode("utf-8", "ignore")
+                            if "1305" in b or "1302" in b:
+                                _err(f"[llm] zai 过载，20 秒后重试 tag={tag}"); time.sleep(20); continue
+                            raise urllib.error.HTTPError(e.url, e.code, e.msg, e.hdrs, __import__("io").BytesIO(b.encode()))
+                        raise
                 if finish == "MAX_TOKENS": _err(f"[llm] 截断 {key} tag={tag}"); continue
                 if text and len(text.strip()) >= min_len:
                     USAGE.append((role, key, round(time.time() - t0, 1)))

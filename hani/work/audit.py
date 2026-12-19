@@ -8,12 +8,13 @@ import canon, llm
 
 PROMPT = """你是小说校账员。只抽取，不评价文笔。读下面这一章正文，输出一个 JSON 对象，字段如下：
 {{
- "账本数字": [{{"标准名": "人口/寨丁/粮储/银/铁/盐/马/象/船/火药/山地步卒/弩手/骑兵/象兵/水军 之一", "值": 整数, "原文": "正文里含这个数字的原句，逐字照抄"}}],
+ "账本数字": [{{"标准名": "人口/寨丁/粮储/银/铁/盐/马/象/船/火药/山地步卒/弩手/骑兵/象兵/水军 之一", "值": 整数, "归属": "公有总量/私人/租税欠债/敌方/其他", "原文": "正文里含这个数字的原句，逐字照抄"}}],
  "细纲数字矛盾": [{{"细纲": "细纲里的数字说法", "正文": "正文里与之矛盾的原句，逐字照抄"}}],
  "本章死亡": [{{"人物": "有名字的人", "原文": "原句"}}],
  "已故者以活人出场": [{{"人物": "名字", "原文": "原句"}}],
  "年月": {{"正文明写": "正文里明写的宋年号年月，没有就填空字符串", "原文": "原句"}},
  "地点得失": [{{"地点": "地名", "得失": "攻下/归附/失去/毁", "原文": "原句"}}],
+ "前后矛盾": [{{"说明": "同一章里前后对不上的事：人走了又没交代就回来、同一件事发生两遍、数字前后不一、受伤的人突然行动自如", "原文": "矛盾的后一处原句"}}],
  "红线": [{{"类型": "丑化民族/以民族骂人/主角方屠城杀降掠卖/贬低宋或汉/系统面板/现代词/后宫暧昧", "原文": "原句"}}]
 }}
 规则：
@@ -61,9 +62,16 @@ def run(n, text, cur, exp, o, P, prev_time, chapter_time):
                             note="4. 本章开头有一段二〇二六年的现代穿越段，那一段里的现代事物不算红线。" if n == 1 else ""),
                             role="audit", tag=f"audit{n}")
     warns = [f"校账抽取模型 {model}"]
+    otxt = (o or {}).get("numbers", "")
+    onums = {canon.cn2int(x) for x in re.findall(r"\d+", otxt)}
+    ostd = canon.outline_numbers(o)
     for it in j.get("账本数字", []) or []:
         k, v, q = it.get("标准名"), it.get("值"), it.get("原文", "")
         if k not in canon.STD or not isinstance(v, (int, float)): continue
+        if it.get("归属") and it.get("归属") != "公有总量": continue
+        # 细纲“数字”行里写明的非账本数（租额、欠债、私粮等），抽取器误标成标准名时不算
+        if int(v) in onums and ostd.get(k) != int(v): warns.append(f"抽取把细纲里的非账本数 {int(v)} 标成了{k}，忽略"); continue
+        if re.search(r"租|欠|借|利钱|摊派|交给|抵", q) and k == "粮储": warns.append(f"抽取把租/债的 {int(v)} 标成粮储，忽略：{q[:30]}"); continue
         if not _in_text(q, text): warns.append(f"抽取原文对不上正文，作废：{k}={v}"); continue
         ok = {cur.get(k), exp.get(k)}
         if int(v) not in ok:
@@ -103,6 +111,8 @@ def run(n, text, cur, exp, o, P, prev_time, chapter_time):
             k = hit[0]
             if pl[k]["ch"] != n: fails.append(f"城与地：{k} 应在第{pl[k]['ch']}章{pl[k]['how']}，本章写成{it.get('得失')}")
             if k in got: fails.append(f"城与地：{k} 此前已拿下，不得再攻破")
+    for it in j.get("前后矛盾", []) or []:
+        if _in_text(it.get("原文", ""), text): fails.append(f"前后矛盾：{it.get('说明','')[:60]}「{it.get('原文','')[:40]}」")
     for it in j.get("红线", []) or []:
         if _in_text(it.get("原文", ""), text): fails.append(f"红线（{it.get('类型')}）：「{it.get('原文','')[:50]}」")
     return fails, warns, j

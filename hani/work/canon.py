@@ -160,6 +160,7 @@ def people(book=None):
                 if not name or len(name) < 2: continue
                 d = {"appear": None, "mention_from": None, "death": None}
                 if "回忆" in a: d["mention_from"] = 0; d["appear"] = 99999
+                if "已故" in l and ("书前" in l or "回忆" in a): d["death"] = 0   # 书前已故（如嘎普）：只能回忆
                 m = re.search(r"\d+", a)
                 if m: d["appear"] = int(m.group(0))
                 m2 = re.search(r"第\s*(\d+)\s*章起被提及", a)
@@ -168,7 +169,7 @@ def people(book=None):
     for r in book.get("人物生死表", []):
         name = r["人物"]; d = P.setdefault(name, {"appear": None, "mention_from": None, "death": None})
         if r.get("出场章") is not None: d["appear"] = int(r["出场章"])
-        d["death"] = r.get("死亡章")
+        if r.get("死亡章") is not None or d.get("death") is None: d["death"] = r.get("死亡章")
     # 黑索：第 1 章起被提及（02 写明）
     if "黑索" in P and P["黑索"].get("mention_from") is None: P["黑索"]["mention_from"] = 1
     return P

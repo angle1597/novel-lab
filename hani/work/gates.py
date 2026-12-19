@@ -12,7 +12,7 @@ OHS = os.path.join(ROOT, "refs/oh-story-claudecode/skills/story-deslop/scripts")
 BANNED = ["瞬间", "仿佛", "不禁", "一丝", "一抹", "嘴角勾起", "眼中闪过", "空气仿佛凝固", "心中一凛", "倒吸一口凉气", "难以言喻",
           "不容置疑", "深邃", "微微一笑", "缓缓开口", "命运的齿轮", "这一刻", "他知道的是", "他不知道的是", "她不知道的是",
           "这意味着", "由此可见", "真正重要的是", "不难看出", "事实证明", "不易察觉", "指节泛白", "指尖轻叩", "眸光", "如潮水般",
-          "宛如", "心头一震", "眼神一凛", "嘴角上扬", "不由得", "下意识", "莫名", "一股莫名", "缓缓吐出", "似乎在诉说", "岁月的痕迹"]
+          "宛如", "识海", "不由自主", "这组数字", "冰冷的数字", "粮储数目", "心头一震", "眼神一凛", "嘴角上扬", "不由得", "下意识", "莫名", "一股莫名", "缓缓吐出", "似乎在诉说", "岁月的痕迹"]
 END_CLICHE = re.compile(r"他不知道的是|他们不知道的是|殊不知|谁也没想到|谁都没想到|一场(更大的)?风暴|正在酝酿|山雨欲来|暗流涌动|(这|一切)(才|只)是(刚刚)?开始|才刚刚开始|注定无人入眠|注定(是)?一个不眠之夜|危险正在逼近|命运的齿轮|即将(来临|降临|到来)|拉开了序幕")
 REDLINE = {
     "系统/面板": r"系统提示|宿主|面板|签到|叮[！!，]|任务奖励|属性点",
@@ -96,6 +96,9 @@ def check(text, prev_text="", n=0, outline_terms=""):
     m = re.findall(r"不是[^，。！？\n]{1,20}[，,]?而是", narr)
     if len(m) > 1: fails.append(f"不是A而是B 句式 ×{len(m)}")
     if re.search(r"[0-9]", body): fails.append("正文出现阿拉伯数字（一律用汉字数字）")
+    if n and n <= 3:
+        cn = re.findall(r"大理|交趾|占城|真腊|蒲甘|三佛齐", body)
+        if len(cn) > 1: fails.append(f"黄金三章国名最多出现一次，本章 {len(cn)} 次（{'、'.join(cn)}），留一个其余改成“山外”“坝子那边”等")
     # 红线
     for k, pat in REDLINE.items():
         scope = body[500:] if (n == 1 and k in ("现代物件", "现代度量", "现代政治词")) else body   # 第1章开头允许≤400字现代段
@@ -196,6 +199,7 @@ def locate(text, fails, prev_text="", n=0):
         if "——" in narr: add(i, "旁白破折号去掉")
         if "解释式冒号" in joined and re.search(r"[\u4e00-\u9fff]{2,10}[：:](?!“)", nq): add(i, "旁白解释式冒号改掉")
         if "阿拉伯数字" in joined and re.search(r"[0-9]", p): add(i, "阿拉伯数字改汉字")
+        if "国名最多出现一次" in joined and re.search(r"大理|交趾|占城|真腊|蒲甘|三佛齐", p): add(i, "国名改成“山外”“坝子那边”之类，全章只留一处")
         if "不是A而是B" in joined and re.search(r"不是[^，。！？\n]{1,20}[，,]?而是", narr): add(i, "“不是A而是B”句式改成直说")
         for k, pat in REDLINE.items():
             if f"红线：{k}" in joined and re.search(pat, p): add(i, f"红线（{k}）删改")
