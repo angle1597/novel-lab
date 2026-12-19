@@ -150,6 +150,8 @@ def check(text, prev_text="", n=0, outline_terms="", ledger_static=False, allowe
     m = re.findall(r"不是[^，。！？\n]{1,20}[，,]?而是", narr)
     if len(m) > 1: fails.append(f"不是A而是B 句式 ×{len(m)}")
     if re.search(r"[0-9]", body): fails.append("正文出现阿拉伯数字（一律用汉字数字）")
+    lat = re.findall(r"[A-Za-z]{2,}", body)
+    if lat: fails.append(f"正文混进英文/代码字符（模型乱码）：{'、'.join(lat[:5])}")
     if n and n <= 3:
         cn = re.findall(r"大理|交趾|占城|真腊|蒲甘|三佛齐", body)
         if len(cn) > 1: fails.append(f"黄金三章国名最多出现一次，本章 {len(cn)} 次（{'、'.join(cn)}），留一个其余改成“山外”“坝子那边”等")
@@ -283,6 +285,7 @@ def locate(text, fails, prev_text="", n=0):
         if "——" in narr: add(i, "旁白破折号去掉")
         if "解释式冒号" in joined and re.search(r"[\u4e00-\u9fff]{2,10}[：:](?!“)", nq): add(i, "旁白解释式冒号改掉")
         if "阿拉伯数字" in joined and re.search(r"[0-9]", p): add(i, "阿拉伯数字改汉字")
+        if "英文/代码字符" in joined and re.search(r"[A-Za-z]{2,}", p): add(i, "删掉混进来的英文/乱码，补成通顺的中文")
         if "数字不在细纲里" in joined:
             for mm in re.finditer(r"([零一二三四五六七八九十百千万两]+)石", p):
                 if mm.group(0) in joined: add(i, f"「{mm.group(0)}」和细纲对不上，按细纲的数改")
