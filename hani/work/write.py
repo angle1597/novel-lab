@@ -230,8 +230,14 @@ def gen_draft(ctx, o, n, tag):
         for x in scenes: x["字数"] = max(300, int((int(x.get("字数") or 800)) * 3100 / max(tot, 1)))
     written, models = "", [m0]
     for i in range(len(scenes)):
+        want = int(scenes[i].get("字数") or 900)
         r = llm.generate(scene_prompt(ctx, card, scenes, i, written, n, o), "draft", tag=f"{tag}s{i+1}", min_len=150)
-        written += ("\n\n" if written else "") + _clean(r["text"]); models.append(r["model"])
+        piece = _clean(r["text"])
+        if gates.count_chars(piece) > want * 1.5:   # 一场写超一半就重写这一场，严格限字
+            r = llm.generate(scene_prompt(ctx, card, scenes, i, written, n, o) + f"\n上次这一场写了{gates.count_chars(piece)}字，太长。这次严格控制在{want}字以内，删掉重复和过场。",
+                             "draft", tag=f"{tag}s{i+1}b", min_len=150)
+            piece = _clean(r["text"])
+        written += ("\n\n" if written else "") + piece; models.append(r["model"])
     return card, written, models
 
 def apply_patches(text, j):

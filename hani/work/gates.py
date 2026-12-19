@@ -257,6 +257,9 @@ GLOBAL_KEYS = ("段均", "单句成段", "连续")
 def classify(fails):
     """把 fails 分成：global（整稿文风问题，需重写）、short（字数不足多少字，0=不缺）、local（可逐段修）。"""
     g = [f for f in fails if f.startswith(GLOBAL_KEYS)]
+    for f in fails:
+        m = re.match(r"字数 (\d+)", f)
+        if m and int(m.group(1)) > 4300: g.append(f"字数 {m.group(1)} 超过 4300，太长")
     short = 0
     for f in fails:
         m = re.match(r"字数 (\d+)", f)
