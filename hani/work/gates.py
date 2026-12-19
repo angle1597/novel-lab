@@ -110,7 +110,7 @@ def one_sentence(text):
 def paras(text):
     return body_lines(text)
 
-def check(text, prev_text="", n=0, outline_terms="", ledger_static=False):
+def check(text, prev_text="", n=0, outline_terms="", ledger_static=False, allowed_nums=None):
     fails, warns = [], []
     ps = paras(text)
     body = "\n".join(ps)
@@ -193,8 +193,15 @@ def check(text, prev_text="", n=0, outline_terms="", ledger_static=False):
     for num, c in collections.Counter(re.findall(r"[一二三四五六七八九两][十百千万][零一二三四五六七八九十百千万两]*", body)).items():
         if c > 2 and len(num) >= 2: fails.append(f"同一个数「{num}」出现 {c} 次（交代一次就够，别反复念）"); break
     if ledger_static:
-        rec = re.findall(r"(?:人口|寨丁|粮储)[^，。！？“”]{0,4}[一二三四五六七八九十百千万零两]+", body)
+        rec = re.findall(r"(?:人口|寨丁|粮储)[^，。！？“”]{0,4}[一二三四五六七八九十百千万零两]+", re.sub(r"“[^”]*”", "", body))
         if rec: fails.append(f"本章账本无变动，正文别报人口/寨丁/粮储总数（{'、'.join(rec[:3])}）")
+    # “N石”只许用细纲/账本里出现过的数（十石以内的零碎数不管）：防租额、借谷写错
+    if allowed_nums:
+        bad = []
+        for mm in re.finditer(r"([零一二三四五六七八九十百千万两]+)石", body):
+            v = canon.cn2int(mm.group(1))
+            if v is not None and v > 10 and v not in allowed_nums: bad.append(mm.group(0))
+        if bad: fails.append(f"数字不在细纲里：{'、'.join(sorted(set(bad))[:5])}（细纲写的是 {'、'.join(str(x) for x in sorted(allowed_nums) if x > 10)}）")
     hero_old = "卢青禾"
     cut = 600 if n == 1 else 0
     if body[cut:].count(hero_old) > (2 if n == 1 else 1): fails.append(f"醒来后的叙述一律称“朗冲”，「{hero_old}」在醒来后出现 {body[cut:].count(hero_old)} 次")
@@ -273,7 +280,10 @@ def locate(text, fails, prev_text="", n=0):
         if "——" in narr: add(i, "旁白破折号去掉")
         if "解释式冒号" in joined and re.search(r"[\u4e00-\u9fff]{2,10}[：:](?!“)", nq): add(i, "旁白解释式冒号改掉")
         if "阿拉伯数字" in joined and re.search(r"[0-9]", p): add(i, "阿拉伯数字改汉字")
-        if "别报人口" in joined and re.search(r"(?:人口|寨丁|粮储)[^，。！？“”]{0,4}[一二三四五六七八九十百千万零两]+", p): add(i, "删掉人口/寨丁/粮储总数（本章用不着）")
+        if "数字不在细纲里" in joined:
+            for mm in re.finditer(r"([零一二三四五六七八九十百千万两]+)石", p):
+                if mm.group(0) in joined: add(i, f"「{mm.group(0)}」和细纲对不上，按细纲的数改")
+        if "别报人口" in joined and "“" not in p and re.search(r"(?:人口|寨丁|粮储)[^，。！？“”]{0,4}[一二三四五六七八九十百千万零两]+", p): add(i, "删掉人口/寨丁/粮储总数（本章用不着）")
         if "卢青禾" in joined and "卢青禾" in p and i > 4: add(i, "醒来后称“朗冲”，把「卢青禾」改成朗冲或他")
         for mm in re.finditer(r"同一个数「(.+?)」", joined):
             if mm.group(1) in p and sum(1 for q in ps[:i] if mm.group(1) in q) >= 1: add(i, f"「{mm.group(1)}」前面已经交代过，这里删掉数字或换成“那笔租”之类")
@@ -309,3 +319,13 @@ def locate(text, fails, prev_text="", n=0):
         if not hit and not f.startswith(GLOBAL_KEYS + ("字数",)) and not any(f.startswith(x) for x in ("叙事段", "对话段", "禁用词", "旁白破折号", "解释式冒号", "正文出现阿拉伯", "不是A而是B", "红线：", "账本数字用了别名")):
             add(-1, f)
     return out
+
+def drop_recital(text):
+    """确定性兜底：删掉叙述里报人口/寨丁/粮储总数的整句（模型修补两轮仍不改时用）。"""
+    out = []
+    for line in text.split("\n"):
+        if line.startswith("#") or "“" in line or not re.search(r"(?:人口|寨丁|粮储)[^，。！？“”]{0,4}[一二三四五六七八九十百千万零两]+", line):
+            out.append(line); continue
+        keep = [x for x in (SENT.findall(line) or [line]) if not re.search(r"(?:人口|寨丁|粮储)[^，。！？“”]{0,4}[一二三四五六七八九十百千万零两]+", x)]
+        out.append("".join(keep))
+    return normalize("\n".join(out))

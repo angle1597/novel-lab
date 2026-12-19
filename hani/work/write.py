@@ -274,12 +274,15 @@ def write_one(n, P, book):
     card, body, ms = gen_draft(ctx, o, n, f"ch{n}a1"); models += ms
     text = gates.normalize(f"# 第{n}章 {o['title']}\n\n" + body)
     attempt = 1
+    otext = " ".join(str(o.get(k, "")) for k in ("events", "numbers", "hook", "title"))
+    allowed = {int(x) for x in re.findall(r"\d+", otext)} | {canon.cn2int(x) for x in re.findall(r"[零一二三四五六七八九十百千万两]{2,}", otext)} | set(cur.values()) | set(exp.values())
+    allowed.discard(None)
     while True:
         fails, warns = gates.check(text, prev_text, n, o.get("title", "") + o.get("events", "") + o.get("hook", "") + o.get("cast", ""),
-                                   ledger_static=all(exp.get(k) == cur.get(k) for k in canon.STD))
-        if not fails:
+                                   ledger_static=all(exp.get(k) == cur.get(k) for k in canon.STD), allowed_nums=allowed)
+        if not gates.classify(fails)[0] and gates.classify(fails)[1] < 1500:   # 没有整稿问题就同时校账，一轮把问题都改掉
             af, aw, _ = audit.run(n, text, cur, exp, o, P, prev_time, chapter_time)
-            fails, warns = af, warns + aw
+            fails, warns = fails + af, warns + aw
         history.append({"章": n, "第几稿": attempt, "字数": gates.count_chars(text), "拦截": fails, "提醒": warns})
         append(os.path.join(canon.STATE, "audit_log.jsonl"), json.dumps(history[-1], ensure_ascii=False) + "\n")
         log(f"  第{attempt}稿 字数{gates.count_chars(text)} 拦截{len(fails)}：" + " | ".join(fails)[:900])
@@ -292,6 +295,8 @@ def write_one(n, P, book):
                     f"\n\n最后一稿存于 hani/work/state/rejected/第{n:03d}章.md")
             return False
         attempt += 1
+        if len(history) >= 2 and any("别报人口" in f for f in history[-2]["拦截"]) and any("别报人口" in f for f in fails):
+            text = gates.drop_recital(text); log("  报总数的句子模型两轮没改，确定性删除")
         g, short, local = gates.classify(fails)
         if g or short > 1500:
             log(f"  整稿文风/字数问题（{'；'.join(g) or f'缺{short}字'}），整章重写")
