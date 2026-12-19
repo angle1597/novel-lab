@@ -15,6 +15,7 @@ PROMPT = """你是小说校账员。只抽取，不评价文笔。读下面这�
  "年月": {{"正文明写": "正文里明写的宋年号年月，没有就填空字符串", "原文": "原句"}},
  "地点得失": [{{"地点": "地名", "得失": "攻下/归附/失去/毁", "原文": "原句"}}],
  "前后矛盾": [{{"说明": "同一章里前后对不上的事：人走了又没交代就回来、同一件事发生两遍、数字前后不一、受伤的人突然行动自如", "原文": "矛盾的后一处原句"}}],
+ "章末落点": {{"落在细纲钩子上": true或false, "说明": "最后两段停在什么上"}},
  "红线": [{{"类型": "丑化民族/以民族骂人/主角方屠城杀降掠卖/贬低宋或汉/系统面板/现代词/后宫暧昧", "原文": "原句"}}]
 }}
 规则：
@@ -24,6 +25,7 @@ PROMPT = """你是小说校账员。只抽取，不评价文笔。读下面这�
 {note}
 
 【本章细纲的数字行】{outline_numbers}
+【本章细纲的章末钩子】{hook}
 【已故人物（此前章节已死）】{dead}
 
 【正文】
@@ -58,7 +60,7 @@ def run(n, text, cur, exp, o, P, prev_time, chapter_time):
     """返回 (fails, warns, extracted)。cur=写前账本，exp=写后应为账本。"""
     fails = deterministic(n, text, P, chapter_time)
     dead = [k for k, d in P.items() if d.get("death") is not None and d["death"] < n]
-    j, model = llm.get_json(PROMPT.format(hero=canon.HERO, outline_numbers=(o or {}).get("numbers", "无"), dead="、".join(dead) or "无", text=text,
+    j, model = llm.get_json(PROMPT.format(hero=canon.HERO, hook=(o or {}).get("hook", "无"), outline_numbers=(o or {}).get("numbers", "无"), dead="、".join(dead) or "无", text=text,
                             note="4. 本章开头有一段二〇二六年的现代穿越段，那一段里的现代事物不算红线。" if n == 1 else ""),
                             role="audit", tag=f"audit{n}")
     warns = [f"校账抽取模型 {model}"]
@@ -111,6 +113,9 @@ def run(n, text, cur, exp, o, P, prev_time, chapter_time):
             k = hit[0]
             if pl[k]["ch"] != n: fails.append(f"城与地：{k} 应在第{pl[k]['ch']}章{pl[k]['how']}，本章写成{it.get('得失')}")
             if k in got: fails.append(f"城与地：{k} 此前已拿下，不得再攻破")
+    ed = j.get("章末落点") or {}
+    if (o or {}).get("hook") and ed.get("落在细纲钩子上") is False:
+        fails.append(f"章末没落在细纲钩子上（{str(ed.get('说明',''))[:50]}）：细纲钩子是「{o['hook'][:40]}」")
     for it in j.get("前后矛盾", []) or []:
         if _in_text(it.get("原文", ""), text): fails.append(f"前后矛盾：{it.get('说明','')[:60]}「{it.get('原文','')[:40]}」")
     for it in j.get("红线", []) or []:

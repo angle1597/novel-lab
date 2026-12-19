@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """hani 确定性闸门（不调模型）：排版重排、硬指标、禁用词/套话、红线词、重复句（本章内+跨上一章）、章末套路、oh-story 句式/退化扫描。
 返回 (fails, warns)。fails 非空 = 本稿不入库。命令行：python3 gates.py 章节.md [上一章.md]"""
-import os, re, sys, json, subprocess
+import os, re, sys, json, subprocess, collections
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import canon
 ROOT = os.path.dirname(canon.H)
@@ -12,7 +12,7 @@ OHS = os.path.join(ROOT, "refs/oh-story-claudecode/skills/story-deslop/scripts")
 BANNED = ["瞬间", "仿佛", "不禁", "一丝", "一抹", "嘴角勾起", "眼中闪过", "空气仿佛凝固", "心中一凛", "倒吸一口凉气", "难以言喻",
           "不容置疑", "深邃", "微微一笑", "缓缓开口", "命运的齿轮", "这一刻", "他知道的是", "他不知道的是", "她不知道的是",
           "这意味着", "由此可见", "真正重要的是", "不难看出", "事实证明", "不易察觉", "指节泛白", "指尖轻叩", "眸光", "如潮水般",
-          "宛如", "识海", "不由自主", "这组数字", "冰冷的数字", "粮储数目", "心头一震", "眼神一凛", "嘴角上扬", "不由得", "下意识", "莫名", "一股莫名", "缓缓吐出", "似乎在诉说", "岁月的痕迹"]
+          "宛如", "指节发白", "记忆碎片涌", "记忆如潮", "识海", "不由自主", "这组数字", "冰冷的数字", "粮储数目", "心头一震", "眼神一凛", "嘴角上扬", "不由得", "下意识", "莫名", "一股莫名", "缓缓吐出", "似乎在诉说", "岁月的痕迹"]
 END_CLICHE = re.compile(r"他不知道的是|他们不知道的是|殊不知|谁也没想到|谁都没想到|一场(更大的)?风暴|正在酝酿|山雨欲来|暗流涌动|(这|一切)(才|只)是(刚刚)?开始|才刚刚开始|注定无人入眠|注定(是)?一个不眠之夜|危险正在逼近|命运的齿轮|即将(来临|降临|到来)|拉开了序幕")
 REDLINE = {
     "系统/面板": r"系统提示|宿主|面板|签到|叮[！!，]|任务奖励|属性点",
@@ -23,6 +23,7 @@ REDLINE = {
     "现代政治词": r"民主|选举|人民代表|宪法|国家主权|民族自决|殖民|帝国主义|银行|纸币|股份",
     "网络用语": r"OK|ok|yyds|绝绝子|打卡|内卷|躺平|666",
     "屠城杀降": r"屠城|屠寨|杀降|坑杀",
+    "时代错物": r"玉米|苞谷|包谷|番薯|红薯|地瓜|土豆|马铃薯|洋芋|辣椒|烟草|旱烟|烟袋|烟锅|花生|南瓜|番茄|西红柿|向日葵|葵花籽|火柴|煤油|眼镜|分钟|秒钟|公告牌|告示牌|布告栏|照片",
 }
 ALIAS = {}
 for s in canon.ledger_book()["标准名"]:
@@ -46,6 +47,9 @@ def normalize(text):
             parts = l.split('"'); l = parts[0]
             for i, p in enumerate(parts[1:]): l += ("“" if i % 2 == 0 else "”") + p
         l = l.replace("「", "“").replace("」", "”")
+        if "'" in l:
+            parts = l.split("'"); l = parts[0]
+            for i, p in enumerate(parts[1:]): l += ("‘" if i % 2 == 0 else "’") + p
         out.append(l.strip())
     t = re.sub(r"\n{2,}", "\n\n", "\n".join(out)).strip() + "\n"
     new = RL.relayout(t)
@@ -118,7 +122,7 @@ def check(text, prev_text="", n=0, outline_terms=""):
         if len(cn) > 1: fails.append(f"黄金三章国名最多出现一次，本章 {len(cn)} 次（{'、'.join(cn)}），留一个其余改成“山外”“坝子那边”等")
     # 红线
     for k, pat in REDLINE.items():
-        scope = body[500:] if (n == 1 and k in ("现代物件", "现代度量", "现代政治词")) else body   # 第1章开头允许≤400字现代段
+        scope = body[500:] if (n == 1 and k in ("现代物件", "现代度量", "现代政治词", "时代错物")) else body   # 第1章开头允许≤400字现代段
         hit = re.findall(pat, scope)
         if hit:
             if k == "屠城杀降": warns.append(f"红线词需人工看：{k} {set(hit)}")
@@ -141,6 +145,23 @@ def check(text, prev_text="", n=0, outline_terms=""):
         prev = {s.strip() for s in SENT.findall("\n".join(paras(prev_text))) if len(s.strip()) >= 15}
         cross = [s.strip() for s in SENT.findall(body) if s.strip() in prev]
         if len(cross) >= 1: fails.append(f"与上一章整句重复 {len(cross)} 句（疑似拼接/复读）：" + "｜".join(x[:24] for x in cross[:3]))
+    # 近似重复句（5 字片段重合 ≥60%）：拼接复读、同一句台词换几个字再说一遍
+    sents = [x.strip() for x in SENT.findall(body) if len(re.sub(r"[^\u4e00-\u9fff]", "", x)) >= 10]
+    def sh(x):
+        h = re.sub(r"[^\u4e00-\u9fff]", "", x); return {h[i:i + 5] for i in range(len(h) - 4)}
+    shs = [sh(x) for x in sents]; near = []
+    for i in range(len(sents)):
+        for j in range(i + 1, len(sents)):
+            a, b = shs[i], shs[j]
+            if a and b and len(a & b) / min(len(a), len(b)) >= 0.6 and sents[i] != sents[j]:
+                near.append(sents[j]); break
+    if near: fails.append(f"近似重复 {len(near)} 句（同一句话换几个字又说一遍）：" + "｜".join(x[:24] for x in near[:4]))
+    # 同一个具体数字（十以上）全章出现超过 2 次 = 反复念账
+    for num, c in collections.Counter(re.findall(r"[一二三四五六七八九两][十百千万][零一二三四五六七八九十百千万两]*", body)).items():
+        if c > 2 and len(num) >= 2: fails.append(f"同一个数「{num}」出现 {c} 次（交代一次就够，别反复念）"); break
+    hero_old = "卢青禾"
+    cut = 600 if n == 1 else 0
+    if body[cut:].count(hero_old) > (2 if n == 1 else 1): fails.append(f"醒来后的叙述一律称“朗冲”，「{hero_old}」在醒来后出现 {body[cut:].count(hero_old)} 次")
     # 三段说同一件事的高频词复读（同一 4 字串在全章出现 ≥6 次，人名/标准名除外）
     grams = {}
     for i in range(len(narr) - 3):
@@ -216,6 +237,9 @@ def locate(text, fails, prev_text="", n=0):
         if "——" in narr: add(i, "旁白破折号去掉")
         if "解释式冒号" in joined and re.search(r"[\u4e00-\u9fff]{2,10}[：:](?!“)", nq): add(i, "旁白解释式冒号改掉")
         if "阿拉伯数字" in joined and re.search(r"[0-9]", p): add(i, "阿拉伯数字改汉字")
+        if "卢青禾" in joined and "卢青禾" in p and i > 4: add(i, "醒来后称“朗冲”，把「卢青禾」改成朗冲或他")
+        for mm in re.finditer(r"同一个数「(.+?)」", joined):
+            if mm.group(1) in p and sum(1 for q in ps[:i] if mm.group(1) in q) >= 1: add(i, f"「{mm.group(1)}」前面已经交代过，这里删掉数字或换成“那笔租”之类")
         if "国名最多出现一次" in joined and re.search(r"大理|交趾|占城|真腊|蒲甘|三佛齐", p): add(i, "国名改成“山外”“坝子那边”之类，全章只留一处")
         if "不是A而是B" in joined and re.search(r"不是[^，。！？\n]{1,20}[，,]?而是", narr): add(i, "“不是A而是B”句式改成直说")
         for k, pat in REDLINE.items():
