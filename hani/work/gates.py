@@ -350,3 +350,49 @@ def drop_recital(text):
         keep = [x for x in (SENT.findall(line) or [line]) if not re.search(r"(?:人口|寨丁|粮储)[^，。！？“”]{0,4}[一二三四五六七八九十百千万零两]+", x)]
         out.append("".join(keep))
     return normalize("\n".join(out))
+
+def _cuts(p):
+    """段内句末位置：返回 [(位置, 深度)]，位置是切点（该字符之后）。深度 0=引号外，1=引号内。"""
+    out, d = [], 0
+    for i, ch in enumerate(p):
+        if ch == "“": d += 1
+        elif ch == "”":
+            d = max(0, d - 1)
+            if i > 0 and p[i - 1] in "。！？" and i + 1 < len(p): out.append((i + 1, 0))   # “……。”之后
+        elif ch in "。！？" and i + 1 < len(p) and p[i + 1] not in "”！？。":
+            out.append((i + 1, d))
+    return out
+
+def split_dialogue(text, maxlen=80):
+    """2026-12-21 加（确定性，不改字只加换行/补引号）：对话段超过 maxlen 字就在靠中间的句末拆开——
+    优先拆引号外的句末；只能拆引号里面时，前半补“”，后半补“，两段都还是完整台词。"""
+    lines = text.split("\n"); out = []
+    for l in lines:
+        todo = [l]; done = []
+        while todo:
+            p = todo.pop(0)
+            if p.startswith("#") or "“" not in p or len(p) <= maxlen: done.append(p); continue
+            cs = [c for c in _cuts(p) if 8 <= c[0] <= len(p) - 8]
+            if not cs: done.append(p); continue
+            outside = [c for c in cs if c[1] == 0]
+            pos, d = min(outside or cs, key=lambda c: abs(c[0] - len(p) / 2))
+            a, b = p[:pos], p[pos:]
+            if d > 0: a, b = a + "”", "“" + b
+            todo[:0] = [a, b]
+        out.append("\n\n".join(done))
+    return "\n".join(out)
+
+def raise_single(text, target=0.76):
+    """单句成段比例不够时，把含引号的多句段在引号外的句末拆开（只加换行），直到达标或拆不动。"""
+    for _ in range(200):
+        ps = paras(text)
+        if not ps or sum(1 for p in ps if len(SENT.findall(p)) <= 1) / len(ps) >= target: break
+        best = None
+        for p in ps:
+            if "“" not in p or len(SENT.findall(p)) <= 1: continue
+            cs = [c for c in _cuts(p) if c[1] == 0 and 6 <= c[0] <= len(p) - 6]
+            if cs and (best is None or len(p) > len(best[0])): best = (p, min(cs, key=lambda c: abs(c[0] - len(p) / 2))[0])
+        if not best: break
+        p, pos = best
+        text = text.replace(p, p[:pos] + "\n\n" + p[pos:], 1)
+    return text

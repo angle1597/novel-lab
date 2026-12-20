@@ -245,8 +245,13 @@ def whole_prompt(ctx, o, n, extra=""):
 上一章最后五百字里已经写过的句子和事，本章一句不抄、不重演，直接从它之后接着往下写。
 性别：严格按人物档案（普朗是朗冲的父亲，男，用“他”）；名字一个字都不许错（勒丕不是勒弩）；没登场的人不出现。
 时间：按本章细纲和连续性状态账；白天的场面不写月亮星星，夜里才写；故事日只往后走。
+算账：本章里自己出现的数（几口、几丘、几个工、几石）前后必须算得通，加起来对得上；朗冲和普朗是一家（朗冲家就是普朗家），别当成两家。
+谁说的话：每句台词都要让读者一眼看出是谁说的；一个人走了（上骡子、下山）就是走了，后文不能再走一次。
 全章四千字左右（不少于三千五百字，不超过四千五百字）。写够字数的办法：每个场面都写满现场——谁站在哪、手上拿什么、说了什么、旁边的人怎么接话、谁不吭声，不跳着概述。字数靠现场动作、对白、围观者分层反应、一两处闲笔撑，不靠把同一件事再说一遍。
-最后一段停在章末钩子“{o.get('hook')}”那个具体的物、人、动作或台词上，不总结、不预告、不写“然而/殊不知/一切才刚刚开始”。
+章末钩子“{o.get('hook')}”就是全章最后一段：写到那个具体的物、人、动作或台词，立刻停笔，后面一个字都不写（不写散场、不写谁又说了句什么、不写风和天色），不总结、不预告、不写“然而/殊不知/一切才刚刚开始”。
+【写错就整章作废的事实（照抄连续性状态账，正文必须与它一致）】
+{chr(10).join(f"- {k}：{v}" for k, v in (continuity.load().get("物件") or {}).items())}
+{chr(10).join(f"- {k}：{v.get('说明', '')}" for k, v in (continuity.load().get("人物") or {}).items() if v.get("说明"))}
 {STYLE}
 
 【输出格式（严格照这个，别的都不要）】
@@ -261,23 +266,21 @@ def whole_prompt(ctx, o, n, extra=""):
 （本章正文，从第一段开始，不写章名）
 """
 
-def cont_prompt(ctx, o, n, head, tail_part, need):
-    """字数不够时只许“续写下一段情节”：给前文，要一段新情节接在前文之后、章末段之前，不许复述。"""
+def cont_prompt(ctx, o, n, numbered, need):
+    """字数不够时只许“续写下一段情节”：给整章（带段号），由模型自己选一个场面之间的接缝，写一段前文没有的新情节插进去，不许复述。"""
     return ctx + f"""
-【现在不是重写，是续写】本章已经写好的部分如下（前文）。它的结尾段落（末段）先拿掉了，等你写完再接回去。
-你要写的是：紧接前文最后一句之后发生的“下一段情节”，约 {need} 字，写完要能自然接上末段。
-只许写前文没写过的新动作、新对白、新的人的反应（比如：围观的人散开时各自说什么做什么、谁去搬谷谁去记账、某个配角为自己的事开口）；
-细纲里本章还没写到的事可以写；下一章细纲里的事不许写。
-绝不许复述：前文写过的事件、台词、数字（租额、斗大多少、抹掉多少）一句都不再说，不让第二个人再讲一遍，不总结前文。
+【现在不是重写，是补一段新情节】本章正文（方括号是段号）字数不够，还差约 {need} 字。
+请在全文里选一个场面和场面之间的接缝（某一段之后），写一段那里本来就该发生、但正文没写的“下一段情节”：新的动作、新的对白、旁人新的反应、某个配角为自己的事开口。
+硬规矩：
+- 插进去以后，前后文一个字不改也要接得上：插入点之后的段落里发生的事（谁走了、谁说了什么、谁上了骡子），你的这一段里绝不能先发生。
+- 绝不许复述：正文里已经写过的事件、台词、数字一句都不再说，不让第二个人再讲一遍，不总结。
+- 不能插在最后三段之后（章末钩子必须还是全章最后）。下一章细纲里的事不许写。
 {STYLE}
 
-【前文（最后两千字）】
-{head[-2000:]}
+【本章正文】
+{numbered}
 
-【末段（续写内容之后会接上它，别写到它里面的事）】
-{tail_part}
-
-只输出续写的正文。"""
+【输出格式】第一行只写：插在第K段后（K 换成段号）。从第二行起是要插入的正文，约 {need} 字。别的都不要。"""
 
 def _body_from(t):
     card = {}
@@ -290,19 +293,40 @@ def _body_from(t):
     return card, _clean(body)
 
 def continue_more(text, need, ctx, o, n, tag):
-    """在末段（最后约 15%，含章末钩子）之前续一段新情节。返回 (新全文, 模型)。"""
+    """字数不够：模型选接缝插一段新情节（不复述）。返回 (新全文, 模型)。"""
     ps = gates.paras(text); title = text.splitlines()[0]
-    k = max(3, len(ps) - max(3, len(ps) // 7))
-    head, tail = "\n\n".join(ps[:k]), "\n\n".join(ps[k:])
-    r = llm.generate(cont_prompt(ctx, o, n, head, tail, need + 200), "draft", tag=tag, min_len=200)
-    add = _clean(r["text"])
-    return gates.normalize(title + "\n\n" + head + "\n\n" + add + "\n\n" + tail), r["model"]
+    numbered = "\n".join(f"[{i}] {p}" for i, p in enumerate(ps))
+    r = llm.generate(cont_prompt(ctx, o, n, numbered, need + 200), "draft", tag=tag, min_len=200)
+    t = r["text"].strip()
+    m = re.match(r"\s*插在第\s*(\d+)\s*段后\s*\n", t)
+    k = int(m.group(1)) if m else len(ps) - 4
+    if not m: log("  续写没给插入点，插在倒数第四段后")
+    k = max(2, min(k, len(ps) - 4))
+    add = _clean(t[m.end():] if m else t)
+    return gates.normalize(title + "\n\n" + "\n\n".join(ps[:k + 1] + [add] + ps[k + 1:])), r["model"]
+
+def hook_cut(text, o):
+    """章末钩子里引号内的台词若出现在正文后 25% 里，就把它所在段之后的部分（钩子后还在絮叨的尾巴）截掉。返回 (新全文, 说明)。"""
+    qs = [q for q in re.findall(r"[“\"]([^”\"]{4,})[”\"]", str(o.get("hook", ""))) if q]
+    if not qs: return text, ""
+    ps = gates.paras(text); title = text.splitlines()[0]
+    key = re.sub(r"[^\u4e00-\u9fff]", "", qs[-1])[-8:]
+    hit = [i for i, p in enumerate(ps) if key and key in re.sub(r"[^\u4e00-\u9fff]", "", p)]
+    if not hit: return text, f"章末钩子台词「{qs[-1]}」正文里没找到"
+    h = hit[-1]
+    tail = sum(gates.count_chars(p) for p in ps[h + 1:]); tot = sum(gates.count_chars(p) for p in ps)
+    if tail == 0: return text, ""
+    if tail <= tot * 0.25:
+        return gates.normalize(title + "\n\n" + "\n\n".join(ps[:h + 1])), f"钩子后还写了 {tail} 字，已截掉"
+    return text, f"章末钩子台词在第{h}段，后面还有 {tail} 字（没停在钩子上）"
 
 def gen_draft(ctx, o, n, tag):
     """整章一次写（魔搭）；字数不够只许续写一次；再抽一张整章交接卡做代码连续性判定。返回 (card, body, models, cards, probs)。"""
     r = llm.generate(whole_prompt(ctx, o, n), "draft", tag=f"{tag}whole", min_len=1500)
     card, body = _body_from(r["text"]); models = [r["model"]]
     text = gates.normalize(f"# 第{n}章 {o['title']}\n\n" + body)
+    text, why = hook_cut(text, o)
+    if why: log(f"  章末：{why}")
     short = WHOLE_MIN + 100 - gates.count_chars(text)
     if short > 0:
         log(f"  整章初稿 {gates.count_chars(text)} 字，续写下一段情节约 {short} 字")
@@ -374,6 +398,7 @@ def _write_one(n, P, book):
     allowed = {int(x) for x in re.findall(r"\d+", otext)} | {canon.cn2int(x) for x in re.findall(r"[零一二三四五六七八九十百千万两]{2,}", otext)} | set(cur.values()) | set(exp.values())
     allowed.discard(None)
     while True:
+        text = gates.raise_single(gates.split_dialogue(text))   # 长台词拆段、单句成段比例：确定性处理，不花模型调用
         fails, warns = gates.check(text, prev_text, n, o.get("title", "") + o.get("events", "") + o.get("hook", "") + o.get("cast", ""),
                                    ledger_static=all(exp.get(k) == cur.get(k) for k in canon.STD), allowed_nums=allowed)
         conflicts = list(sprobs)
