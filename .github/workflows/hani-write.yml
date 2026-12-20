@@ -1,5 +1,6 @@
 name: hani-write
 # 《北宋·哈尼》（书名见 hani/work/book.json）单车道顺序写作。一章一章写：写前读账本/时间线/生死表/上一章末500字/细纲，
+# 2026-12-21 晚：写手=魔搭 DeepSeek-V4-Pro（备 V4.1-Flash）整章一次写；校账双票用 Gemini/Z.ai。
 # 写后体检（排版硬指标+套话词表+重复句+oh-story 扫描）→ 校账（模型抽 JSON、代码比对）→ 入库 → 提交，再写下一章。
 # 每章最多重写 3 次，仍不过写 hani/work/state/BLOCKED.md 并让本 run 失败，不跳章。失败一律显性（不用 continue-on-error、不吞错）。
 # 同一时间只许一个 hani 写作 run（concurrency 组 hani-write，不取消排队中的）。只占 1 路（novel-lab 总共只许 4 路）。
@@ -45,11 +46,22 @@ jobs:
           GEMINI_API_KEY_2: ${{ secrets.GEMINI_API_KEY_2 }}
           GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
           MODELSCOPE_API_KEY: ${{ secrets.MODELSCOPE_API_KEY }}
-          MS_JOB_CAP: "10"
+          MS_CHAPTER_CAP: "5"      # 魔搭单章最多 5 次调用
+          MS_DAY_CAP: "50"         # 魔搭每天（北京日）最多 50 次 ≈ 免费额度一半；计数在 hani/work/state/ms_usage.json，跨 run 累计
+          MS_GAP: "20"             # 两次魔搭调用至少隔 20 秒（防 limit_burst_rate）
           PYTHONUNBUFFERED: "1"
         run: |
           set -euo pipefail
           python3 write.py --chapters "${{ inputs.chapters }}" --minutes "${{ inputs.minutes }}" --commit 2>&1 | tee /tmp/hani_write.log
+      - name: 保存魔搭用量计数（失败的 run 也要记，防超额被封）
+        if: ${{ always() }}
+        run: |
+          set -euo pipefail
+          git add hani/work/state/ms_usage.json
+          if git diff --cached --quiet; then echo "用量无变化"; exit 0; fi
+          git commit -q -m "hani: 魔搭用量计数"
+          for i in 1 2 3 4; do git pull -q --rebase && git push -q && exit 0; sleep $((5*i)); done
+          echo "魔搭用量计数推送失败" >&2; exit 1
       - name: 本次结果
         if: ${{ always() }}
         working-directory: hani/work

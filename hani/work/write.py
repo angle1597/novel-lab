@@ -2,7 +2,8 @@
 """hani 单车道顺序写作（2026-12-19）。一次只写“下一章”，写完→体检→校账→入库→提交，再写下一章。
 每章写前读：账本当前状态、时间线本章行、人物生死/登场表、上一章末 500 字、本章细纲（+下一章细纲只作衔接）。
 每章最多重写 3 次（初稿+3），仍不过：写 hani/work/state/BLOCKED.md 并以非零退出，绝不跳章。
-2026-12-21：分场写，每场写完抽交接卡（continuity.py）传给下一场、同章禁止重演已发生事件；校账改双模型投票 + 代码对账，
+2026-12-21 晚：写手改魔搭 DeepSeek-V4-Pro 整章一次写（不分场），不足字数只许续写下一段情节；整章抽一张交接卡做代码判定；魔搭单章≤5次、每天≤MS_DAY_CAP。
+2026-12-21：分场写（已废），每场写完抽交接卡（continuity.py）传给下一场、同章禁止重演已发生事件；校账改双模型投票 + 代码对账，
 连续性冲突（生死、故事日倒退、前后矛盾）整章重写一次仍有即 BLOCKED；第 1–3 章精彩片段作文风样例（hani/novel/09-文风样例.md）进提示。
 BLOCKED.md 存在时直接非零退出，需人工处理后删除。
 用法：python3 write.py --chapters 3 --minutes 300 [--commit]"""
@@ -233,46 +234,85 @@ def append(path, text, header=None):
         if new and header: f.write(header)
         f.write(text)
 
+WHOLE_MIN, WHOLE_TARGET = 2900, 3300   # 实测 DeepSeek-V4-Pro 让写 3300 只写出 2000，所以提示里要四千
+
+def whole_prompt(ctx, o, n, extra=""):
+    """整章一次写（2026-12-21 起，魔搭 DeepSeek）：先写前卡再正文，一次输出。"""
+    return ctx + f"""
+{extra}
+【写法：整章一次写完】
+先在心里排好三到四个场面，每个场面只写一次，按时间往前走：前一个场面写完的事（进门、发现、某人说过的话、交出去的东西），后面一个字都不再写，不换个说法再写一遍。
+上一章最后五百字里已经写过的句子和事，本章一句不抄、不重演，直接从它之后接着往下写。
+性别：严格按人物档案（普朗是朗冲的父亲，男，用“他”）；名字一个字都不许错（勒丕不是勒弩）；没登场的人不出现。
+时间：按本章细纲和连续性状态账；白天的场面不写月亮星星，夜里才写；故事日只往后走。
+全章四千字左右（不少于三千五百字，不超过四千五百字）。写够字数的办法：每个场面都写满现场——谁站在哪、手上拿什么、说了什么、旁边的人怎么接话、谁不吭声，不跳着概述。字数靠现场动作、对白、围观者分层反应、一两处闲笔撑，不靠把同一件事再说一遍。
+最后一段停在章末钩子“{o.get('hook')}”那个具体的物、人、动作或台词上，不总结、不预告、不写“然而/殊不知/一切才刚刚开始”。
+{STYLE}
+
+【输出格式（严格照这个，别的都不要）】
+【写前卡】
+读者体验：一句
+爽点打断：一句
+怪异细节：一句
+配角自主：一句
+反直觉选择：一句
+延迟伏笔：一句
+【正文】
+（本章正文，从第一段开始，不写章名）
+"""
+
+def cont_prompt(ctx, o, n, head, tail_part, need):
+    """字数不够时只许“续写下一段情节”：给前文，要一段新情节接在前文之后、章末段之前，不许复述。"""
+    return ctx + f"""
+【现在不是重写，是续写】本章已经写好的部分如下（前文）。它的结尾段落（末段）先拿掉了，等你写完再接回去。
+你要写的是：紧接前文最后一句之后发生的“下一段情节”，约 {need} 字，写完要能自然接上末段。
+只许写前文没写过的新动作、新对白、新的人的反应（比如：围观的人散开时各自说什么做什么、谁去搬谷谁去记账、某个配角为自己的事开口）；
+细纲里本章还没写到的事可以写；下一章细纲里的事不许写。
+绝不许复述：前文写过的事件、台词、数字（租额、斗大多少、抹掉多少）一句都不再说，不让第二个人再讲一遍，不总结前文。
+{STYLE}
+
+【前文（最后两千字）】
+{head[-2000:]}
+
+【末段（续写内容之后会接上它，别写到它里面的事）】
+{tail_part}
+
+只输出续写的正文。"""
+
+def _body_from(t):
+    card = {}
+    m = re.search(r"【写前卡】(.*?)【正文】", t, re.S)
+    if m:
+        for l in m.group(1).splitlines():
+            mm = re.match(r"\s*[-*]?\s*([^：:]{2,6})[：:]\s*(.+)", l)
+            if mm: card[mm.group(1).strip()] = mm.group(2).strip()
+    body = t.split("【正文】", 1)[1] if "【正文】" in t else t
+    return card, _clean(body)
+
+def continue_more(text, need, ctx, o, n, tag):
+    """在末段（最后约 15%，含章末钩子）之前续一段新情节。返回 (新全文, 模型)。"""
+    ps = gates.paras(text); title = text.splitlines()[0]
+    k = max(3, len(ps) - max(3, len(ps) // 7))
+    head, tail = "\n\n".join(ps[:k]), "\n\n".join(ps[k:])
+    r = llm.generate(cont_prompt(ctx, o, n, head, tail, need + 200), "draft", tag=tag, min_len=200)
+    add = _clean(r["text"])
+    return gates.normalize(title + "\n\n" + head + "\n\n" + add + "\n\n" + tail), r["model"]
+
 def gen_draft(ctx, o, n, tag):
-    """分场写：先要写前卡+分场（JSON），再一场一场写，拼成整章。返回 (card, body, models)。"""
-    j, m0 = llm.get_json(plan_prompt(ctx, o, n), role="draft", tag=f"{tag}plan")
-    card = j.get("写前卡") or {}; scenes = [x for x in (j.get("分场") or []) if isinstance(x, dict) and x.get("内容")]
-    if len(scenes) < 2: raise RuntimeError(f"分场数不对：{len(scenes)}")
-    while len(scenes) > 4:   # 分太碎就两两合并，最多 4 场
-        k = min(range(len(scenes) - 1), key=lambda i: int(scenes[i].get("字数") or 0) + int(scenes[i + 1].get("字数") or 0))
-        a, b = scenes[k], scenes.pop(k + 1)
-        a["内容"] = f"{a['内容']}；接着：{b['内容']}"; a["字数"] = int(a.get("字数") or 0) + int(b.get("字数") or 0)
-    for i, x in enumerate(scenes): x["场"] = i + 1
-    tot = sum(int(x.get("字数") or 0) for x in scenes)
-    if not 2900 <= tot <= 3400:   # 合计按比例拉到 3100（模型实写常有 ±20% 偏差）
-        for x in scenes: x["字数"] = max(300, int((int(x.get("字数") or 800)) * 3100 / max(tot, 1)))
-    written, models, cards, probs_all = "", [m0], [], []
+    """整章一次写（魔搭）；字数不够只许续写一次；再抽一张整章交接卡做代码连续性判定。返回 (card, body, models, cards, probs)。"""
+    r = llm.generate(whole_prompt(ctx, o, n), "draft", tag=f"{tag}whole", min_len=1500)
+    card, body = _body_from(r["text"]); models = [r["model"]]
+    text = gates.normalize(f"# 第{n}章 {o['title']}\n\n" + body)
+    short = WHOLE_MIN + 100 - gates.count_chars(text)
+    if short > 0:
+        log(f"  整章初稿 {gates.count_chars(text)} 字，续写下一段情节约 {short} 字")
+        text, m = continue_more(text, short, ctx, o, n, f"{tag}cont"); models.append(m)
+    body = text.split("\n", 1)[1].strip()
     ent = continuity.load(); P = canon.people()
     dead = continuity.dead_names(P, n, ent)
-    for i in range(len(scenes)):
-        want = int(scenes[i].get("字数") or 900)
-        day = int(cards[-1].get("故事日", ent.get("故事日", 0))) if cards else int(ent.get("故事日", 0))
-        slot = cards[-1].get("时段", "") if cards else (ent.get("上章交接卡") or {}).get("时段", "")
-        left = [x.get("名", "") for c in cards for x in (c.get("离场人物") or []) if isinstance(x, dict)]
-        extra = ""
-        for k in range(3):   # 交接卡冲突（故事日倒退/死人出场/重演已发生事件）就带着问题重写这一场，最多两次
-            r = llm.generate(scene_prompt(ctx, card, scenes, i, written, n, o, cards, extra), "draft", tag=f"{tag}s{i+1}" + ("r" if k else ""), min_len=150)
-            piece = _clean(r["text"])
-            if gates.count_chars(piece) > want * 1.5:   # 一场写超一半就重写这一场，严格限字
-                r = llm.generate(scene_prompt(ctx, card, scenes, i, written, n, o, cards, extra) + f"\n上次这一场写了{gates.count_chars(piece)}字，太长。这次严格控制在{want}字以内，删掉重复和过场。",
-                                 "draft", tag=f"{tag}s{i+1}b", min_len=150)
-                piece = _clean(r["text"])
-            hint = (f"本章细纲时间：{o.get('time','')}；" if i == 0 else "") + f"上一场在故事第{day}天"
-            c, probs = continuity.scene_card(piece, day, slot, left, dead, tag=f"{tag}s{i+1}card", hint=hint)
-            dup = continuity.dup_events(c.get("已发生事件") or [], [e for cc in cards for e in (cc.get("已发生事件") or [])])
-            probs += [f"重演已发生事件：「{a}」前面已经写过（「{b}」）" for a, b in dup]
-            if not probs: break
-            log(f"  第{i+1}场交接卡冲突：{'；'.join(probs)[:300]}")
-            extra = "【上一稿这一场被打回：" + "；".join(probs) + "。这次必须避免】"
-        if probs: probs_all += [f"第{i+1}场：{p}" for p in probs]
-        cards.append(c)
-        written += ("\n\n" if written else "") + piece; models.append(r["model"])
-    return card, written, models, cards, probs_all
+    day = int(ent.get("故事日", 0)); slot = (ent.get("上章交接卡") or {}).get("时段", "")
+    c, probs = continuity.scene_card(body, day, slot, [], dead, tag=f"{tag}card", hint=f"本章细纲时间：{o.get('time','')}；上一章结束在故事第{day}天")
+    return card, body, models, [c], [f"整章交接卡：{p}" for p in probs]
 
 def apply_patches(text, j):
     ps = gates.paras(text); title = text.splitlines()[0]
@@ -290,6 +330,16 @@ def insert_more(text, need, o, card, n, tag, pos=0.55):
     return gates.normalize(title + "\n\n" + "\n\n".join(ps)), r["model"]
 
 def write_one(n, P, book):
+    llm.ms_chapter_reset()
+    try:
+        return _write_one(n, P, book)
+    except llm.MSCapReached as e:
+        if "本章" in str(e):
+            blocked(n, f"{e}（单章魔搭调用上限，说明这一章反复写不过），停写。看 audit_log.jsonl 最后几条。")
+            return False
+        raise SystemExit(f"第{n}章没写完：{e}。明天额度重置后再触发。")
+
+def _write_one(n, P, book):
     t0 = time.time()
     outs = canon.outlines()
     o = outs.get(n)
@@ -364,10 +414,8 @@ def write_one(n, P, book):
             card, body, ms, cards, sprobs = gen_draft(ctx + "\n【上一稿被打回的原因】" + "；".join(g or [f"字数缺{short}"]) + "。这次务必避免。", o, n, f"ch{n}a{attempt}")
             models += ms; text = gates.normalize(f"# 第{n}章 {o['title']}\n\n" + body)
             continue
-        if short:
-            parts = 2 if short > 700 else 1
-            for pi in range(parts):
-                text, m = insert_more(text, short // parts, o, card, n, f"ch{n}a{attempt}ins{pi}", 0.35 + 0.35 * pi if parts == 2 else 0.55); models.append(m)
+        if short:   # 只许续写下一段情节，不插“补细节”段（那是复述的来源）
+            text, m = continue_more(text, short, ctx, o, n, f"ch{n}a{attempt}cont"); models.append(m)
         if local:
             loc = gates.locate(text, local, prev_text, n)
             unloc = loc.pop(-1, [])
@@ -378,7 +426,7 @@ def write_one(n, P, book):
                 card, body, ms, cards, sprobs = gen_draft(ctx + "\n【上一稿被打回的原因】" + "；".join(unloc) + "。这次务必避免。", o, n, f"ch{n}a{attempt}")
                 models += ms; text = gates.normalize(f"# 第{n}章 {o['title']}\n\n" + body); continue
             if items:
-                j, m = llm.get_json(patch_prompt(n, items, o, exp, P, chapter_time, future, dead), role="draft", tag=f"ch{n}a{attempt}patch")
+                j, m = llm.get_json(patch_prompt(n, items, o, exp, P, chapter_time, future, dead), role="patch", tag=f"ch{n}a{attempt}patch")
                 models.append(m); text = apply_patches(text, j)
     os.makedirs(canon.CH, exist_ok=True)
     open(canon.chapter_path(n), "w", encoding="utf-8").write(text)
@@ -397,9 +445,9 @@ def write_one(n, P, book):
     blocked_hist = [h for h in history if h["拦截"]]
     main_model = max(set(models), key=models.count) if models else ""
     append(os.path.join(canon.STATE, "progress.md"),
-           f"| {n} | {o['title']} | {gates.count_chars(text)} | {attempt} | {main_model} | {secs} | {'；'.join(x for h in blocked_hist for x in h['拦截'])[:300] or '—'} |\n",
+           f"| {n} | {o['title']} | {gates.count_chars(text)} | {attempt} | {main_model}（魔搭{llm.ms_chapter_used()}次） | {secs} | {'；'.join(x for h in blocked_hist for x in h['拦截'])[:300] or '—'} |\n",
            f"# 《{canon.TITLE}》写作进度（hani-write 自动维护）\n\n| 章 | 章名 | 字数 | 稿数 | 主力模型 | 耗时秒 | 被拦下的问题 |\n|---|---|---|---|---|---|---|\n")
-    log(f"第{n}章入库：{gates.count_chars(text)} 字，{attempt} 稿，{secs} 秒，模型 {models}")
+    log(f"第{n}章入库：{gates.count_chars(text)} 字，{attempt} 稿，{secs} 秒，魔搭 {llm.ms_chapter_used()} 次（今日累计 {llm.ms_used_today()}），模型 {models}")
     return True
 
 def main():
@@ -419,6 +467,8 @@ def main():
         n = last_chapter() + 1
         if n > canon.BOOK.get("chapters_total", 340): log("全书已写完"); break
         if time.time() > deadline - 25 * 60: log("剩余时间不足 25 分钟，不再开新章"); break
+        if llm.ms_used_today() > llm.MS_DAY_CAP - llm.MS_CHAPTER_CAP:
+            log(f"今日魔搭已用 {llm.ms_used_today()} 次，再写一章可能超过日上限 {llm.MS_DAY_CAP}（免费额度一半），停"); break
         if plan.need_plan(n):
             ok = plan.run(n)
             if a.commit: commit(f"hani: 规划第{n}章起后续细纲" if ok else f"hani: 规划第{n}章起细纲失败 BLOCKED")
@@ -428,7 +478,7 @@ def main():
         if not ok: raise SystemExit(2)
         done += 1
     log(f"本次写成 {done} 章；模型调用：{llm.USAGE}")
-    if done == 0 and not os.path.exists(BLOCKED) and last_chapter() < 340: raise SystemExit("一章都没写成")
+    if done == 0 and not os.path.exists(BLOCKED) and last_chapter() < 340: raise SystemExit("一章都没写成（可能是今日魔搭额度已到上限）")
 
 if __name__ == "__main__":
     main()
