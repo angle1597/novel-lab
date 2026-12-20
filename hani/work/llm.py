@@ -132,7 +132,8 @@ def _gorder():
 def generate(prompt, role="draft", json_mode=False, tag="", min_len=None, avoid_prov=()):
     deadline = float(os.getenv("HANI_DEADLINE") or (time.time() + 3600))
     if min_len is None: min_len = 2 if json_mode else 200
-    chain = [x for x in chains().get(role, chains()["draft"]) if x[0] not in avoid_prov] or chains().get(role, [])
+    chain = [x for x in chains().get(role, chains()["draft"]) if x[0] not in avoid_prov]
+    if avoid_prov and not chain: raise LLMUnavailable(f"除 {avoid_prov} 外没有别的提供方可用（投票要两个不同模型）")
     if not chain: raise LLMUnavailable("没有任何可用的 API key（检查 secrets）")
     while True:
         tried = 0

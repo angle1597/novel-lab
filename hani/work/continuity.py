@@ -1,0 +1,110 @@
+#!/usr/bin/env python3
+"""hani 连续性（2026-12-21 加）：
+1. 场景交接卡：每场写完由“场记”模型抽一张卡（故事第N天、时段、地点、在场人物及生死伤、离场人物、已发生事件、未完动作），
+   代码检查（故事日不倒退、死人不出场、已发生事件不重演），卡传给下一场。
+2. 实体状态账 state/entities.json：故事日（整数，第1章=故事第1天，只增不减）、人物生死伤与所在、关键物件、上章未完动作。
+   由代码写入；生死不可逆（死了的人只能回忆）。
+3. 双模型投票的工具函数（audit.py 用）：两张抽取表各自过代码判定，两票都报的才算确认。"""
+import os, re, json
+import canon, llm
+
+ENT = os.path.join(canon.STATE, "entities.json")
+
+def load():
+    if os.path.exists(ENT): return json.load(open(ENT, encoding="utf-8"))
+    return {"章": 0, "故事日": 0, "人物": {}, "物件": {}, "上章未完": [], "上章交接卡": {}}
+
+def save(d):
+    canon.save_json(ENT, d)
+
+def dead_names(P, n, ent=None):
+    out = {k for k, d in P.items() if d.get("death") is not None and d["death"] < n}
+    for k, v in ((ent or {}).get("人物") or {}).items():
+        if v.get("生死") == "死": out.add(k)
+    return out
+
+def prompt_block(ent):
+    """给写作提示用：当前故事日 + 人物状态 + 物件 + 上章交接。"""
+    ppl = "\n".join(f"- {k}：{v.get('生死', '活')}" + (f"，{v['伤']}" if v.get("伤") else "") + (f"，在{v['所在']}" if v.get("所在") else "") +
+                    (f"（{v['说明']}）" if v.get("说明") else "") for k, v in (ent.get("人物") or {}).items())
+    obj = "\n".join(f"- {k}：{v}" for k, v in (ent.get("物件") or {}).items())
+    card = ent.get("上章交接卡") or {}
+    return (f"上一章结束在故事第{ent.get('故事日', 0)}天（第1章=故事第1天；故事日只能往后走，不能倒回去）。\n"
+            f"人物当前状态（生死不可逆；受伤的人伤没写好之前不能行动自如）：\n{ppl or '（无）'}\n"
+            f"关键物件：\n{obj or '（无）'}\n"
+            f"上一章结束时：地点 {card.get('地点', '?')}，{card.get('时段', '')}；在场 {'、'.join(x.get('名', '') for x in card.get('在场人物', []) if isinstance(x, dict)) or '?'}\n"
+            f"上一章没做完、本章要接上的动作：{'；'.join(ent.get('上章未完') or []) or '无'}")
+
+CARD = """你是场记，只抽取，不评价。读下面这一场正文，输出一张 JSON 交接卡：
+{{"故事日": 整数,
+ "时段": "黎明/上午/中午/下午/傍晚/夜里 之一",
+ "地点": "这一场结束时所在的地方",
+ "在场人物": [{{"名": "有名字的人", "状态": "活/伤/死", "说明": "伤在哪、手里拿着什么，可空"}}],
+ "离场人物": [{{"名": "", "去向": ""}}],
+ "已发生事件": ["本场已经发生完的事，每条十到三十字，按先后，最多八条"],
+ "未完动作": ["本场结束时正在进行、还没做完的事"]}}
+规则：故事日从第1章=故事第1天算；上一场结束在故事第{day}天{slot}，本场还是同一天就填{day}，隔了几夜就加几。只抽正文写了的，不补不猜。只输出 JSON。
+【上一场结束时已经离场的人】{left}
+【这一场正文】
+{text}"""
+
+def _shingles(x, k=4):
+    h = re.sub(r"[^\u4e00-\u9fff]", "", str(x)); return {h[i:i + k] for i in range(max(0, len(h) - k + 1))}
+
+def dup_events(new, old, thr=0.7):
+    """new 里与 old 重合（4 字片段重合 ≥thr，默认 0.7）的事件 → [(新, 旧)]。"""
+    out = []
+    olds = [(o, _shingles(o)) for o in old]
+    for e in new:
+        s = _shingles(e)
+        if len(s) < 3: continue
+        for o, so in olds:
+            if so and len(s & so) / min(len(s), len(so)) >= thr: out.append((e, o)); break
+    return out
+
+def scene_card(text, day, slot, left, dead, tag):
+    """返回 (card, problems)。problems 非空 = 本场与前文冲突（由代码判定）。"""
+    j, m = llm.get_json(CARD.format(day=day, slot=slot or "", left="、".join(left) or "无", text=text), role="audit", tag=tag)
+    if not isinstance(j, dict): raise ValueError(f"交接卡不是 JSON 对象：{str(j)[:200]}")
+    probs = []
+    try: d = int(j.get("故事日"))
+    except Exception: d = day; j["故事日"] = day
+    if d < day: probs.append(f"故事日倒退：上一场是第{day}天，这一场写成第{d}天")
+    if d > day + 30: probs.append(f"故事日跳太远：上一场第{day}天，这一场第{d}天")
+    for x in j.get("在场人物") or []:
+        if not isinstance(x, dict): continue
+        nm = x.get("名", "")
+        if nm in dead and x.get("状态") != "死": probs.append(f"死人出场：{nm} 已死，这一场却以活人出现")
+    j["_model"] = m
+    return j, probs
+
+def update_after_chapter(n, ent, cards, changes, day_gap, P):
+    """章节入库后更新实体账。cards=本章各场交接卡；changes=两票都认的人物状态变化；day_gap=本章结束比上章结束晚几天（两票取大）。"""
+    last = cards[-1] if cards else {}
+    newday = ent.get("故事日", 0)
+    if cards:
+        try: newday = max(newday, max(int(c.get("故事日", 0)) for c in cards))
+        except Exception: pass
+    if day_gap is not None: newday = max(newday, ent.get("故事日", 0) + int(day_gap))
+    ent["故事日"] = newday
+    ppl = ent.setdefault("人物", {})
+    for c in cards:
+        for x in c.get("在场人物") or []:
+            if isinstance(x, dict) and x.get("名") in P:
+                ppl.setdefault(x["名"], {"生死": "活"})["最后出场章"] = n
+    for x in changes:
+        nm, ch = x.get("人物"), x.get("变化")
+        if nm not in P: continue
+        p = ppl.setdefault(nm, {"生死": "活"})
+        if ch == "死亡": p["生死"] = "死"; p["死于章"] = n
+        elif ch == "受伤":
+            new = str(x.get("说明", ""))[:40] or "受伤"; old = p.get("伤", "")
+            p["伤"] = (old + "；" + new)[-80:] if old and new not in old else (old or new)
+        elif ch == "痊愈": p.pop("伤", None)
+        elif ch in ("离开", "到达"): p["所在"] = str(x.get("说明", ""))[:30]
+    for nm, d in P.items():   # 生死表兜底：死亡章已过的人一律记死
+        if d.get("death") is not None and d["death"] <= n and nm in ppl: ppl[nm]["生死"] = "死"
+    ent["上章交接卡"] = {k: last.get(k) for k in ("故事日", "时段", "地点", "在场人物") if k in last}
+    ent["上章未完"] = [str(x)[:60] for x in (last.get("未完动作") or [])][:4]
+    ent["章"] = n
+    return ent

@@ -2,11 +2,13 @@
 """hani 单车道顺序写作（2026-12-19）。一次只写“下一章”，写完→体检→校账→入库→提交，再写下一章。
 每章写前读：账本当前状态、时间线本章行、人物生死/登场表、上一章末 500 字、本章细纲（+下一章细纲只作衔接）。
 每章最多重写 3 次（初稿+3），仍不过：写 hani/work/state/BLOCKED.md 并以非零退出，绝不跳章。
+2026-12-21：分场写，每场写完抽交接卡（continuity.py）传给下一场、同章禁止重演已发生事件；校账改双模型投票 + 代码对账，
+连续性冲突（生死、故事日倒退、前后矛盾）整章重写一次仍有即 BLOCKED；第 1–3 章精彩片段作文风样例（hani/novel/09-文风样例.md）进提示。
 BLOCKED.md 存在时直接非零退出，需人工处理后删除。
 用法：python3 write.py --chapters 3 --minutes 300 [--commit]"""
 import os, re, sys, json, time, argparse, subprocess, datetime
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-import canon, gates, audit, llm
+import canon, gates, audit, llm, continuity
 
 ROOT = os.path.dirname(canon.H)
 BLOCKED = os.path.join(canon.STATE, "BLOCKED.md")
@@ -60,7 +62,11 @@ def cast_info(o, P):
 def fmt_ledger(d):
     return "、".join(f"{k}{d[k]}" for k in canon.STD if k in d and (d[k] or k in ("人口", "寨丁", "粮储")))
 
-def build_prompt(n, o, onext, cur, exp, prev_tail, P, chapter_time):
+def style_samples():
+    p = os.path.join(canon.NOVEL, "09-文风样例.md")
+    return open(p, encoding="utf-8").read() if os.path.exists(p) else ""
+
+def build_prompt(n, o, onext, cur, exp, prev_tail, P, chapter_time, ent=None):
     rules = canon.read("07-写作规范.md")
     rules = rules.split("## 四、")[0] + "## 五、" + rules.split("## 五、")[1] if "## 五、" in rules else rules
     red = canon.section(canon.read("00-定位.md"), "五、")
@@ -90,6 +96,9 @@ def build_prompt(n, o, onext, cur, exp, prev_tail, P, chapter_time):
 {prev_tail or "（本章是第一章）"}
 
 【本章时间】{canon.fmt_time(chapter_time)}。正文出现的年号年月不得早于上一章、不得晚于本章时间。
+
+【连续性状态账（代码维护，必须遵守）】
+{continuity.prompt_block(ent or continuity.load())}
 【时间线本章行】
 {timeline_rows(n)}
 
@@ -119,6 +128,9 @@ def build_prompt(n, o, onext, cur, exp, prev_tail, P, chapter_time):
 【写作规范（硬指标全部要过）】
 {rules}
 
+【文风样例（本书第1–3章原文，学它的写法：动作和物件说话、短句、不解释、不比喻；别抄句子、别抄情节）】
+{style_samples()}
+
 【其他硬要求】
 - 账本数字不是任务清单：细纲事件里没写到它变动，就一个都不要写（人口、寨丁、粮储、银铁盐）；绝不能让角色、旁白或告示把它们当清单念出来。
 - 一件事、一个数只交代一次：租额、谁受伤、谁来过，说过就别让第二个人再说一遍。
@@ -146,7 +158,7 @@ def plan_prompt(ctx, o, n):
 {"第一场必须是现代部分（四百字以内）加醒来，第三百字内出现明天交租、人头一口的冲突。" if n == 1 else ""}
 """
 
-def scene_prompt(ctx, card, scenes, i, written, n, o):
+def scene_prompt(ctx, card, scenes, i, written, n, o, cards=(), extra=""):
     sc = scenes[i]; last = i == len(scenes) - 1
     plan = "\n".join(f"第{x.get('场')}场（约{x.get('字数')}字）：{x.get('内容')}" for x in scenes)
     return ctx + f"""
@@ -157,6 +169,12 @@ def scene_prompt(ctx, card, scenes, i, written, n, o):
 【本章已写部分（接着写，不要重复这里的句子和情节）】
 {written[-2500:] if written else "（这是本章第一场）"}
 
+【上一场交接卡（本场从这里接着写；时间只能往后，在场的人就是这些，离场的人要回来必须写明怎么回来）】
+{json.dumps({k: v for k, v in (cards[-1] if cards else {}).items() if not k.startswith("_")}, ensure_ascii=False) if cards else "（本场是本章第一场，接上一章结尾）"}
+
+【本章已经发生过的事（一件都不许再写一遍：不许再进一次门、再发现一次、再说一遍同样的话）】
+{"；".join(e for c in cards for e in (c.get("已发生事件") or [])) or "（无）"}
+{extra}
 【后面场次的事，本场绝对不写】{"；".join(str(x.get('内容'))[:80] for x in scenes[i+1:]) or "（无，本场是最后一场）"}
 
 【现在只写第{sc.get('场')}场】{sc.get('内容')}
@@ -228,17 +246,32 @@ def gen_draft(ctx, o, n, tag):
     tot = sum(int(x.get("字数") or 0) for x in scenes)
     if not 2900 <= tot <= 3400:   # 合计按比例拉到 3100（模型实写常有 ±20% 偏差）
         for x in scenes: x["字数"] = max(300, int((int(x.get("字数") or 800)) * 3100 / max(tot, 1)))
-    written, models = "", [m0]
+    written, models, cards, probs_all = "", [m0], [], []
+    ent = continuity.load(); P = canon.people()
+    dead = continuity.dead_names(P, n, ent)
     for i in range(len(scenes)):
         want = int(scenes[i].get("字数") or 900)
-        r = llm.generate(scene_prompt(ctx, card, scenes, i, written, n, o), "draft", tag=f"{tag}s{i+1}", min_len=150)
-        piece = _clean(r["text"])
-        if gates.count_chars(piece) > want * 1.5:   # 一场写超一半就重写这一场，严格限字
-            r = llm.generate(scene_prompt(ctx, card, scenes, i, written, n, o) + f"\n上次这一场写了{gates.count_chars(piece)}字，太长。这次严格控制在{want}字以内，删掉重复和过场。",
-                             "draft", tag=f"{tag}s{i+1}b", min_len=150)
+        day = int(cards[-1].get("故事日", ent.get("故事日", 0))) if cards else int(ent.get("故事日", 0))
+        slot = cards[-1].get("时段", "") if cards else (ent.get("上章交接卡") or {}).get("时段", "")
+        left = [x.get("名", "") for c in cards for x in (c.get("离场人物") or []) if isinstance(x, dict)]
+        extra = ""
+        for k in range(2):   # 交接卡冲突（故事日倒退/死人出场/重演已发生事件）就带着问题重写这一场，一次
+            r = llm.generate(scene_prompt(ctx, card, scenes, i, written, n, o, cards, extra), "draft", tag=f"{tag}s{i+1}" + ("r" if k else ""), min_len=150)
             piece = _clean(r["text"])
+            if gates.count_chars(piece) > want * 1.5:   # 一场写超一半就重写这一场，严格限字
+                r = llm.generate(scene_prompt(ctx, card, scenes, i, written, n, o, cards, extra) + f"\n上次这一场写了{gates.count_chars(piece)}字，太长。这次严格控制在{want}字以内，删掉重复和过场。",
+                                 "draft", tag=f"{tag}s{i+1}b", min_len=150)
+                piece = _clean(r["text"])
+            c, probs = continuity.scene_card(piece, day, slot, left, dead, tag=f"{tag}s{i+1}card")
+            dup = continuity.dup_events(c.get("已发生事件") or [], [e for cc in cards for e in (cc.get("已发生事件") or [])])
+            probs += [f"重演已发生事件：「{a}」前面已经写过（「{b}」）" for a, b in dup]
+            if not probs: break
+            log(f"  第{i+1}场交接卡冲突：{'；'.join(probs)[:300]}")
+            extra = "【上一稿这一场被打回：" + "；".join(probs) + "。这次必须避免】"
+        if probs: probs_all += [f"第{i+1}场：{p}" for p in probs]
+        cards.append(c)
         written += ("\n\n" if written else "") + piece; models.append(r["model"])
-    return card, written, models
+    return card, written, models, cards, probs_all
 
 def apply_patches(text, j):
     ps = gates.paras(text); title = text.splitlines()[0]
@@ -275,9 +308,14 @@ def write_one(n, P, book):
     dead = [k for k, d in P.items() if d.get("death") is not None and d["death"] < n]
     future = [k for k, d in P.items() if k != canon.HERO and min([x for x in (d.get("appear"), d.get("mention_from")) if x is not None] or [0]) > n]
     log(f"第{n}章 {o['title']} 时间 {canon.fmt_time(chapter_time)} 写前账本 {fmt_ledger(cur)}")
-    ctx = build_prompt(n, o, outs.get(n + 1), cur, exp, prev_tail, P, chapter_time)
+    ent = continuity.load()
+    if int(ent.get("章", 0)) != n - 1: raise SystemExit(f"实体状态账停在第{ent.get('章')}章，与要写的第{n}章不接")
+    state_txt = continuity.prompt_block(ent)
+    ctx = build_prompt(n, o, outs.get(n + 1), cur, exp, prev_tail, P, chapter_time, ent)
     history, models = [], []
-    card, body, ms = gen_draft(ctx, o, n, f"ch{n}a1"); models += ms
+    card, body, ms, cards, sprobs = gen_draft(ctx, o, n, f"ch{n}a1"); models += ms
+    regen_for_conflict = False
+    consensus = {}
     text = gates.normalize(f"# 第{n}章 {o['title']}\n\n" + body)
     attempt = 1
     otext = " ".join(str(o.get(k, "")) for k in ("events", "numbers", "hook", "title"))
@@ -286,9 +324,24 @@ def write_one(n, P, book):
     while True:
         fails, warns = gates.check(text, prev_text, n, o.get("title", "") + o.get("events", "") + o.get("hook", "") + o.get("cast", ""),
                                    ledger_static=all(exp.get(k) == cur.get(k) for k in canon.STD), allowed_nums=allowed)
-        if not gates.classify(fails)[0] and gates.classify(fails)[1] < 1500:   # 没有整稿问题就同时校账，一轮把问题都改掉
-            af, aw, _ = audit.run(n, text, cur, exp, o, P, prev_time, chapter_time)
-            fails, warns = fails + af, warns + aw
+        conflicts = list(sprobs)
+        if not gates.classify(fails)[0] and gates.classify(fails)[1] < 1500:   # 没有整稿问题就同时校账（双模型投票），一轮把问题都改掉
+            af, ac, aw, consensus = audit.run(n, text, cur, exp, o, P, prev_time, chapter_time, state=state_txt + "\n【上一章最后五百字】\n" + prev_tail)
+            fails, warns, conflicts = fails + af, warns + aw, conflicts + ac
+        if conflicts:   # 连续性冲突：整章重写一次（不打补丁），仍有就停写
+            history.append({"章": n, "第几稿": attempt, "字数": gates.count_chars(text), "冲突": conflicts, "拦截": fails, "提醒": warns})
+            append(os.path.join(canon.STATE, "audit_log.jsonl"), json.dumps(history[-1], ensure_ascii=False) + "\n")
+            log(f"  第{attempt}稿 连续性冲突 {len(conflicts)}：" + " | ".join(conflicts)[:900])
+            if regen_for_conflict:
+                os.makedirs(os.path.join(canon.STATE, "rejected"), exist_ok=True)
+                open(os.path.join(canon.STATE, "rejected", f"第{n:03d}章.md"), "w", encoding="utf-8").write(text)
+                blocked(n, "连续性冲突（两票确认或交接卡代码判定），整章重写一次后仍存在，停写：\n" + "\n".join("- " + c for c in conflicts) +
+                        f"\n\n最后一稿存于 hani/work/state/rejected/第{n:03d}章.md")
+                return False
+            regen_for_conflict = True; attempt += 1
+            card, body, ms, cards, sprobs = gen_draft(ctx + "\n【上一稿因连续性冲突被整章作废】" + "；".join(conflicts) + "。这次务必避免。", o, n, f"ch{n}a{attempt}")
+            models += ms; text = gates.normalize(f"# 第{n}章 {o['title']}\n\n" + body)
+            continue
         history.append({"章": n, "第几稿": attempt, "字数": gates.count_chars(text), "拦截": fails, "提醒": warns})
         append(os.path.join(canon.STATE, "audit_log.jsonl"), json.dumps(history[-1], ensure_ascii=False) + "\n")
         log(f"  第{attempt}稿 字数{gates.count_chars(text)} 拦截{len(fails)}：" + " | ".join(fails)[:900])
@@ -306,7 +359,7 @@ def write_one(n, P, book):
         g, short, local = gates.classify(fails)
         if g or short > 1500:
             log(f"  整稿文风/字数问题（{'；'.join(g) or f'缺{short}字'}），整章重写")
-            card, body, ms = gen_draft(ctx + "\n【上一稿被打回的原因】" + "；".join(g or [f"字数缺{short}"]) + "。这次务必避免。", o, n, f"ch{n}a{attempt}")
+            card, body, ms, cards, sprobs = gen_draft(ctx + "\n【上一稿被打回的原因】" + "；".join(g or [f"字数缺{short}"]) + "。这次务必避免。", o, n, f"ch{n}a{attempt}")
             models += ms; text = gates.normalize(f"# 第{n}章 {o['title']}\n\n" + body)
             continue
         if short:
@@ -320,7 +373,7 @@ def write_one(n, P, book):
             items = {k: (ps[k], r) for k, r in sorted(loc.items())[:40]}
             if unloc and not items:
                 log(f"  定位不到段落的问题，整章重写：{unloc}")
-                card, body, ms = gen_draft(ctx + "\n【上一稿被打回的原因】" + "；".join(unloc) + "。这次务必避免。", o, n, f"ch{n}a{attempt}")
+                card, body, ms, cards, sprobs = gen_draft(ctx + "\n【上一稿被打回的原因】" + "；".join(unloc) + "。这次务必避免。", o, n, f"ch{n}a{attempt}")
                 models += ms; text = gates.normalize(f"# 第{n}章 {o['title']}\n\n" + body); continue
             if items:
                 j, m = llm.get_json(patch_prompt(n, items, o, exp, P, chapter_time, future, dead), role="draft", tag=f"ch{n}a{attempt}patch")
@@ -333,6 +386,7 @@ def write_one(n, P, book):
         if v["ch"] == n and k not in got: got.append(k)
     canon.save_json(os.path.join(canon.STATE, "ledger_current.json"),
                     {"章": n, "纪年": canon.fmt_time(chapter_time), "账本": exp, "已得之地": got, "已死": cur_state.get("已死", []) + dead_now})
+    continuity.save(continuity.update_after_chapter(n, ent, cards, consensus.get("人物状态变化", []), consensus.get("故事日差"), P))
     secs = int(time.time() - t0)
     diff = "；".join(f"{k} {cur.get(k)}→{exp[k]}" for k in canon.STD if exp.get(k) != cur.get(k)) or "无变动"
     append(os.path.join(canon.TRACK, "账本流水.md"), f"| {n} | {canon.fmt_time(chapter_time)} | {fmt_ledger(exp)} | {diff} |\n",
