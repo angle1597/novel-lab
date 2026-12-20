@@ -157,6 +157,7 @@ def run(n, text, cur, exp, o, P, prev_time, chapter_time, state=""):
                            note="4. 本章开头有一段二〇二六年的现代穿越段，那一段里的现代事物不算红线。" if n == 1 else "")
     jA, mA = llm.get_json(prompt, role="audit", tag=f"audit{n}A")
     jB, mB = llm.get_json(prompt, role="audit", tag=f"audit{n}B", avoid_prov=(_prov(mA),))
+    jA, jB = [(x[0] if isinstance(x, list) and x and isinstance(x[0], dict) else x) for x in (jA, jB)]
     if _prov(mA) == _prov(mB): raise llm.LLMUnavailable(f"投票需要两个不同提供方，两票都来自 {_prov(mA)}")
     warns = [f"校账双票：{mA} ／ {mB}"]
     A = judge(n, jA if isinstance(jA, dict) else {}, text, cur, exp, o, P, prev_time, chapter_time)

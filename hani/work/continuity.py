@@ -66,6 +66,7 @@ def scene_card(text, day, slot, left, dead, tag, hint=""):
     """返回 (card, problems)。problems 非空 = 本场与前文冲突（由代码判定）。
     故事日由代码算：模型只报“比上一场晚了几夜”（非负整数），故事日 = 上一场故事日 + 夜数，结构上不可能倒退。"""
     j, m = llm.get_json(CARD.format(slot=slot or "?", hint=hint or "无", left="、".join(left) or "无", text=text), role="audit", tag=tag)
+    if isinstance(j, list) and j and isinstance(j[0], dict): j = j[0]   # 有的模型把对象包在数组里
     if not isinstance(j, dict): raise ValueError(f"交接卡不是 JSON 对象：{str(j)[:200]}")
     probs = []
     try: gap = int(j.get("比上一场晚了几夜", 0))
