@@ -163,12 +163,20 @@ def run(n, text, cur, exp, o, P, prev_time, chapter_time, state=""):
     A = judge(n, jA if isinstance(jA, dict) else {}, text, cur, exp, o, P, prev_time, chapter_time)
     B = judge(n, jB if isinstance(jB, dict) else {}, text, cur, exp, o, P, prev_time, chapter_time)
     conflicts = []
+    import gates
+    ps = gates.paras(text)
+    def code_backed(key):   # 单票说“重复/又写一遍”，代码在那一段量到大段复述（≥18%）也算确认
+        if key[0] != "前后矛盾" or key[1] is None: return False
+        return max(gates.rehash_score(ps, k) for k in range(max(1, key[1] - 3), key[1] + 1)) >= 0.18
     for ka, msg, kind in A:
         if any(_same(ka, kb) for kb, _, _ in B):
             (conflicts if kind == "conflict" else fails).append(msg)
+        elif code_backed(ka): conflicts.append(f"单票+代码复述度确认（{mA}）：{msg}")
         else: warns.append(f"单票（{mA}）：{msg}")
     for kb, msg, kind in B:
-        if not any(_same(ka, kb) for ka, _, _ in A): warns.append(f"单票（{mB}）：{msg}")
+        if any(_same(ka, kb) for ka, _, _ in A): continue
+        if code_backed(kb): conflicts.append(f"单票+代码复述度确认（{mB}）：{msg}")
+        else: warns.append(f"单票（{mB}）：{msg}")
     deaths_here = {k for k, d in P.items() if d.get("death") == n}
     said = {(it or {}).get("人物") for j in (jA, jB) if isinstance(j, dict) for it in j.get("本章死亡", []) or []}
     for name in deaths_here - said:

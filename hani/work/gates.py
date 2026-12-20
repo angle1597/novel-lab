@@ -110,6 +110,19 @@ def one_sentence(text):
 def paras(text):
     return body_lines(text)
 
+def _sh4(x):
+    h = re.sub(r"[^\u4e00-\u9fff]", "", x); return {h[i:i + 4] for i in range(len(h) - 3)}
+
+def rehash_score(ps, i, win=6):
+    """第 i 段起 win 段的 4 字片段，有多少比例在前文出现过（大段复述 = 把已经写过的事换个说法再写一遍）。
+    校准（2026-12-21）：Hark 手写第1–3章最高 0.04–0.10；免费模型拼接复述稿 0.30、0.75。"""
+    w = _sh4("".join(ps[i:i + win])); e = _sh4("".join(ps[:i]))
+    return len(w & e) / len(w) if w else 0.0
+
+def rehash(ps, thr=0.22):
+    best = max(((rehash_score(ps, i), i) for i in range(3, max(3, len(ps) - 3))), default=(0, 0))
+    return best if best[0] >= thr else None
+
 def check(text, prev_text="", n=0, outline_terms="", ledger_static=False, allowed_nums=None):
     fails, warns = [], []
     ps = paras(text)
@@ -191,6 +204,8 @@ def check(text, prev_text="", n=0, outline_terms="", ledger_static=False, allowe
             if a and b and len(a & b) / min(len(a), len(b)) >= 0.6 and sents[i] != sents[j]:
                 near.append(sents[j]); break
     if near: fails.append(f"近似重复 {len(near)} 句（同一句话换几个字又说一遍）：" + "｜".join(x[:24] for x in near[:4]))
+    rh = rehash(ps)
+    if rh: fails.append(f"大段复述：第{rh[1]}段起六段有 {rh[0]:.0%} 的说法前文已出现（同一件事写了两遍）：「{ps[rh[1]][:24]}」")
     # 同一个具体数字（十以上）全章出现超过 2 次 = 反复念账
     for num, c in collections.Counter(re.findall(r"[一二三四五六七八九两][十百千万][零一二三四五六七八九十百千万两]*", body)).items():
         if c > 2 and len(num) >= 2: fails.append(f"同一个数「{num}」出现 {c} 次（交代一次就够，别反复念）"); break
@@ -255,7 +270,7 @@ if __name__ == "__main__":
     print("字数", count_chars(t2)); [print("[FAIL]", x) for x in f]; [print("[WARN]", x) for x in w]
     sys.exit(1 if f else 0)
 
-GLOBAL_KEYS = ("段均", "单句成段", "连续")
+GLOBAL_KEYS = ("段均", "单句成段", "连续", "大段复述")
 def classify(fails):
     """把 fails 分成：global（整稿文风问题，需重写）、short（字数不足多少字，0=不缺）、local（可逐段修）。"""
     g = [f for f in fails if f.startswith(GLOBAL_KEYS)]

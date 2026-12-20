@@ -319,7 +319,8 @@ def write_one(n, P, book):
     consensus = {}
     text = gates.normalize(f"# 第{n}章 {o['title']}\n\n" + body)
     attempt = 1
-    otext = " ".join(str(o.get(k, "")) for k in ("events", "numbers", "hook", "title"))
+    # 允许的“N石”：本章及此前各章细纲的数（前文定下的租额、欠债可以再提）+ 实体状态账里记的数
+    otext = " ".join(str(oo.get(k, "")) for kk, oo in outs.items() if kk <= n for k in ("events", "numbers", "hook", "title")) + json.dumps(ent.get("物件", {}), ensure_ascii=False)
     allowed = {int(x) for x in re.findall(r"\d+", otext)} | {canon.cn2int(x) for x in re.findall(r"[零一二三四五六七八九十百千万两]{2,}", otext)} | set(cur.values()) | set(exp.values())
     allowed.discard(None)
     while True:
