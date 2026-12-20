@@ -310,7 +310,7 @@ def hook_cut(text, o):
     qs = [q for q in re.findall(r"[“\"]([^”\"]{4,})[”\"]", str(o.get("hook", ""))) if q]
     if not qs: return text, ""
     ps = gates.paras(text); title = text.splitlines()[0]
-    key = re.sub(r"[^\u4e00-\u9fff]", "", qs[-1])[-8:]
+    key = re.sub(r"[^\u4e00-\u9fff]", "", qs[-1])[-6:]
     hit = [i for i, p in enumerate(ps) if key and key in re.sub(r"[^\u4e00-\u9fff]", "", p)]
     if not hit: return text, f"章末钩子台词「{qs[-1]}」正文里没找到"
     h = hit[-1]
