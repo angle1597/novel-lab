@@ -36,14 +36,14 @@ def prompt_block(ent):
             f"上一章没做完、本章要接上的动作：{'；'.join(ent.get('上章未完') or []) or '无'}")
 
 CARD = """你是场记，只抽取，不评价。读下面这一场正文，输出一张 JSON 交接卡：
-{{"故事日": 整数,
+{{"比上一场晚了几夜": 整数（0=和上一场同一天；过了一夜=1；看不出来就填0；只有正文明写时间倒回到上一场之前才填负数）,
  "时段": "黎明/上午/中午/下午/傍晚/夜里 之一",
  "地点": "这一场结束时所在的地方",
  "在场人物": [{{"名": "有名字的人", "状态": "活/伤/死", "说明": "伤在哪、手里拿着什么，可空"}}],
  "离场人物": [{{"名": "", "去向": ""}}],
  "已发生事件": ["本场已经发生完的事，每条十到三十字，按先后，最多八条"],
  "未完动作": ["本场结束时正在进行、还没做完的事"]}}
-规则：故事日从第1章=故事第1天算；上一场结束在故事第{day}天{slot}，本场还是同一天就填{day}，隔了几夜就加几。只抽正文写了的，不补不猜。只输出 JSON。
+规则：上一场结束在{slot}（{hint}）。只抽正文写了的，不补不猜。只输出 JSON。
 【上一场结束时已经离场的人】{left}
 【这一场正文】
 {text}"""
@@ -62,15 +62,17 @@ def dup_events(new, old, thr=0.7):
             if so and len(s & so) / min(len(s), len(so)) >= thr: out.append((e, o)); break
     return out
 
-def scene_card(text, day, slot, left, dead, tag):
-    """返回 (card, problems)。problems 非空 = 本场与前文冲突（由代码判定）。"""
-    j, m = llm.get_json(CARD.format(day=day, slot=slot or "", left="、".join(left) or "无", text=text), role="audit", tag=tag)
+def scene_card(text, day, slot, left, dead, tag, hint=""):
+    """返回 (card, problems)。problems 非空 = 本场与前文冲突（由代码判定）。
+    故事日由代码算：模型只报“比上一场晚了几夜”（非负整数），故事日 = 上一场故事日 + 夜数，结构上不可能倒退。"""
+    j, m = llm.get_json(CARD.format(slot=slot or "?", hint=hint or "无", left="、".join(left) or "无", text=text), role="audit", tag=tag)
     if not isinstance(j, dict): raise ValueError(f"交接卡不是 JSON 对象：{str(j)[:200]}")
     probs = []
-    try: d = int(j.get("故事日"))
-    except Exception: d = day; j["故事日"] = day
-    if d < day: probs.append(f"故事日倒退：上一场是第{day}天，这一场写成第{d}天")
-    if d > day + 30: probs.append(f"故事日跳太远：上一场第{day}天，这一场第{d}天")
+    try: gap = int(j.get("比上一场晚了几夜", 0))
+    except Exception: gap = 0
+    if gap < 0: probs.append(f"故事日倒退：交接卡说本场比上一场早 {-gap} 天（正文时间往回走了）")
+    if gap > 30: probs.append(f"故事日跳太远：本场比上一场晚 {gap} 天")
+    j["故事日"] = day + max(0, gap)
     for x in j.get("在场人物") or []:
         if not isinstance(x, dict): continue
         nm = x.get("名", "")

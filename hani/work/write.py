@@ -255,14 +255,15 @@ def gen_draft(ctx, o, n, tag):
         slot = cards[-1].get("时段", "") if cards else (ent.get("上章交接卡") or {}).get("时段", "")
         left = [x.get("名", "") for c in cards for x in (c.get("离场人物") or []) if isinstance(x, dict)]
         extra = ""
-        for k in range(2):   # 交接卡冲突（故事日倒退/死人出场/重演已发生事件）就带着问题重写这一场，一次
+        for k in range(3):   # 交接卡冲突（故事日倒退/死人出场/重演已发生事件）就带着问题重写这一场，最多两次
             r = llm.generate(scene_prompt(ctx, card, scenes, i, written, n, o, cards, extra), "draft", tag=f"{tag}s{i+1}" + ("r" if k else ""), min_len=150)
             piece = _clean(r["text"])
             if gates.count_chars(piece) > want * 1.5:   # 一场写超一半就重写这一场，严格限字
                 r = llm.generate(scene_prompt(ctx, card, scenes, i, written, n, o, cards, extra) + f"\n上次这一场写了{gates.count_chars(piece)}字，太长。这次严格控制在{want}字以内，删掉重复和过场。",
                                  "draft", tag=f"{tag}s{i+1}b", min_len=150)
                 piece = _clean(r["text"])
-            c, probs = continuity.scene_card(piece, day, slot, left, dead, tag=f"{tag}s{i+1}card")
+            hint = (f"本章细纲时间：{o.get('time','')}；" if i == 0 else "") + f"上一场在故事第{day}天"
+            c, probs = continuity.scene_card(piece, day, slot, left, dead, tag=f"{tag}s{i+1}card", hint=hint)
             dup = continuity.dup_events(c.get("已发生事件") or [], [e for cc in cards for e in (cc.get("已发生事件") or [])])
             probs += [f"重演已发生事件：「{a}」前面已经写过（「{b}」）" for a, b in dup]
             if not probs: break
