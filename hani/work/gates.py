@@ -148,7 +148,7 @@ def check(text, prev_text="", n=0, outline_terms="", ledger_static=False, allowe
         if single < 0.75: fails.append(f"单句成段 {single:.0%}（要求 ≥75%）")
         run = best = 0
         for p in ps:
-            run = run + 1 if len(p) <= 8 else 0; best = max(best, run)
+            run = run + 1 if len(p) <= 8 and not p.lstrip().startswith("“") else 0; best = max(best, run)   # 12-22：短台词一来一回不算电报体（只数叙述短段）
         if best >= 4: fails.append(f"连续 {best} 段 ≤8 字（电报体）")
     # 引号
     if '"' in body: fails.append(f"半角引号 {body.count(chr(34))} 个")
