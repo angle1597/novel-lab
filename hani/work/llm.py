@@ -113,6 +113,12 @@ def _ms_take():
     os.makedirs(os.path.dirname(MSCOUNT), exist_ok=True)
     json.dump(d, open(MSCOUNT, "w")); return None
 
+def _ms_refund():
+    try: d = json.load(open(MSCOUNT))
+    except Exception: return
+    if d.get("day") == _bjday() and d.get("n", 0) > 0: d["n"] -= 1; json.dump(d, open(MSCOUNT, "w"))
+    _MS["chapter"] = max(0, _MS["chapter"] - 1)
+
 class MSCapReached(LLMUnavailable):
     pass
 
@@ -215,6 +221,7 @@ def generate(prompt, role="draft", json_mode=False, tag="", min_len=None, avoid_
             except urllib.error.HTTPError as e:
                 body = " ".join(e.read().decode("utf-8", "ignore").split())
                 _err(f"[llm] fail {key} HTTP {e.code} tag={tag}: {body[:400]}")
+                if prov == "modelscope" and "no provider" in body.lower(): _ms_refund()   # 12-22：没有提供方的请求没进推理，不占单章/当天额度
                 _classify(prov, key, e.code, body)
             except Exception as e:
                 _err(f"[llm] fail {key} {type(e).__name__} tag={tag}: {str(e)[:300]}")

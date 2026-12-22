@@ -514,7 +514,7 @@ def _write_one(n, P, book):
     allowed = {int(x) for x in re.findall(r"\d+", otext)} | {canon.cn2int(x) for x in re.findall(r"[零一二三四五六七八九十百千万两]{2,}", otext)} | set(cur.values()) | set(exp.values())
     allowed.discard(None)
     while True:
-        text = gates.raise_single(gates.split_dialogue(text))   # 长台词拆段、单句成段比例：确定性处理，不花模型调用
+        text = gates.merge_telegraph(gates.raise_single(gates.split_dialogue(text)))   # 长台词拆段、单句成段比例：确定性处理，不花模型调用
         fails, warns = gates.check(text, prev_text, n, o.get("title", "") + o.get("events", "") + o.get("hook", "") + o.get("cast", ""),
                                    ledger_static=all(exp.get(k) == cur.get(k) for k in canon.STD), allowed_nums=allowed)
         fails += next_lines_leak("\n".join(gates.body_lines(text)), outs.get(n + 1))

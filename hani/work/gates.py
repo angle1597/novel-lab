@@ -400,3 +400,24 @@ def raise_single(text, target=0.76):
         p, pos = best
         text = text.replace(p, p[:pos] + "\n\n" + p[pos:], 1)
     return text
+
+
+def merge_telegraph(text, short=8, limit=4):
+    """2026-12-22 加（确定性，只删换行不改字）：连续 ≥limit 段都 ≤short 字（电报体）时，把其中相邻两段叙述并成一段，
+    直到没有连续 limit 段短段。台词段（含引号）不并。省一次整章重写。"""
+    blocks = text.split("\n\n")
+    def is_short(b): b = b.strip(); return 0 < len(b) <= short and not b.startswith("#")
+    changed = True
+    while changed:
+        changed = False; run = []
+        for i, b in enumerate(blocks):
+            if is_short(b): run.append(i)
+            else: run = []
+            if len(run) >= limit:
+                for j in range(len(run) - 1):
+                    a, c = run[j], run[j + 1]
+                    if "“" not in blocks[a] and "“" not in blocks[c]:
+                        blocks[a] = blocks[a].rstrip() + blocks[c].strip(); del blocks[c]; changed = True; break
+                if changed: break
+                run = run[-(limit - 1):]
+    return "\n\n".join(blocks)
