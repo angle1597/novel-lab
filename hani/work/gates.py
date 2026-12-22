@@ -210,9 +210,12 @@ def check(text, prev_text="", n=0, outline_terms="", ledger_static=False, allowe
     if near: fails.append(f"近似重复 {len(near)} 句（同一句话换几个字又说一遍）：" + "｜".join(x[:24] for x in near[:4]))
     rh = rehash(ps)
     if rh: fails.append(f"大段复述：第{rh[1]}段起六段有 {rh[0]:.0%} 的说法前文已出现（同一件事写了两遍）：「{ps[rh[1]][:24]}」")
-    # 同一个具体数字（十以上）全章出现超过 2 次 = 反复念账
+    # 同一个具体数字（十以上）全章出现超过 2 次 = 反复念账；本章细纲点名的剧情数放宽到 4 次（如第11章“二十个劳力”是换工核心）
+    outline_nums = {canon.cn2int(x) for x in re.findall(r"[零一二三四五六七八九十百千万两]{2,}", outline_terms or "")}
+    outline_nums.discard(None)
     for num, c in collections.Counter(re.findall(r"[一二三四五六七八九两][十百千万][零一二三四五六七八九十百千万两]*", body)).items():
-        if c > 2 and len(num) >= 2: fails.append(f"同一个数「{num}」出现 {c} 次（交代一次就够，别反复念）"); break
+        lim = 4 if canon.cn2int(num) in outline_nums else 2
+        if c > lim and len(num) >= 2: fails.append(f"同一个数「{num}」出现 {c} 次（剧情数最多 4 次、账本数 2 次，交代过就换指代）"); break
     if ledger_static:
         rec = re.findall(r"(?:人口|寨丁|粮储)[^，。！？“”]{0,4}[一二三四五六七八九十百千万零两]+", re.sub(r"“[^”]*”", "", body))
         if rec: fails.append(f"本章账本无变动，正文别报人口/寨丁/粮储总数（{'、'.join(rec[:3])}）")
@@ -311,7 +314,7 @@ def locate(text, fails, prev_text="", n=0):
         if "别报人口" in joined and "“" not in p and re.search(r"(?:人口|寨丁|粮储)[^，。！？“”]{0,4}[一二三四五六七八九十百千万零两]+", p): add(i, "删掉人口/寨丁/粮储总数（本章用不着）")
         if "卢青禾" in joined and "卢青禾" in p and i > 4: add(i, "醒来后称“朗冲”，把「卢青禾」改成朗冲或他")
         for mm in re.finditer(r"同一个数「(.+?)」", joined):
-            if mm.group(1) in p and sum(1 for q in ps[:i] if mm.group(1) in q) >= 1: add(i, f"「{mm.group(1)}」前面已经交代过，这里删掉数字或换成“那笔租”之类")
+            if mm.group(1) in p and sum(1 for q in ps[:i] if mm.group(1) in q) >= 1: add(i, f"「{mm.group(1)}」重复太多，换成“他们”“这些人”等指代，只在必要处保留一两次")
         if "国名最多出现一次" in joined and re.search(r"大理|交趾|占城|真腊|蒲甘|三佛齐", p): add(i, "国名改成“山外”“坝子那边”之类，全章只留一处")
         if "不是A而是B" in joined and re.search(r"不是[^，。！？\n]{1,20}[，,]?而是", narr): add(i, "“不是A而是B”句式改成直说")
         for k, pat in REDLINE.items():
