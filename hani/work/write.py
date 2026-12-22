@@ -194,7 +194,7 @@ def patch_prompt(n, items, o, exp, P, chapter_time, future, dead):
 
 约束：本章细纲——{o['events']}｜账本写完后应为：{fmt_ledger(exp)}｜本章时间 {canon.fmt_time(chapter_time)}｜不许出现的名字：{"、".join(future)}｜已死只能回忆：{"、".join(dead) or "无"}。
 {STYLE}
-叙事段改后超过五十字就拆成两三句（用句号断开）；台词超过七十字就拆成两段，中间加一个动作。
+同一个数说多了，就把多出来的那几处换成它指的具体东西（那些谷子、下半坡的田、旧欠），不许换成“那笔租”“那个数”这种空代称，也不许改出新数；叙事段改后超过五十字就拆成两三句（用句号断开）；台词超过七十字就拆成两段，中间加一个动作。
 输出 JSON：{{"改": [{{"段号": 整数, "新段": "改好的文字（可以含多句）"}}]}}，只列要改的段。"""
 
 def insert_prompt(n, before, after, need, o, card):
