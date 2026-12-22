@@ -324,14 +324,17 @@ FACTS_NOTE = """性别：严格按人物档案（普朗是朗冲的父亲，男�
 时间：按本章细纲和连续性状态账；白天的场面不写月亮星星，夜里才写；故事日只往后走；说好天亮前出发就是天亮前出发。
 算账：本章里自己出现的数前后必须算得通；朗冲和普朗是一家（朗冲家就是普朗家），别当成两家；全寨的数不能说成一家的数。
 谁说的话：每句台词都要让读者一眼看出是谁说的；一个人走了（上马、下山、出门）就是走了，后文不能再走一次，要回来必须写出怎么回来。
-不许写细纲里的任何写作说明词（读者体验、爽点、伏笔、预算、回收、节点之类），正文只写故事。"""
+不许写细纲里的任何写作说明词（读者体验、爽点、伏笔、预算、回收、节点之类），正文只写故事。
+数：只用细纲和状态账里已有的数，不自己算出新的中间数（如“还剩一百五十石”）；同一个数全章最多说两次。"""
 
 def _facts():
     ent = continuity.load()
     return (chr(10).join(f"- {k}：{v}" for k, v in (ent.get("物件") or {}).items()) + "\n" +
             chr(10).join(f"- {k}：{v.get('说明', '')}" for k, v in (ent.get("人物") or {}).items() if v.get("说明")))
 
-HALF_A, HALF_B = 2000, 1900   # 实测 DeepSeek-V4-Pro 要 3300 只给 2000：分两次各要两千，合起来够三千
+HALF_A, HALF_B = 1600, 1500   # 12-22 实测：两次各要两千，合起来写出 4400–4800（超 4300）；改各要一千五六
+A_MAX, TOTAL_MAX = 2100, 4200   # 前半超过就在段落边界截短（只截尾、不改中间）；合计超了只重写后半
+LAST = {"text": ""}
 
 def part_a_prompt(ctx, o, n, extra=""):
     """2026-12-22 改：同一写手分两次顺序写。第一次只写前半章。"""
@@ -340,7 +343,7 @@ def part_a_prompt(ctx, o, n, extra=""):
 【写法：本章分两次写，这是第一次——只写前半章】
 从上一章结尾之后接着写，按时间往前走，写本章细纲事件的前一半：写到事件进行到一半、一个场面刚结束的地方停笔。
 不写章末钩子“{o.get('hook')}”，不写细纲后一半的事，不收尾、不总结。上一章最后五百字里的句子和事一句不抄、不重演。
-这一半写两千字左右（不少于一千八百字，不超过两千六百字）：每个场面写满现场——谁站在哪、手上拿什么、说了什么、旁边的人怎么接话、谁不吭声，不跳着概述，不把同一件事再说一遍。
+这一半写一千六百字左右（不少于一千四百字，不超过一千九百字）：每个场面写满现场——谁站在哪、手上拿什么、说了什么、旁边的人怎么接话、谁不吭声，不跳着概述，不把同一件事再说一遍。
 {FACTS_NOTE}
 【写错就整章作废的事实（正文必须与它一致）】
 {_facts()}
@@ -369,7 +372,7 @@ def part_b_prompt(ctx, o, n, a_text, card_a, need, extra=""):
 
 【前半最后一段原文】{last}
 你的第一句紧接着这一段往下写，时间只往后走，不倒回去，不插回前面。把细纲里前半还没写的事按顺序写完。
-这一半写 {need} 字左右（不少于 {need - 200} 字）：写满现场动作、对白、围观者反应。
+这一半写 {need} 字左右（不少于 {need - 200} 字，不超过 {need + 300} 字）：写满现场动作、对白、围观者反应。
 章末钩子“{o.get('hook')}”就是全章最后一段：写到那个具体的物、人、动作或台词，立刻停笔，后面一个字都不写（不写散场、不写风和天色），不总结、不预告、不写“然而/殊不知/一切才刚刚开始”。
 下一章细纲里的事和台词一句都不许写。
 {FACTS_NOTE}
@@ -398,6 +401,23 @@ def next_lines_leak(body, onext):
         if len(k) >= 4 and k[-6:] in flat: out.append(f"提前写了下一章的台词「{q}」")
     return out
 
+def trim_a(a_text, o):
+    """前半若已写到章末钩子或超长：在段落边界截短（只截掉尾巴，前面一字不改），后半从截断处接着写。"""
+    ps = a_text.split("\n\n")
+    qs = re.findall(r"[“\"]([^”\"]{4,})[”\"]", str(o.get("hook", "")))
+    key = re.sub(r"[^\u4e00-\u9fff]", "", qs[-1])[-6:] if qs else ""
+    cut = len(ps)
+    if key:
+        hit = [i for i, p in enumerate(ps) if key in re.sub(r"[^\u4e00-\u9fff]", "", p)]
+        if hit: cut = max(3, int(hit[0] * 0.6)); log(f"  前半已写到章末钩子，截到第{cut}段")
+    tot, keep = 0, 0
+    for i, p in enumerate(ps[:cut]):
+        tot += gates.count_chars(p)
+        if tot > A_MAX: break
+        keep = i + 1
+    if keep < len(ps): log(f"  前半 {gates.count_chars(a_text)} 字，截到 {keep} 段（{sum(gates.count_chars(p) for p in ps[:keep])} 字）")
+    return "\n\n".join(ps[:max(keep, 3)])
+
 def gen_draft(ctx, o, n, tag):
     """2026-12-22：同一写手（魔搭）两次顺序写——前半章 → 抽交接卡 → 从前半最后一段接着写到钩子。只往后接，不往中间插段。
     后半字数不够：保留前半，后半整段重写一次（仍是往后接）。返回 (card, body, models, cards, probs)。"""
@@ -407,18 +427,23 @@ def gen_draft(ctx, o, n, tag):
     ra = llm.generate(part_a_prompt(ctx, o, n), "draft", tag=f"{tag}A", min_len=1000)
     a_text = _clean(ra["text"]); models = [ra["model"]]
     a_text = "\n\n".join(gates.paras(gates.normalize("# x\n\n" + a_text)))
+    a_text = trim_a(a_text, o)
     ca, pa = continuity.scene_card(a_text, day, slot, [], dead, tag=f"{tag}cardA", hint=f"本章细纲时间：{o.get('time','')}；上一章结束在故事第{day}天")
     need = max(HALF_B, WHOLE_MIN + 300 - gates.count_chars(a_text))
     b_text, cb, pb = "", {}, []
     for k in range(2):
-        rb = llm.generate(part_b_prompt(ctx, o, n, a_text, ca, need + (400 if k else 0),
-                                        extra="【上一次后半写得太短，这次写满字数】" if k else ""), "draft", tag=f"{tag}B{k}", min_len=800)
+        rb = llm.generate(part_b_prompt(ctx, o, n, a_text, ca, need,
+                                        extra=("【上一次后半写得太短，这次写满字数】" if need >= HALF_B else "【上一次后半写得太长，这次写短，严格控制字数】") if k else ""), "draft", tag=f"{tag}B{k}", min_len=600)
         models.append(rb["model"]); b_text = _clean(rb["text"])
         text = gates.normalize(f"# 第{n}章 {o['title']}\n\n" + a_text + "\n\n" + b_text)
         text, why = hook_cut(text, o)
         if why: log(f"  章末：{why}")
-        if gates.count_chars(text) >= WHOLE_MIN or k: break
-        log(f"  两半合计 {gates.count_chars(text)} 字，后半重写一次（保留前半）")
+        LAST["text"] = text
+        tot = gates.count_chars(text)
+        if WHOLE_MIN <= tot <= TOTAL_MAX or k: break
+        if tot > TOTAL_MAX:
+            need = max(900, need - (tot - 3600)); log(f"  两半合计 {tot} 字，太长，后半按 {need} 字重写一次（保留前半）")
+        else: log(f"  两半合计 {tot} 字，后半重写一次（保留前半）")
     left = [x.get("名") for x in (ca.get("离场人物") or []) if isinstance(x, dict) and x.get("名")]
     cb, pb = continuity.scene_card(b_text, ca.get("故事日", day), ca.get("时段", ""), left, dead, tag=f"{tag}cardB", hint="这一场是同一章的后半，紧接前半")
     body = text.split("\n", 1)[1].strip()
@@ -446,6 +471,9 @@ def write_one(n, P, book):
         return _write_one(n, P, book)
     except llm.MSCapReached as e:
         if "本章" in str(e):
+            if LAST.get("text"):
+                os.makedirs(os.path.join(canon.STATE, "rejected"), exist_ok=True)
+                open(os.path.join(canon.STATE, "rejected", f"第{n:03d}章.md"), "w", encoding="utf-8").write(LAST["text"])
             blocked(n, f"{e}（单章魔搭调用上限，说明这一章反复写不过），停写。看 audit_log.jsonl 最后几条。")
             return False
         raise SystemExit(f"第{n}章没写完：{e}。明天额度重置后再触发。")
