@@ -65,6 +65,11 @@ def dup_events(new, old, thr=0.7):
             if so and len(s & so) / min(len(s), len(so)) >= thr: out.append((e, o)); break
     return out
 
+def acts_outside_quotes(name, text):
+    """名字在引号外出现（本人在场说话/动作）才算在场；只在别人台词里被提到（“秋娜借了八石”）不算。12-22 加，第4章误拦。"""
+    bare = re.sub(r"“[^”]*”", "", text or "")
+    return name in bare
+
 def scene_card(text, day, slot, left, dead, tag, hint=""):
     """返回 (card, problems)。problems 非空 = 本场与前文冲突（由代码判定）。
     故事日由代码算：模型只报“比上一场晚了几夜”（非负整数），故事日 = 上一场故事日 + 夜数，结构上不可能倒退。"""
@@ -78,6 +83,9 @@ def scene_card(text, day, slot, left, dead, tag, hint=""):
     if gap > 30: probs.append(f"故事日跳太远：本场比上一场晚 {gap} 天")
     for x in j.get("走了又在场") or []:   # 2026-12-22 加：人走了又无交代地在场（第6章黑索走两次）
         if isinstance(x, dict) and x.get("名") and x.get("交代了怎么回来") in (False, "false", "否", 0):
+            again = str(x.get("又在场原句", ""))
+            if again and x.get("名") in again and not acts_outside_quotes(x.get("名"), again) or not acts_outside_quotes(x.get("名"), text):
+                continue   # 只在台词里被提到，不是人又回来了
             probs.append(f"人走了又在场：{x.get('名')} 已离开（「{str(x.get('离开原句', ''))[:30]}」），后文又在场（「{str(x.get('又在场原句', ''))[:30]}」），没交代怎么回来")
     j["故事日"] = day + max(0, gap)
     for x in j.get("在场人物") or []:

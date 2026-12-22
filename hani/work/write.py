@@ -385,7 +385,7 @@ def _presence(card_a, card_b, b_text):
     left = {x.get("名") for x in (card_a.get("离场人物") or []) if isinstance(x, dict) and x.get("名")}
     for x in card_b.get("在场人物") or []:
         nm = x.get("名") if isinstance(x, dict) else None
-        if nm and nm in left:
+        if nm and nm in left and continuity.acts_outside_quotes(nm, b_text):   # 只在台词里被提到不算回来
             near = [m.start() for m in re.finditer(re.escape(nm), b_text)][:3]
             back = any(re.search(r"回来|折回|又来|赶回|跑回|转回|回到|返回|赶来|追上来|进门|上来", b_text[max(0, i - 60):i + 60]) for i in near)
             if not back: probs.append(f"人走了又在场：{nm} 前半已离场，后半又在场，没交代怎么回来")

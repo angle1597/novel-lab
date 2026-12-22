@@ -16,7 +16,7 @@ Z, G1, G2, Q, MS = (_key(k) for k in ("ZAI_API_KEY", "GEMINI_API_KEY", "GEMINI_A
 GSLOTS = [(n, k) for n, k in ((1, G1), (2, G2)) if k]
 # 2026-12-21 起魔搭是主写手（整章一次写）。12-21 03:05 实测 api-inference.modelscope.cn：Qwen3.5-397B、GLM-5.2、Kimi、MiniMax、Step 均
 # “has no provider supported”；能用的旗舰只有 DeepSeek-V4-Pro-0813、DeepSeek-V4.1-Flash-1017、Qwen3.8-27B。主写手/备用见 MS_WRITERS。
-MS_WRITERS = tuple(x for x in (os.getenv("MS_WRITERS") or "deepseek-ai/DeepSeek-V4-Pro-0813,deepseek-ai/DeepSeek-V4.1-Flash-1017").split(",") if x)
+MS_WRITERS = tuple(x for x in (os.getenv("MS_WRITERS") or "deepseek-ai/DeepSeek-V4-Pro-0813,deepseek-ai/DeepSeek-V4-Pro,deepseek-ai/DeepSeek-V4.1-Flash-1017").split(",") if x)
 MSM = MS_WRITERS
 # 魔搭控量（2026-12-10 用量过猛被封一周）：单章 ≤ MS_CHAPTER_CAP 次；每天（北京日）≤ MS_DAY_CAP 次，计数存仓库 state/ms_usage.json（跨 run 累计、随章节提交）；
 # 两次魔搭调用至少隔 MS_GAP 秒（防 limit_burst_rate）；429 退避 60/180 秒，仍 429 该模型熔 30 分钟。
@@ -157,7 +157,7 @@ def _classify(prov, key, code, body):
     if prov == "modelscope" and code == 403:   # 魔粒限制/封号：全部魔搭熔 24 小时，别再打
         for mm in MSM: _trip(f"modelscope/{mm}", 86400, f"魔搭 403：{body[:120]}")
         return
-    if code == 404 and prov == "modelscope": return _trip(key, 6 * 3600, "魔搭该模型暂无提供方")
+    if prov == "modelscope" and (code == 404 or "no provider" in low): return _trip(key, 6 * 3600, "魔搭该模型暂无提供方")   # 12-22 16:46 Pro-0813 回 400 no provider，没熔断导致每稿白占一次额度
     if code in (401, 403): return _trip(key, 86400, f"鉴权/禁止 {code}")
     if code in (402, 404): return _trip(key, 86400, f"HTTP {code}")
     if code == 400 and ("api key" in low or "api_key" in low): return _trip(key, 86400, "API key 无效")
