@@ -25,6 +25,8 @@ REDLINE = {
     "屠城杀降": r"屠城|屠寨|杀降|坑杀",
     "时代错物": r"玉米|苞谷|包谷|番薯|红薯|地瓜|土豆|马铃薯|洋芋|辣椒|烟草|旱烟|烟袋|烟锅|花生|南瓜|番茄|西红柿|向日葵|葵花籽|火柴|煤油|眼镜|分钟|秒钟|公告牌|告示牌|布告栏|照片",
 }
+# 正文禁出现的写作元词（细纲备注）。比 canon.META_WORDS 窄：去掉“回收/账本/入账/闲笔”这类正文里可能正常出现的词
+META = r"怪异预算|永不回收|读者体验|爽点|打断点|卷[一二三四五六七八]节点|配角议题|配角自主|反直觉选择|延迟伏笔|写前卡|伏笔|不入账|流水备注|章末钩子|细纲"
 ALIAS = {}
 for s in canon.ledger_book()["标准名"]:
     for a in s.get("禁用别名", []): ALIAS[a] = s["标准名"]
@@ -163,6 +165,8 @@ def check(text, prev_text="", n=0, outline_terms="", ledger_static=False, allowe
     m = re.findall(r"不是[^，。！？\n]{1,20}[，,]?而是", narr)
     if len(m) > 1: fails.append(f"不是A而是B 句式 ×{len(m)}")
     if re.search(r"[0-9]", body): fails.append("正文出现阿拉伯数字（一律用汉字数字）")
+    meta = sorted(set(re.findall(META, body)))
+    if meta: fails.append(f"写作备注漏进正文（细纲元信息）：{'、'.join(meta[:6])}")
     lat = re.findall(r"[A-Za-z]{2,}", body)
     if lat: fails.append(f"正文混进英文/代码字符（模型乱码）：{'、'.join(lat[:5])}")
     if n and n <= 3:

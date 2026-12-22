@@ -95,9 +95,19 @@ def outlines():
                   "numbers": d.get("数字说明", ""), "hook": d.get("钩子", ""), "ledger_after": d.get("账本"), "detail": True, "src": "planner"}
     return out
 
+# 细纲里的写作备注（元信息），进提示前剥掉；gates.META 拦正文里出现的同类词（2026-12-22：第8章“怪异预算，永不回收。”漏进正文）
+META_WORDS = r"怪异预算|永不回收|读者体验|爽点|打断点|卷[一二三四五六七八]节点|配角议题|配角自主|反直觉选择|延迟伏笔|写前卡|伏笔|回收|不入账|入账|账本|流水备注|章末钩子|细纲|闲笔"
+
+def strip_meta(s):
+    s = str(s or "")
+    s = re.sub(r"[（(][^（）()]*?(?:" + META_WORDS + r")[^（）()]*?[）)]", "", s)   # 含备注词的括注整段删
+    s = re.sub(r"闲笔[：:]", "", s)
+    return re.sub(r"\s+(?=[。；，])", "", s).strip()
+
 def outline_text(o, n):
     if not o: return "（无）"
-    return f"第{n}章 {o['title']}\n时间：{o['time']}\n事件：{o['events']}\n出场：{o['cast']}\n数字：{o['numbers']}\n章末钩子：{o['hook']}"
+    return (f"第{n}章 {o['title']}\n时间：{strip_meta(o['time'])}\n事件：{strip_meta(o['events'])}\n出场：{strip_meta(o['cast'])}\n"
+            f"数字：{strip_meta(o['numbers'])}\n章末钩子：{strip_meta(o['hook'])}")
 
 # ---------- 账本 ----------
 def blank_state(book):
