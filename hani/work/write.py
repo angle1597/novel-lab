@@ -402,6 +402,11 @@ def next_lines_leak(body, onext):
         if len(k) >= 4 and k[-6:] in flat: out.append(f"提前写了下一章的台词「{q}」")
     return out
 
+def _hook_hit(text, o):
+    qs = re.findall(r"[“\"]([^”\"]{4,})[”\"]", str(o.get("hook", "")))
+    key = re.sub(r"[^\u4e00-\u9fff]", "", qs[-1])[-6:] if qs else ""
+    return bool(key) and key in re.sub(r"[^\u4e00-\u9fff]", "", text)
+
 def trim_a(a_text, o):
     """前半若已写到章末钩子或超长：在段落边界截短（只截掉尾巴，前面一字不改），后半从截断处接着写。"""
     ps = a_text.split("\n\n")
@@ -428,6 +433,13 @@ def gen_draft(ctx, o, n, tag):
     ra = llm.generate(part_a_prompt(ctx, o, n), "draft", tag=f"{tag}A", min_len=1000)
     a_text = _clean(ra["text"]); models = [ra["model"]]
     a_text = "\n\n".join(gates.paras(gates.normalize("# x\n\n" + a_text)))
+    # 12-22 17:10 加：Flash 常常第一次就一口气写到章末钩子。整章长度合格就直接用这一稿，不再截短后补后半（省两次魔搭调用；整章一次写不存在插段问题）
+    whole, why = hook_cut(gates.normalize(f"# 第{n}章 {o['title']}\n\n" + a_text), o)
+    if _hook_hit(a_text, o) and "没" not in why and WHOLE_MIN <= gates.count_chars(whole) <= TOTAL_MAX:
+        log(f"  第一次已写成整章（{gates.count_chars(whole)} 字，到钩子），直接用，不分两半" + (f"；{why}" if why else ""))
+        LAST["text"] = whole
+        cw, pw = continuity.scene_card(whole.split("\n", 1)[1], day, slot, [], dead, tag=f"{tag}cardW", hint=f"本章细纲时间：{o.get('time','')}；上一章结束在故事第{day}天")
+        return {}, whole.split("\n", 1)[1].strip(), models, [cw], [f"整章交接卡：{p}" for p in pw]
     a_text = trim_a(a_text, o)
     ca, pa = continuity.scene_card(a_text, day, slot, [], dead, tag=f"{tag}cardA", hint=f"本章细纲时间：{o.get('time','')}；上一章结束在故事第{day}天")
     need = max(HALF_B, WHOLE_MIN + 300 - gates.count_chars(a_text))
