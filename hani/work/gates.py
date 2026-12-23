@@ -23,7 +23,7 @@ REDLINE = {
     "现代政治词": r"民主|选举|人民代表|宪法|国家主权|民族自决|殖民|帝国主义|银行|纸币|股份",
     "网络用语": r"OK|ok|yyds|绝绝子|打卡|内卷|躺平|666",
     "屠城杀降": r"屠城|屠寨|杀降|坑杀",
-    "时代错物": r"玉米|苞谷|包谷|番薯|红薯|地瓜|土豆|马铃薯|洋芋|辣椒|烟草|旱烟|烟袋|烟锅|花生|南瓜|番茄|西红柿|向日葵|葵花籽|火柴|煤油|眼镜|分钟|秒钟|公告牌|告示牌|布告栏|照片",
+    "时代错物": r"玉米|苞谷|包谷|番薯|红薯|地瓜|土豆|马铃薯|洋芋|辣椒|烟草|旱烟|烟袋|烟锅|烟杆|烟丝|烟斗|烟叶|铁轨|钢轨|花生|南瓜|番茄|西红柿|向日葵|葵花籽|火柴|煤油|眼镜|分钟|秒钟|公告牌|告示牌|布告栏|照片",
 }
 # 正文禁出现的写作元词（细纲备注）。比 canon.META_WORDS 窄：去掉“回收/账本/入账/闲笔”这类正文里可能正常出现的词
 META = r"怪异预算|永不回收|读者体验|爽点|打断点|卷[一二三四五六七八]节点|配角议题|配角自主|反直觉选择|延迟伏笔|写前卡|伏笔|不入账|流水备注|章末钩子|细纲"
@@ -124,6 +124,27 @@ def rehash_score(ps, i, win=6):
 def rehash(ps, thr=0.22):
     best = max(((rehash_score(ps, i), i) for i in range(3, max(3, len(ps) - 3))), default=(0, 0))
     return best if best[0] >= thr else None
+
+
+MONTHS = {"正": 1, "一": 1, "二": 2, "三": 3, "四": 4, "五": 5, "六": 6, "七": 7, "八": 8, "九": 9, "十": 10, "冬": 11, "十一": 11, "十二": 12, "腊": 12}
+DATE_RE = re.compile(r"(十一|十二|正|二|三|四|五|六|七|八|九|十|冬|腊)月(初[一二三四五六七八九十]|二十[一二三四五六七八九]?|廿[一二三四五六七八九]?|三十|十[一二三四五六七八九]?)")
+def _day(d):
+    if d.startswith("初"): return {"一": 1, "二": 2, "三": 3, "四": 4, "五": 5, "六": 6, "七": 7, "八": 8, "九": 9, "十": 10}[d[1]]
+    d = d.replace("廿", "二十")
+    if d == "三十": return 30
+    if d.startswith("二十"): return 20 + ({"一": 1, "二": 2, "三": 3, "四": 4, "五": 5, "六": 6, "七": 7, "八": 8, "九": 9}.get(d[2:], 0))
+    if d.startswith("十"): return 10 + ({"一": 1, "二": 2, "三": 3, "四": 4, "五": 5, "六": 6, "七": 7, "八": 8, "九": 9}.get(d[1:], 0))
+    return 0
+def narr_dates(narr):
+    """引号外的“X月Y”日期，按出现顺序；跨年（腊月→正月）按次年算。返回 [(序值, 原文)]。"""
+    out, year, last_m = [], 0, None
+    for m in DATE_RE.finditer(narr):
+        mo = MONTHS[m.group(1)]
+        if last_m is not None and last_m >= 11 and mo <= 2: year += 1
+        elif last_m is not None and last_m <= 2 and mo >= 11: year -= 1
+        last_m = mo
+        out.append(((year, mo, _day(m.group(2))), m.group(0)))
+    return out
 
 def check(text, prev_text="", n=0, outline_terms="", ledger_static=False, allowed_nums=None):
     fails, warns = [], []
@@ -239,6 +260,15 @@ def check(text, prev_text="", n=0, outline_terms="", ledger_static=False, allowe
     if rep: warns.append("高频 4 字串：" + "、".join(f"{g}×{c}" for g, c in sorted(rep, key=lambda x: -x[1])[:6]))
     rep10 = [(g, c) for g, c in rep if c >= 12 and g not in outline_terms]
     if rep10: fails.append("同一说法复读 ≥12 次：" + "、".join(f"{g}×{c}" for g, c in sorted(rep10, key=lambda x: -x[1])[:5]))
+    # 12-24：哈尼人无姓（第10、13、18章三次手改“姓什么”）；只有汉人/白人（谭简、杨冶）有姓
+    for mm in re.finditer(r"姓什么|贵姓|姓啥|什么姓", body):
+        ctx = body[max(0, mm.start() - 40):mm.end() + 40]
+        if not re.search(r"汉人|白人|谭|杨|汉家|大理", ctx):
+            fails.append(f"哈尼人无姓：「{body[max(0, mm.start() - 8):mm.end() + 2]}」改成“叫什么”"); break
+    # 12-24：旁白日期只许往后走（第15、20章手改日期乱）：引号外的“X月Y日”按出现顺序不得倒退
+    seq = narr_dates(narr)
+    for (a, ta), (b, tb) in zip(seq, seq[1:]):
+        if b < a: fails.append(f"旁白日期倒退：先写「{ta}」后写「{tb}」（叙述时间只往后走，回忆请放进台词或删）"); break
     # 章末
     tail = "".join(ps[-3:])
     if END_CLICHE.search(tail) or (ps and re.match(r"^(然而|可是|但是|只是)[，,]", ps[-1])):
@@ -328,6 +358,10 @@ def locate(text, fails, prev_text="", n=0):
             if len(key) < 4: continue
             for i, p in enumerate(ps):
                 if key in p: add(i, f.split("：")[0] + "：" + f[:120]); hit = True
+        m = re.match(r"细纲没安排「(\S+?)」", f)
+        if m:
+            for i, p in enumerate(ps):
+                if m.group(1) in re.sub(r"“[^”]*”", "", p): add(i, f"「{m.group(1)}」本章不在场（细纲没安排他出场），删掉他的动作和台词，或换成在场的人"); hit = True
         m = re.match(r"人物超前：(\S+) ", f)
         if m:
             for i, p in enumerate(ps):

@@ -149,6 +149,8 @@ def build_prompt(n, o, onext, cur, exp, prev_tail, P, chapter_time, ent=None):
 
 STYLE = """写法：全角引号“”；旁白不用破折号；不写“……：”式解释冒号；不写“瞬间”“仿佛”“一丝”“不禁”“这一刻”“下意识”“不由得”“嘴角勾起”“一抹”“深吸一口气”；
 不写“不是A而是B”；每段一到三句，不把半句话单独成行，单句不超过四十五字；对话单独成段；汉字数字；不写说明文字、不用 markdown。
+日期：细纲写了具体日子就按它；正文每个“X月初Y”都要和“过了几天”算得通（廿二开工挖四天就是廿六通水），叙述里的日子只往后走；拿不准就不写具体日子，写“过了三天”。
+人物：哈尼人没有姓，问名字说“叫什么”；寨里会打铁的只有杨冶一个；细纲“不在场”名单里的人本章不许有动作、不许说话；物件放在哪、在谁手里，照细纲“物件”和状态账写，挪动了要写出谁挪的。
 情感：账是骨头不是肉，数字只在交锋里出现，不成串念账；写出人物想要什么、付了什么代价、和谁的关系变了，全章要有一句能戳人的话，从动作和台词里来，不抒情。"""
 
 def plan_prompt(ctx, o, n):
@@ -392,6 +394,16 @@ def _presence(card_a, card_b, b_text):
             if not back: probs.append(f"人走了又在场：{nm} 前半已离场，后半又在场，没交代怎么回来")
     return probs
 
+def cast_gate(body, o, ent=None, P=None):
+    """12-24：在场人物表闸门。细纲“不在场”里的人在引号外出现（有动作/有台词）≥2 次 = 人不在却出场（第13、17、19章手改过同类错）。
+    只认细纲明写的“不在场”名单（细纲出场表常不全，不能反推）。"""
+    absent = [x for x in re.split(r"[、，,\s]+", str(o.get("absent", ""))) if len(x) >= 2]
+    bare = re.sub(r"“[^”]*”", "", body); out = []
+    for nm in absent:
+        c = bare.count(nm)
+        if c >= 2: out.append(f"细纲没安排「{nm}」出场（本章他不在现场），正文引号外写了他{c}次；只能在台词里被提到")
+    return out
+
 def next_lines_leak(body, onext):
     """下一章细纲里的引号台词出现在本章正文 → 提前写了下一章。"""
     if not onext: return []
@@ -530,6 +542,7 @@ def _write_one(n, P, book):
         fails, warns = gates.check(text, prev_text, n, o.get("title", "") + o.get("events", "") + o.get("hook", "") + o.get("cast", ""),
                                    ledger_static=all(exp.get(k) == cur.get(k) for k in canon.STD), allowed_nums=allowed)
         fails += next_lines_leak("\n".join(gates.body_lines(text)), outs.get(n + 1))
+        fails += cast_gate("\n".join(gates.body_lines(text)), o, ent, P)
         conflicts = list(sprobs)
         if not gates.classify(fails)[0] and gates.classify(fails)[1] < 1500:   # 没有整稿问题就同时校账（双模型投票），一轮把问题都改掉
             af, ac, aw, consensus = audit.run(n, text, cur, exp, o, P, prev_time, chapter_time, state=state_txt + "\n【上一章最后五百字】\n" + prev_tail)

@@ -81,9 +81,9 @@ def outlines():
     md = read("08-细纲-卷一.md")
     for m in re.finditer(r"^## 第 (\d+) 章 (.+?)\n(.*?)(?=^## |\Z)", md, re.S | re.M):
         n, title, body = int(m.group(1)), m.group(2).strip(), m.group(3)
-        f = dict(re.findall(r"^- (时间|事件|出场|数字|钩子)：(.*)$", body, re.M))
+        f = dict(re.findall(r"^- (时间|事件|出场|不在场|物件|数字|钩子)：(.*)$", body, re.M))
         out[n] = {"title": title, "time": f.get("时间", ""), "events": f.get("事件", ""), "cast": f.get("出场", ""),
-                  "numbers": f.get("数字", ""), "hook": f.get("钩子", ""), "detail": True, "src": "08"}
+                  "numbers": f.get("数字", ""), "hook": f.get("钩子", ""), "absent": f.get("不在场", ""), "props": f.get("物件", ""), "detail": True, "src": "08"}
     sj = section(md, "第 31–42 章 简纲")
     for row in re.findall(r"^\|\s*(\d+)\s*\|(.+)\|\s*$", sj, re.M):
         n = int(row[0]); cells = [c.strip() for c in row[1].split("|")]
@@ -107,7 +107,9 @@ def strip_meta(s):
 def outline_text(o, n):
     if not o: return "（无）"
     return (f"第{n}章 {o['title']}\n时间：{strip_meta(o['time'])}\n事件：{strip_meta(o['events'])}\n出场：{strip_meta(o['cast'])}\n"
-            f"数字：{strip_meta(o['numbers'])}\n章末钩子：{strip_meta(o['hook'])}")
+            f"数字：{strip_meta(o['numbers'])}\n章末钩子：{strip_meta(o['hook'])}"
+            + (f"\n不在场（这些人本章人不在现场，只能在台词里被提到，不许有动作和台词）：{o['absent']}" if o.get('absent') else "")
+            + (f"\n物件（位置和归属照此写）：{o['props']}" if o.get('props') else ""))
 
 # ---------- 账本 ----------
 def blank_state(book):
