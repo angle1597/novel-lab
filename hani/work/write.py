@@ -399,10 +399,24 @@ def cast_gate(body, o, ent=None, P=None):
     只认细纲明写的“不在场”名单（细纲出场表常不全，不能反推）。"""
     absent = [x for x in re.split(r"[、，,\s]+", str(o.get("absent", ""))) if len(x) >= 2]
     bare = re.sub(r"“[^”]*”", "", body); out = []
+    bare = re.sub(r"(" + "|".join(map(re.escape, absent or ["@@"])) + r")(给的|打的|做的|磨的|说的|说过|的)", "", bare)   # “杨冶给的铁撬”是提到不是出场
     for nm in absent:
         c = bare.count(nm)
         if c >= 2: out.append(f"细纲没安排「{nm}」出场（本章他不在现场），正文引号外写了他{c}次；只能在台词里被提到")
     return out
+
+def overrun_cut(text, o):
+    """12-24：细纲“不写”名单（后面章节的事）。正文出现即为写过头：若在后 45% 且截掉后仍够 2800 字，就从该段起截掉（钩子之后的尾巴）；否则返回问题，整章重写。"""
+    keys = [k for k in re.split(r"[｜|]", str(o.get("nowrite", ""))) if k.strip()]
+    if not keys: return text, []
+    ps = gates.paras(text); title = text.splitlines()[0]
+    hit = [i for i, p in enumerate(ps) if any(k in p for k in keys)]
+    if not hit: return text, []
+    i = hit[0]; kept = "\n\n".join(ps[:i])
+    if i >= len(ps) * 0.55 and gates.count_chars(kept) >= 2800:
+        log(f"  写过头（「{[k for k in keys if k in ps[i]][0]}」在第{i}段），截掉后 {len(ps) - i} 段")
+        return gates.normalize(title + "\n\n" + kept), []
+    return text, [f"大段复述/写过头：第{i}段写了后面章节的事「{[k for k in keys if k in ps[i]][0]}」，本章停在钩子“{o.get('hook', '')}”"]
 
 def next_lines_leak(body, onext):
     """下一章细纲里的引号台词出现在本章正文 → 提前写了下一章。"""
@@ -538,11 +552,13 @@ def _write_one(n, P, book):
     allowed = {int(x) for x in re.findall(r"\d+", otext)} | {canon.cn2int(x) for x in re.findall(r"[零一二三四五六七八九十百千万两]{2,}", otext)} | set(cur.values()) | set(exp.values())
     allowed.discard(None)
     while True:
-        text = gates.merge_telegraph(gates.raise_single(gates.split_dialogue(text)))   # 长台词拆段、单句成段比例：确定性处理，不花模型调用
+        text = gates.merge_telegraph(gates.raise_single(gates.split_dialogue(text)))
+        text, over = overrun_cut(text, o)   # 长台词拆段、单句成段比例：确定性处理，不花模型调用
         fails, warns = gates.check(text, prev_text, n, o.get("title", "") + o.get("events", "") + o.get("hook", "") + o.get("cast", ""),
                                    ledger_static=all(exp.get(k) == cur.get(k) for k in canon.STD), allowed_nums=allowed)
         fails += next_lines_leak("\n".join(gates.body_lines(text)), outs.get(n + 1))
         fails += cast_gate("\n".join(gates.body_lines(text)), o, ent, P)
+        fails += over
         conflicts = list(sprobs)
         if not gates.classify(fails)[0] and gates.classify(fails)[1] < 1500:   # 没有整稿问题就同时校账（双模型投票），一轮把问题都改掉
             af, ac, aw, consensus = audit.run(n, text, cur, exp, o, P, prev_time, chapter_time, state=state_txt + "\n【上一章最后五百字】\n" + prev_tail)
